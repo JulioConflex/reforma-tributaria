@@ -3,7 +3,7 @@ from pydantic import BaseModel
 from typing import Optional
 
 from ..engine.ncm_data import buscar_ncm, CATEGORIAS, CAPITULOS, CBS_REFERENCIA, IBS_REFERENCIA
-from ..engine.cst_data import CST_CBS_IBS, CCLASS_TRIB
+from ..engine.cst_data import CST_CBS_IBS, CST_IS, CCLASS_TRIB
 
 router = APIRouter(prefix="/api/py", tags=["ferramentas"])
 
@@ -41,7 +41,7 @@ async def listar_ncm(q: str = Query(default="", description="Busca textual")):
 
 @router.get("/cst")
 async def listar_cst():
-    return {"cst": CST_CBS_IBS, "cclass_trib": CCLASS_TRIB}
+    return {"cst": CST_CBS_IBS, "cst_is": CST_IS, "cclass_trib": CCLASS_TRIB}
 
 
 # Simulação de documentos fiscais
@@ -78,7 +78,8 @@ async def simular_documento(req: SimularDocumentoRequest):
             cbs_ef_pct = CBS_REFERENCIA * 100
             ibs_ef_pct = IBS_REFERENCIA * 100
             is_pct = 0.0
-            cst = "00"
+            cst = "000"
+            cclasstrib = "000001"
             reducao_pct = 0.0
             gera_credito = True
         else:
@@ -87,6 +88,7 @@ async def simular_documento(req: SimularDocumentoRequest):
             ibs_ef_pct = dados_ncm["ibs_efetiva"]
             is_pct = dados_ncm["is_aliquota"]
             cst = dados_ncm["cst_sugerido"]
+            cclasstrib = dados_ncm["cclasstrib_sugerido"]
             reducao_pct = dados_ncm["reducao_pct"]
             gera_credito = reducao_pct < 100.0
 
@@ -112,6 +114,7 @@ async def simular_documento(req: SimularDocumentoRequest):
             "total_tributos": round(cbs_item + ibs_item + is_item, 2),
             "credito_comprador": round(credito_item, 2),
             "cst": cst,
+            "cclasstrib": cclasstrib,
             "gera_credito": gera_credito and gera_credito_comprador,
         })
 

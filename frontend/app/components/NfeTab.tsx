@@ -23,6 +23,7 @@ interface SimItem {
   total_tributos: number;
   credito_comprador: number;
   cst: string;
+  cclasstrib?: string;
   gera_credito: boolean;
 }
 
@@ -406,7 +407,7 @@ export default function NfeTab() {
                   <div className="text-[12px] text-ink-400">
                     {resultado.totais.valor_nota
                       ? fmtPct((t.v / resultado.totais.valor_nota) * 100)
-                      : ", "}
+                      : "-"}
                   </div>
                 </div>
               ))}
@@ -442,18 +443,21 @@ export default function NfeTab() {
                         <span className="font-mono font-bold text-brand-700 bg-brand-50 px-2 py-0.5 rounded">
                           {item.cst}
                         </span>
+                        {item.cclasstrib && (
+                          <div className="text-[11px] text-ink-400 font-mono mt-0.5">{item.cclasstrib}</div>
+                        )}
                       </td>
                       <td className="py-2.5 pr-4 tab-num text-ink-800">{fmt(item.valor)}</td>
                       <td className="py-2.5 pr-4 tab-num text-ink-700">{fmt(item.cbs)}</td>
                       <td className="py-2.5 pr-4 tab-num text-ink-700">{fmt(item.ibs)}</td>
                       <td className="py-2.5 pr-4 tab-num text-ink-700">
-                        {item.is_ > 0 ? fmt(item.is_) : <span className="text-ink-300">, </span>}
+                        {item.is_ > 0 ? fmt(item.is_) : <span className="text-ink-300">-</span>}
                       </td>
                       <td className="py-2.5 tab-num">
                         {item.gera_credito ? (
                           <span className="font-semibold text-emerald-700">{fmt(item.credito_comprador)}</span>
                         ) : (
-                          <span className="text-ink-300">, </span>
+                          <span className="text-ink-300">-</span>
                         )}
                       </td>
                     </tr>

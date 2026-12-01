@@ -712,7 +712,7 @@ function RegimeRow({ c, melhor, ano }: { c: ComparativoRegime; melhor: boolean; 
             </div>
           </div>
         </td>
-        <td colSpan={3} className="text-center text-ink-300 text-[12px]">, </td>
+        <td colSpan={3} className="text-center text-ink-300 text-[12px]">-</td>
       </tr>
     );
   }

@@ -184,6 +184,8 @@ def _base_conhecimento() -> list[dict]:
             txt = f"tem **redução de {int(red * 100)}%** nas alíquotas de IBS e CBS."
         else:
             txt = "paga a **alíquota cheia** de IBS/CBS (sem redução setorial específica)."
+            if s.get("is_aplicavel"):
+                txt += " Além disso, está sujeito ao **Imposto Seletivo** (por fora, sobre bens prejudiciais à saúde ou ao meio ambiente)."
         resposta = f"O setor **{s['nome']}** {txt}"
         entradas.append({"kw": kw, "sigla": "", "resposta": resposta, "fontes": ["LC 214/2025"]})
 

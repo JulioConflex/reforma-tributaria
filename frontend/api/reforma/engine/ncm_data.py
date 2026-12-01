@@ -3,6 +3,8 @@ Mapeamento de capítulos NCM/NBS para categorias tributárias (LC 214/2025).
 Cobertura: 96 capítulos da NCM + categorias para CBS, IBS e IS.
 """
 
+from .cst_data import CCLASS_TRIB
+
 CBS_REFERENCIA = 0.088   # 8,8% (referência 2033)
 IBS_REFERENCIA = 0.177   # 17,7% (soma estado + município, SP referência)
 
@@ -11,7 +13,8 @@ CATEGORIAS: dict[str, dict] = {
         "nome": "Tributado integralmente",
         "descricao": "Alíquota padrão CBS + IBS, sem redução.",
         "reducao_pct": 0.0,
-        "cst": "00",
+        "cst": "000",
+        "cclasstrib": "000001",
         "is_aliquota": 0.0,
         "is_descricao": None,
     },
@@ -19,7 +22,8 @@ CATEGORIAS: dict[str, dict] = {
         "nome": "Redução setorial 60%",
         "descricao": "Setores com 60% de redução: saúde, educação, agropecuária, transporte coletivo, atividades culturais.",
         "reducao_pct": 0.60,
-        "cst": "20",
+        "cst": "200",
+        "cclasstrib": "200032",
         "is_aliquota": 0.0,
         "is_descricao": None,
     },
@@ -27,7 +31,8 @@ CATEGORIAS: dict[str, dict] = {
         "nome": "Cesta Básica Nacional, alíquota zero",
         "descricao": "Produtos da Cesta Básica Nacional (CBN) com redução de 100%.",
         "reducao_pct": 1.0,
-        "cst": "30",
+        "cst": "200",
+        "cclasstrib": "200003",
         "is_aliquota": 0.0,
         "is_descricao": None,
     },
@@ -35,7 +40,10 @@ CATEGORIAS: dict[str, dict] = {
         "nome": "Tributado + IS bebidas alcoólicas",
         "descricao": "CBS + IBS integrais + Imposto Seletivo sobre bebidas alcoólicas (Art. 395 LC 214). Itens não alcoólicos do capítulo (água, sucos) não têm IS.",
         "reducao_pct": 0.0,
-        "cst": "00",
+        "cst": "000",
+        "cclasstrib": "000001",
+        "cst_is": "000",
+        "cclasstrib_is": "000001",
         "is_aliquota": 0.20,
         "is_descricao": "IS bebidas alcoólicas (estimativa 20%, sujeito a regulamentação)",
     },
@@ -43,7 +51,10 @@ CATEGORIAS: dict[str, dict] = {
         "nome": "Tributado + IS tabaco",
         "descricao": "CBS + IBS integrais + Imposto Seletivo sobre produtos do fumo (Art. 395 LC 214).",
         "reducao_pct": 0.0,
-        "cst": "00",
+        "cst": "000",
+        "cclasstrib": "000001",
+        "cst_is": "000",
+        "cclasstrib_is": "000001",
         "is_aliquota": 0.15,
         "is_descricao": "IS tabaco (estimativa 15%, sujeito a regulamentação)",
     },
@@ -51,7 +62,10 @@ CATEGORIAS: dict[str, dict] = {
         "nome": "Tributado + IS veículos",
         "descricao": "CBS + IBS integrais + IS sobre veículos de passeio (motor a combustão interna). Veículos elétricos têm tratamento diferenciado.",
         "reducao_pct": 0.0,
-        "cst": "00",
+        "cst": "000",
+        "cclasstrib": "000001",
+        "cst_is": "000",
+        "cclasstrib_is": "000001",
         "is_aliquota": 0.10,
         "is_descricao": "IS veículos de passeio (estimativa 10%)",
     },
@@ -59,7 +73,10 @@ CATEGORIAS: dict[str, dict] = {
         "nome": "Tributado + IS extração mineral",
         "descricao": "CBS + IBS integrais + IS de 1% sobre extração de recursos naturais (Art. 404 LC 214).",
         "reducao_pct": 0.0,
-        "cst": "00",
+        "cst": "000",
+        "cclasstrib": "000001",
+        "cst_is": "000",
+        "cclasstrib_is": "000010",
         "is_aliquota": 0.01,
         "is_descricao": "IS minérios, 1% (Art. 404 LC 214)",
     },
@@ -67,7 +84,8 @@ CATEGORIAS: dict[str, dict] = {
         "nome": "Insumo agropecuário, redução 60%",
         "descricao": "Defensivos, sementes, fertilizantes, rações e insumos para produção agropecuária.",
         "reducao_pct": 0.60,
-        "cst": "20",
+        "cst": "200",
+        "cclasstrib": "200038",
         "is_aliquota": 0.0,
         "is_descricao": None,
     },
@@ -75,7 +93,8 @@ CATEGORIAS: dict[str, dict] = {
         "nome": "Imune",
         "descricao": "Imunidade constitucional: livros, jornais, periódicos; exportações; operações com templos/partidos/sindicatos.",
         "reducao_pct": 1.0,
-        "cst": "50",
+        "cst": "410",
+        "cclasstrib": "410008",
         "is_aliquota": 0.0,
         "is_descricao": None,
     },
@@ -84,19 +103,19 @@ CATEGORIAS: dict[str, dict] = {
 # Capítulos NCM: chave = 2 dígitos (string), valor = {descricao, categoria}
 CAPITULOS: dict[str, dict] = {
     # Seção I, Animais vivos e produtos do reino animal
-    "01": {"descricao": "Animais vivos", "categoria": "REDUZIDO_60"},
+    "01": {"descricao": "Animais vivos", "categoria": "REDUZIDO_60", "cclasstrib": "200036"},
     "02": {"descricao": "Carnes e miudezas comestíveis", "categoria": "ISENTO_CBN"},
     "03": {"descricao": "Peixes, crustáceos e moluscos", "categoria": "ISENTO_CBN"},
     "04": {"descricao": "Leite, ovos, mel e produtos de origem animal", "categoria": "ISENTO_CBN"},
     "05": {"descricao": "Produtos de origem animal (outros)", "categoria": "INTEGRAL"},
     # Seção II, Produtos do reino vegetal
     "06": {"descricao": "Plantas vivas e produtos de floricultura", "categoria": "INTEGRAL"},
-    "07": {"descricao": "Produtos hortícolas (legumes, tubérculos)", "categoria": "ISENTO_CBN"},
-    "08": {"descricao": "Frutas e cascas de frutas cítricas", "categoria": "ISENTO_CBN"},
+    "07": {"descricao": "Produtos hortícolas (legumes, tubérculos)", "categoria": "ISENTO_CBN", "cclasstrib": "200014"},
+    "08": {"descricao": "Frutas e cascas de frutas cítricas", "categoria": "ISENTO_CBN", "cclasstrib": "200014"},
     "09": {"descricao": "Café, chá, mate e especiarias", "categoria": "ISENTO_CBN"},
     "10": {"descricao": "Cereais (trigo, milho, arroz, etc.)", "categoria": "ISENTO_CBN"},
     "11": {"descricao": "Farinhas, amidos e féculas de cereais", "categoria": "ISENTO_CBN"},
-    "12": {"descricao": "Sementes e frutos oleaginosos", "categoria": "REDUZIDO_60"},
+    "12": {"descricao": "Sementes e frutos oleaginosos", "categoria": "REDUZIDO_60", "cclasstrib": "200036"},
     "13": {"descricao": "Gomas, resinas e outros sucos vegetais", "categoria": "INTEGRAL"},
     "14": {"descricao": "Matérias para entrançar e outros produtos vegetais", "categoria": "INTEGRAL"},
     # Seção III, Gorduras e óleos
@@ -114,7 +133,7 @@ CAPITULOS: dict[str, dict] = {
     # Seção V, Produtos minerais
     "25": {"descricao": "Sal, enxofre, terras e pedras, cimento", "categoria": "INTEGRAL"},
     "26": {"descricao": "Minérios, escórias e cinzas", "categoria": "IS_MINERAL"},
-    "27": {"descricao": "Combustíveis minerais, óleos minerais (petróleo)", "categoria": "INTEGRAL"},
+    "27": {"descricao": "Combustíveis minerais, óleos minerais (petróleo)", "categoria": "INTEGRAL", "cst": "620", "cclasstrib": "620001"},
     # Seção VI, Produtos da indústria química
     "28": {"descricao": "Produtos químicos inorgânicos", "categoria": "INTEGRAL"},
     "29": {"descricao": "Produtos químicos orgânicos", "categoria": "INTEGRAL"},
@@ -203,6 +222,13 @@ CAPITULOS: dict[str, dict] = {
 }
 
 
+def _nome_cclasstrib(codigo: str) -> str | None:
+    for item in CCLASS_TRIB:
+        if item["codigo"] == codigo:
+            return item["nome"]
+    return None
+
+
 def buscar_ncm(codigo: str) -> dict:
     """Retorna dados tributários para um código NCM/NBS (2 a 10 dígitos)."""
     codigo = codigo.replace(".", "").replace("-", "").strip()
@@ -227,6 +253,8 @@ def buscar_ncm(codigo: str) -> dict:
     cbs_efetiva = CBS_REFERENCIA * (1 - cat["reducao_pct"])
     ibs_efetiva = IBS_REFERENCIA * (1 - cat["reducao_pct"])
     total_efetivo = cbs_efetiva + ibs_efetiva + cat["is_aliquota"]
+    cst = dados_cap.get("cst", cat["cst"])
+    cclasstrib = dados_cap.get("cclasstrib", cat["cclasstrib"])
 
     return {
         "codigo": codigo,
@@ -244,7 +272,11 @@ def buscar_ncm(codigo: str) -> dict:
         "is_aliquota": cat["is_aliquota"] * 100,
         "is_descricao": cat["is_descricao"],
         "total_efetivo": round(total_efetivo * 100, 4),
-        "cst_sugerido": cat["cst"],
+        "cst_sugerido": cst,
+        "cclasstrib_sugerido": cclasstrib,
+        "cclasstrib_nome": _nome_cclasstrib(cclasstrib),
+        "cst_is_sugerido": cat.get("cst_is"),
+        "cclasstrib_is_sugerido": cat.get("cclasstrib_is"),
         "observacao": (
             "Alíquotas de referência plenas (2033). "
             "Sujeitas a ajuste por lei complementar de cada ente federativo. "

@@ -20,6 +20,10 @@ interface NcmResult {
   is_descricao?: string;
   total_efetivo?: number;
   cst_sugerido?: string;
+  cclasstrib_sugerido?: string;
+  cclasstrib_nome?: string | null;
+  cst_is_sugerido?: string | null;
+  cclasstrib_is_sugerido?: string | null;
   observacao?: string;
   mensagem?: string;
 }
@@ -30,12 +34,17 @@ interface CstItem {
   descricao: string;
   quando_usar: string;
   gera_credito: boolean;
+  credito_parcial?: boolean;
 }
 
 interface CclassTrib {
   codigo: string;
   nome: string;
+  cst: string;
   descricao: string;
+  reducao_cbs_pct: number;
+  reducao_ibs_pct: number;
+  artigo: string;
   credito: string;
 }
 
@@ -230,6 +239,29 @@ export default function NcmCstTab() {
                     </div>
                   </div>
 
+                  {ncmResult.cclasstrib_sugerido && (
+                    <div className="flex items-center gap-4 rounded-xl bg-ink-50 border border-ink-100 px-5 py-3">
+                      <div className="text-[11px] uppercase tracking-[0.10em] text-ink-500 font-semibold">
+                        cClassTrib sugerido
+                      </div>
+                      <div className="font-mono text-[22px] font-bold text-ink-800">
+                        {ncmResult.cclasstrib_sugerido}
+                      </div>
+                      {ncmResult.cclasstrib_nome && (
+                        <div className="text-[12.5px] text-ink-600 ml-1 leading-snug">
+                          {ncmResult.cclasstrib_nome}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {ncmResult.cst_is_sugerido && (
+                    <div className="text-[12px] text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5">
+                      Imposto Seletivo: CST do IS {ncmResult.cst_is_sugerido}
+                      {ncmResult.cclasstrib_is_sugerido ? `, cClassTrib do IS ${ncmResult.cclasstrib_is_sugerido}` : ""}.
+                    </div>
+                  )}
+
                   {/* IS */}
                   {(ncmResult.is_aliquota ?? 0) > 0 && (
                     <div className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-3">
@@ -305,7 +337,7 @@ export default function NcmCstTab() {
                   CST, Código de Situação Tributária (CBS/IBS)
                 </h3>
                 <p className="text-[13px] text-ink-500 mb-5">
-                  Campo obrigatório nos itens de NF-e, NFS-e e CT-e a partir de 2027. Indica o tratamento tributário da operação.
+                  Código de 3 dígitos que indica o tratamento tributário de CBS/IBS no item do documento fiscal (tabela oficial da Receita Federal). O percentual de redução vem do cClassTrib.
                 </p>
                 <div className="space-y-3">
                   {cstData.cst.map((item) => (
@@ -319,12 +351,14 @@ export default function NcmCstTab() {
                             <div className="text-[13.5px] font-semibold text-ink-900">{item.nome}</div>
                             <span
                               className={`shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
-                                item.gera_credito
+                                item.credito_parcial
+                                  ? "bg-amber-50 text-amber-800 border border-amber-200"
+                                  : item.gera_credito
                                   ? "bg-blue-50 text-blue-700 border border-blue-200"
                                   : "bg-ink-100 text-ink-500"
                               }`}
                             >
-                              {item.gera_credito ? "Gera crédito" : "Sem crédito"}
+                              {item.credito_parcial ? "Crédito conforme cClassTrib" : item.gera_credito ? "Gera crédito" : "Sem crédito"}
                             </span>
                           </div>
                           <div className="text-[12.5px] text-ink-600 leading-relaxed mt-0.5 mb-1.5">
@@ -343,22 +377,29 @@ export default function NcmCstTab() {
 
               <div className="rounded-2xl bg-white hairline-strong p-6">
                 <h3 className="text-[15px] font-semibold text-ink-900 mb-1">
-                  cClassTrib, Classificação do destinatário
+                  cClassTrib, Classificação Tributária
                 </h3>
                 <p className="text-[13px] text-ink-500 mb-5">
-                  Novo campo que identifica a condição fiscal do comprador para cálculo e validação do crédito de CBS/IBS.
+                  Código de 6 dígitos que enquadra a operação (base legal, redução de alíquota e regra de crédito). Seleção dos códigos mais usados; a tabela oficial completa tem mais de 150 códigos.
                 </p>
                 <div className="space-y-3">
                   {cstData.cclass_trib.map((item) => (
                     <div key={item.codigo} className="rounded-xl border border-ink-100 p-4">
                       <div className="flex items-start gap-3">
-                        <div className="font-mono text-[20px] font-bold text-brand-700 w-10 shrink-0 mt-0.5">
+                        <div className="font-mono text-[18px] font-bold text-brand-700 w-[88px] shrink-0 mt-0.5">
                           {item.codigo}
                         </div>
                         <div className="flex-1">
                           <div className="text-[13.5px] font-semibold text-ink-900 mb-0.5">{item.nome}</div>
                           <div className="text-[12.5px] text-ink-600 leading-relaxed mb-1.5">
                             {item.descricao}
+                          </div>
+                          <div className="text-[12px] text-ink-500 mb-1">
+                            <span className="font-medium text-ink-700">Redução:</span>{" "}
+                            {item.reducao_cbs_pct === item.reducao_ibs_pct
+                              ? `${item.reducao_cbs_pct}% de CBS e IBS`
+                              : `${item.reducao_cbs_pct}% de CBS e ${item.reducao_ibs_pct}% de IBS`}
+                            {item.artigo ? ` · ${item.artigo}, LC 214/2025` : ""}
                           </div>
                           <div className="text-[12px] text-ink-500">
                             <span className="font-medium text-ink-700">Crédito:</span> {item.credito}

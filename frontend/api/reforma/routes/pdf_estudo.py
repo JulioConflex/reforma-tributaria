@@ -253,8 +253,8 @@ def _memoria_regime_tables(
             Paragraph("Valor", ST["cell_header"]),
         ]]
         for d in res_atual.detalhes:
-            aliq_txt = f"{d.aliquota_aplicada:.2f}%" if d.aliquota_aplicada else ", "
-            formula_txt = d.formula or ", "
+            aliq_txt = f"{d.aliquota_aplicada:.2f}%" if d.aliquota_aplicada else "-"
+            formula_txt = d.formula or "-"
             row = [
                 Paragraph(d.nome, ST["mem_nome"]),
                 Paragraph(aliq_txt, ST["mem_aliq"]),
@@ -292,7 +292,7 @@ def _memoria_regime_tables(
                 irpj_formula = "Incluído no DAS"
             detalhe_rows_a.append([
                 Paragraph("IRPJ + CSLL (estimado)", ST["mem_nome"]),
-                Paragraph(", ", ST["mem_aliq"]),
+                Paragraph("-", ST["mem_aliq"]),
                 Paragraph(irpj_formula, ST["mem_formula"]),
                 Paragraph(brl(irpj_csll), ST["mem_valor"]),
             ])
@@ -329,13 +329,13 @@ def _memoria_regime_tables(
         sep_rows_n: list[int] = []
         for d in res_novo.detalhes:
             row_idx = len(detalhe_rows_n)
-            aliq_txt = f"{d.aliquota_aplicada:.2f}%" if d.aliquota_aplicada else ", "
-            formula_txt = d.formula or ", "
+            aliq_txt = f"{d.aliquota_aplicada:.2f}%" if d.aliquota_aplicada else "-"
+            formula_txt = d.formula or "-"
             if getattr(d, "separador", False):
                 sep_rows_n.append(row_idx)
                 row = [
                     Paragraph(f"= {d.nome}", ST["mem_nome"]),
-                    Paragraph(", ", ST["mem_aliq"]),
+                    Paragraph("-", ST["mem_aliq"]),
                     Paragraph(formula_txt, ST["mem_formula"]),
                     Paragraph(brl(d.valor), ST["mem_valor"]),
                 ]
@@ -357,7 +357,7 @@ def _memoria_regime_tables(
         if irpj_csll > 0:
             detalhe_rows_n.append([
                 Paragraph("IRPJ + CSLL (estimado)", ST["mem_nome"]),
-                Paragraph(", ", ST["mem_aliq"]),
+                Paragraph("-", ST["mem_aliq"]),
                 Paragraph("Não alterado pela reforma tributária", ST["mem_formula"]),
                 Paragraph(brl(irpj_csll), ST["mem_valor"]),
             ])
@@ -623,7 +623,7 @@ def _dre_section(
 
     def _fmtv(v: float | None) -> str:
         if v is None:
-            return ", "
+            return "-"
         if v < 0:
             return f"({brl(-v)})"
         return brl(v)
@@ -2525,7 +2525,7 @@ def _build_pdf(inp: EstudoInput) -> bytes:
         _mc_data = [[
             Paragraph(brl(inp.faturamento_anual), ST["metric"]),
             Paragraph(_melhor_capa.nome, ST["metric"]),
-            Paragraph(brl(_eco_capa) if _eco_capa > 0 else ", ", ST["metric"]),
+            Paragraph(brl(_eco_capa) if _eco_capa > 0 else "-", ST["metric"]),
         ], [
             Paragraph("Faturamento anual", ST["metric_lbl"]),
             Paragraph(f"Regime mais vantajoso ({comp.ano})", ST["metric_lbl"]),

@@ -500,7 +500,7 @@
     },
     {
       "id": "imobiliario",
-      "nome": "Serviços Imobiliários (corretagem, locação)",
+      "nome": "Corretagem e Administração Imobiliária",
       "tipo": "servico",
       "anexo_simples": "III",
       "mei_permitido": true,
@@ -510,7 +510,7 @@
       "is_aplicavel": false,
       "icms_padrao": null,
       "iss_padrao": 0.03,
-      "obs": "Alíquota cheia na corretagem. Regime específico de bens imóveis (LC 214/2025, arts. 251 e seguintes): 'redutor de ajuste' na venda (Art. 257) e redutor social de R$ 600/mês na locação residencial (Art. 260). Simples Nacional: Anexo III. Corretor autônomo pode ser MEI (CRECI permite)."
+      "obs": "Alíquota cheia de IBS e CBS na corretagem, intermediação e administração de imóveis (sem classificação com redução na tabela oficial cClassTrib da Receita Federal). Locação, cessão onerosa e arrendamento de imóveis têm redução de 70% (cClassTrib 200027, Art. 261, parágrafo único; ver setor 'locacao_imoveis') e a alienação de imóveis tem redução de 50% (cClassTrib 200046, Art. 261; ver setor 'venda_imoveis_incorporacao'). O regime específico de bens imóveis (LC 214/2025, Arts. 251 e seguintes) tem também redutores de ajuste e social que o simulador não modela. IRPJ/CSLL no Lucro Presumido: presunção de 32% (serviços). Simples Nacional: Anexo III. Corretor autônomo pode ser MEI (CRECI permite)."
     },
     {
       "id": "restaurantes_bares",
@@ -541,7 +541,7 @@
       "iss_padrao": null,
       "presuncao_irpj": 0.32,
       "presuncao_csll": 0.32,
-      "obs": "Alíquota cheia de IBS e CBS. LC 214/2025, Art. 3º, §3º: locação de bens classifica-se como operação com bens no novo sistema. Sistema atual: ISS não incide (Súmula Vinculante 31 do STF) e ICMS também não incide sobre locação pura de bens móveis, restando apenas PIS/COFINS (o simulador zera o ICMS quando icms_padrao é 0). IRPJ/CSLL: presunção de 32% no Lucro Presumido (Lei 9.249/1995, Art. 15, §1º, III, c). Simples Nacional: Anexo III. MEI permitido para locação de equipamentos em pequena escala (CNAE 7721-7/00 e similares)."
+      "obs": "Alíquota cheia de IBS e CBS. LC 214/2025, Art. 3º, §3º: locação de bens classifica-se como operação com bens no novo sistema. Sistema atual: ISS não incide (Súmula Vinculante 31 do STF) e ICMS também não incide sobre locação pura de bens móveis, restando apenas PIS/COFINS (o simulador zera o ICMS quando icms_padrao é 0). IRPJ/CSLL: presunção de 32% no Lucro Presumido (Lei 9.249/1995, Art. 15, §1º, III). Simples Nacional: Anexo III. MEI permitido para locação de equipamentos em pequena escala (CNAE 7721-7/00 e similares)."
     },
     {
       "id": "alimentos_processados",
@@ -573,7 +573,7 @@
     },
     {
       "id": "transporte_passageiros",
-      "nome": "Transporte Coletivo de Passageiros (urbano e metropolitano)",
+      "nome": "Transporte Coletivo Urbano de Passageiros (rodoviário e metroviário)",
       "tipo": "servico",
       "anexo_simples": "III",
       "mei_permitido": false,
@@ -585,7 +585,7 @@
       "iss_padrao": 0.02,
       "presuncao_irpj": 0.16,
       "presuncao_csll": 0.12,
-      "obs": "Isenção de IBS e CBS conforme LC 214/2025, Art. 157: transporte público coletivo rodoviário e metroviário urbano, semiurbano e metropolitano. Distinto do transporte de cargas e do transporte intermunicipal/interestadual de passageiros (alíquota cheia). Sistema atual: transporte municipal sujeito a ISS (item 16 da LC 116/2003, mínimo de 2%, com isenção em alguns municípios); ICMS incide no intermunicipal/interestadual. IRPJ/CSLL: presunção de transporte de passageiros 16% (IRPJ) e 12% (CSLL), Lei 9.249/1995, Art. 15, §1º, II. Simples Nacional: Anexo III. MEI incompatível com operação de empresa de transporte coletivo."
+      "obs": "Isenção de IBS e CBS conforme LC 214/2025, Art. 157 (cClassTrib 400001 e 400002, sem alíquota): transporte público coletivo rodoviário e metroviário urbano, semiurbano e metropolitano. Transporte ferroviário e hidroviário urbano também tem alíquota zero (cClassTrib 200021, Art. 285, I). Transporte coletivo rodoviário intermunicipal e interestadual, ferroviário e hidroviário (não urbano) tem redução de 40% (cClassTrib 200049, Art. 286): use o setor 'transporte_passageiros_intermunicipal'. Sistema atual: transporte municipal sujeito a ISS (item 16 da LC 116/2003, mínimo de 2%, com isenção em alguns municípios). IRPJ/CSLL: presunção de transporte de passageiros, 16% (IRPJ) e 12% (CSLL), Lei 9.249/1995, Art. 15, §1º, II. Simples Nacional: Anexo III. MEI incompatível com operação de empresa de transporte coletivo."
     },
     {
       "id": "apostas_loterias",
@@ -602,6 +602,86 @@
       "presuncao_irpj": 0.32,
       "presuncao_csll": 0.32,
       "obs": "Regime específico conforme LC 214/2025, Arts. 244 a 250: loterias, apostas de quota fixa (Lei 14.790/2023), fantasy sports e turfe. A base legal é a receita menos premiações e destinações legais; o simulador usa a receita bruta como aproximação, o que pode superestimar IBS/CBS. Sem crédito ao apostador (Art. 247). ISS pode incidir em alguns municípios (máximo de 5%). IRPJ/CSLL: presunção de 32% no Lucro Presumido. Simples Nacional: Anexo III. MEI vedado."
+    },
+    {
+      "id": "locacao_imoveis",
+      "nome": "Locação, Cessão Onerosa e Arrendamento de Imóveis",
+      "tipo": "produto",
+      "anexo_simples": "III",
+      "mei_permitido": false,
+      "mei_restricao": "atividade_vedada",
+      "mei_conselho": null,
+      "reducao_aliquota": 0.7,
+      "is_aplicavel": false,
+      "icms_padrao": 0.0,
+      "iss_padrao": null,
+      "presuncao_irpj": 0.32,
+      "presuncao_csll": 0.32,
+      "obs": "Redução de 70% nas alíquotas de IBS e CBS conforme LC 214/2025, Art. 261, parágrafo único (cClassTrib 200027, vigência desde 01/01/2026). Locação em zonas de reabilitação urbana aprovadas tem redução de 80% (cClassTrib 200026, Art. 158, parágrafo único), não modelada aqui. Há também regime com alíquota sobre a receita para locação (cClassTrib 221001) e redutores de ajuste e social do regime de bens imóveis (Arts. 251 e seguintes), não modelados. Sistema atual: sem ISS nem ICMS sobre locação de imóveis, restando PIS/COFINS (o simulador zera o ICMS quando icms_padrao é 0). IRPJ/CSLL no Lucro Presumido: presunção de 32% (Lei 9.249/1995, Art. 15, §1º, III). Simples Nacional: Anexo III (confirme o enquadramento com o contador). MEI vedado (aluguel de imóveis próprios não consta na lista de atividades do MEI)."
+    },
+    {
+      "id": "venda_imoveis_incorporacao",
+      "nome": "Venda de Imóveis, Loteamento e Incorporação",
+      "tipo": "produto",
+      "anexo_simples": "I",
+      "mei_permitido": false,
+      "mei_restricao": "atividade_vedada",
+      "mei_conselho": null,
+      "reducao_aliquota": 0.5,
+      "is_aplicavel": false,
+      "icms_padrao": 0.0,
+      "iss_padrao": null,
+      "presuncao_irpj": 0.08,
+      "presuncao_csll": 0.12,
+      "obs": "Redução de 50% nas alíquotas de IBS e CBS na alienação de bens imóveis conforme LC 214/2025, Art. 261 (cClassTrib 200046, vigência desde 01/01/2026). Incorporação imobiliária no regime especial de tributação e alienação decorrente de parcelamento do solo têm classificações próprias (cClassTrib 220001 a 220003 e 221002 a 221004) e regras de transição para operações iniciadas antes de 2029, não modeladas aqui. Não há tributação para pessoa física não contribuinte (cClassTrib 410028). Sistema atual: sem ICMS nem ISS sobre a venda de imóveis (o simulador zera o ICMS quando icms_padrao é 0); PIS/COFINS incidem. IRPJ/CSLL no Lucro Presumido: presunção de 8% e 12% (atividade imobiliária, Lei 9.249/1995, Art. 15). Simples Nacional: enquadramento a confirmar com o contador. MEI vedado."
+    },
+    {
+      "id": "transporte_passageiros_intermunicipal",
+      "nome": "Transporte Coletivo Intermunicipal e Interestadual de Passageiros",
+      "tipo": "produto",
+      "anexo_simples": "III",
+      "mei_permitido": false,
+      "mei_restricao": "escala_industrial",
+      "mei_conselho": null,
+      "reducao_aliquota": 0.4,
+      "is_aplicavel": false,
+      "icms_padrao": 0.12,
+      "iss_padrao": null,
+      "presuncao_irpj": 0.16,
+      "presuncao_csll": 0.12,
+      "obs": "Redução de 40% nas alíquotas de IBS e CBS conforme LC 214/2025, Art. 286 (cClassTrib 200049): transporte coletivo de passageiros rodoviário intermunicipal e interestadual, ferroviário e hidroviário. Não confundir com o transporte urbano e metropolitano (isento, Art. 157; setor 'transporte_passageiros'). Sistema atual: ICMS sobre o serviço de transporte (modelado com alíquota de 12%, limitada à alíquota da UF; varia por estado e por tipo de trajeto). IRPJ/CSLL no Lucro Presumido: presunção de transporte de passageiros, 16% (IRPJ) e 12% (CSLL). Simples Nacional: Anexo III. MEI incompatível."
+    },
+    {
+      "id": "hotelaria_turismo",
+      "nome": "Hotelaria, Parques de Diversão, Parques Temáticos e Agências de Turismo",
+      "tipo": "servico",
+      "anexo_simples": "III",
+      "mei_permitido": false,
+      "mei_restricao": "atividade_vedada",
+      "mei_conselho": null,
+      "reducao_aliquota": 0.4,
+      "is_aplicavel": false,
+      "icms_padrao": null,
+      "iss_padrao": 0.03,
+      "presuncao_irpj": 0.32,
+      "presuncao_csll": 0.32,
+      "obs": "Redução de 40% nas alíquotas de IBS e CBS conforme LC 214/2025: hotelaria, parques de diversão e parques temáticos (Art. 281, cClassTrib 200048) e agências de turismo (Art. 289, II, cClassTrib 200051). Locação residencial por temporada de até 90 dias é tributada como hotelaria (Art. 253). Sistema atual: ISS municipal (hospedagem e diversões, de 2% a 5%; o simulador usa 3% como padrão, ajustável). IRPJ/CSLL no Lucro Presumido: presunção de 32% (serviços). Simples Nacional: Anexo III. MEI vedado."
+    },
+    {
+      "id": "transporte_aereo_regional",
+      "nome": "Transporte Aéreo Regional (passageiros ou carga)",
+      "tipo": "produto",
+      "anexo_simples": "III",
+      "mei_permitido": false,
+      "mei_restricao": "escala_industrial",
+      "mei_conselho": null,
+      "reducao_aliquota": 0.4,
+      "is_aplicavel": false,
+      "icms_padrao": 0.12,
+      "iss_padrao": null,
+      "presuncao_irpj": 0.16,
+      "presuncao_csll": 0.12,
+      "obs": "Redução de 40% nas alíquotas de IBS e CBS conforme LC 214/2025 (cClassTrib 200050, Título V, Cap. VII, Seção III, Arts. 285 a 287): serviços de transporte aéreo regional coletivo de passageiros ou de carga. A redução depende de o serviço se enquadrar como transporte aéreo regional nos termos da lei. Sistema atual: ICMS sobre o serviço de transporte (modelado com alíquota de 12%, limitada à alíquota da UF; muitos estados concedem isenção). IRPJ/CSLL no Lucro Presumido: presunção de 16% (passageiros; transporte de carga usa 8%) e 12% de CSLL. Simples Nacional: Anexo III. MEI incompatível."
     }
   ]
 }

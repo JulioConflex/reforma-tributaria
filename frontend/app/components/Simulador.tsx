@@ -400,7 +400,7 @@ function FormPanel(p: FormPanelProps) {
                   <span className="w-2 h-2 rounded-full bg-ink-400 inline-block" />
                   Cumulativo obrigatório{" "}
                   <span className="font-normal text-ink-400">
-, {(p.setor.pis_aliquota_especial * 100).toFixed(2).replace(".", ",")}% +{" "}
+                    PIS {(p.setor.pis_aliquota_especial * 100).toFixed(2).replace(".", ",")}% + COFINS{" "}
                     {((p.setor.cofins_aliquota_especial ?? 0) * 100).toFixed(0).replace(".", ",")}%
                     {" "}(regime específico)
                   </span>
