@@ -44,7 +44,7 @@ REGIME_COLOR = {
 
 # ─── Logo / Watermark ──────────────────────────────────────────────────────
 
-# Logo em fundo escuro (capa): imagem direta — texto branco visível
+# Logo em fundo escuro (capa): imagem direta, texto branco visível
 LOGO_LIGHT = f'<img src="{_LOGO_SRC}" style="height:32px;display:block">'
 
 # Logo em fundo branco (cabeçalhos): C ciano + texto navy separados, sem filtro
@@ -120,7 +120,7 @@ def _p1_capa(empresa: str, r: SimulacaoComProjecaoOutput, today: str) -> str:
     <div style="font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#01D1FF;margin-bottom:14px">PLANEJAMENTO TRIBUTÁRIO · LC 214/2025</div>
     <div style="font-size:68px;font-weight:800;color:white;letter-spacing:-.04em;line-height:1.05;margin-bottom:8px">Estudo<br>Tributário</div>
     <div style="width:60px;height:4px;background:#E8A838;border-radius:2px;margin-bottom:20px"></div>
-    <div style="font-size:17px;color:#8BA3C2;line-height:1.6">Análise comparativa de regimes e impacto<br>da Reforma Tributária — Ano de referência {r.ano}</div>
+    <div style="font-size:17px;color:#8BA3C2;line-height:1.6">Análise comparativa de regimes e impacto<br>da Reforma Tributária, Ano de referência {r.ano}</div>
 
     <!-- Client info -->
     <div style="margin-top:36px;background:rgba(255,255,255,.07);border-radius:14px;padding:20px 24px;border:1px solid rgba(255,255,255,.12)">
@@ -177,14 +177,14 @@ def _p2_sumario(empresa: str) -> str:
     sections = [
         ("1", "Capa", "1"),
         ("2", "Sumário", "2"),
-        ("3", "Resumo Executivo — Métricas", "3"),
-        ("4", "Gráficos — Carga Tributária", "4"),
+        ("3", "Resumo Executivo, Métricas", "3"),
+        ("4", "Gráficos, Carga Tributária", "4"),
         ("5", "Comparativo de Regimes", "5"),
         ("6", "Base Legal e Perfil Financeiro", "6"),
-        ("7", "DRE — Impacto da Reforma", "7"),
+        ("7", "DRE, Impacto da Reforma", "7"),
         ("8", "Análise Detalhada por Regime", "8"),
         ("9", "Conclusão e Recomendação", "9"),
-        ("10", "Evolução da Carga (2026–2033)", "10"),
+        ("10", "Evolução da Carga (2026-2033)", "10"),
         ("11", "Memória de Cálculo", "11"),
         ("12", "Cronograma da Transição", "12"),
         ("13", "O que Muda com a Reforma", "13"),
@@ -472,12 +472,12 @@ def _p4_graficos(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict)
     )
 
     body = (
-        _sec("4", "Gráficos — Carga Tributária", "Comparativo de regimes e evolução no tempo") +
+        _sec("4", "Gráficos, Carga Tributária", "Comparativo de regimes e evolução no tempo") +
         f'<div>'
         f'<div style="font-size:10px;font-weight:700;color:#0A2540;margin-bottom:6px">Carga tributária por regime (%)</div>'
         f'{bar_svg}{legend}</div>' +
         (f'<div style="margin-top:4px">'
-         f'<div style="font-size:10px;font-weight:700;color:#0A2540;margin-bottom:6px">Evolução da carga — {r.regime.replace("_", " ").title()} (2026–2033)</div>'
+         f'<div style="font-size:10px;font-weight:700;color:#0A2540;margin-bottom:6px">Evolução da carga, {r.regime.replace("_", " ").title()} (2026-2033)</div>'
          f'{line_svg}{line_note}</div>' if line_svg else "")
     )
     return _wrap(body, 4, empresa)
@@ -578,9 +578,9 @@ def _p5_comparativo(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: di
 def _p6_base_legal(empresa: str, r: SimulacaoComProjecaoOutput) -> str:
     mc = r.memoria_calculo
     legal_rows = (
-        f'<tr><td style="color:#C0392B;font-weight:600">PIS / COFINS</td><td>CBS — Contribuição sobre Bens e Serviços</td><td style="font-size:10px;color:#1A6B3C">Substituído</td><td style="font-size:10px">Lei 9.718/98 → LC 214/2025</td></tr>'
-        f'<tr><td style="color:#C0392B;font-weight:600">ISS</td><td>IBS — Imposto sobre Bens e Serviços</td><td style="font-size:10px;color:#1A6B3C">Substituído</td><td style="font-size:10px">LC 116/2003 → LC 214/2025</td></tr>'
-        f'<tr><td style="color:#334E6E;font-weight:500">IRPJ / CSLL</td><td>Mantido — incide sobre o lucro</td><td style="font-size:10px;color:#9BA8C2">Vigente</td><td style="font-size:10px">Lei 9.249/95 / Lei 7.689/88</td></tr>'
+        f'<tr><td style="color:#C0392B;font-weight:600">PIS / COFINS</td><td>CBS, Contribuição sobre Bens e Serviços</td><td style="font-size:10px;color:#1A6B3C">Substituído</td><td style="font-size:10px">Lei 9.718/98 → LC 214/2025</td></tr>'
+        f'<tr><td style="color:#C0392B;font-weight:600">ISS</td><td>IBS, Imposto sobre Bens e Serviços</td><td style="font-size:10px;color:#1A6B3C">Substituído</td><td style="font-size:10px">LC 116/2003 → LC 214/2025</td></tr>'
+        f'<tr><td style="color:#334E6E;font-weight:500">IRPJ / CSLL</td><td>Mantido, incide sobre o lucro</td><td style="font-size:10px;color:#9BA8C2">Vigente</td><td style="font-size:10px">Lei 9.249/95 / Lei 7.689/88</td></tr>'
         f'<tr><td style="color:#334E6E;font-weight:500">IBS</td><td>Alíquota provisória: {_pct((mc.ibs_percentual * 100) if mc else 19.2)}</td><td style="font-size:10px;color:#E8A838">Provisória</td><td style="font-size:10px">Comitê Gestor / Senado</td></tr>'
         f'<tr><td style="color:#334E6E;font-weight:500">CBS</td><td>Alíquota provisória: {_pct((mc.cbs_percentual * 100) if mc else 8.8)}</td><td style="font-size:10px;color:#E8A838">Provisória</td><td style="font-size:10px">Resolução Senado Federal</td></tr>'
     )
@@ -609,7 +609,7 @@ def _p6_base_legal(empresa: str, r: SimulacaoComProjecaoOutput) -> str:
     body = (
         _sec("6", "Base Legal e Perfil Financeiro") +
         f'<div>'
-        f'<div style="font-size:10px;font-weight:700;color:#0A2540;margin-bottom:6px">Base Legal — Tributos da Reforma</div>'
+        f'<div style="font-size:10px;font-weight:700;color:#0A2540;margin-bottom:6px">Base Legal, Tributos da Reforma</div>'
         f'<table style="width:100%;border-collapse:collapse">'
         f'<thead><tr>'
         f'<th style="font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#9BA8C2;padding:7px 10px;border-bottom:2px solid #DCE3EF;text-align:left;width:130px">Tributo</th>'
@@ -737,7 +737,7 @@ def _p7_dre(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict) -> s
         f'Resultado para fins de planejamento tributário; não substitui demonstração contábil oficial.</div></div>'
     )
 
-    body = _sec("7", "DRE — Impacto da Reforma Tributária", f"Base: {_br(r.valor_operacao)}") + table_atual + table_best + note
+    body = _sec("7", "DRE, Impacto da Reforma Tributária", f"Base: {_br(r.valor_operacao)}") + table_atual + table_best + note
     return _wrap(body, 7, empresa)
 
 
@@ -843,7 +843,7 @@ def _p9_conclusao(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict
         f'<div style="padding:20px 24px;position:relative">'
         f'<div style="font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#01D1FF;margin-bottom:8px">RECOMENDAÇÃO</div>'
         f'<div style="font-size:18px;font-weight:800;margin-bottom:8px">{_esc(best_lbl)}</div>'
-        f'<div style="font-size:11px;color:#8BA3C2;margin-bottom:12px">Regime com menor carga tributária no sistema novo — {_pct(all_pcts[best])} da operação</div>'
+        f'<div style="font-size:11px;color:#8BA3C2;margin-bottom:12px">Regime com menor carga tributária no sistema novo, {_pct(all_pcts[best])} da operação</div>'
         f'<div style="display:flex;gap:12px">'
         f'<div style="background:rgba(255,255,255,.08);border-radius:8px;padding:12px 16px;flex:1">'
         f'<div style="font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:#8BA3C2;margin-bottom:4px">Carga no sistema atual</div>'
@@ -1015,7 +1015,7 @@ def _p9_conclusao(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict
 
     # Nota margem vs presunção quando LP/SN é recomendado
     lp_irpj_note = ""
-    if best in ("lucro_presumido", "simples_nacional") and not irpj_note:
+    if best == "lucro_presumido" and not irpj_note:
         cur_ii_lp = r.irpj_csll_info
         mc_lp     = r.memoria_calculo
         val_lp    = r.valor_operacao
@@ -1039,9 +1039,10 @@ def _p9_conclusao(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict
                         f'prejuízo contábil consistente em pelo menos três trimestres.'
                     )
                 elif margem_ef_lp is not None:
+                    _rel_lp = "bem inferior" if margem_ef_lp < margem_pres_lp * 0.5 else "próxima"
                     txt_lp = (
                         f'A margem efetiva estimada (<strong>{_pct(margem_ef_lp)}</strong>) '
-                        f'está próxima à margem presumida de <strong>{_pct(margem_pres_lp)}</strong>. '
+                        f'está {_rel_lp} à margem presumida de <strong>{_pct(margem_pres_lp)}</strong>. '
                         f'O {_esc(best_lbl)} mantém o IRPJ/CSLL sobre a base presumida. '
                         f'Confirme com o contador se a migração para Lucro Real traria ganhos relevantes.'
                     )
@@ -1148,7 +1149,7 @@ def _p9_conclusao(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict
 def _p10_evolucao(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict) -> str:
     proj = r.projecao_2026_2033
     if not proj:
-        return _wrap(_sec("10", "Evolução da Carga (2026–2033)", "Dados de projeção não disponíveis"), 10, empresa)
+        return _wrap(_sec("10", "Evolução da Carga (2026-2033)", "Dados de projeção não disponíveis"), 10, empresa)
 
     anos = [p.ano for p in proj]
 
@@ -1172,7 +1173,7 @@ def _p10_evolucao(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict
     )
     thead = f'<tr><th style="font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:#9BA8C2;padding:7px 10px;border-bottom:2px solid #DCE3EF;text-align:left;width:150px">Regime</th>{ano_headers}</tr>'
 
-    # Data rows — % table
+    # Data rows, % table
     tbody_pct = ""
     for rg in regimes_avail:
         cor = REGIME_COLOR.get(rg, "#334E6E")
@@ -1191,9 +1192,9 @@ def _p10_evolucao(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict
     # Phase cards
     phases = [
         ("#334E6E", "2026", "Sistema atual", "PIS/COFINS/ISS vigentes · preparação para CBS"),
-        ("#E8A838", "2027–28", "CBS implantada", "CBS substitui PIS/COFINS · ISS ainda vigente"),
+        ("#E8A838", "2027-28", "CBS implantada", "CBS substitui PIS/COFINS · ISS ainda vigente"),
         ("#0A2540", "2029 ★", "Ano de referência", "IBS pleno · CBS + IBS em operação conjunta"),
-        ("#17A589", "2030–33", "Transição plena", "Alíquotas CBS/IBS crescem até o sistema pleno"),
+        ("#17A589", "2030-33", "Transição plena", "Alíquotas CBS/IBS crescem até o sistema pleno"),
     ]
     phase_cards = "".join(
         f'<div style="flex:1;border:1px solid #DCE3EF;border-radius:8px;padding:10px;border-top:3px solid {cor}">'
@@ -1204,7 +1205,7 @@ def _p10_evolucao(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict
     )
 
     body = (
-        _sec("10", "Evolução da Carga Tributária — Ano a Ano", "2026–2033 · Coluna destacada = ano de referência") +
+        _sec("10", "Evolução da Carga Tributária, Ano a Ano", "2026-2033 · Coluna destacada = ano de referência") +
         f'<div>'
         f'<div style="font-size:10px;font-weight:700;color:#0A2540;margin-bottom:6px">Carga tributária como % do faturamento</div>'
         f'<table style="width:100%;border-collapse:collapse"><thead>{thead}</thead><tbody>{tbody_pct}</tbody></table>'
@@ -1278,7 +1279,7 @@ def _p11_memoria(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict)
 
     body = (
         '<style>tr.tot td{background:#F5F7FC;font-weight:700;color:#0A2540;border-top:1px solid #DCE3EF} td.r{text-align:right;font-variant-numeric:tabular-nums} td{padding:5px 10px;border-bottom:1px solid #F0F3F8}</style>' +
-        _sec("11", "Memória de Cálculo — Detalhamento por Tributo") +
+        _sec("11", "Memória de Cálculo, Detalhamento por Tributo") +
         sections
     )
     return _wrap(body, 11, empresa)
@@ -1286,7 +1287,7 @@ def _p11_memoria(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict)
 
 def _p12_cronograma(empresa: str) -> str:
     body = (
-        _sec("12", "Cronograma da Transição Tributária", "Período 2026–2033 · conforme LC 214/2025") +
+        _sec("12", "Cronograma da Transição Tributária", "Período 2026-2033 · conforme LC 214/2025") +
         '''<div style="position:relative;padding-left:24px">
   <div style="position:absolute;left:11px;top:12px;bottom:12px;width:2px;background:#DCE3EF;border-radius:1px"></div>
 
@@ -1294,7 +1295,7 @@ def _p12_cronograma(empresa: str) -> str:
     <div style="position:absolute;left:-18px;top:4px;width:14px;height:14px;border-radius:50%;background:#334E6E;border:2px solid #fff;box-shadow:0 0 0 2px #334E6E"></div>
     <div style="display:flex;gap:12px"><div style="min-width:52px;padding-top:3px;font-size:11px;font-weight:700;color:#334E6E">2026</div>
     <div style="flex:1;border:1px solid #DCE3EF;border-radius:8px;padding:10px 14px">
-      <div style="font-size:11px;font-weight:700;color:#0A2540;margin-bottom:3px">Preparação — sistema atual em plena vigência</div>
+      <div style="font-size:11px;font-weight:700;color:#0A2540;margin-bottom:3px">Preparação, sistema atual em plena vigência</div>
       <div style="font-size:9px;color:#6B7592;line-height:1.5">PIS/COFINS/ISS/IRPJ/CSLL vigentes · Publicação das regulamentações iniciais da LC 214/2025 · Revisão da estrutura contábil</div>
     </div></div>
   </div>
@@ -1303,7 +1304,7 @@ def _p12_cronograma(empresa: str) -> str:
     <div style="position:absolute;left:-18px;top:4px;width:14px;height:14px;border-radius:50%;background:#E8A838;border:2px solid #fff;box-shadow:0 0 0 2px #E8A838"></div>
     <div style="display:flex;gap:12px"><div style="min-width:52px;padding-top:3px;font-size:11px;font-weight:700;color:#9A6B00">2027</div>
     <div style="flex:1;border:1px solid #F3D88A;border-radius:8px;padding:10px 14px;background:#FFFBF0">
-      <div style="font-size:11px;font-weight:700;color:#0A2540;margin-bottom:3px">Entrada da CBS — Substituição do PIS/COFINS</div>
+      <div style="font-size:11px;font-weight:700;color:#0A2540;margin-bottom:3px">Entrada da CBS, Substituição do PIS/COFINS</div>
       <div style="font-size:9px;color:#6B7592;line-height:1.5">CBS entra em vigor (substitui PIS/COFINS) · ISS ainda vigente · Split Payment para CBS · Adaptação de NF-e e EFD</div>
     </div></div>
   </div>
@@ -1321,16 +1322,16 @@ def _p12_cronograma(empresa: str) -> str:
     <div style="position:absolute;left:-18px;top:4px;width:14px;height:14px;border-radius:50%;background:#0A2540;border:2px solid #fff;box-shadow:0 0 0 2px #0A2540"></div>
     <div style="display:flex;gap:12px"><div style="min-width:52px;padding-top:3px;font-size:11px;font-weight:700;color:#0A2540">2029 ★</div>
     <div style="flex:1;border:1px solid #B6D0EE;border-radius:8px;padding:10px 14px;background:#EEF5FF">
-      <div style="font-size:11px;font-weight:700;color:#0A2540;margin-bottom:3px">Entrada plena do IBS — Substituição do ISS</div>
+      <div style="font-size:11px;font-weight:700;color:#0A2540;margin-bottom:3px">Entrada plena do IBS, Substituição do ISS</div>
       <div style="font-size:9px;color:#3D5A8A;line-height:1.5">IBS pleno (19,2% provisório) · ISS extinto · CBS + IBS em operação conjunta · Split Payment completo · <strong>Ano de referência deste estudo</strong></div>
     </div></div>
   </div>
 
   <div style="position:relative">
     <div style="position:absolute;left:-18px;top:4px;width:14px;height:14px;border-radius:50%;background:#17A589;border:2px solid #fff;box-shadow:0 0 0 2px #17A589"></div>
-    <div style="display:flex;gap:12px"><div style="min-width:52px;padding-top:3px;font-size:11px;font-weight:700;color:#17A589">2030–33</div>
+    <div style="display:flex;gap:12px"><div style="min-width:52px;padding-top:3px;font-size:11px;font-weight:700;color:#17A589">2030-33</div>
     <div style="flex:1;border:1px solid #B6E0C8;border-radius:8px;padding:10px 14px;background:#EDF7F2">
-      <div style="font-size:11px;font-weight:700;color:#0A2540;margin-bottom:3px">Transição plena — sistema dual em vigor</div>
+      <div style="font-size:11px;font-weight:700;color:#0A2540;margin-bottom:3px">Transição plena, sistema dual em vigor</div>
       <div style="font-size:9px;color:#2E7D52;line-height:1.5">Alíquotas CBS/IBS crescem gradativamente · Em 2033: sistema tributário completamente reformulado (IVA-dual)</div>
     </div></div>
   </div>
@@ -1351,25 +1352,25 @@ def _p13_reforma(empresa: str) -> str:
       <th style="font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#9BA8C2;padding:7px 10px;border-bottom:2px solid #DCE3EF;text-align:left;width:120px">Vigência</th>
     </tr></thead>
     <tbody style="font-size:11px">
-      <tr><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;color:#C0392B;font-weight:600">PIS</td><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;color:#1A6B3C">CBS — Contribuição sobre Bens e Serviços (Federal)</td><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;font-size:10px;color:#9BA8C2">A partir de 2027</td></tr>
-      <tr><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;color:#C0392B;font-weight:600">COFINS</td><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;color:#1A6B3C">CBS — Contribuição sobre Bens e Serviços (Federal)</td><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;font-size:10px;color:#9BA8C2">A partir de 2027</td></tr>
-      <tr><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;color:#C0392B;font-weight:600">ISS</td><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;color:#1A6B3C">IBS — Imposto sobre Bens e Serviços (Estadual/Municipal)</td><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;font-size:10px;color:#9BA8C2">A partir de 2029</td></tr>
-      <tr><td style="padding:8px 10px;color:#334E6E;font-weight:500">IRPJ / CSLL</td><td style="padding:8px 10px;color:#334E6E">Mantido inalterado — incide sobre o lucro</td><td style="padding:8px 10px;font-size:10px;color:#9BA8C2">Sempre vigente</td></tr>
+      <tr><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;color:#C0392B;font-weight:600">PIS</td><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;color:#1A6B3C">CBS, Contribuição sobre Bens e Serviços (Federal)</td><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;font-size:10px;color:#9BA8C2">A partir de 2027</td></tr>
+      <tr><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;color:#C0392B;font-weight:600">COFINS</td><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;color:#1A6B3C">CBS, Contribuição sobre Bens e Serviços (Federal)</td><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;font-size:10px;color:#9BA8C2">A partir de 2027</td></tr>
+      <tr><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;color:#C0392B;font-weight:600">ISS</td><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;color:#1A6B3C">IBS, Imposto sobre Bens e Serviços (Estadual/Municipal)</td><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;font-size:10px;color:#9BA8C2">A partir de 2029</td></tr>
+      <tr><td style="padding:8px 10px;color:#334E6E;font-weight:500">IRPJ / CSLL</td><td style="padding:8px 10px;color:#334E6E">Mantido inalterado, incide sobre o lucro</td><td style="padding:8px 10px;font-size:10px;color:#9BA8C2">Sempre vigente</td></tr>
     </tbody>
   </table>
 </div>
 <div style="display:flex;gap:10px">
   <div style="flex:1;border:1px solid #DCE3EF;border-radius:8px;padding:14px;border-top:3px solid #0A2540">
-    <div style="font-size:10px;font-weight:700;color:#0A2540;margin-bottom:6px">CBS — Federal</div>
+    <div style="font-size:10px;font-weight:700;color:#0A2540;margin-bottom:6px">CBS, Federal</div>
     <div style="font-size:10px;color:#6B7592;line-height:1.6"><strong style="color:#0A2540">Alíquota:</strong> 8,8% (provisória)<br><strong style="color:#0A2540">Base:</strong> Operações com bens e serviços<br><strong style="color:#0A2540">Crédito:</strong> Não-cumulativo (aproveitamento pleno)<br><strong style="color:#0A2540">Vigência:</strong> A partir de jan/2027</div>
   </div>
   <div style="flex:1;border:1px solid #DCE3EF;border-radius:8px;padding:14px;border-top:3px solid #17A589">
-    <div style="font-size:10px;font-weight:700;color:#0A2540;margin-bottom:6px">IBS — Estadual/Municipal</div>
+    <div style="font-size:10px;font-weight:700;color:#0A2540;margin-bottom:6px">IBS, Estadual/Municipal</div>
     <div style="font-size:10px;color:#6B7592;line-height:1.6"><strong style="color:#0A2540">Alíquota:</strong> 19,2% (provisória)<br><strong style="color:#0A2540">Base:</strong> Operações com bens e serviços<br><strong style="color:#0A2540">Crédito:</strong> Não-cumulativo (aproveitamento pleno)<br><strong style="color:#0A2540">Vigência:</strong> A partir de jan/2029</div>
   </div>
 </div>
 <div style="border:1px solid #DCE3EF;border-radius:8px;padding:14px">
-  <div style="font-size:10px;font-weight:700;color:#0A2540;margin-bottom:6px">Split Payment — Impacto no Fluxo de Caixa</div>
+  <div style="font-size:10px;font-weight:700;color:#0A2540;margin-bottom:6px">Split Payment, Impacto no Fluxo de Caixa</div>
   <div style="font-size:10px;color:#6B7592;line-height:1.65">O <strong style="color:#0A2540">Split Payment</strong> determina que, ao receber um pagamento, o CBS e IBS são <strong style="color:#C0392B">retidos automaticamente pelo sistema bancário</strong> e repassados ao Fisco. <strong style="color:#E8A838">Impacto direto:</strong> Redução imediata do fluxo de caixa disponível · Necessidade de planejamento de capital de giro.</div>
 </div>'''
     )
@@ -1378,7 +1379,7 @@ def _p13_reforma(empresa: str) -> str:
 
 def _p14_credito(empresa: str, today: str, contador_nome: Optional[str] = None, contador_crc: Optional[str] = None) -> str:
     body = (
-        _sec("14", "Direito a Crédito de CBS e IBS", "O que gera e o que não gera crédito — conforme LC 214/2025") +
+        _sec("14", "Direito a Crédito de CBS e IBS", "O que gera e o que não gera crédito, conforme LC 214/2025") +
         f'''<div style="display:flex;gap:12px">
   <div style="flex:1">
     <div style="font-size:10px;font-weight:700;color:#1A6B3C;margin-bottom:8px">Gera crédito de CBS/IBS</div>
@@ -1464,7 +1465,7 @@ def gerar_html_estudo(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estudo Tributário — {_esc(empresa_nome)}</title>
+<title>Estudo Tributário, {_esc(empresa_nome)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
 <style>

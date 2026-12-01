@@ -5,6 +5,9 @@ from typing import Optional
 from io import BytesIO
 import datetime
 import os
+import re
+import unicodedata
+from urllib.parse import quote
 
 from reportlab.lib.pagesizes import A4
 from reportlab.lib import colors
@@ -22,6 +25,11 @@ from ..engine.calculadora import (
     calcular_sistema_atual, calcular_sistema_novo, _irpj_csll_por_operacao,
 )
 from ..engine.regras import get_setor, get_cronograma, get_icms_uf, get_iss_padrao
+from .recomendacao import _CREDITO_POR_REGIME
+
+
+def _cred_regime(regime: str, padrao: float) -> float:
+    return _CREDITO_POR_REGIME.get(regime, padrao)
 
 router = APIRouter(prefix="/api/py", tags=["pdf"])
 
@@ -245,8 +253,8 @@ def _memoria_regime_tables(
             Paragraph("Valor", ST["cell_header"]),
         ]]
         for d in res_atual.detalhes:
-            aliq_txt = f"{d.aliquota_aplicada:.2f}%" if d.aliquota_aplicada else "—"
-            formula_txt = d.formula or "—"
+            aliq_txt = f"{d.aliquota_aplicada:.2f}%" if d.aliquota_aplicada else ", "
+            formula_txt = d.formula or ", "
             row = [
                 Paragraph(d.nome, ST["mem_nome"]),
                 Paragraph(aliq_txt, ST["mem_aliq"]),
@@ -279,12 +287,12 @@ def _memoria_regime_tables(
                         f"= Lucro {brl(lucro)} × 15%+9%"
                     )
                 else:
-                    irpj_formula = "Lucro real — informar despesas para estimativa"
+                    irpj_formula = "Lucro real, informar despesas para estimativa"
             else:
                 irpj_formula = "Incluído no DAS"
             detalhe_rows_a.append([
                 Paragraph("IRPJ + CSLL (estimado)", ST["mem_nome"]),
-                Paragraph("—", ST["mem_aliq"]),
+                Paragraph(", ", ST["mem_aliq"]),
                 Paragraph(irpj_formula, ST["mem_formula"]),
                 Paragraph(brl(irpj_csll), ST["mem_valor"]),
             ])
@@ -321,13 +329,13 @@ def _memoria_regime_tables(
         sep_rows_n: list[int] = []
         for d in res_novo.detalhes:
             row_idx = len(detalhe_rows_n)
-            aliq_txt = f"{d.aliquota_aplicada:.2f}%" if d.aliquota_aplicada else "—"
-            formula_txt = d.formula or "—"
+            aliq_txt = f"{d.aliquota_aplicada:.2f}%" if d.aliquota_aplicada else ", "
+            formula_txt = d.formula or ", "
             if getattr(d, "separador", False):
                 sep_rows_n.append(row_idx)
                 row = [
                     Paragraph(f"= {d.nome}", ST["mem_nome"]),
-                    Paragraph("—", ST["mem_aliq"]),
+                    Paragraph(", ", ST["mem_aliq"]),
                     Paragraph(formula_txt, ST["mem_formula"]),
                     Paragraph(brl(d.valor), ST["mem_valor"]),
                 ]
@@ -349,7 +357,7 @@ def _memoria_regime_tables(
         if irpj_csll > 0:
             detalhe_rows_n.append([
                 Paragraph("IRPJ + CSLL (estimado)", ST["mem_nome"]),
-                Paragraph("—", ST["mem_aliq"]),
+                Paragraph(", ", ST["mem_aliq"]),
                 Paragraph("Não alterado pela reforma tributária", ST["mem_formula"]),
                 Paragraph(brl(irpj_csll), ST["mem_valor"]),
             ])
@@ -513,15 +521,15 @@ def _base_legal_section(
     ibs_ef_pct = round(ibs_ref * (1 - redução) * 100, 2)
     red_pct = int(round(redução * 100))
     cbs_ibs_txt = (
-        f"CBS substitui PIS/COFINS — vigencia plena a partir de 2027.\n"
-        f"IBS substitui ISS/ICMS — transição progressiva 2029 a 2032, vigencia plena em 2033.\n"
+        f"CBS substitui PIS/COFINS, vigencia plena a partir de 2027.\n"
+        f"IBS substitui ISS/ICMS, transição progressiva 2029 a 2032, vigencia plena em 2033.\n"
         f"Alíquotas de referencia (plenas, 2033): CBS {round(cbs_ref*100, 1)}%, IBS {round(ibs_ref*100, 1)}%.\n"
-        f"Redução setorial — {setor_nome}: {red_pct}%.\n"
+        f"Redução setorial, {setor_nome}: {red_pct}%.\n"
         f"Alíquotas efetivas para este setor: CBS {cbs_ef_pct}%, IBS {ibs_ef_pct}%.\n"
         "Cobrados por fora (Art. 9.o, LC 214/2025): não integram o preco da operação."
     )
     rows_bl.append([
-        Paragraph("<b>CBS / IBS</b>\nNovos Tributos — Reforma Tributária", ST["cell_l"]),
+        Paragraph("<b>CBS / IBS</b>\nNovos Tributos, Reforma Tributária", ST["cell_l"]),
         Paragraph("EC 132/2023\nLC 214/2025\nArt. 9.o (por fora)", ST["cell_l"]),
         Paragraph(cbs_ibs_txt, ST["cell_l"]),
     ])
@@ -603,7 +611,7 @@ def _dre_section(
 
     elements.append(KeepTogether([
         Spacer(1, 8),
-        Paragraph(f"{sec}. Demonstração do Resultado — Impacto da Reforma", ST["h1"]),
+        Paragraph(f"{sec}. Demonstração do Resultado, Impacto da Reforma", ST["h1"]),
         Paragraph(
             f"DRE simplificada para o <b>{regime_nome}</b> com faturamento anual de "
             f"<b>{brl(faturamento_anual)}</b>. No novo sistema, CBS e IBS sao cobrados por fora "
@@ -615,7 +623,7 @@ def _dre_section(
 
     def _fmtv(v: float | None) -> str:
         if v is None:
-            return "—"
+            return ", "
         if v < 0:
             return f"({brl(-v)})"
         return brl(v)
@@ -646,13 +654,13 @@ def _dre_section(
     _add("(=) Receita Líquida", receita_liq_atual, receita_liq_nova, is_sub=True)
 
     if cbs_ibs_anual > 0.01:
-        _add(f"(-) CBS + IBS (por fora — Split Payment)", 0.0, cbs_ibs_anual)
+        _add(f"(-) CBS + IBS (por fora, Split Payment)", 0.0, cbs_ibs_anual)
 
     if custos_anuais is not None:
         _add("(-) Custos e Despesas Operacionais (est.)", custos_anuais, custos_anuais)
         lajir_a = receita_liq_atual - custos_anuais
         lajir_n = receita_liq_nova - cbs_ibs_anual - custos_anuais
-        _add("(=) LAJIR — antes de IRPJ/CSLL (est.)", lajir_a, lajir_n, is_sub=True)
+        _add("(=) LAJIR, antes de IRPJ/CSLL (est.)", lajir_a, lajir_n, is_sub=True)
         if irpj_csll_anual > 0:
             _add("(-) IRPJ + CSLL (estimado)", irpj_csll_anual, irpj_csll_anual)
         _add("(=) Resultado Líquido Estimado",
@@ -694,7 +702,7 @@ def _dre_section(
             "Informe as despesas mensais no formulário para exibir LAJIR e Resultado Líquido.",
             ST["small"]))
     elements.append(Paragraph(
-        "<b>Nota:</b> No novo sistema, CBS e IBS sao recolhidos via Split Payment — o banco debita "
+        "<b>Nota:</b> No novo sistema, CBS e IBS sao recolhidos via Split Payment, o banco debita "
         "automaticamente no recebimento e repassa ao governo. A Receita Líquida aumenta (ISS, ICMS, "
         "PIS e COFINS deixam de incidir), mas o fluxo de caixa deve considerar a obrigação de CBS+IBS. "
         "IRPJ e CSLL não sao alterados pela Reforma Tributária. Valores estimados.",
@@ -789,7 +797,7 @@ def _analise_regimes_section(
         elif r.regime == "lucro_real":
             narrativa = (
                 f"No Lucro Real, PIS/COFINS sao não cumulativos (9,25%), com crédito integral de insumos. "
-                f"IRPJ e CSLL incidem somente sobre o lucro apurado — zerados em cenário de prejuízo. "
+                f"IRPJ e CSLL incidem somente sobre o lucro apurado, zerados em cenário de prejuízo. "
                 f"Com a reforma, o Lucro Real mantem o aproveitamento de créditos de CBS/IBS "
                 f"(regime não cumulativo por natureza). Em 2033, alíquotas efetivas: {cbs_ibs_total}{red_nota}. "
                 f"O crédito de entrada informado de {int(inp.credito_entrada*100)}% reduz a carga líquida de CBS/IBS."
@@ -799,14 +807,14 @@ def _analise_regimes_section(
                 f"No Simples Nacional, todos os tributos sao recolhidos em DAS único, com alíquota "
                 f"determinada pela faixa de faturamento ({brl(inp.faturamento_anual)}/ano). "
                 "Com a reforma, as regras de CBS/IBS no Simples serao definidas pelo Comitê Gestor do IBS. "
-                "O Simples Híbrido — opcional — permite destacar CBS/IBS na nota para gerar crédito a clientes PJ, "
+                "O Simples Híbrido, opcional, permite destacar CBS/IBS na nota para gerar crédito a clientes PJ, "
                 "ao custo de maior carga tributária."
             )
         elif r.regime == "mei":
             over_limit = inp.faturamento_anual > 81_000
             faturamento_note = (
                 f"O faturamento informado ({brl(inp.faturamento_anual)}) supera o limite do MEI "
-                "(R$ 81.000/ano) — a migracão para Simples Nacional ou Lucro Presumido é obrigatória."
+                "(R$ 81.000/ano), a migracão para Simples Nacional ou Lucro Presumido é obrigatória."
                 if over_limit else
                 f"O faturamento informado ({brl(inp.faturamento_anual)}) está dentro do limite do MEI (R$ 81.000/ano)."
             )
@@ -847,13 +855,13 @@ class _EstudoDoc(SimpleDocTemplate):
                 self.notify("TOCEntry", (1, flowable.getPlainText(), self.page, None))
 
 
-# ─── Simples Nacional — Guia Específico ──────────────────────────────────────
+# ─── Simples Nacional, Guia Específico ──────────────────────────────────────
 def _simples_nacional_section(
     ST: dict,
     sec: int,
     setor_obj: dict | None,
     inp,
-    comp,          # ComparativoRegimes — para pegar total_normal/por_fora se disponivel
+    comp,          # ComparativoRegimes, para pegar total_normal/por_fora se disponivel
 ) -> list:
     """Secao dedicada ao Simples Nacional: estimativas, janela de decisao,
     irretratabilidade, globalizacao de receitas e novas obrigações."""
@@ -876,7 +884,7 @@ def _simples_nacional_section(
 
     elements.append(KeepTogether([
         Spacer(1, 8),
-        Paragraph(f"{sec}. {regime_nome} na Reforma — Guia de Decisao", ST["h1"]),
+        Paragraph(f"{sec}. {regime_nome} na Reforma, Guia de Decisao", ST["h1"]),
         HRFlowable(width="100%", thickness=1.5, color=AMBER, spaceAfter=6),
     ]))
 
@@ -886,7 +894,7 @@ def _simples_nacional_section(
         f"Para o {regime_nome}, a regulamentação definitiva do CBS/IBS dentro do DAS "
         f"ainda sera publicada pelo Comite Gestor do IBS (CG-IBS). Os valores reais "
         f"poderao ser diferentes dos apresentados neste estudo. "
-        f"A decisao estrategica — {regime_nome} Tradicional ou Hibrido — deve ser tomada "
+        f"A decisao estrategica, {regime_nome} Tradicional ou Hibrido, deve ser tomada "
         f"em <b>setembro de 2026</b>, com orientacao do contador.",
         ST["body_j"])]], colWidths=[CONTENT_W])
     aviso.setStyle(TableStyle([
@@ -912,20 +920,20 @@ def _simples_nacional_section(
          Paragraph("Tradicional (DAS normal)", ST["cell_header"]),
          Paragraph("Hibrido (CBS/IBS por fora)", ST["cell_header"])],
         [Paragraph("Carga tributária", ST["cell_l"]),
-         Paragraph("Menor — alíquotas beneficiadas do Simples", ST["cell_l"]),
-         Paragraph("Maior — alíquotas plenas do IVA (8,5% em 2027; ate ~27% em 2033)", ST["cell_l"])],
+         Paragraph("Menor, alíquotas beneficiadas do Simples", ST["cell_l"]),
+         Paragraph("Maior, alíquotas plenas do IVA (8,5% em 2027; ate ~27% em 2033)", ST["cell_l"])],
         [Paragraph("Credito para cliente PJ", ST["cell_l"]),
-         Paragraph("Mínimo — baseado na fatia CBS/IBS dentro do DAS (~1%)", ST["cell_l"]),
-         Paragraph("Integral — igual ao regime regular (8,5% em 2027; ~27% em 2033)", ST["cell_l"])],
+         Paragraph("Mínimo, baseado na fatia CBS/IBS dentro do DAS (~1%)", ST["cell_l"]),
+         Paragraph("Integral, igual ao regime regular (8,5% em 2027; ~27% em 2033)", ST["cell_l"])],
         [Paragraph("Burocracia", ST["cell_l"]),
-         Paragraph("Simples — 1 guia DAS", ST["cell_l"]),
-         Paragraph("Alta — apuracao mensal de credito e debito de CBS/IBS separados", ST["cell_l"])],
+         Paragraph("Simples, 1 guia DAS", ST["cell_l"]),
+         Paragraph("Alta, apuracao mensal de credito e debito de CBS/IBS separados", ST["cell_l"])],
         [Paragraph("Quando escolher", ST["cell_l"]),
          Paragraph("Clientela B2C (PF) predominante ou fornecedores do Simples", ST["cell_l"]),
          Paragraph("Clientela B2B (PJ) predominante que precisa de credito integral", ST["cell_l"])],
         [Paragraph("Fim do credito presumido de 9,25%", ST["cell_bold"]),
-         Paragraph("SIM — clientes LR não podem mais usar 9,25%; so o valor efetivo do DAS", ST["cell_l"]),
-         Paragraph("Nao se aplica — credito e calculado pela alíquota plena do IVA", ST["cell_l"])],
+         Paragraph("SIM, clientes LR não podem mais usar 9,25%; so o valor efetivo do DAS", ST["cell_l"]),
+         Paragraph("Nao se aplica, credito e calculado pela alíquota plena do IVA", ST["cell_l"])],
     ]
     t_comp = Table(comp_rows, colWidths=[3.5*cm, 6.8*cm, 6.1*cm])
     t_comp.setStyle(TableStyle([
@@ -946,14 +954,14 @@ def _simples_nacional_section(
     elements.append(Paragraph(
         "(*) O credito presumido de 9,25% (PIS/COFINS) era um beneficio estrutural para "
         "clientes do Lucro Real que comprassem de optantes do Simples. Com a Reforma, "
-        "esse mecanismo e extinto — o credito passa a ser proporcional ao CBS/IBS "
+        "esse mecanismo e extinto, o credito passa a ser proporcional ao CBS/IBS "
         "efetivamente recolhido dentro do DAS, que e muito menor (LC 214/2025, Art. 28).",
         ST["small_j"]))
 
-    # ── 3. IMPACTO B2B — EXEMPLO NUMERICO ────────────────────────────────────
+    # ── 3. IMPACTO B2B, EXEMPLO NUMERICO ────────────────────────────────────
     elements.append(KeepTogether([
         Spacer(1, 8),
-        Paragraph("Impacto real no seu cliente B2B — comparativo de credito", ST["h3"]),
+        Paragraph("Impacto real no seu cliente B2B, comparativo de credito", ST["h3"]),
         Spacer(1, 3),
     ]))
 
@@ -966,15 +974,15 @@ def _simples_nacional_section(
         [Paragraph("Tradicional (DAS)", ST["cell_l"]),
          Paragraph("2027", ST["cell_r"]),
          Paragraph(brl(credito_client_normal_2027), ST["cell_r"]),
-         Paragraph("Muito limitado — proporcional a fatia CBS no DAS (~1%)", ST["cell_l"])],
+         Paragraph("Muito limitado, proporcional a fatia CBS no DAS (~1%)", ST["cell_l"])],
         [Paragraph("Hibrido (CBS/IBS por fora)", ST["cell_bold"]),
          Paragraph("2027", ST["cell_r"]),
          Paragraph(brl(credito_client_hibrido_2027), ST["cell_r"]),
-         Paragraph("Integral — igual ao regime normal (est. 8,5%)", ST["cell_l"])],
+         Paragraph("Integral, igual ao regime normal (est. 8,5%)", ST["cell_l"])],
         [Paragraph("Hibrido (CBS/IBS por fora)", ST["cell_bold"]),
          Paragraph("2033", ST["cell_r"]),
          Paragraph(brl(credito_client_hibrido_2033), ST["cell_r"]),
-         Paragraph("Integral — sistema pleno (~27% estimado)", ST["cell_l"])],
+         Paragraph("Integral, sistema pleno (~27% estimado)", ST["cell_l"])],
     ]
     t_ex = Table(ex_rows, colWidths=[3.8*cm, 1.5*cm, 3.0*cm, 8.1*cm])
     t_ex.setStyle(TableStyle([
@@ -992,13 +1000,13 @@ def _simples_nacional_section(
     elements.append(Spacer(1, 3))
     elements.append(Paragraph(
         "Valores ilustrativos com base no faturamento informado. "
-        "Alíquotas estimadas — sujeitas a confirmacao pelo Senado Federal e CG-IBS.",
+        "Alíquotas estimadas, sujeitas a confirmacao pelo Senado Federal e CG-IBS.",
         ST["small_j"]))
 
     # ── 4. JANELA DE DECISAO ─────────────────────────────────────────────────
     elements.append(KeepTogether([
         Spacer(1, 8),
-        Paragraph("Janela de Decisao — Prazo e Calendario", ST["h3"]),
+        Paragraph("Janela de Decisao, Prazo e Calendario", ST["h3"]),
         Spacer(1, 3),
     ]))
 
@@ -1040,19 +1048,19 @@ def _simples_nacional_section(
         ST,
         "<b>Prazo crítico:</b> a primeira decisao e em <b>setembro de 2026</b>. "
         "Empresa com debito fiscal não pode exercer essa opcao. A Receita Federal "
-        "antecipou notificacoes de exclusao em 2026 justamente para 'limpar' a base — "
+        "antecipou notificacoes de exclusao em 2026 justamente para 'limpar' a base, "
         "mantenha a regularidade fiscal.",
         AMBER, AMBER_50))
 
     # ── 5. IRRETRATABILIDADE ─────────────────────────────────────────────────
     elements.append(KeepTogether([
         Spacer(1, 8),
-        Paragraph("Regra de Irretratabilidade — Risco a Conhecer", ST["h3"]),
+        Paragraph("Regra de Irretratabilidade, Risco a Conhecer", ST["h3"]),
         Spacer(1, 3),
     ]))
     elements.append(_insight_box(
         ST,
-        "<b>Atenção — trava de ate 2 anos:</b> se a empresa optar pelo Simples Hibrido "
+        "<b>Atenção, trava de ate 2 anos:</b> se a empresa optar pelo Simples Hibrido "
         "e utilizar o <b>ressarcimento em dinheiro</b> do saldo credor de CBS/IBS "
         "(ou seja, pedir que o governo devolva o saldo de credito em especie), "
         "ela fica <b>presa no regime Hibrido por ate 2 anos</b>, mesmo que a opcao "
@@ -1064,7 +1072,7 @@ def _simples_nacional_section(
     # ── 6. GLOBALIZACAO DE RECEITAS ──────────────────────────────────────────
     elements.append(KeepTogether([
         Spacer(1, 8),
-        Paragraph("Globalizacao de Receitas — Novo Conceito de Receita Bruta", ST["h3"]),
+        Paragraph("Globalizacao de Receitas, Novo Conceito de Receita Bruta", ST["h3"]),
         Spacer(1, 3),
     ]))
     elements.append(Paragraph(
@@ -1127,7 +1135,7 @@ def _simples_nacional_section(
     # ── 7. NOVAS OBRIGACOES ACESSORIAS ───────────────────────────────────────
     elements.append(KeepTogether([
         Spacer(1, 8),
-        Paragraph("Novas Obrigacoes Acessorias — O que Mudar na Emissao de NF", ST["h3"]),
+        Paragraph("Novas Obrigacoes Acessorias, O que Mudar na Emissao de NF", ST["h3"]),
         Spacer(1, 3),
     ]))
 
@@ -1144,12 +1152,12 @@ def _simples_nacional_section(
          Paragraph("Toda NF deve destacar o valor de CBS e IBS separadamente, "
                    "mesmo no Simples Tradicional.", ST["cell_l"])],
         [Paragraph("Jan/2027", ST["cell_bold"]),
-         Paragraph("NBS — Nomenclatura Brasileira de Servicos", ST["cell_l"]),
+         Paragraph("NBS, Nomenclatura Brasileira de Servicos", ST["cell_l"]),
          Paragraph("Novo campo obrigatorio que classifica o tipo de servico prestado. "
                    "Erros geram inconsistencia no credito do comprador.", ST["cell_l"])],
         [Paragraph("Jan/2027", ST["cell_bold"]),
-         Paragraph("cClassTrib — Codigo de Classificacao Tributária", ST["cell_l"]),
-         Paragraph("'Identidade' da operação para o Fisco — define a alíquota aplicavel. "
+         Paragraph("cClassTrib, Codigo de Classificacao Tributária", ST["cell_l"]),
+         Paragraph("'Identidade' da operação para o Fisco, define a alíquota aplicavel. "
                    "Campo obrigatorio em toda NF-e.", ST["cell_l"])],
     ]
     t_obrig = Table(obrig_rows, colWidths=[2.4*cm, 4.5*cm, 9.5*cm])
@@ -1171,7 +1179,7 @@ def _simples_nacional_section(
     # ── 8. CHECKLIST DE ACAO ─────────────────────────────────────────────────
     elements.append(KeepTogether([
         Spacer(1, 8),
-        Paragraph("Checklist — O que Fazer Antes de Setembro de 2026", ST["h3"]),
+        Paragraph("Checklist, O que Fazer Antes de Setembro de 2026", ST["h3"]),
         Spacer(1, 3),
     ]))
 
@@ -1206,7 +1214,7 @@ def _simples_nacional_section(
     elements.append(t_ck)
     elements.append(Spacer(1, 3))
     elements.append(Paragraph(
-        "Base legal: LC 214/2025 (Arts. 350-352 — Simples Nacional), LC 227/2026, LC 123/2006.",
+        "Base legal: LC 214/2025 (Arts. 350-352, Simples Nacional), LC 227/2026, LC 123/2006.",
         ST["small_j"]))
 
     return elements
@@ -1241,7 +1249,7 @@ def _direito_credito_section(
     # Situacao atual do credito por regime
     if regime == "lucro_presumido":
         sit_atual = (
-            f"Atualmente, no <b>Lucro Presumido</b>, praticamente não ha creditos de PIS e COFINS — "
+            f"Atualmente, no <b>Lucro Presumido</b>, praticamente não ha creditos de PIS e COFINS, "
             f"o regime e cumulativo (0,65% + 3%), sem dedução de entradas. "
             f"Com a CBS e o IBS, passa a vigorar a <b>não cumulatividade ampla</b>: "
             f"os tributos pagos nas aquisições de bens e servicos ligados a atividade "
@@ -1260,7 +1268,7 @@ def _direito_credito_section(
             f"No <b>Simples Nacional</b>, PIS e COFINS estao incorporados ao DAS sem creditamento separado. "
             f"As regras de creditamento de CBS/IBS para o Simples ainda serao definidas pelo CG-IBS. "
             f"O <b>Simples Hibrido</b> (opcional) permite destacar CBS/IBS nas notas para gerar credito ao "
-            f"comprador PJ — o que pode ser relevante para empresas com clientela B2B predominante."
+            f"comprador PJ, o que pode ser relevante para empresas com clientela B2B predominante."
         )
     else:
         sit_atual = (
@@ -1269,7 +1277,7 @@ def _direito_credito_section(
             f"podem ser abatidos do CBS/IBS devido nas vendas, nos termos da LC 214/2025."
         )
 
-    # Itens que geram credito — personalizados por setor
+    # Itens que geram credito, personalizados por setor
     _is_saude = any(k in setor_id for k in (
         "clinica", "medic", "saude", "hospital", "laboratorio", "fisio",
         "odonto", "farmac", "diagnostico", "reabilitacao",
@@ -1372,11 +1380,11 @@ def _direito_credito_section(
         "Vedacoes: Art. 60 (LC 214/2025).",
         ST["small_j"]))
 
-    # Cálculo estimado do credito — so se não for Simples/MEI
+    # Cálculo estimado do credito, so se não for Simples/MEI
     if regime not in ("simples_nacional", "mei") and cred_pct > 0:
         elements.append(KeepTogether([
             Spacer(1, 8),
-            Paragraph("Estimativa de Credito Mensal (2033 — sistema pleno)", ST["h3"]),
+            Paragraph("Estimativa de Credito Mensal (2033, sistema pleno)", ST["h3"]),
             Spacer(1, 3),
         ]))
 
@@ -1484,7 +1492,7 @@ def _direito_credito_section(
             f"No <b>{_REGIME_LABEL.get(regime, regime)}</b>, as regras de creditamento de CBS/IBS ainda "
             f"serao definidas pelo CG-IBS. A expectativa e incorporacao ao DAS de forma simplificada, "
             f"sem creditamento individual por padrao. O <b>Simples Hibrido</b> (opcional) permite destacar "
-            f"CBS/IBS para clientes PJ aproveitarem o credito — avalie com o contador.",
+            f"CBS/IBS para clientes PJ aproveitarem o credito, avalie com o contador.",
             AMBER, colors.HexColor("#FFFBEB"),
         ))
 
@@ -1767,13 +1775,13 @@ def _reforma_section(
     # ── 2. CBS ──────────────────────────────────────────────────────────────
     elements.append(KeepTogether([
         Spacer(1, 8),
-        Paragraph("CBS — Contribuicao sobre Bens e Servicos (Federal)", ST["h3"]),
+        Paragraph("CBS, Contribuicao sobre Bens e Servicos (Federal)", ST["h3"]),
         Spacer(1, 3),
         Paragraph(
             f"A CBS e o novo tributo federal que substitui o PIS e a COFINS a partir de 2027. "
             f"Sua principal diferenca estrutural e a <b>não cumulatividade plena</b>: toda compra, "
             f"contratacao de servico ou aquisição de ativo ligada a atividade gera credito de CBS, "
-            f"que reduz o imposto a pagar no período — eliminando o efeito cascata do sistema atual."
+            f"que reduz o imposto a pagar no período, eliminando o efeito cascata do sistema atual."
             + (f" Para o setor <b>{setor_nome}</b>, a alíquota de referencia de 8,8% e reduzida "
                f"em {red_pct}%, resultando em alíquota efetiva de <b>{cbs_ef_pct}%</b>."
                if red_pct > 0 else
@@ -1787,7 +1795,7 @@ def _reforma_section(
     # ── 3. IBS ──────────────────────────────────────────────────────────────
     elements.append(KeepTogether([
         Spacer(1, 8),
-        Paragraph(f"IBS — Imposto sobre Bens e Servicos (substitui {tipo_trib})", ST["h3"]),
+        Paragraph(f"IBS, Imposto sobre Bens e Servicos (substitui {tipo_trib})", ST["h3"]),
         Spacer(1, 3),
         Paragraph(
             f"O IBS substitui o {tipo_trib} e passa a ser gerido pelo Comite Gestor do IBS (CG-IBS), "
@@ -1859,14 +1867,14 @@ def _reforma_section(
     # ── 5. SPLIT PAYMENT ─────────────────────────────────────────────────────
     elements.append(KeepTogether([
         Spacer(1, 8),
-        Paragraph("Split Payment — Impacto no Fluxo de Caixa", ST["h3"]),
+        Paragraph("Split Payment, Impacto no Fluxo de Caixa", ST["h3"]),
         Spacer(1, 3),
         Paragraph(
             f"O <b>Split Payment</b> e o mecanismo pelo qual CBS e IBS sao retidos automaticamente "
             f"pelo sistema bancario ou pela plataforma de pagamento no momento da transacao, "
             f"antes de o valor liquido ser creditado na conta da empresa. "
             f"Na pratica, a empresa recebe o valor <b>ja liquido</b> de CBS/IBS, sem a "
-            f"possibilidade de usar esse recurso temporariamente antes do recolhimento — "
+            f"possibilidade de usar esse recurso temporariamente antes do recolhimento, "
             f"como ocorre hoje com PIS, COFINS e {tipo_trib}. "
             f"Esse mecanismo exige revisao do capital de giro e do fluxo de caixa operacional "
             f"antes de 2027.",
@@ -1911,7 +1919,7 @@ def _reforma_section(
         ST["small_j"]))
 
     # ── 5-B. CASHBACK TRIBUTARIO (apenas setores cujos produtos/servicos constam da lista LC 214) ──
-    # O cashback não e um beneficio do setor empresarial — e uma devolução ao consumidor final
+    # O cashback não e um beneficio do setor empresarial, e uma devolução ao consumidor final
     # inscrito no CadUnico, restrita a bens específicos (gas GLP, energia, agua, telecom).
     # Nao se aplica a servicos de saude, educacao, operadoras, etc.
     _SETORES_CASHBACK = {
@@ -1922,7 +1930,7 @@ def _reforma_section(
     if setor_id_ref in _SETORES_CASHBACK or so.get("cashback_relevante", False):
         elements.append(KeepTogether([
             Spacer(1, 6),
-            Paragraph("Cashback Tributário — Devolucao de CBS/IBS para Consumidores de Baixa Renda", ST["h3"]),
+            Paragraph("Cashback Tributário, Devolucao de CBS/IBS para Consumidores de Baixa Renda", ST["h3"]),
             Spacer(1, 3),
             Paragraph(
                 f"Os produtos/servicos deste setor constam da lista de itens com cashback tributário "
@@ -1935,7 +1943,7 @@ def _reforma_section(
             [Paragraph("Item", ST["cell_header_l"]), Paragraph("CBS (a partir de 2027)", ST["cell_header"]), Paragraph("IBS (a partir de 2029)", ST["cell_header"])],
             [Paragraph("Gas de cozinha (GLP 13 kg)", ST["cell_l"]),  Paragraph("100% devolvido", ST["cell_green_r"]), Paragraph("100% devolvido", ST["cell_green_r"])],
             [Paragraph("Energia eletrica / agua / telecom", ST["cell_l"]), Paragraph("100% devolvido", ST["cell_green_r"]), Paragraph("20% devolvido", ST["cell_r"])],
-            [Paragraph("Alimentos cesta básica (redução total)", ST["cell_l"]), Paragraph("Alíquota zero — sem devolução", ST["cell_r"]), Paragraph("Alíquota zero — sem devolução", ST["cell_r"])],
+            [Paragraph("Alimentos cesta básica (redução total)", ST["cell_l"]), Paragraph("Alíquota zero, sem devolução", ST["cell_r"]), Paragraph("Alíquota zero, sem devolução", ST["cell_r"])],
             [Paragraph("Demais setores essenciais (redução parcial)", ST["cell_l"]), Paragraph("Proporcional a alíquota ef.", ST["cell_r"]), Paragraph("Proporcional (fase-in 2029)", ST["cell_r"])],
         ]
         t_cb = Table(cb_rows, colWidths=[7.5*cm, 4.5*cm, 4.5*cm])
@@ -1953,7 +1961,7 @@ def _reforma_section(
         elements.append(Spacer(1, 3))
         elements.append(Paragraph(
             "Para o empresario: o cashback não afeta o valor do tributo a recolher, apenas "
-            "a devolução ao consumidor final. O impacto e indireto — pode aumentar o poder de compra "
+            "a devolução ao consumidor final. O impacto e indireto, pode aumentar o poder de compra "
             "do seu publico-alvo e reduzir resistencia ao repasse da carga tributária nos precos.",
             ST["small_j"]))
 
@@ -1970,7 +1978,7 @@ def _reforma_section(
                 ST["body_j"]),
             Spacer(1, 3),
             Paragraph(
-                "<b>Excecoes — produtos que mantem alíquota de IPI:</b> produtos com vantagem competitiva "
+                "<b>Excecoes, produtos que mantem alíquota de IPI:</b> produtos com vantagem competitiva "
                 "da Zona Franca de Manaus (ZFM) acima do limiar de 6,5%, como motocicletas, televisores "
                 "e aparelhos de ar-condicionado fabricados na ZFM; e bens de Tecnologia da Informacao e "
                 "Comunicacao (TIC) com PPB obrigatorio. Para esses produtos o IPI continua como incentivo "
@@ -1987,7 +1995,7 @@ def _reforma_section(
     ]))
     obrig = [
         ("<b>Nota Fiscal com CBS e IBS discriminados:</b> a partir de 2027, toda NF devera "
-         "destacar separadamente os valores de CBS e IBS — requisito legal para que compradores "
+         "destacar separadamente os valores de CBS e IBS, requisito legal para que compradores "
          "aproveitem como credito tributário. Erros na discriminacao impedem o credito do comprador "
          "e podem gerar conflito comercial."),
         ("<b>EFD CBS/IBS (nova escrituracao digital):</b> substituira o SPED PIS/COFINS "
@@ -1997,7 +2005,7 @@ def _reforma_section(
          "calcular CBS/IBS por operação, controlar creditos de entrada, gerar os campos nas NFs "
          "e conciliar o Split Payment bancario com o saldo a recolher."),
         ("<b>Revisao de contratos de longo prazo:</b> contratos vigentes podem ter clausulas "
-         "tributarias incompativeis com o novo sistema — preco fixo, reajuste por indice "
+         "tributarias incompativeis com o novo sistema, preco fixo, reajuste por indice "
          "tributário ou isencoes de {0} que deixarao de existir. Revisao preventiva e essencial.".format(tipo_trib)),
         ("<b>Revisao de precificação:</b> com a não cumulatividade plena, o preco de venda "
          "pode ser ajustado para refletir o credito de CBS/IBS sobre insumos. "
@@ -2019,7 +2027,7 @@ def _reforma_section(
         Spacer(1, 3),
     ]))
     if inp.regime_atual == "lucro_presumido":
-        presunção = so.get("presuncao_irpj", 0.32)
+        presunção = so.get("presuncao_irpj", 0.08 if so.get("tipo") == "produto" else 0.32)
         regime_txt = (
             f"No <b>Lucro Presumido</b>, as mudancas mais significativas sao: "
             f"(1) extinção do PIS/COFINS cumulativos (3,65% sem credito) e entrada da CBS "
@@ -2074,31 +2082,31 @@ def _reforma_section(
         Spacer(1, 3),
     ]))
     atenção = [
-        f"<b>2026 — Período de testes (agir agora):</b> adequar os sistemas para destacar "
+        f"<b>2026, Período de testes (agir agora):</b> adequar os sistemas para destacar "
         f"CBS (0,9%) e IBS (0,1%) nas notas fiscais. Sem carga adicional real, mas a "
         f"adequação tecnica e obrigatoria. Oportunidade para capacitar a equipe e ajustar o ERP.",
 
-        f"<b>2027 — CBS plena (marco crítico):</b> PIS e COFINS extintos em 31/12/2026. "
+        f"<b>2027, CBS plena (marco crítico):</b> PIS e COFINS extintos em 31/12/2026. "
         f"CBS a {cbs_ef_pct}% ef. retida via Split Payment. "
         f"Revisar contratos, precificação e capital de giro antes dessa data.",
 
-        f"<b>2029-2032 — Período hibrido:</b> CBS e {tipo_trib} coexistem durante a transição. "
+        f"<b>2029-2032, Período hibrido:</b> CBS e {tipo_trib} coexistem durante a transição. "
         f"O {tipo_trib} e reduzido 10% ao ano enquanto o IBS avanca. "
         f"Dois sistemas rodando simultaneamente exigem controles paralelos e apuracao cuidadosa.",
 
-        f"<b>2033 — Sistema pleno (data final):</b> {tipo_trib} extinto. "
+        f"<b>2033, Sistema pleno (data final):</b> {tipo_trib} extinto. "
         f"CBS ({cbs_ef_pct}%) + IBS ({ibs_ef_pct}%) = {total_ef_pct}% ef. "
         f"Split Payment definitivo, creditamento pleno e operacional.",
     ]
     if red_pct > 0:
         atenção.insert(1,
-            f"<b>CNAE — condicao para o beneficio fiscal:</b> a redução de {red_pct}% nas "
+            f"<b>CNAE, condicao para o beneficio fiscal:</b> a redução de {red_pct}% nas "
             f"alíquotas de CBS/IBS e condicionada ao CNAE correto cadastrado na Receita Federal "
             f"e na Prefeitura. Auditar e atualizar o CNAE e indispensavel para garantir o "
             f"beneficio desde o inicio da CBS em 2027 (LC 214/2025, Arts. 130-133).")
     if inp.perfil_clientes in ("pj", "misto"):
         atenção.append(
-            "<b>Clientes B2B — credito de CBS/IBS:</b> compradores no Lucro Real ou Presumido "
+            "<b>Clientes B2B, credito de CBS/IBS:</b> compradores no Lucro Real ou Presumido "
             "utilizarao o CBS/IBS discriminado na NF como credito tributário. "
             "A correta emissao e requisito legal e diferencial competitivo. "
             "NFs incorretas podem gerar conflito comercial ou perda de clientes.")
@@ -2158,7 +2166,7 @@ def _bar_chart_comparativo(
         try:
             res33 = calcular_sistema_novo(
                 comp.valor_base, r.regime, setor_obj, comp.uf, 2033,
-                inp.credito_entrada, inp.faturamento_anual, inp.folha_pagamento_mensal,
+                _cred_regime(r.regime, inp.credito_entrada), inp.faturamento_anual, inp.folha_pagamento_mensal,
                 _icms_uf=icms_uf,
             )
             p33 = round(res33.total / comp.valor_base * 100 + irpj_pct, 2) if comp.valor_base else 0.0
@@ -2244,7 +2252,7 @@ def _line_chart_evolucao(
             try:
                 res = calcular_sistema_novo(
                     comp.valor_base, r.regime, setor_obj, comp.uf, yr,
-                    inp.credito_entrada, inp.faturamento_anual, inp.folha_pagamento_mensal,
+                    _cred_regime(r.regime, inp.credito_entrada), inp.faturamento_anual, inp.folha_pagamento_mensal,
                     _icms_uf=icms_uf,
                 )
                 pts.append(round(res.total / comp.valor_base * 100 + irpj_pct, 2) if comp.valor_base else 0.0)
@@ -2358,12 +2366,12 @@ def _build_pdf(inp: EstudoInput) -> bytes:
                 fat_arg = fat_arg_base if r.regime in ("mei", "simples_nacional") else None
                 res_a = calcular_sistema_atual(
                     comp.valor_base, r.regime, setor_obj, comp.uf,
-                    fat_arg, inp.folha_pagamento_mensal, inp.credito_entrada,
+                    fat_arg, inp.folha_pagamento_mensal, _cred_regime(r.regime, inp.credito_entrada),
                     _icms_uf=icms_uf,
                 )
                 res_n = calcular_sistema_novo(
                     comp.valor_base, r.regime, setor_obj, comp.uf, comp.ano,
-                    inp.credito_entrada, inp.faturamento_anual, inp.folha_pagamento_mensal,
+                    _cred_regime(r.regime, inp.credito_entrada), inp.faturamento_anual, inp.folha_pagamento_mensal,
                     _icms_uf=icms_uf,
                 )
                 irpj = _irpj_csll_por_operacao(
@@ -2396,7 +2404,7 @@ def _build_pdf(inp: EstudoInput) -> bytes:
 
     def on_page(canvas, doc):
         canvas.saveState()
-        # Header — apenas nas páginas internas (não na capa)
+        # Header, apenas nas páginas internas (não na capa)
         if doc.page > 1:
             canvas.setFont("Helvetica", 8)
             canvas.setFillColor(INK_600)
@@ -2445,7 +2453,7 @@ def _build_pdf(inp: EstudoInput) -> bytes:
     _capa_hdr = Table(
         [[
             [Paragraph("Estudo Tributário", ST["title_inv"]),
-             Paragraph("Análise Comparativa de Regimes — Sistema Atual e Reforma Tributária (LC 214/2025)", ST["subtitle_inv"])],
+             Paragraph("Análise Comparativa de Regimes, Sistema Atual e Reforma Tributária (LC 214/2025)", ST["subtitle_inv"])],
             _logo_cell or [Paragraph("", ST["body"])],
         ]],
         colWidths=[W - 2 * margin - 5.6 * cm, 5.6 * cm],
@@ -2517,7 +2525,7 @@ def _build_pdf(inp: EstudoInput) -> bytes:
         _mc_data = [[
             Paragraph(brl(inp.faturamento_anual), ST["metric"]),
             Paragraph(_melhor_capa.nome, ST["metric"]),
-            Paragraph(brl(_eco_capa) if _eco_capa > 0 else "—", ST["metric"]),
+            Paragraph(brl(_eco_capa) if _eco_capa > 0 else ", ", ST["metric"]),
         ], [
             Paragraph("Faturamento anual", ST["metric_lbl"]),
             Paragraph(f"Regime mais vantajoso ({comp.ano})", ST["metric_lbl"]),
@@ -2661,18 +2669,18 @@ def _build_pdf(inp: EstudoInput) -> bytes:
             else:
                 res_txt = (
                     f"A empresa se encontra em <b>{res_label}</b>. "
-                    "No Lucro Real, o IRPJ e a CSLL incidem apenas sobre o lucro positivo — "
+                    "No Lucro Real, o IRPJ e a CSLL incidem apenas sobre o lucro positivo, "
                     "em situacao de equilibrio, tendem a ser reduzidos ou zerados."
                 )
             story.append(Paragraph(res_txt, ST["body_j"]))
         if inp.despesas_mensais is not None:
             story.append(Paragraph(
-                f"<b>Despesas medias mensais informadas (Lucro Real):</b> {brl(inp.despesas_mensais)} — "
+                f"<b>Despesas medias mensais informadas (Lucro Real):</b> {brl(inp.despesas_mensais)}, "
                 "utilizadas para estimar a base de cálculo do IRPJ/CSLL.",
                 ST["body"]))
         sec += 1
 
-    # ── 2. COMPARATIVO — SISTEMA ATUAL ───────────────────────────────────────
+    # ── 2. COMPARATIVO, SISTEMA ATUAL ───────────────────────────────────────
     hdr_a = [Paragraph("Regime", ST["cell_header_l"]),
               Paragraph("Carga Total", ST["cell_header"]),
               Paragraph("% s/ Operação", ST["cell_header"]),
@@ -2694,7 +2702,7 @@ def _build_pdf(inp: EstudoInput) -> bytes:
                            Paragraph("--", ST["cell_r"]), Paragraph("Vedado", ST["badge_no"])])
     t_a = Table(rows_a, colWidths=[7.5*cm, 4.0*cm, 4.0*cm, 3.0*cm], repeatRows=1)
     t_a.setStyle(_table_style())
-    story.append(Paragraph(f"{sec}. Sistema Atual — Carga por Regime", ST["h1"]))
+    story.append(Paragraph(f"{sec}. Sistema Atual, Carga por Regime", ST["h1"]))
     story.append(Paragraph(
         f"Carga tributária por operação de {brl(comp.valor_base)}, incluindo IRPJ/CSLL atribuivel.",
         ST["body"]))
@@ -2718,7 +2726,7 @@ def _build_pdf(inp: EstudoInput) -> bytes:
         story.append(Paragraph(_narra_a, ST["body_j"]))
     sec += 1
 
-    # ── 3. COMPARATIVO — NOVO SISTEMA ────────────────────────────────────────
+    # ── 3. COMPARATIVO, NOVO SISTEMA ────────────────────────────────────────
     sorted_disp = sorted(disponiveis, key=lambda x: x.total_novo or 0)
     ranking = {r.regime: i + 1 for i, r in enumerate(sorted_disp)}
 
@@ -2747,7 +2755,7 @@ def _build_pdf(inp: EstudoInput) -> bytes:
     t_n.setStyle(_table_style())
     story.append(KeepTogether([
         Spacer(1, 8),
-        Paragraph(f"{sec}. Novo Sistema ({comp.ano}) — Carga por Regime", ST["h1"]),
+        Paragraph(f"{sec}. Novo Sistema ({comp.ano}), Carga por Regime", ST["h1"]),
     ]))
     story.append(t_n)
     if disponiveis and setor_obj is not None:
@@ -2911,7 +2919,7 @@ def _build_pdf(inp: EstudoInput) -> bytes:
                 setor_obj, comp.uf, comp.ano,
                 comp.valor_base, inp.faturamento_anual,
                 inp.despesas_mensais, _dre_r.irpj_csll_estimado or 0.0,
-                inp.credito_entrada, inp.folha_pagamento_mensal,
+                _cred_regime(_dre_regime_key, inp.credito_entrada), inp.folha_pagamento_mensal,
                 cron_obj, icms_uf,
             )
             if dre_els:
@@ -3018,7 +3026,7 @@ def _build_pdf(inp: EstudoInput) -> bytes:
     # ── 6. VARIACAO ANO A ANO (2026-2033) ────────────────────────────────────
     story.append(KeepTogether([
         Spacer(1, 8),
-        Paragraph(f"{sec}. Evolução da Carga Tributária — Ano a Ano (2026-2033)", ST["h1"]),
+        Paragraph(f"{sec}. Evolução da Carga Tributária, Ano a Ano (2026-2033)", ST["h1"]),
         Paragraph(
             f"Projeção da carga tributária por operação de {brl(comp.valor_base)}, para cada regime "
             "disponível, ao longo da transição da Reforma Tributária. A redução do PIS/COFINS e "
@@ -3042,7 +3050,7 @@ def _build_pdf(inp: EstudoInput) -> bytes:
                     cron_yr = get_cronograma(yr)
                     res = calcular_sistema_novo(
                         comp.valor_base, r.regime, setor_obj, comp.uf, yr,
-                        inp.credito_entrada, fat_a, inp.folha_pagamento_mensal,
+                        _cred_regime(r.regime, inp.credito_entrada), fat_a, inp.folha_pagamento_mensal,
                         _cron=cron_yr, _icms_uf=icms_uf,
                     )
                     year_data[r.regime][yr] = res.total + irpj_by_regime.get(r.regime, 0.0)
@@ -3172,7 +3180,7 @@ def _build_pdf(inp: EstudoInput) -> bytes:
             ST["small"]))
     else:
         story.append(Paragraph(
-            "Projeção ano a ano indisponível — setor não informado. "
+            "Projeção ano a ano indisponível, setor não informado. "
             "Preencha todos os campos do comparador e gere novamente.",
             ST["body"]))
     sec += 1
@@ -3180,7 +3188,7 @@ def _build_pdf(inp: EstudoInput) -> bytes:
     # ── 7. MEMORIA DE CALCULO ────────────────────────────────────────────────
     story.append(KeepTogether([
         Spacer(1, 8),
-        Paragraph(f"{sec}. Memória de Cálculo — Detalhamento por Tributo e por Regime", ST["h1"]),
+        Paragraph(f"{sec}. Memória de Cálculo, Detalhamento por Tributo e por Regime", ST["h1"]),
         Paragraph(
             f"Detalhamento completo de cada tributo nas duas fases (sistema atual e novo sistema em {comp.ano}), "
             f"para uma operação de {brl(comp.valor_base)} no setor {comp.setor}, UF {comp.uf}. "
@@ -3198,7 +3206,7 @@ def _build_pdf(inp: EstudoInput) -> bytes:
             mem_elements = _memoria_regime_tables(
                 ST, r.regime, r.nome, setor_obj, comp.uf, comp.ano,
                 comp.valor_base, inp.faturamento_anual,
-                inp.credito_entrada, inp.folha_pagamento_mensal,
+                _cred_regime(r.regime, inp.credito_entrada), inp.folha_pagamento_mensal,
                 inp.despesas_mensais, irpj_csll, cron_obj, icms_uf, is_current,
             )
             story.extend(mem_elements)
@@ -3209,17 +3217,17 @@ def _build_pdf(inp: EstudoInput) -> bytes:
         story.append(Paragraph("<b>Notas metodológicas:</b>", ST["label"]))
         notas = [
             "IBS e CBS sao calculados por fora: somados ao preço, sobre base que exclui outros tributos (ICMS, ISS, PIS/COFINS). No sistema atual, esses tributos sao calculados por dentro.",
-            "Em 2026, CBS (0,9%) e IBS (0,1%) sao simbolicos — compensados com PIS/COFINS, não aumentam a carga real.",
+            "Em 2026, CBS (0,9%) e IBS (0,1%) sao simbolicos, compensados com PIS/COFINS, não aumentam a carga real.",
             "Crédito de entrada: compras e insumos usados na atividade geram crédito de IBS/CBS que abate o imposto a pagar.",
-            "IRPJ e CSLL não sao alterados pela reforma tributária — incidem sobre o lucro como hoje.",
+            "IRPJ e CSLL não sao alterados pela reforma tributária, incidem sobre o lucro como hoje.",
             f"Alíquotas de referencia utilizadas: CBS ~{cron_obj.get('cbs_percentual', 0)*100:.1f}% e IBS ~{cron_obj.get('ibs_percentual', 0)*100:.1f}% (sujeitas a Resolucao do Senado Federal).",
-            "Para Simples Nacional e MEI, a partir de 2027, o simulador usa projeção do regime híbrido — regulamentação definitiva pendente do Comitê Gestor do IBS (CG-IBS).",
+            "Para Simples Nacional e MEI, a partir de 2027, o simulador usa projeção do regime híbrido, regulamentação definitiva pendente do Comitê Gestor do IBS (CG-IBS).",
         ]
         for nota in notas:
             story.append(Paragraph(f"• {nota}", ST["small_j"]))
     else:
         story.append(Paragraph(
-            "Memoria de cálculo detalhada indisponível — setor não informado no momento da geração do PDF. "
+            "Memoria de cálculo detalhada indisponível, setor não informado no momento da geração do PDF. "
             "Preencha todos os campos do comparador e gere novamente para obter o detalhamento completo.",
             ST["body"]))
     sec += 1
@@ -3236,13 +3244,13 @@ def _build_pdf(inp: EstudoInput) -> bytes:
     story.extend(_direito_credito_section(ST, sec, setor_obj, inp, icms_uf))
     sec += 1
 
-    # ── 10. SIMPLES NACIONAL — GUIA ESPECIFICO (so para simples/mei) ─────────
+    # ── 10. SIMPLES NACIONAL, GUIA ESPECIFICO (so para simples/mei) ─────────
     simples_els = _simples_nacional_section(ST, sec, setor_obj, inp, comp)
     if simples_els:
         story.extend(simples_els)
         sec += 1
 
-    # ── ASSINATURA — sempre ao final de tudo ────────────────────────────────
+    # ── ASSINATURA, sempre ao final de tudo ────────────────────────────────
     story.append(Spacer(1, 14))
     story.append(HRFlowable(width="100%", thickness=0.5, color=INK_100, spaceAfter=8))
     story.append(Paragraph(
@@ -3269,10 +3277,11 @@ def _build_pdf(inp: EstudoInput) -> bytes:
 @router.post("/gerar-estudo-tributario")
 def gerar_estudo_tributario(inp: EstudoInput):
     pdf_bytes = _build_pdf(inp)
-    nome = inp.razao_social.replace(" ", "_")[:40]
-    filename = f"Estudo_Tributário_{nome}_{inp.comparador.ano}.pdf"
+    nome = re.sub(r"[^\w\-]", "", inp.razao_social.replace(" ", "_"))[:40] or "empresa"
+    filename = f"Estudo_Tributario_{nome}_{inp.comparador.ano}.pdf"
+    ascii_name = unicodedata.normalize("NFKD", filename).encode("ascii", "ignore").decode("ascii")
     return StreamingResponse(
         BytesIO(pdf_bytes),
         media_type="application/pdf",
-        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        headers={"Content-Disposition": f"attachment; filename=\"{ascii_name}\"; filename*=UTF-8''{quote(filename)}"},
     )
