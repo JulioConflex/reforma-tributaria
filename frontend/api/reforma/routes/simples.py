@@ -5,10 +5,10 @@ break-even B2B e linha do tempo de decisao.
 
 Calculos baseados em:
   - LC 123/2006 com alteracoes da LC 214/2025 (Arts. 350-357)
-  - Calculadora RTC Simples Nacional, github.com/ReceitaFederal/calculadora-rtc-simples-nacional
+  - Calculadora RTC Simples Nacional (RFB) como referencia conceitual: github.com/ReceitaFederal/calculadora-rtc-simples-nacional
   - CGSN Res. 190/2026
   - Regras: impostoSeletivoCompoeReceita = 0 (IS NAO entra na receita bruta do Simples)
-  - Credito para comprador B2B: ZERO no regime normal (Art. 28 LC 214/2025, exige recolhimento
+  - Credito para comprador B2B: ZERO no regime normal (Art. 47 §9 LC 214/2025, crédito limitado ao devido no Simples; exige recolhimento
     pelo regime geral); INTEGRAL no regime hibrido (CBS + IBS calculados por fora)
 """
 
@@ -170,7 +170,7 @@ def _calcular_analise(inp: SimplesAnaliseInput) -> SimplesAnaliseOutput:
 
     # ── Opcao Normal ─────────────────────────────────────────────────────────
     # Referencia RFB: no regime Normal o CBS/IBS esta dentro do DAS com aliquota
-    # muito reduzida; o comprador nao consegue tomar credito (Art. 28 LC 214/2025).
+    # muito reduzida; o comprador nao consegue tomar credito (Art. 47 §9 LC 214/2025).
     # credito_comprador ≈ 0 (valor simbolico do CBS/IBS dentro do DAS).
     # Estimativa do CBS/IBS embutido no DAS: proporcao CBS/(CBS+IBS) × DAS
     das_mensal = round(fat_mensal * aliq_das, 2)
@@ -180,7 +180,7 @@ def _calcular_analise(inp: SimplesAnaliseInput) -> SimplesAnaliseOutput:
         cbs_peso = cbs_ref / cbs_ibs_total_ref
         cbs_no_das_estimado = round(das_val * aliq_das * cbs_peso, 2) if aliq_das > 0 else 0.0
         ibs_no_das_estimado = round(das_val * aliq_das * (1 - cbs_peso), 2) if aliq_das > 0 else 0.0
-        # Na pratica o credito e quase nulo; usamos zero conforme Art. 28
+        # Na pratica o credito e quase nulo; usamos zero como aproximação (Art. 47 §9)
         credito_normal = 0.0
     else:
         credito_normal = 0.0
@@ -214,7 +214,7 @@ def _calcular_analise(inp: SimplesAnaliseInput) -> SimplesAnaliseOutput:
     else:
         hibrido_total = round(das_val + cbs_val + ibs_val, 2)
         componentes_hibrido = [
-            {"nome": "DAS (estimativa conservadora, integral, pendente reg. CG-IBS)",
+            {"nome": "DAS integral (limite superior: parcelas de PIS/COFINS e ICMS/ISS substituídas não deduzidas)",
              "aliq_pct": round(aliq_das * 100, 4), "valor": das_val},
         ]
         if cbs_val > 0:
@@ -250,7 +250,7 @@ def _calcular_analise(inp: SimplesAnaliseInput) -> SimplesAnaliseOutput:
     # ── Break-even B2B ────────────────────────────────────────────────────────
     # O hibrido vale quando o custo adicional (hibrido - normal) e menor que
     # o beneficio competitivo gerado pelo credito do comprador B2B.
-    # Referencia: logica do CalculoSimplesPorForaService.java (RFB)
+    # Modelo proprio de decisao (a calculadora oficial da RFB nao traz break-even)
     #   beneficio_b2b = percentual_b2b × credito_comprador_hibrido
     #   vale_hibrido = (custo_hibrido - custo_normal) < beneficio_b2b
     diferenca = round(hibrido_total - das_val, 2)

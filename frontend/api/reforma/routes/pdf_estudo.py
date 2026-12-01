@@ -955,7 +955,7 @@ def _simples_nacional_section(
         "(*) O credito presumido de 9,25% (PIS/COFINS) era um beneficio estrutural para "
         "clientes do Lucro Real que comprassem de optantes do Simples. Com a Reforma, "
         "esse mecanismo e extinto, o credito passa a ser proporcional ao CBS/IBS "
-        "efetivamente recolhido dentro do DAS, que e muito menor (LC 214/2025, Art. 28).",
+        "efetivamente recolhido dentro do DAS, que e muito menor (LC 214/2025, Art. 47, §9).",
         ST["small_j"]))
 
     # ── 3. IMPACTO B2B, EXEMPLO NUMERICO ────────────────────────────────────

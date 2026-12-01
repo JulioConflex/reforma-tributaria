@@ -570,7 +570,7 @@ function SimplesComparativoCard({ comp, ano }: { comp: SimplesNacionalComparativ
                 Mínimo (~1% do valor)
               </div>
               <div className="text-[11px] text-ink-400 mt-0.5 leading-snug">
-                CBS/IBS dentro do DAS com alíquota reduzida, crédito muito menor que o regime regular (LC 214/2025, Art. 28)
+                CBS/IBS dentro do DAS com alíquota reduzida, crédito muito menor que o regime regular (LC 214/2025, Art. 47 §9)
               </div>
             </div>
 

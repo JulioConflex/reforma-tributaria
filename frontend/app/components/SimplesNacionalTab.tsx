@@ -358,7 +358,7 @@ function ComparativoCard({ r }: { r: SimplesAnaliseOutput }) {
           <div className="mt-3 pt-3 border-t border-ink-100">
             <div className="text-[11px] text-ink-500 mb-0.5">Crédito para o comprador B2B</div>
             <div className="tab-num text-[15px] font-bold text-ink-400">{brlOp(r.normal.credito_comprador_b2b)}</div>
-            <div className="text-[10.5px] text-ink-400">praticamente nulo (Art. 28 LC 214)</div>
+            <div className="text-[10.5px] text-ink-400">praticamente nulo (Art. 47 §9 LC 214)</div>
           </div>
         </div>
 
@@ -535,7 +535,7 @@ function MemoriaCalculo({ r, creditoPct }: { r: SimplesAnaliseOutput; creditoPct
         { label: "Custo total para você", valor: brlOp(r.normal.custo_por_operacao), destaque: true },
         { label: "Crédito disponível para o comprador B2B", valor: brlOp(r.normal.credito_comprador_b2b) },
       ],
-      nota: "No DAS Normal, CBS e IBS ficam embutidos com alíquota muito reduzida. O comprador B2B não consegue tomar crédito (Art. 28 LC 214/2025).",
+      nota: "No DAS Normal, CBS e IBS ficam embutidos com alíquota muito reduzida. O comprador B2B não consegue tomar crédito (Art. 47 §9 LC 214/2025).",
     });
 
     // Passo 4: Regime Híbrido
@@ -564,7 +564,7 @@ function MemoriaCalculo({ r, creditoPct }: { r: SimplesAnaliseOutput; creditoPct
           { label: "Seu perfil informado", valor: `${r.percentual_b2b_atual.toFixed(0)}% de clientes B2B` },
           { label: "Resultado", valor: r.percentual_b2b_atual >= r.break_even_b2b_pct ? "Híbrido vantajoso" : "DAS Normal vantajoso", destaque: true },
         ],
-        nota: "Lógica baseada em CalculoSimplesPorForaService.java, Calculadora RTC Simples Nacional (Receita Federal do Brasil).",
+        nota: "Modelo de decisão próprio, com a Calculadora RTC Simples Nacional (Receita Federal) como referência conceitual.",
       });
     }
   } else {
@@ -602,7 +602,7 @@ function MemoriaCalculo({ r, creditoPct }: { r: SimplesAnaliseOutput; creditoPct
         </div>
       ))}
       <p className="text-[11px] text-ink-400 pt-2 border-t border-ink-100">
-        Base legal: LC 214/2025 (Arts. 350-357, 156-A CF/88, Art. 28) · CGSN Res. 190/2026 · NT 2026.005 Receita Federal
+        Base legal: LC 214/2025 (Arts. 350-357, 156-A CF/88, Art. 47 §9) · CGSN Res. 190/2026 · NT 2026.005 Receita Federal
       </p>
     </div>
   );

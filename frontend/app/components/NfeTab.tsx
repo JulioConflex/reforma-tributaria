@@ -205,7 +205,7 @@ export default function NfeTab() {
           )}
           {regime === "simples_hibrido" && (
             <div className="mt-2.5 rounded-lg bg-blue-50 border border-blue-200 px-3.5 py-2.5 text-[12px] text-blue-800">
-              <span className="font-semibold">Simples Nacional Híbrido (LC 214/2025, Art. 16):</span> empresa optante pelo regime diferenciado de CBS/IBS, recolhe CBS/IBS separadamente do DAS e aproveita créditos de entrada normalmente.
+              <span className="font-semibold">Simples Nacional Híbrido (LC 214/2025, Art. 41, §3):</span> empresa optante pelo regime diferenciado de CBS/IBS, recolhe CBS/IBS separadamente do DAS e aproveita créditos de entrada normalmente.
             </div>
           )}
         </div>
