@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Setor, SimulacaoResult } from "./types";
 import { REGIMES, UFS, API } from "./types";
-import { FieldLabel, SelectField, CurrencyField, parseBRL } from "./ui";
+import { FieldLabel, SelectField, CurrencyField, parseBRL, mensagemErro } from "./ui";
 import TooltipGlossario from "./TooltipGlossario";
 import Header, { type Aba } from "./Header";
 import { useAuth } from "./AuthProvider";
@@ -147,12 +147,12 @@ export default function Simulador() {
       if ((regime === "simples_nacional" || regime === "mei") && parseBRL(faturamento) > 0) {
         body.faturamento_anual = parseBRL(faturamento);
       }
-      if (mostrarFatorR && folhaPagamento) {
+      if (mostrarFatorR && parseBRL(folhaPagamento) > 0) {
         body.folha_pagamento_mensal = parseBRL(folhaPagamento);
       }
       if (mostrarLucroReal) {
-        if (faturamentoMensal) body.faturamento_mensal = parseBRL(faturamentoMensal);
-        if (despesasMensais) body.despesas_mensais = parseBRL(despesasMensais);
+        if (parseBRL(faturamentoMensal) > 0) body.faturamento_mensal = parseBRL(faturamentoMensal);
+        if (parseBRL(despesasMensais) > 0) body.despesas_mensais = parseBRL(despesasMensais);
       }
       if (mostrarISS && issManual) {
         const issVal = parseFloat(issManual.replace(",", "."));
@@ -168,7 +168,7 @@ export default function Simulador() {
       });
       if (!res.ok) {
         const d = await res.json();
-        throw new Error(d.detail || "Erro na simulação");
+        throw new Error(mensagemErro(d, "Erro na simulação"));
       }
       setResultado(await res.json());
     } catch (e: unknown) {

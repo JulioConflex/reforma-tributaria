@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Setor, ComparadorResult, ComparativoRegime } from "./types";
 import { UFS, API } from "./types";
 import { useConfigOverrides } from "./ConfigOverridesContext";
-import { FieldLabel, SelectField, brl, CurrencyField, parseBRL } from "./ui";
+import { FieldLabel, SelectField, brl, CurrencyField, parseBRL, mensagemErro } from "./ui";
 import TransitionTimeline from "./Timeline";
 
 interface Props {
@@ -80,10 +80,10 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
         percentual_credito_entrada: credito / 100,
         config_overrides: configOverrides,
       };
-      if (mostrarFatorR && folhaPagamento) {
+      if (mostrarFatorR && parseBRL(folhaPagamento) > 0) {
         body.folha_pagamento_mensal = parseBRL(folhaPagamento);
       }
-      if (despesasMensais) {
+      if (parseBRL(despesasMensais) > 0) {
         body.despesas_mensais = parseBRL(despesasMensais);
       }
       if (mostrarISS && issManual) {
@@ -139,7 +139,7 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
       });
       if (!res.ok) {
         const d = await res.json().catch(() => ({}));
-        throw new Error(d.detail || "Erro ao gerar estudo");
+        throw new Error(mensagemErro(d, "Erro ao gerar estudo"));
       }
       const html = await res.text();
       const blob = new Blob([html], { type: "text/html" });

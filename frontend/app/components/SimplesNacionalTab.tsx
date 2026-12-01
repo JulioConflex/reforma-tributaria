@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Setor } from "./types";
 import { API } from "./types";
-import { brl, FieldLabel, SelectField, CurrencyField, parseBRL } from "./ui";
+import { brl, FieldLabel, SelectField, CurrencyField, parseBRL, mensagemErro } from "./ui";
 
 // ─── Tipos ───────────────────────────────────────────────────────────────────
 
@@ -168,7 +168,7 @@ export default function SimplesNacionalTab({ setores }: { setores: Setor[] }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      if (!res.ok) { const d = await res.json(); throw new Error(d.detail || "Erro"); }
+      if (!res.ok) { const d = await res.json(); throw new Error(mensagemErro(d, "Erro")); }
       setResultado(await res.json());
     } catch (e: unknown) {
       setErro(e instanceof Error ? e.message : "Erro desconhecido");

@@ -9,6 +9,16 @@ export const brlInt = (v: number) =>
   (v ?? 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 
 /* Converte texto no formato BR ("10.000,00") para número (10000). */
+export function mensagemErro(d: unknown, fallback: string): string {
+  const det = (d as { detail?: unknown } | null)?.detail;
+  if (typeof det === "string") return det;
+  if (Array.isArray(det)) {
+    const msgs = det.map((x) => (x && typeof x === "object" && "msg" in x ? String((x as { msg: unknown }).msg) : String(x)));
+    return msgs.join("; ") || fallback;
+  }
+  return fallback;
+}
+
 export function parseBRL(s: string): number {
   if (!s) return 0;
   const n = parseFloat(s.replace(/\./g, "").replace(",", "."));
