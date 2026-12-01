@@ -17,10 +17,10 @@ _CREDITO_POR_REGIME: dict[str, float] = {
     "lucro_real": 0.5,
 }
 
-# Limite de faturamento anual por regime — acima disso o regime fica VEDADO no comparativo.
+# Limite de faturamento anual por regime, acima disso o regime fica VEDADO no comparativo.
 _LIMITE_FATURAMENTO: dict[str, tuple[float, str]] = {
     "simples_nacional": (4_800_000.0, "Faturamento anual acima do limite do Simples Nacional (R$ 4,8 milhões/ano)."),
-    "lucro_presumido": (78_000_000.0, "Faturamento anual acima do limite do Lucro Presumido (R$ 78 milhões/ano) — obrigatório Lucro Real."),
+    "lucro_presumido": (78_000_000.0, "Faturamento anual acima do limite do Lucro Presumido (R$ 78 milhões/ano), obrigatório Lucro Real."),
 }
 
 
@@ -66,10 +66,10 @@ def comparar_regimes(inp: ComparadorInput):
         raise HTTPException(status_code=400, detail=str(e))
 
     regimes = [
-        ("mei", "MEI", "Autônomo/MEI — faturamento até R$ 81 mil/ano"),
-        ("simples_nacional", "Simples Nacional", "Pequenas empresas — faturamento até R$ 4,8 milhões/ano"),
-        ("lucro_presumido", "Lucro Presumido", "Empresas até R$ 78 milhões/ano — tributação simplificada"),
-        ("lucro_real", "Lucro Real", "Qualquer porte — imposto sobre lucro efetivo"),
+        ("mei", "MEI", "Autônomo/MEI, faturamento até R$ 81 mil/ano"),
+        ("simples_nacional", "Simples Nacional", "Pequenas empresas, faturamento até R$ 4,8 milhões/ano"),
+        ("lucro_presumido", "Lucro Presumido", "Empresas até R$ 78 milhões/ano, tributação simplificada"),
+        ("lucro_real", "Lucro Real", "Qualquer porte, imposto sobre lucro efetivo"),
     ]
 
     resultados = []
@@ -116,12 +116,13 @@ def comparar_regimes(inp: ComparadorInput):
             continue
 
         fat = inp.faturamento_anual if regime_key in ("simples_nacional", "mei") else None
-        # Usa crédito automático por regime — Simples/MEI sem crédito, LP 30%, LR 50%
+        # Usa crédito automático por regime, Simples/MEI sem crédito, LP 30%, LR 50%
         credito = _CREDITO_POR_REGIME.get(regime_key, inp.percentual_credito_entrada)
         folha = inp.folha_pagamento_mensal if regime_key == "simples_nacional" else None
 
         cron_comp = get_cronograma(inp.ano, ov_cron or None)
         atual = calcular_sistema_atual(inp.valor, regime_key, setor, inp.uf, fat, folha,
+                                       percentual_credito=credito,
                                        aliquota_iss=inp.aliquota_iss,
                                        _icms_uf=icms_uf_resolved)
         novo = calcular_sistema_novo(

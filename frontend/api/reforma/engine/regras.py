@@ -29,7 +29,7 @@ def get_cronograma(ano: int, overrides: dict | None = None) -> dict:
     dados = _load("cronograma")["anos"]
     key = str(ano)
     if key not in dados:
-        raise ValueError(f"Ano {ano} fora do período de transição (2026–2033).")
+        raise ValueError(f"Ano {ano} fora do período de transição (2026-2033).")
     cron = dict(dados[key])
     if overrides and key in overrides:
         cron.update({k: v for k, v in overrides[key].items() if v is not None})
@@ -44,11 +44,11 @@ def get_icms_uf(uf: str, overrides: dict | None = None) -> float:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Tabelas do Simples Nacional — LC 123/2006, Anexos I a V
+# Tabelas do Simples Nacional, LC 123/2006, Anexos I a V
 # Cada linha: (limite_rbt12, aliquota_nominal, parcela_a_deduzir)
 # ─────────────────────────────────────────────────────────────────────────────
 
-# Anexo I — Comércio
+# Anexo I, Comércio
 _ANEXO_I = [
     (180_000,    0.040, 0),
     (360_000,    0.073, 5_940),
@@ -58,7 +58,7 @@ _ANEXO_I = [
     (4_800_000,  0.190, 378_000),
 ]
 
-# Anexo II — Indústria
+# Anexo II, Indústria
 _ANEXO_II = [
     (180_000,    0.045, 0),
     (360_000,    0.078, 5_940),
@@ -68,7 +68,7 @@ _ANEXO_II = [
     (4_800_000,  0.300, 720_000),
 ]
 
-# Anexo III — Serviços e Locação de Bens Móveis
+# Anexo III, Serviços e Locação de Bens Móveis
 _ANEXO_III = [
     (180_000,    0.060, 0),
     (360_000,    0.112, 9_360),
@@ -78,7 +78,7 @@ _ANEXO_III = [
     (4_800_000,  0.330, 648_000),
 ]
 
-# Anexo IV — Construção Civil, Limpeza, Vigilância, Obras (CPP separado por GPS)
+# Anexo IV, Construção Civil, Limpeza, Vigilância, Obras (CPP separado por GPS)
 _ANEXO_IV = [
     (180_000,    0.045, 0),
     (360_000,    0.090, 8_100),
@@ -88,7 +88,7 @@ _ANEXO_IV = [
     (4_800_000,  0.330, 828_000),
 ]
 
-# Anexo V — Serviços intelectuais/técnicos (TI, engenharia, saúde, contabilidade etc.)
+# Anexo V, Serviços intelectuais/técnicos (TI, engenharia, saúde, contabilidade etc.)
 _ANEXO_V = [
     (180_000,    0.155, 0),
     (360_000,    0.180, 4_500),
@@ -135,7 +135,7 @@ def _aliq_efetiva(rbt12: float, tabela: list) -> tuple[float, str]:
     aliq_nom, pd = tabela[-1][1], tabela[-1][2]
     efetiva = (rbt12 * aliq_nom - pd) / rbt12
     return round(max(efetiva, 0.0), 6), (
-        f"Última faixa — alíq. nominal {aliq_nom*100:.1f}%, "
+        f"Última faixa, alíq. nominal {aliq_nom*100:.1f}%, "
         f"parcela a deduzir R$ {pd:,.0f}, "
         f"alíq. efetiva {efetiva*100:.2f}%"
     )
@@ -160,7 +160,7 @@ def get_aliquota_simples(
     - anexo_simples "I"       → Anexo I (Comércio)
     - anexo_simples "II"      → Anexo II (Indústria)
     - anexo_simples "III"     → Anexo III (Serviços gerais)
-    - anexo_simples "IV"      → Anexo IV (Construção/Limpeza/Vigilância — CPP SEPARADO via GPS)
+    - anexo_simples "IV"      → Anexo IV (Construção/Limpeza/Vigilância, CPP SEPARADO via GPS)
     - anexo_simples "V"       → Anexo V (Serviços intelectuais)
     - anexo_simples "FATOR_R" → Fator R decide III vs V
                                  Se folha informada: usa o Anexo correto
@@ -213,7 +213,7 @@ def get_aliquota_simples(
 
     aliq, descricao = _aliq_efetiva(fat, tabela)
     base_legal = (
-        f"LC 123/2006, Anexo {nome_anexo} — {descricao}"
+        f"LC 123/2006, Anexo {nome_anexo}, {descricao}"
     )
     return aliq, base_legal, aviso
 
@@ -262,13 +262,13 @@ def validar_mei(setor: dict, faturamento_anual: float | None) -> tuple[bool, str
 
         if restricao == "profissao_regulamentada" and conselho:
             return False, (
-                f"Profissão regulamentada pelo {conselho} — MEI é expressamente vedado para "
+                f"Profissão regulamentada pelo {conselho}, MEI é expressamente vedado para "
                 f"esta atividade. Os profissionais devem se registrar como autônomos (RPA) "
                 f"ou constituir pessoa jurídica em outro regime. (LC 128/2008, Art. 18-A, § 4º)"
             )
         elif restricao == "profissao_regulamentada":
             return False, (
-                "Profissão intelectual/técnica regulamentada — MEI não é permitido para esta "
+                "Profissão intelectual/técnica regulamentada, MEI não é permitido para esta "
                 "atividade conforme CGSN 140/2018 e LC 128/2008, Art. 18-A, § 4º, inciso XI."
             )
         elif restricao == "escala_industrial":
@@ -298,4 +298,5 @@ def validar_mei(setor: dict, faturamento_anual: float | None) -> tuple[bool, str
 
 
 def get_iss_padrao(setor: dict) -> float:
-    return setor.get("iss_padrao") or 0.03
+    v = setor.get("iss_padrao")
+    return 0.03 if v is None else float(v)

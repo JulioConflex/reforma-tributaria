@@ -2,7 +2,7 @@
 Assistente offline da Reforma Tributária.
 
 Responde a partir do GLOSSÁRIO + intents curados (ancorados na LC 214/2025 e
-LC 227/2026) + dados de setores. NÃO usa IA generativa — portanto não inventa:
+LC 227/2026) + dados de setores. NÃO usa IA generativa, portanto não inventa:
 quando não encontra correspondência, orienta o usuário em vez de "chutar".
 """
 import json
@@ -56,19 +56,19 @@ def _intents() -> list[dict]:
             "kw": _tokens("quando comeca inicio vigencia vigor cronograma transicao prazo fases 2026 2027 2029 2033"),
             "resposta": (
                 "A transição é gradual:\n"
-                "**2026** — fase de teste (CBS 0,9% + IBS 0,1%), sem impacto real.\n"
-                "**2027** — CBS entra em alíquota cheia; PIS e COFINS são extintos; o IS começa.\n"
-                "**2029–2032** — o IBS sobe (10% → 20% → 30% → 40%) e o ICMS/ISS caem na mesma proporção.\n"
-                "**2033** — sistema novo pleno (IBS + CBS); ICMS e ISS extintos."
+                "**2026**, fase de teste (CBS 0,9% + IBS 0,1%), sem impacto real.\n"
+                "**2027**, CBS entra em alíquota cheia; PIS e COFINS são extintos; o IS começa.\n"
+                "**2029-2032**, o IBS sobe (10% → 20% → 30% → 40%) e o ICMS/ISS caem na mesma proporção.\n"
+                "**2033**, sistema novo pleno (IBS + CBS); ICMS e ISS extintos."
             ),
-            "fontes": ["LC 214/2025, Arts. 343–347, 501 e 508"],
+            "fontes": ["LC 214/2025, Arts. 343-347, 501 e 508"],
         },
         {
             "titulo": "Alíquota de referência",
             "kw": _tokens("aliquota aliquotas referencia total percentual carga quanto paga imposto porcentagem"),
             "resposta": (
                 "A alíquota de referência combinada do IVA Dual é estimada em **~28%** "
-                "(**CBS ~9,3%** + **IBS ~18,7%**). É **provisória** — depende de Resolução do Senado. "
+                "(**CBS ~9,3%** + **IBS ~18,7%**). É **provisória**, depende de Resolução do Senado. "
                 "Com os créditos das compras e as reduções por setor, a carga efetiva costuma ser menor. "
                 "Use o **Simulador** para ver o valor no seu caso."
             ),
@@ -79,15 +79,15 @@ def _intents() -> list[dict]:
             "kw": _tokens("reducao beneficio desconto setor reduzido isencao aliquota zero reduzida"),
             "resposta": (
                 "As reduções de IBS/CBS dependem do setor:\n"
-                "**60%** — saúde, educação, medicamentos e dispositivos médicos, agro, higiene básica, "
-                "cultura/esporte (Arts. 128–138).\n"
-                "**30%** — profissões regulamentadas do Art. 127 (advogados, contadores, engenheiros, "
+                "**60%**, saúde, educação, medicamentos e dispositivos médicos, agro, higiene básica, "
+                "cultura/esporte (Arts. 128-138).\n"
+                "**30%**, profissões regulamentadas do Art. 127 (advogados, contadores, engenheiros, "
                 "administradores, economistas, veterinários, etc.).\n"
-                "**40%** — bares e restaurantes (Arts. 273–276).\n"
-                "**Alíquota zero** — cesta básica e medicamentos essenciais (Art. 146).\n"
+                "**40%**, bares e restaurantes (Arts. 273-276).\n"
+                "**Alíquota zero**, cesta básica e medicamentos essenciais (Art. 146).\n"
                 "Selecione seu setor no **Simulador** para ver o efeito."
             ),
-            "fontes": ["LC 214/2025, Arts. 127, 128–138, 146, 273–276"],
+            "fontes": ["LC 214/2025, Arts. 127, 128-138, 146, 273-276"],
         },
         {
             "titulo": "Melhor regime tributário",
@@ -104,7 +104,7 @@ def _intents() -> list[dict]:
             "titulo": "IRPJ e CSLL",
             "kw": _tokens("irpj csll lucro liquido imposto renda contribuicao social"),
             "resposta": (
-                "A reforma **não altera** o IRPJ e a CSLL — eles continuam incidindo sobre o **lucro**, "
+                "A reforma **não altera** o IRPJ e a CSLL, eles continuam incidindo sobre o **lucro**, "
                 "à parte do IBS/CBS. No Simples e no MEI já estão embutidos no DAS. No **Lucro Real**, "
                 "informe o faturamento e as despesas médias mensais no Simulador para estimá-los."
             ),
@@ -118,18 +118,18 @@ def _intents() -> list[dict]:
                 "alíquotas de IBS/CBS, em regime **cumulativo** (sem crédito sobre insumos). A base de "
                 "cálculo é o fornecimento de alimentação e bebidas (exclui gorjeta, entrega e app)."
             ),
-            "fontes": ["LC 214/2025, Arts. 273–276"],
+            "fontes": ["LC 214/2025, Arts. 273-276"],
         },
         {
             "titulo": "Crédito de entrada / não-cumulatividade",
             "kw": _tokens("credito entrada nao cumulatividade abater compras insumos desconta"),
             "resposta": (
                 "No novo sistema você **abate** (credita) o IBS/CBS pago nas suas compras de insumos, "
-                "serviços, energia, locações, etc. — a chamada **não-cumulatividade plena**. "
+                "serviços, energia, locações, etc. a chamada **não-cumulatividade plena**. "
                 "Assim, o imposto incide só sobre o valor que você agrega. No Simples Nacional não há crédito "
                 "(salvo opção pelo regime regular de IBS/CBS)."
             ),
-            "fontes": ["LC 214/2025, Arts. 47–57"],
+            "fontes": ["LC 214/2025, Arts. 47-57"],
         },
         {
             "titulo": "Visão geral da reforma",
@@ -149,7 +149,7 @@ def _intents() -> list[dict]:
 def _base_conhecimento() -> list[dict]:
     entradas: list[dict] = []
 
-    # 1) Intents curados — prioridade sobre termos genéricos do glossário
+    # 1) Intents curados, prioridade sobre termos genéricos do glossário
     for it in _intents():
         entradas.append({"kw": set(it["kw"]), "sigla": "", "resposta": it["resposta"], "fontes": it["fontes"]})
 
@@ -168,7 +168,7 @@ def _base_conhecimento() -> list[dict]:
             partes.append(f"Vigência: {t['vigencia']}")
         if t.get("aviso"):
             partes.append(t["aviso"])
-        resposta = f"**{t.get('nome_completo', chave)}** — " + " ".join(p for p in partes if p)
+        resposta = f"**{t.get('nome_completo', chave)}**, " + " ".join(p for p in partes if p)
         fontes = ["Glossário do sistema"]
         if t.get("base_legal"):
             fontes.append(t["base_legal"])
@@ -233,7 +233,7 @@ def responder(pergunta: str) -> dict:
             "sugestoes": _SUGESTOES,
         }
 
-    # Sem correspondência — orienta sem inventar
+    # Sem correspondência, orienta sem inventar
     return {
         "resposta": (
             "Não encontrei isso na minha base. Tente reformular ou pergunte sobre: **IBS**, **CBS**, "

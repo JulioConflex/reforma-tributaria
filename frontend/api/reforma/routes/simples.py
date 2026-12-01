@@ -1,14 +1,14 @@
 """
-Modulo Simples Nacional — LC 214/2025
+Modulo Simples Nacional, LC 214/2025
 Analise comparativa Normal vs Hibrido (regime por fora), Fator R,
 break-even B2B e linha do tempo de decisao.
 
 Calculos baseados em:
   - LC 123/2006 com alteracoes da LC 214/2025 (Arts. 350-357)
-  - Calculadora RTC Simples Nacional — github.com/ReceitaFederal/calculadora-rtc-simples-nacional
+  - Calculadora RTC Simples Nacional, github.com/ReceitaFederal/calculadora-rtc-simples-nacional
   - CGSN Res. 190/2026
   - Regras: impostoSeletivoCompoeReceita = 0 (IS NAO entra na receita bruta do Simples)
-  - Credito para comprador B2B: ZERO no regime normal (Art. 28 LC 214/2025 — exige recolhimento
+  - Credito para comprador B2B: ZERO no regime normal (Art. 28 LC 214/2025, exige recolhimento
     pelo regime geral); INTEGRAL no regime hibrido (CBS + IBS calculados por fora)
 """
 
@@ -190,7 +190,7 @@ def _calcular_analise(inp: SimplesAnaliseInput) -> SimplesAnaliseOutput:
         custo_por_operacao=das_val,
         aliq_efetiva_pct=round(aliq_das * 100, 4),
         componentes=[
-            {"nome": "DAS (aliquota efetiva — CBS/IBS embutidos com aliq. reduzida)",
+            {"nome": "DAS (aliquota efetiva, CBS/IBS embutidos com aliq. reduzida)",
              "aliq_pct": round(aliq_das * 100, 4), "valor": das_val},
         ],
         credito_comprador_b2b=credito_normal,
@@ -200,7 +200,7 @@ def _calcular_analise(inp: SimplesAnaliseInput) -> SimplesAnaliseOutput:
     # ── Opcao Hibrido (por fora) ───────────────────────────────────────────────
     # Referencia RFB calculadora-rtc-simples-nacional:
     # - DAS e mantido integral (estimativa conservadora: coeficiente de reducao
-    #   do CG-IBS ainda nao publicado — CGSN Res. 190/2026 Art. 3)
+    #   do CG-IBS ainda nao publicado, CGSN Res. 190/2026 Art. 3)
     # - CBS e IBS calculados pela aliquota de referencia plena (regime geral)
     # - IS NAO compoe receita bruta do Simples (impostoSeletivoCompoeReceita = 0)
     # - O comprador B2B tem credito integral de CBS + IBS (Art. 156-A CF/88)
@@ -214,13 +214,13 @@ def _calcular_analise(inp: SimplesAnaliseInput) -> SimplesAnaliseOutput:
     else:
         hibrido_total = round(das_val + cbs_val + ibs_val, 2)
         componentes_hibrido = [
-            {"nome": "DAS (estimativa conservadora — integral, pendente reg. CG-IBS)",
+            {"nome": "DAS (estimativa conservadora, integral, pendente reg. CG-IBS)",
              "aliq_pct": round(aliq_das * 100, 4), "valor": das_val},
         ]
         if cbs_val > 0:
             cred_txt = f" (liquido {int(inp.percentual_credito_entrada*100)}% credito)"
             componentes_hibrido.append({
-                "nome": f"CBS — {cbs_ref*100:.1f}% × {fator_reducao*100:.0f}% reducao{cred_txt}",
+                "nome": f"CBS, {cbs_ref*100:.1f}% × {fator_reducao*100:.0f}% reducao{cred_txt}",
                 "aliq_pct": round(cbs_liq * 100, 4), "valor": cbs_val,
             })
         if ibs_val > 0:
@@ -228,18 +228,18 @@ def _calcular_analise(inp: SimplesAnaliseInput) -> SimplesAnaliseOutput:
             if ibs_fator > 0 and ibs_fator < 1:
                 ibs_ref_full = ibs_ref / ibs_fator if ibs_fator > 0 else ibs_ref
                 componentes_hibrido.append({
-                    "nome": f"IBS — {ibs_ref_full*100:.1f}% × {int(ibs_fator*100)}% fase-in × {fator_reducao*100:.0f}% reducao{cred_txt}",
+                    "nome": f"IBS, {ibs_ref_full*100:.1f}% × {int(ibs_fator*100)}% fase-in × {fator_reducao*100:.0f}% reducao{cred_txt}",
                     "aliq_pct": round(ibs_liq * 100, 4), "valor": ibs_val,
                 })
             else:
                 componentes_hibrido.append({
-                    "nome": f"IBS — {ibs_ref*100:.1f}% × {fator_reducao*100:.0f}% reducao{cred_txt}",
+                    "nome": f"IBS, {ibs_ref*100:.1f}% × {fator_reducao*100:.0f}% reducao{cred_txt}",
                     "aliq_pct": round(ibs_liq * 100, 4), "valor": ibs_val,
                 })
         credito_hibrido = round(cbs_bruto_val + ibs_bruto_val, 2)
 
     hibrido = SimplesOpcao(
-        nome="Simples Hibrido (CBS/IBS por fora — regime geral)",
+        nome="Simples Hibrido (CBS/IBS por fora, regime geral)",
         custo_por_operacao=hibrido_total,
         aliq_efetiva_pct=round(hibrido_total / B * 100, 4),
         componentes=componentes_hibrido,
@@ -282,7 +282,7 @@ def _calcular_analise(inp: SimplesAnaliseInput) -> SimplesAnaliseOutput:
             f"O custo adicional de R$ {diferenca:.2f} por R$1.000 de venda e compensado pelo "
             f"credito de R$ {credito_hibrido:.2f} que seus clientes B2B recuperam, "
             f"tornando voce mais competitivo frente a concorrentes do regime regular. "
-            f"O break-even e {break_even:.0f}% B2B — voce esta acima."
+            f"O break-even e {break_even:.0f}% B2B, voce esta acima."
         )
     elif break_even is not None:
         rec_tipo = "normal"
@@ -290,7 +290,7 @@ def _calcular_analise(inp: SimplesAnaliseInput) -> SimplesAnaliseOutput:
             f"Com {inp.percentual_b2b*100:.0f}% de clientes B2B, o DAS Normal e mais vantajoso. "
             f"O custo adicional do Hibrido seria R$ {diferenca:.2f} por R$1.000 de venda, "
             f"maior que o beneficio competitivo atual. "
-            f"O break-even e {break_even:.0f}% B2B — voce precisaria passar desse percentual "
+            f"O break-even e {break_even:.0f}% B2B, voce precisaria passar desse percentual "
             f"para o Hibrido compensar."
         )
     else:
@@ -319,7 +319,7 @@ def _calcular_analise(inp: SimplesAnaliseInput) -> SimplesAnaliseOutput:
         ),
         MarcoTimeline(
             ano=2027, mes="jul-dez",
-            evento="Segunda janela semestral — pode mudar de opcao para o 2o semestre de 2027.",
+            evento="Segunda janela semestral, pode mudar de opcao para o 2o semestre de 2027.",
             tipo="decisao", destaque=False,
         ),
         MarcoTimeline(

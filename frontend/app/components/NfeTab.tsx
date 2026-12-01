@@ -2,6 +2,7 @@
 
 import { useState, useRef } from "react";
 import { API } from "./types";
+import { parseBRL } from "./ui";
 
 interface ItemManual {
   id: number;
@@ -127,11 +128,11 @@ export default function NfeTab() {
       }
     } else {
       payload = itens
-        .filter((i) => i.ncm.trim() && parseFloat(i.valor.replace(",", ".")) > 0)
+        .filter((i) => i.ncm.trim() && parseBRL(i.valor) > 0)
         .map((i) => ({
           descricao: i.descricao || `Item ${i.id}`,
           ncm: i.ncm.trim(),
-          valor: parseFloat(i.valor.replace(",", ".")) || 0,
+          valor: parseBRL(i.valor),
           quantidade: 1,
           unidade: "UN",
         }));
@@ -204,7 +205,7 @@ export default function NfeTab() {
           )}
           {regime === "simples_hibrido" && (
             <div className="mt-2.5 rounded-lg bg-blue-50 border border-blue-200 px-3.5 py-2.5 text-[12px] text-blue-800">
-              <span className="font-semibold">Simples Nacional Híbrido (LC 214/2025, Art. 16):</span> empresa optante pelo regime diferenciado de CBS/IBS — recolhe CBS/IBS separadamente do DAS e aproveita créditos de entrada normalmente.
+              <span className="font-semibold">Simples Nacional Híbrido (LC 214/2025, Art. 16):</span> empresa optante pelo regime diferenciado de CBS/IBS, recolhe CBS/IBS separadamente do DAS e aproveita créditos de entrada normalmente.
             </div>
           )}
         </div>
@@ -315,7 +316,7 @@ export default function NfeTab() {
                 <line x1="9" y1="14" x2="15" y2="14" />
               </svg>
               <div className="text-[13.5px] font-medium text-ink-700">
-                {xmlTexto ? "XML carregado — clique para trocar" : "Clique ou arraste o arquivo NF-e (.xml)"}
+                {xmlTexto ? "XML carregado, clique para trocar" : "Clique ou arraste o arquivo NF-e (.xml)"}
               </div>
               <div className="text-[12px] text-ink-400 mt-1">Formato XML da NF-e padrão SEFAZ</div>
             </div>
@@ -326,7 +327,7 @@ export default function NfeTab() {
                 </svg>
                 <span>
                   <span className="font-semibold">{xmlNomeArquivo}</span> carregado
-                  {xmlItensCount > 0 && ` — ${xmlItensCount} item${xmlItensCount !== 1 ? "s" : ""} com NCM encontrado${xmlItensCount !== 1 ? "s" : ""}`}
+                  {xmlItensCount > 0 && `, ${xmlItensCount} item${xmlItensCount !== 1 ? "s" : ""} com NCM encontrado${xmlItensCount !== 1 ? "s" : ""}`}
                 </span>
               </div>
             )}
@@ -405,7 +406,7 @@ export default function NfeTab() {
                   <div className="text-[12px] text-ink-400">
                     {resultado.totais.valor_nota
                       ? fmtPct((t.v / resultado.totais.valor_nota) * 100)
-                      : "—"}
+                      : ", "}
                   </div>
                 </div>
               ))}
@@ -446,13 +447,13 @@ export default function NfeTab() {
                       <td className="py-2.5 pr-4 tab-num text-ink-700">{fmt(item.cbs)}</td>
                       <td className="py-2.5 pr-4 tab-num text-ink-700">{fmt(item.ibs)}</td>
                       <td className="py-2.5 pr-4 tab-num text-ink-700">
-                        {item.is_ > 0 ? fmt(item.is_) : <span className="text-ink-300">—</span>}
+                        {item.is_ > 0 ? fmt(item.is_) : <span className="text-ink-300">, </span>}
                       </td>
                       <td className="py-2.5 tab-num">
                         {item.gera_credito ? (
                           <span className="font-semibold text-emerald-700">{fmt(item.credito_comprador)}</span>
                         ) : (
-                          <span className="text-ink-300">—</span>
+                          <span className="text-ink-300">, </span>
                         )}
                       </td>
                     </tr>

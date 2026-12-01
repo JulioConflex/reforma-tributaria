@@ -76,8 +76,8 @@ export default function SplitPaymentTab({ setores }: Props) {
   };
 
   // Extrai IBS e CBS do resultado
-  const ibs = result?.sistema_novo.detalhes.find((d: DetalheTributo) => d.nome.includes("IBS"));
-  const cbs = result?.sistema_novo.detalhes.find((d: DetalheTributo) => d.nome.includes("CBS"));
+  const ibs = result?.sistema_novo.detalhes.find((d: DetalheTributo) => d.nome.startsWith("IBS") && !d.separador && !d.informativo);
+  const cbs = result?.sistema_novo.detalhes.find((d: DetalheTributo) => d.nome.startsWith("CBS") && !d.separador && !d.informativo);
   const totalRetido = (ibs?.valor ?? 0) + (cbs?.valor ?? 0);
   const valorLiquido = (result?.valor_operacao ?? 0) - totalRetido;
   const pctRetido = result && result.valor_operacao > 0
@@ -114,7 +114,7 @@ export default function SplitPaymentTab({ setores }: Props) {
             {regime === "lucro_presumido" ? (
               <div className="text-[12px] text-ink-600 flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-ink-400 inline-block" />
-                Cumulativo <span className="font-normal text-ink-400 ml-1">(obrigatório — 0,65% + 3%)</span>
+                Cumulativo <span className="font-normal text-ink-400 ml-1">(obrigatório, 0,65% + 3%)</span>
               </div>
             ) : (
               <div className="flex flex-col gap-1.5">
@@ -130,7 +130,7 @@ export default function SplitPaymentTab({ setores }: Props) {
                       <span className="text-[11px] text-ink-400 block leading-snug">
                         {opt === "nao_cumulativo"
                           ? "1,65% + 7,6% com crédito (regra geral Lucro Real)"
-                          : "0,65% + 3% sem crédito — entidades financeiras e equiparadas (Lei 9.718/98, Art. 14)"}
+                          : "0,65% + 3% sem crédito, entidades financeiras e equiparadas (Lei 9.718/98, Art. 14)"}
                       </span>
                     </div>
                   </label>
@@ -206,7 +206,7 @@ export default function SplitPaymentTab({ setores }: Props) {
 
         {result && (
           <>
-            {/* Hero — retenção */}
+            {/* Hero, retenção */}
             <div className="rounded-2xl bg-brand-800 mesh-navy text-ink-100 overflow-hidden relative">
               <div className="absolute right-6 top-1/2 -translate-y-1/2 opacity-[0.10] pointer-events-none">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -241,8 +241,8 @@ export default function SplitPaymentTab({ setores }: Props) {
 
               <div className="divide-y divide-ink-100/60">
                 {[
-                  { label: "IBS — Imposto sobre Bens e Serviços", tributo: ibs, cor: "#01D1FF", desc: "Estadual + municipal. Retido na fonte pelo intermediador de pagamento." },
-                  { label: "CBS — Contribuição sobre Bens e Serviços", tributo: cbs, cor: "#6366F1", desc: "Federal. Substitui PIS e COFINS. Também retido na fonte." },
+                  { label: "IBS, Imposto sobre Bens e Serviços", tributo: ibs, cor: "#01D1FF", desc: "Estadual + municipal. Retido na fonte pelo intermediador de pagamento." },
+                  { label: "CBS, Contribuição sobre Bens e Serviços", tributo: cbs, cor: "#6366F1", desc: "Federal. Substitui PIS e COFINS. Também retido na fonte." },
                 ].map(({ label, tributo, cor, desc }) => (
                   <div key={label} className="px-6 lg:px-7 py-5 flex items-start justify-between gap-4">
                     <div className="flex-1">
@@ -282,7 +282,7 @@ export default function SplitPaymentTab({ setores }: Props) {
                 <div className="mt-4 rounded-xl bg-emerald-50 border border-emerald-100 px-4 py-3">
                   <div className="text-[12px] font-semibold text-emerald-800 mb-0.5">+ Crédito de entrada estimado ({credito}%)</div>
                   <p className="text-[12px] text-emerald-700 leading-snug">
-                    Você pode recuperar <strong className="tab-num">{brl(totalRetido * credito / 100)}</strong> via compensação na apuração mensal — o banco retém o bruto, mas seus créditos de compras reduzem o saldo devedor.
+                    Você pode recuperar <strong className="tab-num">{brl(totalRetido * credito / 100)}</strong> via compensação na apuração mensal, o banco retém o bruto, mas seus créditos de compras reduzem o saldo devedor.
                   </p>
                 </div>
               )}
@@ -290,7 +290,7 @@ export default function SplitPaymentTab({ setores }: Props) {
 
             {/* Aviso legal */}
             <div className="rounded-2xl bg-amber-50 border border-amber-100 px-5 py-4 text-[12.5px] text-amber-800 leading-relaxed">
-              <strong>Atenção:</strong> o Split Payment passa a vigorar a partir de 2029 (Art. 50 LC 214/2025). Para 2026–2028 os tributos de transição ainda são recolhidos pelo próprio contribuinte. Os valores acima refletem a alíquota do ano selecionado.
+              <strong>Atenção:</strong> o Split Payment passa a vigorar a partir de 2029 (Art. 50 LC 214/2025). Para 2026-2028 os tributos de transição ainda são recolhidos pelo próprio contribuinte. Os valores acima refletem a alíquota do ano selecionado.
             </div>
           </>
         )}

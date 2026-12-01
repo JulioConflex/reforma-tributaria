@@ -207,7 +207,7 @@ export default function Header({ aba, setAba, onAbrirOnboarding }: Props) {
               )}
             </div>
 
-            {/* Split Payment — bloqueado */}
+            {/* Split Payment, bloqueado */}
             <div className="relative group">
               <button
                 disabled
@@ -307,7 +307,7 @@ export default function Header({ aba, setAba, onAbrirOnboarding }: Props) {
           </div>
         </div>
 
-        {/* Title row + tab pills — só nas abas do simulador */}
+        {/* Title row + tab pills, só nas abas do simulador */}
         {isSimuladorArea && (
           <div className="pt-7 pb-7 lg:pt-9 lg:pb-9 grid lg:grid-cols-12 gap-6 items-end">
             <div className="lg:col-span-7">
@@ -320,7 +320,7 @@ export default function Header({ aba, setAba, onAbrirOnboarding }: Props) {
                 <span className="text-brand-300">a partir da reforma?</span>
               </h1>
               <p className="mt-4 text-ink-200 text-[15px] leading-relaxed max-w-2xl">
-                Simule o impacto da LC 214/2025 no seu negócio — IBS, CBS e Imposto Seletivo —
+                Simule o impacto da LC 214/2025 no seu negócio, IBS, CBS e Imposto Seletivo, 
                 com cálculo em tempo real e cronograma de transição até 2033.
               </p>
             </div>

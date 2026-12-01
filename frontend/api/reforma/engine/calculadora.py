@@ -44,14 +44,14 @@ def _get_pis_cofins(setor: dict, regime: str, pis_cofins_regime: str | None = No
 
     Prioridade: pis_aliquota_especial no setor > pis_cofins_regime do usuário > regime fiscal.
     Entidades financeiras no Lucro Real devem passar pis_cofins_regime='cumulativo'
-    (Lei 9.718/98, Art. 14 — excluídas do regime não-cumulativo).
+    (Lei 9.718/98, Art. 14, excluídas do regime não-cumulativo).
     """
     if "pis_aliquota_especial" in setor:
         return (
             setor["pis_aliquota_especial"],
-            "Lei 9.715/1998 — regime cumulativo obrigatório",
+            "Lei 9.715/1998, regime cumulativo obrigatório",
             setor["cofins_aliquota_especial"],
-            "Lei 9.718/1998 — COFINS 4% específica para operadoras ANS",
+            "Lei 9.718/1998, COFINS 4% específica para operadoras ANS",
         )
     efetivo = pis_cofins_regime if pis_cofins_regime in ("cumulativo", "nao_cumulativo") else None
     if efetivo is None:
@@ -77,6 +77,9 @@ def calcular_sistema_atual(
     total = 0.0
     tipo = setor["tipo"]
     icms_uf = _icms_uf if _icms_uf is not None else get_icms_uf(uf)
+    _icms_setor = setor.get("icms_padrao")
+    if _icms_setor is not None and _icms_setor < 0.17:
+        icms_uf = min(icms_uf, _icms_setor)
 
     if regime == "mei":
         # MEI paga DAS fixo mensal (não é percentual da receita)
@@ -87,9 +90,9 @@ def calcular_sistema_atual(
         das_anual = das_mensal * 12
         fat_ref = faturamento_anual or (das_mensal * 12 / aliq_efetiva)
         detalhes.append(_detalhe(
-            f"DAS-MEI (fixo R$ {das_mensal:.2f}/mês — alíq. efetiva {aliq_efetiva*100:.2f}% s/ fat. anual)",
+            f"DAS-MEI (fixo R$ {das_mensal:.2f}/mês, alíq. efetiva {aliq_efetiva*100:.2f}% s/ fat. anual)",
             aliq_efetiva, v,
-            f"LC 123/2006, Art. 18-A — DAS anual R$ {das_anual:.2f} / fatur. R$ {fat_ref:,.0f}",
+            f"LC 123/2006, Art. 18-A, DAS anual R$ {das_anual:.2f} / fatur. R$ {fat_ref:,.0f}",
             formula=f"DAS-MEI fixo de R$ {_br(das_mensal)}/mês → alíq. efetiva {aliq_efetiva*100:.2f}% × R$ {_br(valor)} = R$ {_br(v)}",
         ))
         total = v
@@ -99,7 +102,7 @@ def calcular_sistema_atual(
         v = valor * aliq
         nome_das = "DAS (Simples Nacional)"
         if aviso and "Anexo IV" in aviso:
-            nome_das = "DAS — Anexo IV (Construção/Limpeza/Vigilância)"
+            nome_das = "DAS, Anexo IV (Construção/Limpeza/Vigilância)"
         detalhes.append(_detalhe(
             nome_das, aliq, v, base_legal,
             formula=f"R$ {_br(valor)} × {aliq*100:.2f}% (alíquota efetiva do Simples) = R$ {_br(v)}",
@@ -195,10 +198,13 @@ def calcular_sistema_novo(
     cron = _cron if _cron is not None else get_cronograma(ano)
     tipo = setor["tipo"]
     icms_uf = _icms_uf if _icms_uf is not None else get_icms_uf(uf)
+    _icms_setor = setor.get("icms_padrao")
+    if _icms_setor is not None and _icms_setor < 0.17:
+        icms_uf = min(icms_uf, _icms_setor)
 
     fator_reducao = 1.0 - setor["reducao_aliquota"]
 
-    # Regime cumulativo específico (ex.: bares e restaurantes — LC 214/2025, Art. 276):
+    # Regime cumulativo específico (ex.: bares e restaurantes, LC 214/2025, Art. 276):
     # é vedada a apropriação de créditos sobre insumos, então o crédito é zerado.
     if setor.get("credito_vedado"):
         percentual_credito = 0.0
@@ -210,13 +216,13 @@ def calcular_sistema_novo(
                 aliq, base_legal, _ = get_aliquota_simples(setor, faturamento_anual, folha_pagamento_mensal)
             else:
                 aliq = get_mei_aliquota_efetiva(setor, faturamento_anual)
-                base_legal = "LC 123/2006, Art. 18-A — DAS fixo MEI"
+                base_legal = "LC 123/2006, Art. 18-A, DAS fixo MEI"
             v = valor * aliq
             detalhes.append(_detalhe(
                 "DAS (sem IBS/CBS em 2026)",
                 aliq, v,
-                f"LC 214/2025, Art. 350 – dispensado fase-teste | {base_legal}",
-                formula=f"R$ {_br(valor)} × {aliq*100:.2f}% (DAS) = R$ {_br(v)} — IBS/CBS dispensados em 2026",
+                f"LC 214/2025, Art. 350, dispensado fase-teste | {base_legal}",
+                formula=f"R$ {_br(valor)} × {aliq*100:.2f}% (DAS) = R$ {_br(v)}, IBS/CBS dispensados em 2026",
             ))
             return ResultadoSistema(
                 total=round(v, 2),
@@ -229,13 +235,13 @@ def calcular_sistema_novo(
                 aliq_base, base_legal, _ = get_aliquota_simples(setor, faturamento_anual, folha_pagamento_mensal)
             else:
                 aliq_base = get_mei_aliquota_efetiva(setor, faturamento_anual)
-                base_legal = "LC 123/2006, Art. 18-A — DAS fixo MEI"
+                base_legal = "LC 123/2006, Art. 18-A, DAS fixo MEI"
             v = valor * aliq_base
             detalhes.append(_detalhe(
-                "DAS (aliquota base — CBS/IBS incorporados pelo CGSN, coeficiente pendente)",
+                "DAS (aliquota base, CBS/IBS incorporados pelo CGSN, coeficiente pendente)",
                 aliq_base, v,
-                f"LC 214/2025, Arts. 350-351; CGSN Res. 190/2026 — coeficiente de reducao ainda nao publicado | {base_legal}",
-                formula=f"R$ {_br(valor)} × {aliq_base*100:.2f}% (DAS base) = R$ {_br(v)} — CBS incluida no DAS a partir de 2027 com reducao proporcional definida pelo CGSN",
+                f"LC 214/2025, Arts. 350-351; CGSN Res. 190/2026, coeficiente de reducao ainda nao publicado | {base_legal}",
+                formula=f"R$ {_br(valor)} × {aliq_base*100:.2f}% (DAS base) = R$ {_br(v)}, CBS incluida no DAS a partir de 2027 com reducao proporcional definida pelo CGSN",
             ))
             return ResultadoSistema(
                 total=round(v, 2),
@@ -250,7 +256,7 @@ def calcular_sistema_novo(
     cred_txt = f" × (1 − {percentual_credito*100:.0f}% créd.)"
 
     # 1) Tributos do sistema ATUAL que ainda coexistem neste ano. Eles SAEM da base
-    #    do IBS/CBS — cálculo "por fora" (IBS/CBS não incidem sobre outros tributos).
+    #    do IBS/CBS, cálculo "por fora" (IBS/CBS não incidem sobre outros tributos).
     pis = cofins = icms_valor = iss_valor = 0.0
     det_antigos: list[DetalheTributo] = []
 
@@ -271,9 +277,9 @@ def calcular_sistema_novo(
         icms_efetivo = icms_uf * cron["icms_fator"]
         icms_valor = valor * icms_efetivo
         det_antigos.append(_detalhe(
-            f"ICMS ({uf}) – {int(cron['icms_fator']*100)}% vigente",
+            f"ICMS ({uf}), {int(cron['icms_fator']*100)}% vigente",
             icms_efetivo, icms_valor,
-            f"RICMS {uf} – redução conforme cronograma LC 214/2025",
+            f"RICMS {uf}, redução conforme cronograma LC 214/2025",
             formula=f"R$ {_br(valor)} × {icms_uf*100:.1f}% (ICMS {uf}) × {int(cron['icms_fator']*100)}% (transição) = R$ {_br(icms_valor)}",
         ))
 
@@ -282,9 +288,9 @@ def calcular_sistema_novo(
         iss_efetivo = iss_rate * cron["iss_fator"]
         iss_valor = valor * iss_efetivo
         det_antigos.append(_detalhe(
-            f"ISS – {int(cron['iss_fator']*100)}% vigente",
+            f"ISS, {int(cron['iss_fator']*100)}% vigente",
             iss_efetivo, iss_valor,
-            "LC 116/2003 – redução conforme cronograma LC 214/2025",
+            "LC 116/2003, redução conforme cronograma LC 214/2025",
             formula=f"R$ {_br(valor)} × {iss_rate*100:.1f}% (ISS) × {int(cron['iss_fator']*100)}% (transição) = R$ {_br(iss_valor)}",
         ))
 
@@ -293,7 +299,7 @@ def calcular_sistema_novo(
     base_fmt = _br(base_consumo)
     # Em 2026, CBS/IBS de teste são simbólicos (compensados com PIS/COFINS) → informativos, fora do total.
     simbolico = (ano == 2026)
-    nota_simb = " — simbólico em 2026 (compensado), não somado à carga" if simbolico else ""
+    nota_simb = ", simbólico em 2026 (compensado), não somado à carga" if simbolico else ""
 
     # Ordem lógica: deduções da base primeiro, para que o cliente veja como a base foi formada
     # antes de ver os tributos que incidem sobre ela.
@@ -304,13 +310,13 @@ def calcular_sistema_novo(
             "Base de cálculo CBS/IBS",
             0.0,
             base_consumo,
-            "LC 214/2025, Art. 9.º — base por fora = valor da operação menos tributos que saem da base",
+            "LC 214/2025, Art. 9.º, base por fora = valor da operação menos tributos que saem da base",
             formula=f"R$ {_br(valor)} (operação) − {partes} = R$ {base_fmt}",
             informativo=True,
             separador=True,
         ))
 
-    # 3) Imposto Seletivo — calculado ANTES do CBS/IBS porque IS compõe a base deles.
+    # 3) Imposto Seletivo, calculado ANTES do CBS/IBS porque IS compõe a base deles.
     # Código oficial RFB (calculadora-rtc-regime-regular): vIS calculado entra na base de CBS/IBS.
     # MP 1.399/2026, vigência 02/02/2027. LC 214/2025, Art. 409.
     is_valor = 0.0
@@ -319,9 +325,9 @@ def calcular_sistema_novo(
         is_valor = round(base_consumo * is_rate, 2)
         aviso_is = " (estimativa)" if setor.get("aviso_estimativa") else ""
         detalhes.append(_detalhe(
-            f"IS – Imposto Seletivo ({is_rate*100:.1f}%{aviso_is} — MP 1.399/2026)",
+            f"IS, Imposto Seletivo ({is_rate*100:.1f}%{aviso_is}, MP 1.399/2026)",
             is_rate, is_valor,
-            "LC 214/2025, Art. 409 – MP 1.399/2026, vigência 02/02/2027",
+            "LC 214/2025, Art. 409, MP 1.399/2026, vigência 02/02/2027",
             formula=f"R$ {base_fmt} (base) × {is_rate*100:.1f}% (IS) = R$ {_br(is_valor)}",
         ))
 
@@ -330,16 +336,16 @@ def calcular_sistema_novo(
     base_cbs_ibs_fmt = _br(base_cbs_ibs)
     nota_is = " incl. IS" if is_valor > 0 else ""
 
-    # 4) CBS e IBS — calculados sobre a base "por fora" que inclui IS quando aplicável.
+    # 4) CBS e IBS, calculados sobre a base "por fora" que inclui IS quando aplicável.
     if cron["cbs_percentual"] > 0:
         cbs_bruto = cron["cbs_percentual"] * fator_reducao
         cbs_efetivo = cbs_bruto * (1 - percentual_credito)
         cbs_valor = base_cbs_ibs * cbs_efetivo
-        nome_cbs = ("CBS (simbólica em 2026 — compensada)" if simbolico
+        nome_cbs = ("CBS (simbólica em 2026, compensada)" if simbolico
                     else f"CBS (alíquota-ref. {cbs_bruto*100:.1f}%, crédito {percentual_credito*100:.0f}%)")
         detalhes.append(_detalhe(
             nome_cbs, cbs_efetivo, cbs_valor,
-            "LC 214/2025, Art. 9º – CBS (cálculo por fora)",
+            "LC 214/2025, Art. 9º, CBS (cálculo por fora)",
             formula=f"R$ {base_cbs_ibs_fmt} (base por fora{nota_is}) × {cron['cbs_percentual']*100:.1f}% (CBS ref.){red_txt}{cred_txt} = R$ {_br(cbs_valor)}{nota_simb}",
             informativo=simbolico,
         ))
@@ -350,11 +356,11 @@ def calcular_sistema_novo(
         ibs_valor = base_cbs_ibs * ibs_efetivo
         ibs_fator = cron.get("ibs_fator", 0.0)
         if simbolico:
-            nome_ibs = "IBS (simbólico em 2026 — compensado)"
+            nome_ibs = "IBS (simbólico em 2026, compensado)"
             formula_ibs = f"R$ {base_cbs_ibs_fmt} (base por fora) × {cron['ibs_percentual']*100:.1f}% (IBS ref.){red_txt}{cred_txt} = R$ {_br(ibs_valor)}{nota_simb}"
         elif ibs_fator > 0 and ibs_fator < 1:
             ibs_ref_full = cron["ibs_percentual"] / ibs_fator
-            nome_ibs = f"IBS — {int(ibs_fator*100)}% em vigência (ref. plena {ibs_ref_full*100:.1f}%)"
+            nome_ibs = f"IBS, {int(ibs_fator*100)}% em vigência (ref. plena {ibs_ref_full*100:.1f}%)"
             formula_ibs = (
                 f"R$ {base_cbs_ibs_fmt} (base por fora{nota_is}) × {ibs_ref_full*100:.1f}% (IBS ref. plena){red_txt}"
                 f" × {int(ibs_fator*100)}% (fase-in 2029-2032){cred_txt} = R$ {_br(ibs_valor)}"
@@ -364,7 +370,7 @@ def calcular_sistema_novo(
             formula_ibs = f"R$ {base_cbs_ibs_fmt} (base por fora{nota_is}) × {cron['ibs_percentual']*100:.1f}% (IBS ref.){red_txt}{cred_txt} = R$ {_br(ibs_valor)}"
         detalhes.append(_detalhe(
             nome_ibs, ibs_efetivo, ibs_valor,
-            "LC 214/2025, Art. 156-A CF – IBS (cálculo por fora)",
+            "LC 214/2025, Art. 156-A CF, IBS (cálculo por fora)",
             formula=formula_ibs,
             informativo=simbolico,
         ))
@@ -448,15 +454,15 @@ def _calcular_fator_r_info(
             f"Sua atividade é sujeita ao Fator R (LC 123/2006, Art. 18, § 5º-J). "
             f"Informe a folha de pagamento mensal para determinar o Anexo correto. "
             f"Enquanto isso, exibimos ambos os cenários: "
-            f"Cenário A — Fator R ≥ 28% (Anexo III, {aliq_iii*100:.2f}%); "
-            f"Cenário B — Fator R < 28% (Anexo V, {aliq_v*100:.2f}%). "
+            f"Cenário A, Fator R ≥ 28% (Anexo III, {aliq_iii*100:.2f}%); "
+            f"Cenário B, Fator R < 28% (Anexo V, {aliq_v*100:.2f}%). "
             f"A diferença é de R$ {abs(total_v - total_iii):,.2f} por operação. "
             f"Folha mensal mínima para Fator R ≥ 28%: R$ {folha_min_mensal:,.0f}."
         )
         return FatorRInfo(
             aplicavel=True,
             fator_r_calculado=None,
-            anexo_usado="V (conservador — folha não informada)",
+            anexo_usado="V (conservador, folha não informada)",
             cenario_iii=cenario_iii,
             cenario_v=cenario_v,
             folha_minima_para_iii=folha_min_mensal,
@@ -495,7 +501,7 @@ def gerar_narrativa(
     if reducao_setor >= 100 and regime not in ("simples_nacional", "mei"):
         return (
             f"Ótima notícia! O setor '{setor_nome}' tem alíquota zero no novo sistema "
-            f"(Cesta Básica Nacional). Sua empresa não pagará IBS nem CBS — economia de 100% "
+            f"(LC 214/2025). Sua empresa não pagará IBS nem CBS, economia de 100% "
             f"nesses novos tributos."
         )
 
@@ -507,7 +513,7 @@ def gerar_narrativa(
         if pct_abs >= 5:
             return (
                 f"Boas notícias! Com a reforma tributária, sua empresa '{setor_nome}' ({label}) "
-                f"vai pagar R$ {val_abs:,.2f} a menos por cada R$ {valor:,.0f} em operações — "
+                f"vai pagar R$ {val_abs:,.2f} a menos por cada R$ {valor:,.0f} em operações, "
                 f"uma economia de {pct_abs:.1f}%.{beneficio}"
             )
         return (
@@ -531,7 +537,7 @@ def gerar_narrativa(
 
     return (
         f"Para sua empresa '{setor_nome}' ({label}), a reforma tributária terá impacto "
-        f"praticamente neutro — diferença inferior a R$ 0,01 por operação. "
+        f"praticamente neutro, diferença inferior a R$ 0,01 por operação. "
         f"Monitore as mudanças no cronograma até 2033."
     )
 
@@ -570,7 +576,7 @@ def gerar_recomendacoes(
                 f"Se a folha mensal for ≥ R$ {fator_r_info.folha_minima_para_iii:,.0f}, "
                 f"o Anexo III se aplica ({fator_r_info.cenario_iii.aliquota_efetiva:.2f}%). "
                 f"Caso contrário, Anexo V ({fator_r_info.cenario_v.aliquota_efetiva:.2f}%). "
-                "A diferença pode ser significativa — calcule com precisão."
+                "A diferença pode ser significativa, calcule com precisão."
             ),
             icone="🟡",
             prioridade="alta",
@@ -580,7 +586,7 @@ def gerar_recomendacoes(
         recs.append(RecomendacaoItem(
             titulo="Alíquota zero: máximo benefício",
             texto=(
-                "Sua empresa está na Cesta Básica Nacional e não pagará IBS nem CBS. "
+                "Seu setor tem alíquota zero na LC 214/2025 e não pagará IBS nem CBS. "
                 "Comunique isso aos seus clientes como diferencial competitivo e revise "
                 "seus preços para refletir a economia."
             ),
@@ -616,7 +622,7 @@ def gerar_recomendacoes(
         recs.append(RecomendacaoItem(
             titulo="Imposto Seletivo (IS) incide sobre seu produto",
             texto=(
-                f"Seu setor está sujeito ao IS de {is_rate_rec*100:.1f}%{aviso_rec} — MP 1.399/2026, "
+                f"Seu setor está sujeito ao IS de {is_rate_rec*100:.1f}%{aviso_rec}, MP 1.399/2026, "
                 f"vigência 02/02/2027. O IS é calculado sobre a base da operação e ainda "
                 f"compõe a base de CBS/IBS, ampliando a carga. Revise sua precificação."
             ),
@@ -650,7 +656,7 @@ def gerar_recomendacoes(
 
     if setor.get("id") == "industria_geral" and ano >= 2027:
         recs.append(RecomendacaoItem(
-            titulo="IPI zerado a partir de 2027 — revise seus custos",
+            titulo="IPI zerado a partir de 2027, revise seus custos",
             texto=(
                 "O IPI tem aliquota zero a partir de 2027 para a maioria dos produtos (LC 214/2025, Art. 410). "
                 "Excecoes: produtos com vantagem de Zona Franca de Manaus (motocicletas, TVs, ar-condicionado "
@@ -664,7 +670,7 @@ def gerar_recomendacoes(
         recs.append(RecomendacaoItem(
             titulo="Prepare seu capital de giro para o Split Payment",
             texto=(
-                "A partir de 2028 (obrigatorio — 2027 e fase de adesao voluntaria B2B), "
+                "A partir de 2028 (obrigatorio, 2027 e fase de adesao voluntaria B2B), "
                 "quando um cliente te pagar, o banco vai separar automaticamente o valor "
                 "do imposto (CBS e IBS) antes de depositar na sua conta. "
                 "Voce sempre vai receber menos que o valor da nota. "
@@ -704,7 +710,7 @@ def _presuncao_lp_ponderada(
     - Até R$ 5M: pres_base sem acréscimo (Lei 9.249/95, Art. 15 e 20)
     - Parcela acima de R$ 5M:
         * 2026 e antes: +10%  (LC 224/2025)
-        * 2027 e após:  +20%  (LCP 239/2026 — IRPJ 01/01/2027, CSLL 01/03/2027)
+        * 2027 e após:  +20%  (LCP 239/2026, IRPJ 01/01/2027, CSLL 01/03/2027)
     Retorna a média ponderada entre as duas parcelas.
     """
     if not faturamento_anual or faturamento_anual <= _LIMITE_FAIXA_LP:
@@ -756,7 +762,7 @@ def _calcular_irpj_csll_info(
                     mensagem_leigo=(
                         f"Com receita de R$ {_br(faturamento_mensal)}/mês, despesas de "
                         f"R$ {_br(despesas_mensais)}/mês e tributos sobre a receita de "
-                        f"R$ {_br(tributos_receita)}/mês, o lucro real é zero ou negativo — "
+                        f"R$ {_br(tributos_receita)}/mês, o lucro real é zero ou negativo, "
                         f"sem IRPJ/CSLL a recolher no período. (Estimativa; confirme com seu contador.)"
                     ),
                 )
@@ -781,7 +787,7 @@ def _calcular_irpj_csll_info(
                     f"IRPJ = 15% × lucro{adic_txt} = R$ {_br(irpj_total)}/mês; "
                     f"CSLL = 9% × lucro = R$ {_br(csll)}/mês. "
                     f"Total IRPJ+CSLL ≈ R$ {_br(irpj_total + csll)}/mês. "
-                    f"Estimativa — confirme com seu contador. (A reforma não altera IRPJ/CSLL.)"
+                    f"Estimativa, confirme com seu contador. (A reforma não altera IRPJ/CSLL.)"
                 ),
             )
         return IrpjCsllInfo(
@@ -813,7 +819,7 @@ def _calcular_irpj_csll_info(
     csll_val  = round(valor * csll_pct, 2)
     total_pct = (irpj_pct + csll_pct) * 100
 
-    # Risco de adicional IRPJ 10% — lucro presumido anual > R$ 240k
+    # Risco de adicional IRPJ 10%, lucro presumido anual > R$ 240k
     adicional = False
     if faturamento_anual and (faturamento_anual * pres_irpj) > 240_000:
         adicional = True
@@ -900,7 +906,7 @@ def _calcular_simples_por_fora(
     """
     Calcula o comparativo Simples Normal vs Por Fora para o ano dado.
     Por fora: DAS (conservador) + CBS + IBS à alíquota de referência, com crédito de entrada.
-    O DAS é mantido integral como estimativa máxima — na prática será reduzido pelo componente
+    O DAS é mantido integral como estimativa máxima, na prática será reduzido pelo componente
     IBS/CBS após regulamentação do Comitê Gestor do IBS (CG-IBS).
     """
     cron = get_cronograma(ano)
@@ -921,18 +927,18 @@ def _calcular_simples_por_fora(
             diferenca_custo=0.0,
             credito_cliente_normal=0.0,
             credito_cliente_por_fora=0.0,
-            aviso="Em 2026, Simples Nacional está dispensado de IBS/CBS — não há diferença entre as duas opções.",
+            aviso="Em 2026, Simples Nacional está dispensado de IBS/CBS, não há diferença entre as duas opções.",
             quando_b2c="Ambas as opções são equivalentes em 2026.",
             quando_b2b="Ambas as opções são equivalentes em 2026.",
         )
 
-    # DAS (mantido integral — estimativa conservadora)
+    # DAS (mantido integral, estimativa conservadora)
     v_das = round(valor * aliq_das, 2)
     detalhes.append(_detalhe(
-        "DAS — estimativa conservadora (integral)",
+        "DAS, estimativa conservadora (integral)",
         aliq_das, v_das,
         f"LC 214/2025, Art. 351; LC 123/2006 | {base_legal}",
-        formula=f"R$ {_br(valor)} × {aliq_das*100:.2f}% (DAS integral — será reduzido após reg. CG-IBS) = R$ {_br(v_das)}",
+        formula=f"R$ {_br(valor)} × {aliq_das*100:.2f}% (DAS integral, será reduzido após reg. CG-IBS) = R$ {_br(v_das)}",
     ))
 
     # CBS à alíquota de referência (por fora, sobre o valor bruto)
@@ -945,9 +951,9 @@ def _calcular_simples_por_fora(
         cbs_bruto_val = round(valor * cbs_bruto, 2)
         cred_txt = f" × (1 − {int(percentual_credito*100)}% créd.)" if percentual_credito else ""
         detalhes.append(_detalhe(
-            f"CBS — Federal ({cron['cbs_percentual']*100:.1f}% ref., por fora)",
+            f"CBS, Federal ({cron['cbs_percentual']*100:.1f}% ref., por fora)",
             cbs_efetivo, cbs_val,
-            "LC 214/2025, Art. 9º — opção de recolhimento pelo regime geral",
+            "LC 214/2025, Art. 9º, opção de recolhimento pelo regime geral",
             formula=f"R$ {_br(valor)} × {cbs_bruto*100:.1f}% (CBS ref.){cred_txt} = R$ {_br(cbs_val)}",
         ))
 
@@ -963,17 +969,17 @@ def _calcular_simples_por_fora(
         cred_txt = f" × (1 − {int(percentual_credito*100)}% créd.)" if percentual_credito else ""
         if ibs_fator > 0 and ibs_fator < 1:
             ibs_ref_full = cron["ibs_percentual"] / ibs_fator
-            nome_ibs = f"IBS — Estadual/Municipal ({int(ibs_fator*100)}% de {ibs_ref_full*100:.1f}% ref., por fora)"
+            nome_ibs = f"IBS, Estadual/Municipal ({int(ibs_fator*100)}% de {ibs_ref_full*100:.1f}% ref., por fora)"
             formula_ibs = (
                 f"R$ {_br(valor)} × {ibs_ref_full*100:.1f}% (IBS ref. plena)"
                 f" × {int(ibs_fator*100)}% (fase-in){cred_txt} = R$ {_br(ibs_val)}"
             )
         else:
-            nome_ibs = f"IBS — Estadual/Municipal ({cron['ibs_percentual']*100:.1f}% ref., por fora)"
+            nome_ibs = f"IBS, Estadual/Municipal ({cron['ibs_percentual']*100:.1f}% ref., por fora)"
             formula_ibs = f"R$ {_br(valor)} × {cron['ibs_percentual']*100:.1f}% (IBS ref.){cred_txt} = R$ {_br(ibs_val)}"
         detalhes.append(_detalhe(
             nome_ibs, ibs_efetivo, ibs_val,
-            "LC 214/2025, Art. 156-A CF — opção de recolhimento pelo regime geral",
+            "LC 214/2025, Art. 156-A CF, opção de recolhimento pelo regime geral",
             formula=formula_ibs,
         ))
 
@@ -985,8 +991,8 @@ def _calcular_simples_por_fora(
     )
 
     # Crédito que o comprador B2B pode aproveitar:
-    # Normal: ZERO — no regime simplificado o IBS/CBS está embutido no DAS sem identificação
-    # separada; o comprador não pode tomar crédito (LC 214/2025, Art. 28 — crédito exige
+    # Normal: ZERO, no regime simplificado o IBS/CBS está embutido no DAS sem identificação
+    # separada; o comprador não pode tomar crédito (LC 214/2025, Art. 28, crédito exige
     # recolhimento pelo regime geral).
     credito_normal = 0.0
     # Por fora: crédito bruto de CBS + IBS (o que a empresa cobrou antes de seus créditos de entrada)
@@ -1003,11 +1009,11 @@ def _calcular_simples_por_fora(
             "⚠️ Estimativa com dupla incerteza: (1) as alíquotas de referência de CBS (8,8%) e IBS (19,2%) "
             "são provisórias, sujeitas à Resolução do Senado Federal; (2) o mecanismo exato de como o Simples "
             "Nacional funcionará com IBS/CBS ('por fora') ainda aguarda regulamentação do Comitê Gestor do IBS "
-            "(CG-IBS). O DAS é mantido integral nesta estimativa — na prática será reduzido pelo componente "
+            "(CG-IBS). O DAS é mantido integral nesta estimativa, na prática será reduzido pelo componente "
             "IBS/CBS após regulamentação. Os valores reais poderão ser significativamente diferentes."
         ),
         quando_b2c=(
-            "Simples Normal costuma ser mais vantajoso para vendas ao consumidor final (B2C) — "
+            "Simples Normal costuma ser mais vantajoso para vendas ao consumidor final (B2C), "
             "o cliente não aproveita crédito de IBS/CBS, então a menor carga não precisa ser repassada."
         ),
         quando_b2b=(
@@ -1091,18 +1097,18 @@ def simular(inp: SimulacaoInput) -> SimulacaoComProjecaoOutput:
         alerta = (
             "⚠️ Estimativa: para Simples Nacional a partir de 2027, este simulador usa uma projeção "
             "do impacto provável do regime híbrido (CBS/IBS incorporados ao DAS). "
-            "A regulamentação definitiva ainda não foi publicada — os valores reais podem ser diferentes. "
+            "A regulamentação definitiva ainda não foi publicada, os valores reais podem ser diferentes. "
             "Consulte seu contador para decisões estratégicas."
         )
     elif setor.get("reducao_aliquota") == 1.0:
         alerta = (
-            "Setor com alíquota zero no novo sistema (Cesta Básica Nacional ou medicamentos essenciais). "
+            "Setor com alíquota zero no novo sistema (cesta básica, hortícolas, medicamentos essenciais ou transporte coletivo isento). "
             "Não haverá IBS nem CBS sobre estas operações."
         )
     elif setor.get("is_aplicavel"):
-        aviso_est = " (estimativa — alíquota sujeita a regulamentação complementar)" if setor.get("aviso_estimativa") else ""
+        aviso_est = " (estimativa, alíquota sujeita a regulamentação complementar)" if setor.get("aviso_estimativa") else ""
         alerta = (
-            f"⚠️ Atenção: este setor está sujeito ao Imposto Seletivo (IS) — MP 1.399/2026, "
+            f"⚠️ Atenção: este setor está sujeito ao Imposto Seletivo (IS), MP 1.399/2026, "
             f"vigência 02/02/2027.{aviso_est} O IS entra na base de cálculo do CBS e IBS."
         )
 
@@ -1118,7 +1124,7 @@ def simular(inp: SimulacaoInput) -> SimulacaoComProjecaoOutput:
         or bool(setor.get("is_aplicavel"))
     )
 
-    # ── Projeção 2026–2033 ────────────────────────────────────────────────────
+    # ── Projeção 2026-2033 ────────────────────────────────────────────────────
     projecao = []
     for ano in range(2026, 2034):
         cron_ano = get_cronograma(ano, ov_cron or None)
@@ -1211,9 +1217,9 @@ def simular(inp: SimulacaoInput) -> SimulacaoComProjecaoOutput:
         observacoes=[
             "IBS e CBS são calculados “por fora”: somados ao preço, sobre uma base que exclui os demais tributos (ICMS, ISS, PIS/COFINS). No sistema atual, esses tributos são “por dentro” (embutidos no preço).",
             "Crédito: compras e insumos usados na atividade geram crédito de IBS/CBS (abatem o imposto). Uso/consumo pessoal não gera; bares e restaurantes têm crédito vedado.",
-            "Em 2026, CBS (0,9%) e IBS (0,1%) são simbólicos — compensados com PIS/COFINS, não aumentam a carga real.",
-            "IRPJ e CSLL incidem sobre o lucro (mensal/anual) e NÃO entram no comparativo da reforma — ela não altera esses tributos.",
-            "Alíquotas de referência de IBS/CBS são provisórias: CBS 8,8% + IBS 19,2% = 28% (sujeitas a Resolução do Senado; TCU calculou CBS 11,3% para 2027 — prazo deliberação 22/12/2026).",
+            "Em 2026, CBS (0,9%) e IBS (0,1%) são simbólicos, compensados com PIS/COFINS, não aumentam a carga real.",
+            "IRPJ e CSLL incidem sobre o lucro (mensal/anual) e NÃO entram no comparativo da reforma, ela não altera esses tributos.",
+            "Alíquotas de referência de IBS/CBS são provisórias: CBS 8,8% + IBS 19,2% = 28% (sujeitas a Resolução do Senado; TCU calculou CBS 11,3% para 2027, prazo deliberação 22/12/2026).",
         ],
     )
 
@@ -1257,6 +1263,7 @@ def calcular_markup(inp: MarkupInput) -> MarkupOutput:
     atual = calcular_sistema_atual(
         1.0, inp.regime, setor, inp.uf, inp.faturamento_anual,
         folha_pagamento_mensal=inp.folha_pagamento_mensal,
+        percentual_credito=inp.percentual_credito_entrada,
         aliquota_iss=inp.aliquota_iss,
         pis_cofins_regime=inp.pis_cofins_regime,
         _icms_uf=icms_uf_resolved,
@@ -1285,7 +1292,7 @@ def calcular_markup(inp: MarkupInput) -> MarkupOutput:
 
     # Markup divisor (formação de preço):
     #   PV = Custo ÷ (1 − Margem% − Despesas% − Tributos_por_dentro%)
-    # "Despesas variáveis" = taxa maquininha, comissão, etc. — NÃO inclui aluguel/salários.
+    # "Despesas variáveis" = taxa maquininha, comissão, etc. NÃO inclui aluguel/salários.
     soma_sem_tributos = inp.margem_desejada + inp.despesas_fixas_percentual
     divisor_sem_tributo = 1.0 - soma_sem_tributos
     divisor_atual = 1.0 - soma_sem_tributos - carga_atual
@@ -1304,7 +1311,7 @@ def calcular_markup(inp: MarkupInput) -> MarkupOutput:
 
     obs = (
         "⚠️ Split Payment: no novo sistema, o fisco debita IBS/CBS diretamente na conta bancária "
-        "no momento do recebimento. Isso impacta o capital de giro – o valor líquido disponível "
+        "no momento do recebimento. Isso impacta o capital de giro, o valor líquido disponível "
         "é automaticamente reduzido. Considere esse efeito no planejamento de caixa."
     )
 

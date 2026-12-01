@@ -131,5 +131,5 @@ async def simular_documento(req: SimularDocumentoRequest):
             "credito_b2b_pct": round(total_credito_b2b / valor_total * 100, 2) if valor_total else 0,
         },
         "regime_comprador": req.regime_comprador,
-        "observacao": "Alíquotas de referência 2033 — LC 214/2025. Simulação estimada para fins de planejamento.",
+        "observacao": "Alíquotas de referência 2033, LC 214/2025. Simulação estimada para fins de planejamento.",
     }

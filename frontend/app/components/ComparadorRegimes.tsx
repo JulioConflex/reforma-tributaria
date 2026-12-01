@@ -300,19 +300,19 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
                 <span className="text-amber-500 text-xl shrink-0 mt-0.5">⚠️</span>
                 <div>
                   <p className="font-semibold text-amber-900 text-[13.5px] mb-1">
-                    Resultados baseados em projeções — sujeitos a alteração
+                    Resultados baseados em projeções, sujeitos a alteração
                   </p>
                   <p className="text-[12.5px] text-amber-800 leading-relaxed">
                     As alíquotas de referência do IBS (~18,7%) e CBS (~9,3%) ainda não foram confirmadas pelo Senado Federal.
                     Para <strong>Simples Nacional e MEI</strong>, o modelo exato de cobrança de IBS/CBS a partir de 2027
                     (integração ao DAS ou recolhimento separado) ainda não foi regulamentado pelo Comitê Gestor do IBS (CG-IBS).
-                    Os valores exibidos são estimativas — os resultados reais poderão ser diferentes.
+                    Os valores exibidos são estimativas, os resultados reais poderão ser diferentes.
                   </p>
                 </div>
               </div>
             )}
 
-            {/* Hero — melhor regime */}
+            {/* Hero, melhor regime */}
             <div className="rounded-2xl bg-white hairline overflow-hidden">
               <div className="grid lg:grid-cols-12">
                 <div className="lg:col-span-7 p-7 lg:p-9 border-r border-ink-100/70">
@@ -380,7 +380,7 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
               <div className="px-6 lg:px-7 pt-6 pb-4">
                 <div className="text-[11px] uppercase tracking-[0.10em] text-ink-500 font-semibold mb-0.5">Comparação detalhada</div>
                 <h3 className="font-display text-[17px] font-bold text-ink-900 leading-tight">Sistema atual vs reforma · por regime</h3>
-                <p className="text-[11.5px] text-ink-400 mt-0.5">Carga total por operação — inclui IRPJ/CSLL.</p>
+                <p className="text-[11.5px] text-ink-400 mt-0.5">Carga total por operação, inclui IRPJ/CSLL.</p>
               </div>
               <div className="px-2 lg:px-4 pb-4">
                 <table className="w-full text-[13px]">
@@ -404,11 +404,11 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
             <div className="rounded-2xl bg-amber-50 border border-amber-200 px-6 lg:px-7 py-5 flex gap-4">
               <div className="w-10 h-10 shrink-0 rounded-xl bg-white shadow-sm flex items-center justify-center text-[18px]">⚠️</div>
               <div>
-                <div className="font-semibold text-amber-900 text-[14px]">Comparação por carga total — inclui IRPJ/CSLL</div>
+                <div className="font-semibold text-amber-900 text-[14px]">Comparação por carga total, inclui IRPJ/CSLL</div>
                 <p className="text-[12.5px] text-amber-800 mt-1 leading-relaxed">
                   Os totais já somam <strong>IRPJ</strong> e <strong>CSLL</strong>: no Simples e no MEI eles já estão no DAS; no Lucro Presumido pela presunção legal; no Lucro Real sobre o lucro (receita − despesas).
                   {!despesasMensais && <strong> Informe as despesas médias mensais para o Lucro Real entrar com a carga completa.</strong>}
-                  {" "}Estimativa informativa — confirme com seu contador.
+                  {" "}Estimativa informativa, confirme com seu contador.
                 </p>
               </div>
             </div>
@@ -466,7 +466,7 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
               <div className="flex items-center justify-between px-6 py-4 border-b border-ink-100">
                 <div>
                   <div className="font-display font-bold text-[17px] text-ink-900">Estudo Tributário Completo</div>
-                  <div className="text-[12px] text-ink-500 mt-0.5">Preencha os dados e baixe o estudo em HTML — abra no navegador e use Ctrl+P para salvar como PDF</div>
+                  <div className="text-[12px] text-ink-500 mt-0.5">Preencha os dados e baixe o estudo em HTML, abra no navegador e use Ctrl+P para salvar como PDF</div>
                 </div>
                 <button
                   onClick={() => setPdfModalOpen(false)}
@@ -600,7 +600,7 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
                   <p className="text-[11px] text-ink-400 mb-1.5">Pode marcar mais de uma opção.</p>
                   <div className="flex flex-col gap-2 mt-1">
                     {[
-                      { v: "comparar", l: "Comparar regimes disponíveis", d: "Análise neutra — qual regime paga menos?" },
+                      { v: "comparar", l: "Comparar regimes disponíveis", d: "Análise neutra, qual regime paga menos?" },
                       { v: "mudanca", l: "Planejar mudança de regime", d: "Foco em viabilidade e timing de transição" },
                       { v: "reforma", l: "Avaliar impacto da Reforma Tributária", d: "Foco nos efeitos do CBS/IBS a partir de 2027" },
                     ].map(({ v, l, d }) => {
@@ -712,7 +712,7 @@ function RegimeRow({ c, melhor, ano }: { c: ComparativoRegime; melhor: boolean; 
             </div>
           </div>
         </td>
-        <td colSpan={3} className="text-center text-ink-300 text-[12px]">—</td>
+        <td colSpan={3} className="text-center text-ink-300 text-[12px]">, </td>
       </tr>
     );
   }

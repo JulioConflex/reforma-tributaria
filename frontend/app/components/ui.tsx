@@ -64,7 +64,7 @@ export function TextField({ value, onChange, prefix, suffix, type = "text", ...r
   );
 }
 
-/* ── Currency input — exibe e edita no formato 10.000,00 ────────── */
+/* ── Currency input, exibe e edita no formato 10.000,00 ────────── */
 export function CurrencyField({
   value, onChange, placeholder = "0,00",
 }: { value: string; onChange: (v: string) => void; placeholder?: string }) {

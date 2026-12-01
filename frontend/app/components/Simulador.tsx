@@ -267,7 +267,7 @@ export default function Simulador() {
           <div className="mt-6">
             <iframe
               src="/calculadora-dividendos.html"
-              title="Calculadora de Lucros e Dividendos — Lei 15.270/2025"
+              title="Calculadora de Lucros e Dividendos, Lei 15.270/2025"
               className="w-full rounded-2xl border-0 shadow-sm"
               style={{ height: "calc(100vh - 160px)", minHeight: 600 }}
             />
@@ -387,20 +387,20 @@ function FormPanel(p: FormPanelProps) {
           </div>
         )}
 
-        {/* PIS/COFINS regime — só aparece para Lucro Presumido ou Real */}
+        {/* PIS/COFINS regime, só aparece para Lucro Presumido ou Real */}
         {(p.regime === "lucro_presumido" || p.regime === "lucro_real") && (
           <div className="mt-3 rounded-lg border border-ink-100 bg-ink-50 px-3.5 py-2.5">
             <div className="text-[10.5px] uppercase tracking-[0.08em] text-ink-500 font-semibold mb-2">
               PIS / COFINS
             </div>
             {p.setor?.pis_aliquota_especial ? (
-              /* Setor com alíquotas especiais (ex.: ANS) — cumulativo obrigatório em qualquer regime */
+              /* Setor com alíquotas especiais (ex.: ANS), cumulativo obrigatório em qualquer regime */
               <div className="text-[12px] text-ink-600">
                 <span className="inline-flex items-center gap-1.5 font-medium">
                   <span className="w-2 h-2 rounded-full bg-ink-400 inline-block" />
                   Cumulativo obrigatório{" "}
                   <span className="font-normal text-ink-400">
-                    — {(p.setor.pis_aliquota_especial * 100).toFixed(2).replace(".", ",")}% +{" "}
+, {(p.setor.pis_aliquota_especial * 100).toFixed(2).replace(".", ",")}% +{" "}
                     {((p.setor.cofins_aliquota_especial ?? 0) * 100).toFixed(0).replace(".", ",")}%
                     {" "}(regime específico)
                   </span>
@@ -410,7 +410,7 @@ function FormPanel(p: FormPanelProps) {
               <div className="text-[12px] text-ink-600">
                 <span className="inline-flex items-center gap-1.5 font-medium">
                   <span className="w-2 h-2 rounded-full bg-ink-400 inline-block" />
-                  Cumulativo <span className="font-normal text-ink-400">(obrigatório — 0,65% + 3%)</span>
+                  Cumulativo <span className="font-normal text-ink-400">(obrigatório, 0,65% + 3%)</span>
                 </span>
               </div>
             ) : (
@@ -432,7 +432,7 @@ function FormPanel(p: FormPanelProps) {
                       <span className="text-[11px] text-ink-400 block leading-snug">
                         {opt === "nao_cumulativo"
                           ? "1,65% + 7,6% com crédito de entradas (regra geral Lucro Real)"
-                          : "0,65% + 3% sem crédito — para entidades financeiras e equiparadas (Lei 9.718/98, Art. 14)"}
+                          : "0,65% + 3% sem crédito, para entidades financeiras e equiparadas (Lei 9.718/98, Art. 14)"}
                       </span>
                     </div>
                   </label>
@@ -535,7 +535,7 @@ function FormPanel(p: FormPanelProps) {
             <CurrencyField value={p.despesasMensais} onChange={p.setDespesasMensais} />
           </div>
           <p className="text-[11.5px] text-ink-400 leading-snug">
-            Estima o <strong>IRPJ/CSLL</strong> sobre o lucro real (receita − despesas). Não altera o comparativo da reforma — que incide só sobre o consumo.
+            Estima o <strong>IRPJ/CSLL</strong> sobre o lucro real (receita − despesas). Não altera o comparativo da reforma, que incide só sobre o consumo.
           </p>
         </div>
       )}
@@ -574,10 +574,10 @@ function FormPanel(p: FormPanelProps) {
 export function AlertaOperadoraANS() {
   return (
     <div className="mt-2.5 rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-3 text-[12px] text-amber-800 leading-snug">
-      <strong className="font-semibold">Regime específico ANS (Arts. 234–238 LC 214/2025):</strong>{" "}
+      <strong className="font-semibold">Regime específico ANS (Arts. 234-238 LC 214/2025):</strong>{" "}
       a base real de cálculo é a <strong>margem</strong> (prêmios recebidos − sinistros − despesas assistenciais), não o faturamento bruto.
       O crédito de IBS/CBS é <strong>amplo sobre compras operacionais</strong>, mas <strong>vedado sobre sinistros e despesas assistenciais</strong> já deduzidos da base.
-      Os valores abaixo são orientativos — consulte seu contador para o cálculo exato.
+      Os valores abaixo são orientativos, consulte seu contador para o cálculo exato.
     </div>
   );
 }

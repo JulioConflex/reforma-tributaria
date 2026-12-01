@@ -179,7 +179,7 @@ export default function SimplesNacionalTab({ setores }: { setores: Setor[] }) {
 
   const setorOpts = setoresSimples.map((s) => ({
     value: s.id,
-    label: s.nome + (s.anexo_simples === "FATOR_R" ? " (Fator R)" : ` — Anexo ${s.anexo_simples}`),
+    label: s.nome + (s.anexo_simples === "FATOR_R" ? " (Fator R)" : `, Anexo ${s.anexo_simples}`),
   }));
 
   return (
@@ -189,7 +189,7 @@ export default function SimplesNacionalTab({ setores }: { setores: Setor[] }) {
       <aside className="rounded-2xl bg-white hairline px-6 py-6 space-y-5 lg:sticky lg:top-6">
         <div>
           <div className="text-[11px] font-semibold uppercase tracking-[0.10em] text-ink-500 mb-1">
-            Simples Nacional — LC 214/2025
+            Simples Nacional, LC 214/2025
           </div>
           <h2 className="font-display text-[20px] font-bold text-ink-900 leading-tight">
             Normal ou Híbrido?
@@ -229,7 +229,7 @@ export default function SimplesNacionalTab({ setores }: { setores: Setor[] }) {
             className="w-full accent-brand-500"
           />
           <div className="flex justify-between text-[10.5px] text-ink-400 mt-0.5">
-            <span>0% — só pessoas físicas</span><span>100% — só empresas</span>
+            <span>0%, só pessoas físicas</span><span>100%, só empresas</span>
           </div>
           <p className="mt-1.5 text-[11px] text-ink-400">
             Empresas e profissionais (médico, advogado, engenheiro etc.) que emitem nota para a própria empresa conseguem recuperar o imposto pago nas compras. Pessoas físicas, não.
@@ -243,7 +243,7 @@ export default function SimplesNacionalTab({ setores }: { setores: Setor[] }) {
           <SelectField value={String(ano)} onChange={(v) => setAno(Number(v))}>
             {[2026,2027,2028,2029,2030,2031,2032,2033].map((y) => (
               <option key={y} value={y}>
-                {y === 2026 ? "2026 — dispensado de CBS/IBS" : y === 2033 ? "2033 — sistema pleno" : String(y)}
+                {y === 2026 ? "2026, dispensado de CBS/IBS" : y === 2033 ? "2033, sistema pleno" : String(y)}
               </option>
             ))}
           </SelectField>
@@ -268,18 +268,18 @@ export default function SimplesNacionalTab({ setores }: { setores: Setor[] }) {
 
         {resultado && (
           <>
-            {/* 1. Recomendação — topo, destaque */}
+            {/* 1. Recomendação, topo, destaque */}
             <RecomendacaoCard tipo={resultado.recomendacao_tipo} texto={resultado.recomendacao} />
 
             {/* 2. Comparativo simplificado */}
             <ComparativoCard r={resultado} />
 
-            {/* 3. Fator R — só se aplicável */}
+            {/* 3. Fator R, só se aplicável */}
             {resultado.eh_fator_r && resultado.fator_r && (
               <FatorRCard dados={resultado.fator_r} />
             )}
 
-            {/* 4. Memória de cálculo — accordion */}
+            {/* 4. Memória de cálculo, accordion */}
             <div className="rounded-2xl bg-white hairline overflow-hidden">
               <button
                 type="button"
@@ -300,7 +300,7 @@ export default function SimplesNacionalTab({ setores }: { setores: Setor[] }) {
               {memoriaAberta && <MemoriaCalculo r={resultado} creditoPct={creditoPct} />}
             </div>
 
-            {/* 5. Linha do tempo — compacta */}
+            {/* 5. Linha do tempo, compacta */}
             <TimelineCard marcos={resultado.marcos} anoAtual={resultado.ano} />
           </>
         )}
@@ -346,7 +346,7 @@ function ComparativoCard({ r }: { r: SimplesAnaliseOutput }) {
   return (
     <div className="rounded-2xl bg-white hairline px-6 py-5">
       <div className="text-[11px] font-semibold uppercase tracking-[0.10em] text-ink-500 mb-4">
-        Comparativo — base R$1.000 de venda · Anexo {r.anexo_nome} · {pct2(r.das_aliquota_pct)} DAS
+        Comparativo, base R$1.000 de venda · Anexo {r.anexo_nome} · {pct2(r.das_aliquota_pct)} DAS
       </div>
 
       <div className="grid grid-cols-2 gap-4">
@@ -418,7 +418,7 @@ function ValePenaCard({ r }: { r: SimplesAnaliseOutput }) {
           <span className="text-emerald-600 text-[10px] font-bold">✓</span>
         </div>
         <p className="text-[12.5px] text-ink-700 leading-snug">
-          Em troca, cada cliente empresa recupera <strong className="text-ink-900">{brlOp(credito)}</strong> de imposto por R$1.000 que comprar de você — e pode preferir comprar de quem oferece isso.
+          Em troca, cada cliente empresa recupera <strong className="text-ink-900">{brlOp(credito)}</strong> de imposto por R$1.000 que comprar de você, e pode preferir comprar de quem oferece isso.
         </p>
       </div>
 
@@ -461,7 +461,7 @@ function FatorRCard({ dados }: { dados: FatorRDetalhe }) {
   return (
     <div className={`rounded-2xl border px-6 py-4 ${noIII ? "bg-emerald-50 border-emerald-200" : "bg-amber-50 border-amber-200"}`}>
       <div className={`text-[11px] uppercase tracking-[0.10em] font-semibold mb-3 ${noIII ? "text-emerald-700" : "text-amber-700"}`}>
-        Fator R — define o Anexo do seu setor
+        Fator R, define o Anexo do seu setor
       </div>
       <p className="text-[12px] text-ink-600 mb-3 leading-relaxed">
         Para serviços com Fator R, o Anexo (e a alíquota DAS) depende da proporção entre folha de pagamento e faturamento.
@@ -474,7 +474,7 @@ function FatorRCard({ dados }: { dados: FatorRDetalhe }) {
         </div>
         <div className="flex-1 min-w-[180px] space-y-1">
           <div className="text-[12.5px]">
-            Anexo atual: <strong className="text-ink-900">{dados.anexo_atual}</strong> —
+            Anexo atual: <strong className="text-ink-900">{dados.anexo_atual}</strong>, 
             alíquota <span className="tab-num font-semibold">{noIII ? pct2(dados.aliq_efetiva_iii) : pct2(dados.aliq_efetiva_v)}</span>
           </div>
           {!noIII && (
@@ -507,7 +507,7 @@ function MemoriaCalculo({ r, creditoPct }: { r: SimplesAnaliseOutput; creditoPct
     titulo: "1. Alíquota DAS (sua situação atual)",
     linhas: [
       { label: "Faturamento anual informado (RBT12)", valor: brl(parseBRL("") || 360000) },
-      { label: `Tabela Simples — Anexo ${r.anexo_nome}`, valor: "" },
+      { label: `Tabela Simples, Anexo ${r.anexo_nome}`, valor: "" },
       { label: "Alíquota DAS efetiva", valor: pct2(r.das_aliquota_pct), destaque: true },
       { label: "DAS mensal estimado", valor: brl(r.das_mensal) },
     ],
@@ -519,8 +519,8 @@ function MemoriaCalculo({ r, creditoPct }: { r: SimplesAnaliseOutput; creditoPct
     passos.push({
       titulo: "2. CBS e IBS de referência neste ano",
       linhas: [
-        { label: `CBS (Contribuição sobre Bens e Serviços) — ${r.ano}`, valor: pct2(r.cbs_ref_pct) },
-        { label: `IBS (Imposto sobre Bens e Serviços) — ${r.ano}`, valor: pct2(r.ibs_ref_pct) },
+        { label: `CBS (Contribuição sobre Bens e Serviços), ${r.ano}`, valor: pct2(r.cbs_ref_pct) },
+        { label: `IBS (Imposto sobre Bens e Serviços), ${r.ano}`, valor: pct2(r.ibs_ref_pct) },
         { label: "Total CBS + IBS", valor: pct2(r.cbs_ref_pct + r.ibs_ref_pct), destaque: true },
       ],
       nota: "Alíquotas de referência da LC 214/2025. No regime Híbrido, CBS e IBS são cobrados por fora do DAS a essas alíquotas.",
@@ -528,7 +528,7 @@ function MemoriaCalculo({ r, creditoPct }: { r: SimplesAnaliseOutput; creditoPct
 
     // Passo 3: Regime Normal
     passos.push({
-      titulo: "3. Regime Normal — sobre R$1.000 de venda",
+      titulo: "3. Regime Normal, sobre R$1.000 de venda",
       linhas: [
         { label: `DAS: R$ 1.000 × ${pct2(r.das_aliquota_pct)}`, valor: brlOp(r.normal.custo_por_operacao) },
         { label: "CBS/IBS embutidos no DAS (alíquota reduzida)", valor: "incluso" },
@@ -546,7 +546,7 @@ function MemoriaCalculo({ r, creditoPct }: { r: SimplesAnaliseOutput; creditoPct
     linhasHibrido.push({ label: "Custo total para você", valor: brlOp(r.hibrido.custo_por_operacao), destaque: true } as { label: string; valor: string; destaque?: boolean });
     linhasHibrido.push({ label: `Crédito disponível para o comprador B2B (CBS ${pct2(r.cbs_ref_pct)} + IBS ${pct2(r.ibs_ref_pct)} integrais)`, valor: brlOp(r.hibrido.credito_comprador_b2b) });
     passos.push({
-      titulo: "4. Regime Híbrido — sobre R$1.000 de venda",
+      titulo: "4. Regime Híbrido, sobre R$1.000 de venda",
       linhas: linhasHibrido,
       nota: `Crédito de entrada de ${creditoPct}% descontado do CBS e IBS (insumos que você compra). IS não entra na base do Simples Nacional.`,
     });
@@ -556,7 +556,7 @@ function MemoriaCalculo({ r, creditoPct }: { r: SimplesAnaliseOutput; creditoPct
       const extra = r.hibrido.custo_por_operacao - r.normal.custo_por_operacao;
       const credB2b = r.hibrido.credito_comprador_b2b;
       passos.push({
-        titulo: "5. Break-even B2B — a partir de quando o Híbrido vale",
+        titulo: "5. Break-even B2B, a partir de quando o Híbrido vale",
         linhas: [
           { label: `Custo extra do Híbrido: R$1.000 × Híbrido − R$1.000 × Normal`, valor: brlOp(extra) },
           { label: `Crédito gerado por venda B2B no Híbrido`, valor: brlOp(credB2b) },
@@ -564,12 +564,12 @@ function MemoriaCalculo({ r, creditoPct }: { r: SimplesAnaliseOutput; creditoPct
           { label: "Seu perfil informado", valor: `${r.percentual_b2b_atual.toFixed(0)}% de clientes B2B` },
           { label: "Resultado", valor: r.percentual_b2b_atual >= r.break_even_b2b_pct ? "Híbrido vantajoso" : "DAS Normal vantajoso", destaque: true },
         ],
-        nota: "Lógica baseada em CalculoSimplesPorForaService.java — Calculadora RTC Simples Nacional (Receita Federal do Brasil).",
+        nota: "Lógica baseada em CalculoSimplesPorForaService.java, Calculadora RTC Simples Nacional (Receita Federal do Brasil).",
       });
     }
   } else {
     passos.push({
-      titulo: "2. Situação em 2026 — dispensado",
+      titulo: "2. Situação em 2026, dispensado",
       linhas: [
         { label: "CBS e IBS em vigor em 2026", valor: "Não" },
         { label: "DAS Normal e Híbrido são idênticos", valor: "Sim", destaque: true },

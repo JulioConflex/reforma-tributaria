@@ -26,7 +26,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Simulador da Reforma Tributária | Conflex Contabilidade",
   description:
-    "Simule o impacto da LC 214/2025 no seu negócio: IBS, CBS e Imposto Seletivo — por Conflex Contabilidade",
+    "Simule o impacto da LC 214/2025 no seu negócio: IBS, CBS e Imposto Seletivo, por Conflex Contabilidade",
 };
 
 export default function RootLayout({

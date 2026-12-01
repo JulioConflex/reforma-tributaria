@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import AdminPanel from "../components/AdminPanel";
 
 /**
- * Página de administração — protegida no servidor: só usuários "master" entram.
+ * Página de administração, protegida no servidor: só usuários "master" entram.
  */
 export default async function AdminPage() {
   const supabase = await createClient();

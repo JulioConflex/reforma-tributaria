@@ -11,7 +11,7 @@ export interface CronogramaItem {
 }
 
 export const CRONOGRAMA: CronogramaItem[] = [
-  { ano: 2026, fase: "Testes",    curto: "Fase de testes",          desc: "Alíquotas-teste: CBS 0,9% e IBS 0,1%. Você ainda paga PIS/COFINS/ICMS/ISS normalmente — use o ano para se preparar." },
+  { ano: 2026, fase: "Testes",    curto: "Fase de testes",          desc: "Alíquotas-teste: CBS 0,9% e IBS 0,1%. Você ainda paga PIS/COFINS/ICMS/ISS normalmente, use o ano para se preparar." },
   { ano: 2027, fase: "CBS plena", curto: "CBS entra em vigor",      desc: "PIS e COFINS extintos. CBS em alíquota plena. Imposto Seletivo começa." },
   { ano: 2028, fase: "Ajuste CBS",curto: "Ajuste fino da CBS",      desc: "CBS estabilizada. ICMS e ISS ainda em vigor. Última janela para revisar regime tributário antes do IBS." },
   { ano: 2029, fase: "IBS 10%",   curto: "IBS começa",              desc: "IBS começa a substituir ICMS/ISS. 10% do IBS implementado; ICMS/ISS reduzidos em 10%." },

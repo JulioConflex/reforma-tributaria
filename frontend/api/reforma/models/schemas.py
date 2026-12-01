@@ -74,7 +74,7 @@ class SimulacaoInput(BaseModel):
             "'cumulativo' | 'nao_cumulativo'. Quando None, deriva do regime fiscal: "
             "Lucro Presumido → cumulativo (0,65%+3%); Lucro Real → não-cumulativo (1,65%+7,6%). "
             "Use 'cumulativo' para entidades financeiras e equiparadas no Lucro Real "
-            "(Lei 9.718/98, Art. 14 — excluídas do regime não-cumulativo)."
+            "(Lei 9.718/98, Art. 14, excluídas do regime não-cumulativo)."
         )
     )
     config_overrides: Optional[ConfigOverrides] = None
@@ -121,7 +121,7 @@ class FatorRInfo(BaseModel):
 
 
 class IrpjCsllInfo(BaseModel):
-    """Informação sobre IRPJ/CSLL — tributos sobre lucro não incluídos na simulação."""
+    """Informação sobre IRPJ/CSLL, tributos sobre lucro não incluídos na simulação."""
     incluido_no_das: bool = False        # True para Simples Nacional e MEI
     estimavel: bool = False              # True apenas para Lucro Presumido
     irpj_estimado: Optional[float] = None       # R$ sobre a operação simulada
@@ -203,7 +203,7 @@ class MemoriaCalculo(BaseModel):
     icms_fator: float              # fração de ICMS vigente no ano (transição)
     iss_fator: float               # fração de ISS vigente no ano (transição)
     pis_cofins_ativo: bool         # se PIS/COFINS ainda vigoram no ano
-    # Passos de IRPJ/CSLL (quando estimável — Lucro Real com despesas)
+    # Passos de IRPJ/CSLL (quando estimável, Lucro Real com despesas)
     passos_irpj_csll: list[PassoMemoria] = []
     observacoes: list[str] = []
 
@@ -238,7 +238,7 @@ class MarkupInput(BaseModel):
     )
     folha_pagamento_mensal: Optional[float] = Field(
         default=None, gt=0,
-        description="Folha de pagamento média mensal em R$ — necessária para o Fator R em setores de serviços intelectuais.",
+        description="Folha de pagamento média mensal em R$, necessária para o Fator R em setores de serviços intelectuais.",
     )
     config_overrides: Optional[ConfigOverrides] = None
 
@@ -263,4 +263,4 @@ class MarkupOutput(BaseModel):
     preco_sem_tributo: float = 0.0
     markup_sem_tributo: float = 0.0
     valores_projetados: bool = False
-    cbs_ibs_sobre_preco_novo: float = 0.0   # CBS+IBS por fora (Art. 9.º) — pago pelo comprador via Split Payment
+    cbs_ibs_sobre_preco_novo: float = 0.0   # CBS+IBS por fora (Art. 9.º), pago pelo comprador via Split Payment

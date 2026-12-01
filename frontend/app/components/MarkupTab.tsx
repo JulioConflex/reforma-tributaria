@@ -233,7 +233,7 @@ export default function MarkupTab({ setores, ano, setAno, sharedSetorId, sharedU
           <div className="mb-4 anim-in">
             <FieldLabel>
               Alíquota de ISS municipal{" "}
-              <span className="normal-case font-normal text-ink-400">(opcional, 2%–5%)</span>
+              <span className="normal-case font-normal text-ink-400">(opcional, 2%, 5%)</span>
             </FieldLabel>
             <div className="relative">
               <input
@@ -333,7 +333,7 @@ export default function MarkupTab({ setores, ano, setAno, sharedSetorId, sharedU
               </div>
             )}
 
-            {/* Hero — comparativo de preços */}
+            {/* Hero, comparativo de preços */}
             <div className="rounded-2xl bg-white hairline overflow-hidden">
 
               {/* Contexto */}
@@ -345,7 +345,7 @@ export default function MarkupTab({ setores, ano, setAno, sharedSetorId, sharedU
 
               {/* Preço principal */}
               <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-0">
-                {/* Novo preço — destaque */}
+                {/* Novo preço, destaque */}
                 <div className="p-6 lg:p-8 lg:border-r border-ink-100">
                   <div className="text-[10.5px] uppercase tracking-[0.08em] text-brand-600 font-semibold mb-1">
                     Novo preço recomendado · {ano}
@@ -358,7 +358,7 @@ export default function MarkupTab({ setores, ano, setAno, sharedSetorId, sharedU
                     {" · "}carga tributária <span className="tab-num">{result.carga_tributaria_nova_percentual.toFixed(2)}%</span>
                   </div>
 
-                  {/* Split payment breakdown — integrado */}
+                  {/* Split payment breakdown, integrado */}
                   {(result.cbs_ibs_sobre_preco_novo ?? 0) > 0 && (
                     <div className="mt-4 rounded-xl bg-brand-50 border border-brand-100 divide-y divide-brand-100 text-[12.5px]">
                       <div className="flex justify-between items-center px-3.5 py-2.5">
@@ -491,7 +491,7 @@ function MemoriaMarkup({ result }: { result: import("./types").MarkupResult }) {
   const margem = result.margem_desejada;
   const despesas = result.despesas_fixas_percentual;
 
-  // CBS/IBS são por fora — não entram no divisor do PV
+  // CBS/IBS são por fora, não entram no divisor do PV
   const cbsIbsPorFora = result.cbs_ibs_sobre_preco_novo ?? 0;
   const cbsIbsPct = pv > 0 ? (cbsIbsPorFora / pv) * 100 : 0;
   const cargaPorDentro = carga - cbsIbsPct;

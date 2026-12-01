@@ -38,11 +38,11 @@ export default function ResultadoSimulacao({ resultado, ano, setAno, inputData }
           <span className="text-amber-500 text-xl shrink-0 mt-0.5">⚠️</span>
           <div>
             <p className="font-semibold text-amber-900 text-[13.5px] mb-0.5">
-              Resultados baseados em projeções — sujeitos a alteração
+              Resultados baseados em projeções, sujeitos a alteração
             </p>
             <p className="text-[12.5px] text-amber-800 leading-relaxed">
               As alíquotas de referência do IBS (19,2%) e CBS (8,8%) são provisórias e sujeitas a Resolução do Senado Federal
-              (TCU calculou CBS em 11,3% para 2027 — prazo de deliberação 22/12/2026).
+              (TCU calculou CBS em 11,3% para 2027, prazo de deliberação 22/12/2026).
               Os valores exibidos são estimativas e <strong>poderão ser diferentes</strong> quando os valores definitivos forem divulgados.
               Consulte seu contador antes de tomar decisões estratégicas.
             </p>
@@ -73,14 +73,14 @@ export default function ResultadoSimulacao({ resultado, ano, setAno, inputData }
       {/* IS aviso */}
       {resultado.is_aplicavel && (
         <div className="rounded-2xl bg-amber-50 border border-amber-200 px-5 py-3.5 text-[13px] text-amber-900">
-          <strong>⚠️ Imposto Seletivo (MP 1.399/2026) — vigência 02/02/2027:</strong>{" "}
+          <strong>⚠️ Imposto Seletivo (MP 1.399/2026), vigência 02/02/2027:</strong>{" "}
           O IS incide sobre a base da operação e ainda compõe a base de cálculo do CBS e IBS, ampliando a carga total.
         </div>
       )}
 
       <Breakdown r={resultado} />
 
-      {resultado.reducao_setor_aplicada >= 0.6 && resultado.ano >= 2027 && (
+      {resultado.reducao_setor_aplicada >= 60 && resultado.ano >= 2027 && (
         <CashbackTributarioCard reducao={resultado.reducao_setor_aplicada} />
       )}
 
@@ -120,7 +120,7 @@ function HeroDelta({ r }: { r: SimulacaoResult }) {
     aumento     ? { label: "Aumento de carga", chip: "bg-red-50 text-red-700 border-red-100", dot: "bg-red-500" } :
                   { label: "Redução de carga", chip: "bg-emerald-50 text-emerald-700 border-emerald-100", dot: "bg-emerald-500" };
 
-  // Sparkline data — backend já retorna projecao_2026_2033
+  // Sparkline data, backend já retorna projecao_2026_2033
   const sparkData = r.projecao_2026_2033.map((p) => ({
     ano: p.ano,
     percentual_sobre_valor: p.percentual_sobre_valor,
@@ -203,18 +203,18 @@ function HeroDelta({ r }: { r: SimulacaoResult }) {
 
 /* ─────────────────────────────────────────────── BREAKDOWN ─── */
 function nomeFriendly(nome: string) {
-  if (nome.startsWith("CBS")) return "CBS — Federal";
-  if (nome.startsWith("IBS")) return "IBS — Estadual/Municipal";
-  // ISS DEVE vir antes de IS — "ISS" começa com "IS" mas são tributos distintos:
+  if (nome.startsWith("CBS")) return "CBS, Federal";
+  if (nome.startsWith("IBS")) return "IBS, Estadual/Municipal";
+  // ISS DEVE vir antes de IS, "ISS" começa com "IS" mas são tributos distintos:
   // ISS = imposto municipal sobre serviços (extingue em 2033)
   // IS  = Imposto Seletivo, "imposto do pecado" (bebidas, tabaco, veículos, etc.)
-  if (nome.startsWith("ISS") && nome.includes("vigente")) return "ISS — Municipal (extingue em 2033)";
-  if (nome.startsWith("ISS")) return "ISS — Municipal";
-  if (nome.startsWith("IS ") || nome === "IS") return "IS — Imposto Seletivo";
-  if (nome.startsWith("PIS")) return "PIS — Federal";
-  if (nome.startsWith("COFINS")) return "COFINS — Federal";
-  if (nome.startsWith("ICMS")) return nome.replace(/ICMS \((\w{2})\)/, "ICMS — Estadual ($1)");
-  if (nome.startsWith("DAS")) return "DAS — Simples Nacional";
+  if (nome.startsWith("ISS") && nome.includes("vigente")) return "ISS, Municipal (extingue em 2033)";
+  if (nome.startsWith("ISS")) return "ISS, Municipal";
+  if (nome.startsWith("IS ") || nome === "IS") return "IS, Imposto Seletivo";
+  if (nome.startsWith("PIS")) return "PIS, Federal";
+  if (nome.startsWith("COFINS")) return "COFINS, Federal";
+  if (nome.startsWith("ICMS")) return nome.replace(/ICMS \((\w{2})\)/, "ICMS, Estadual ($1)");
+  if (nome.startsWith("DAS")) return "DAS, Simples Nacional";
   return nome;
 }
 
@@ -251,7 +251,7 @@ function Breakdown({ r }: { r: SimulacaoResult }) {
         />
         <BreakdownColumn
           title="Novo sistema"
-          subtitle="LC 214/2025 — IBS + CBS"
+          subtitle="LC 214/2025, IBS + CBS"
           total={r.sistema_novo.total}
           pct={r.sistema_novo.percentual_sobre_valor}
           detalhes={r.sistema_novo.detalhes}
@@ -265,7 +265,7 @@ function Breakdown({ r }: { r: SimulacaoResult }) {
       <div className="px-6 lg:px-7 py-3.5 border-t border-ink-100 bg-ink-50/40 text-[11.5px] text-ink-500 leading-relaxed flex gap-2">
         <span className="text-brand-400 shrink-0">ℹ️</span>
         <span>
-          <strong className="text-ink-700">Cálculo “por fora”:</strong> no novo sistema, IBS e CBS são somados ao preço e calculados sobre uma base que exclui os demais tributos — diferente do ICMS/ISS atuais, que são “por dentro” (embutidos no preço). Compras e insumos da atividade geram crédito de IBS/CBS; uso/consumo pessoal não.
+          <strong className="text-ink-700">Cálculo “por fora”:</strong> no novo sistema, IBS e CBS são somados ao preço e calculados sobre uma base que exclui os demais tributos, diferente do ICMS/ISS atuais, que são “por dentro” (embutidos no preço). Compras e insumos da atividade geram crédito de IBS/CBS; uso/consumo pessoal não.
         </span>
       </div>
     </div>
@@ -381,7 +381,7 @@ function MemoSteps({ title, detalhes, accent, showFormulas }: { title: string; d
               <div className="mt-1.5 text-[10.5px] text-ink-400 font-mono leading-relaxed">{d.formula}</div>
             )}
             {d.informativo && (
-              <div className="mt-1 text-[11px] text-ink-400">(informativo — não entra no total)</div>
+              <div className="mt-1 text-[11px] text-ink-400">(informativo, não entra no total)</div>
             )}
           </li>
         ))}
@@ -402,7 +402,7 @@ function MemoriaCalculoCard({ m, r }: { m: MemoriaCalculo; r: SimulacaoResult })
         <div>
           <div className="text-[11px] uppercase tracking-[0.10em] text-ink-500 font-semibold mb-0.5">Transparência</div>
           <h3 className="font-display text-[17px] font-bold text-ink-900 leading-tight">Memória de cálculo</h3>
-          <p className="text-[12.5px] text-ink-500 mt-0.5">Quanto cada tributo representa — para validar com seu contador.</p>
+          <p className="text-[12.5px] text-ink-500 mt-0.5">Quanto cada tributo representa, para validar com seu contador.</p>
         </div>
         <span className={`shrink-0 ml-4 w-7 h-7 rounded-full bg-ink-50 border border-ink-200 flex items-center justify-center text-ink-500 text-lg leading-none transition-transform ${open ? "rotate-45" : ""}`}>+</span>
       </button>
@@ -419,8 +419,8 @@ function MemoriaCalculoCard({ m, r }: { m: MemoriaCalculo; r: SimulacaoResult })
             {m.despesas_mensais != null && <MemoRow k="Despesas mensais" v={brl(m.despesas_mensais)} />}
           </MemoSection>
 
-          <MemoSteps title="Sistema atual — tributo a tributo" detalhes={r.sistema_atual.detalhes} showFormulas={showFormulas} />
-          <MemoSteps title="Novo sistema (reforma) — tributo a tributo" detalhes={r.sistema_novo.detalhes} accent showFormulas={showFormulas} />
+          <MemoSteps title="Sistema atual, tributo a tributo" detalhes={r.sistema_atual.detalhes} showFormulas={showFormulas} />
+          <MemoSteps title="Novo sistema (reforma), tributo a tributo" detalhes={r.sistema_novo.detalhes} accent showFormulas={showFormulas} />
 
           {/* Toggle fórmulas detalhadas */}
           <div className="flex items-center gap-3 pt-1">
@@ -447,7 +447,7 @@ function MemoriaCalculoCard({ m, r }: { m: MemoriaCalculo; r: SimulacaoResult })
 
           {m.passos_irpj_csll.length > 0 && showFormulas && (
             <div>
-              <div className="text-[11px] uppercase tracking-[0.08em] text-ink-400 font-semibold mb-2">IRPJ / CSLL — à parte (a reforma não altera)</div>
+              <div className="text-[11px] uppercase tracking-[0.08em] text-ink-400 font-semibold mb-2">IRPJ / CSLL, à parte (a reforma não altera)</div>
               <ul className="space-y-1.5">
                 {m.passos_irpj_csll.map((p, i) => (
                   <li key={i} className="text-[12.5px] leading-snug">
@@ -476,7 +476,7 @@ function MemoriaCalculoCard({ m, r }: { m: MemoriaCalculo; r: SimulacaoResult })
 
 /* ──────────────────────────── CASHBACK TRIBUTARIO ─── */
 function CashbackTributarioCard({ reducao }: { reducao: number }) {
-  const semCbsIbs = reducao === 1.0;
+  const semCbsIbs = reducao >= 100;
   return (
     <div className="rounded-2xl bg-emerald-50 border border-emerald-200 px-6 py-5">
       <div className="text-[11px] uppercase tracking-[0.10em] text-emerald-700 font-semibold mb-1">
@@ -487,7 +487,7 @@ function CashbackTributarioCard({ reducao }: { reducao: number }) {
       </h3>
       {semCbsIbs ? (
         <p className="text-[12.5px] text-emerald-800 leading-relaxed">
-          Seu setor tem reducao total (aliquota zero) — nao ha CBS/IBS a ser devolvido via cashback.
+          Seu setor tem reducao total (aliquota zero), nao ha CBS/IBS a ser devolvido via cashback.
         </p>
       ) : (
         <>
@@ -519,7 +519,7 @@ function SimplesComparativoCard({ comp, ano }: { comp: SimplesNacionalComparativ
           Simples Nacional · {ano}
         </div>
         <h3 className="font-display text-[17px] font-bold text-ink-900 leading-tight">
-          Normal vs Híbrido — qual vale mais para o seu negócio?
+          Normal vs Híbrido, qual vale mais para o seu negócio?
         </h3>
         <p className="text-[12.5px] text-ink-500 mt-1 leading-snug">
           A partir de 2027, empresas do Simples podem optar pelo regime Híbrido: recolher IBS e CBS
@@ -534,12 +534,12 @@ function SimplesComparativoCard({ comp, ano }: { comp: SimplesNacionalComparativ
             <span className="shrink-0 mt-0.5 text-amber-500 text-base">⚠️</span>
             <div className="space-y-1">
               <p className="text-[12px] text-amber-800 leading-relaxed">
-                <strong className="font-semibold text-amber-900">Valores são ESTIMATIVAS — não é o que você vai pagar de fato.</strong>{" "}
+                <strong className="font-semibold text-amber-900">Valores são ESTIMATIVAS, não é o que você vai pagar de fato.</strong>{" "}
                 A regulamentação do CBS/IBS dentro do DAS ainda será publicada pelo CG-IBS. Os números reais poderão ser diferentes.
               </p>
               <p className="text-[11.5px] text-amber-700 leading-relaxed">
                 <strong>Fim do crédito presumido de 9,25%:</strong> clientes no Lucro Real que compravam de você e usavam 9,25% de crédito de PIS/COFINS
-                perderão esse benefício. No Simples Tradicional, o crédito passa a ser proporcional apenas ao CBS/IBS efetivo dentro do DAS — muito menor.
+                perderão esse benefício. No Simples Tradicional, o crédito passa a ser proporcional apenas ao CBS/IBS efetivo dentro do DAS, muito menor.
               </p>
             </div>
           </div>
@@ -548,7 +548,7 @@ function SimplesComparativoCard({ comp, ano }: { comp: SimplesNacionalComparativ
 
       {iguais ? (
         <div className="px-6 lg:px-7 py-5 text-[13px] text-ink-600">
-          Em 2026, as duas opções são equivalentes — IBS/CBS estão em fase-teste simbólica.
+          Em 2026, as duas opções são equivalentes, IBS/CBS estão em fase-teste simbólica.
         </div>
       ) : (
         <div className="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-ink-100 mt-4">
@@ -570,7 +570,7 @@ function SimplesComparativoCard({ comp, ano }: { comp: SimplesNacionalComparativ
                 Mínimo (~1% do valor)
               </div>
               <div className="text-[11px] text-ink-400 mt-0.5 leading-snug">
-                CBS/IBS dentro do DAS com alíquota reduzida — crédito muito menor que o regime regular (LC 214/2025, Art. 28)
+                CBS/IBS dentro do DAS com alíquota reduzida, crédito muito menor que o regime regular (LC 214/2025, Art. 28)
               </div>
             </div>
 
@@ -605,7 +605,7 @@ function SimplesComparativoCard({ comp, ano }: { comp: SimplesNacionalComparativ
                 {brl(comp.credito_cliente_por_fora)}
               </div>
               <div className="text-[11px] text-ink-400 mt-0.5 leading-snug">
-                crédito integral de IBS + CBS pela alíquota plena — igual ao regime regular
+                crédito integral de IBS + CBS pela alíquota plena, igual ao regime regular
               </div>
             </div>
 
@@ -627,7 +627,7 @@ function SimplesComparativoCard({ comp, ano }: { comp: SimplesNacionalComparativ
   );
 }
 
-/* ─────────────── SIMPLES — JANELA DECISAO + OBRIGACOES ────────── */
+/* ─────────────── SIMPLES, JANELA DECISAO + OBRIGACOES ────────── */
 function SimplesGuiaCard({ ano }: { ano: number }) {
   if (ano < 2027) return null;
 
@@ -649,12 +649,12 @@ function SimplesGuiaCard({ ano }: { ano: number }) {
         {/* Janela de decisão */}
         <div>
           <div className="text-[11px] font-semibold text-ink-500 uppercase tracking-wide mb-2">
-            Janela de decisão — Tradicional ou Híbrido
+            Janela de decisão, Tradicional ou Híbrido
           </div>
           <div className="space-y-2">
             {[
-              { prazo: "Set/2026 (urgente)", desc: "Define a opção para Jan–Jun 2027. Prazo: 01 a 30 de setembro de 2026.", urgente: true },
-              { prazo: "Mar/2027", desc: "Define a opção para Jul–Dez 2027. Possível mudar se perdeu setembro.", urgente: false },
+              { prazo: "Set/2026 (urgente)", desc: "Define a opção para Jan, Jun 2027. Prazo: 01 a 30 de setembro de 2026.", urgente: true },
+              { prazo: "Mar/2027", desc: "Define a opção para Jul, Dez 2027. Possível mudar se perdeu setembro.", urgente: false },
               { prazo: "Semestral", desc: "A partir de 2027, revisão a cada 6 meses (Set e Mar de cada ano).", urgente: false },
             ].map(({ prazo, desc, urgente }) => (
               <div key={prazo} className={`rounded-lg px-3.5 py-2.5 flex gap-3 items-start ${urgente ? "bg-amber-50 border border-amber-200" : "bg-ink-50 border border-ink-100"}`}>
@@ -677,8 +677,8 @@ function SimplesGuiaCard({ ano }: { ano: number }) {
             {[
               { prazo: "01/09/2026", label: "Emissor Nota Fiscal Nacional", desc: "ME e EPP passam a emitir NF pelo sistema nacional unificado." },
               { prazo: "Jan/2027", label: "Destaque de CBS e IBS na NF", desc: "Obrigatório em toda nota, inclusive no Simples Tradicional." },
-              { prazo: "Jan/2027", label: "NBS — Nomenclatura Brasileira de Serviços", desc: "Novo campo que classifica o tipo de serviço. Erros afetam o crédito do comprador." },
-              { prazo: "Jan/2027", label: "cClassTrib — Código de Classificação Tributária", desc: "Identidade da operação para o Fisco. Obrigatório em toda NF-e." },
+              { prazo: "Jan/2027", label: "NBS, Nomenclatura Brasileira de Serviços", desc: "Novo campo que classifica o tipo de serviço. Erros afetam o crédito do comprador." },
+              { prazo: "Jan/2027", label: "cClassTrib, Código de Classificação Tributária", desc: "Identidade da operação para o Fisco. Obrigatório em toda NF-e." },
             ].map(({ prazo, label, desc }) => (
               <div key={label} className="flex gap-3 items-start bg-ink-50 rounded-lg px-3.5 py-2.5">
                 <span className="text-[10px] font-semibold text-brand-600 shrink-0 mt-0.5 min-w-[56px]">{prazo}</span>
@@ -693,7 +693,7 @@ function SimplesGuiaCard({ ano }: { ano: number }) {
 
         {/* Globalização de receitas */}
         <div className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-3.5">
-          <div className="text-[11.5px] font-semibold text-amber-900 mb-1">Globalização de Receitas — novo risco ao limite</div>
+          <div className="text-[11.5px] font-semibold text-amber-900 mb-1">Globalização de Receitas, novo risco ao limite</div>
           <p className="text-[11.5px] text-amber-800 leading-relaxed">
             A Receita Federal passará a somar o faturamento de outras fontes para verificar o limite de R$ 4,8 mi:
             faturamento do sócio como autônomo (PF), outros CNPJs em que o sócio é administrador, taxas adicionais cobradas ao cliente,
@@ -709,11 +709,11 @@ function SimplesGuiaCard({ ano }: { ano: number }) {
           <div className="space-y-1">
             {[
               "Quitar todos os débitos fiscais (obrigatório para exercer a opção)",
-              "Mapear perfil da clientela: % B2B x B2C — clientes PJ precisam de crédito?",
+              "Mapear perfil da clientela: % B2B x B2C, clientes PJ precisam de crédito?",
               "Simular com o contador: Tradicional vs Híbrido (carga x competitividade)",
               "Atualizar software de NF para o Emissor Nacional (prazo: 01/09/2026)",
               "Verificar NBS e cClassTrib corretos para cada serviço/produto",
-              "Revisar contratos B2B — fim do crédito presumido de 9,25% pode pressionar preços",
+              "Revisar contratos B2B, fim do crédito presumido de 9,25% pode pressionar preços",
             ].map((item) => (
               <div key={item} className="flex gap-2 items-start text-[12px] text-ink-600 leading-snug">
                 <span className="text-ink-400 shrink-0 mt-0.5">☐</span>
@@ -801,9 +801,9 @@ function ProjectionDetail({ r, ano, setAno }: { r: SimulacaoResult; ano: number;
         </table>
       </div>
       <p className="text-xs text-ink-400 mt-3 pt-3 border-t border-ink-100">
-        <span className="font-semibold text-amber-600">Estimativa</span> Anos 2027–2033: valores estimados com alíquotas de referência provisórias
+        <span className="font-semibold text-amber-600">Estimativa</span> Anos 2027-2033: valores estimados com alíquotas de referência provisórias
         (CBS 8,8% + IBS 19,2% = 28%), sujeitas a confirmação pelo Senado Federal.
-        Cronograma: LC 214/2025, Arts. 350–357.
+        Cronograma: LC 214/2025, Arts. 350-357.
       </p>
     </div>
   );
@@ -817,7 +817,7 @@ function FatorRCard({ info }: { info: FatorRInfo }) {
       <div className="flex items-start gap-2">
         <span className="text-amber-600 text-lg mt-0.5">⚖️</span>
         <div>
-          <h4 className="font-semibold text-amber-900 text-[14px]">Fator R — Qual Anexo do Simples se aplica?</h4>
+          <h4 className="font-semibold text-amber-900 text-[14px]">Fator R, Qual Anexo do Simples se aplica?</h4>
           <p className="text-[12.5px] text-amber-800 mt-0.5 leading-relaxed">{info.mensagem}</p>
         </div>
       </div>
@@ -825,12 +825,12 @@ function FatorRCard({ info }: { info: FatorRInfo }) {
       {semFolha && info.cenario_iii && info.cenario_v && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="rounded-lg border border-green-200 bg-white px-3 py-3">
-            <div className="text-[11.5px] font-semibold text-green-700 mb-1">Cenário A — Fator R ≥ 28% → Anexo III</div>
+            <div className="text-[11.5px] font-semibold text-green-700 mb-1">Cenário A, Fator R ≥ 28% → Anexo III</div>
             <div className="text-[20px] font-bold text-green-800 tab-num">{brl(info.cenario_iii.total)}</div>
             <div className="text-[11px] text-green-600">Alíquota efetiva: {info.cenario_iii.aliquota_efetiva.toFixed(2)}%</div>
           </div>
           <div className="rounded-lg border border-orange-200 bg-white px-3 py-3">
-            <div className="text-[11.5px] font-semibold text-orange-700 mb-1">Cenário B — Fator R &lt; 28% → Anexo V</div>
+            <div className="text-[11.5px] font-semibold text-orange-700 mb-1">Cenário B, Fator R &lt; 28% → Anexo V</div>
             <div className="text-[20px] font-bold text-orange-800 tab-num">{brl(info.cenario_v.total)}</div>
             <div className="text-[11px] text-orange-600">Alíquota efetiva: {info.cenario_v.aliquota_efetiva.toFixed(2)}%</div>
           </div>
@@ -937,8 +937,8 @@ function RecomendacoesCard({ recs }: { recs: RecomendacaoItem[] }) {
 /* ─────────────────────────────────────────────── BASE LEGAL ─── */
 function BaseLegal() {
   const items = [
-    { code: "LC 214/2025", label: "CBS, IBS, IS e cronograma 2026–2033" },
-    { code: "EC 132/2023", label: "Reforma constitucional — IVA Dual" },
+    { code: "LC 214/2025", label: "CBS, IBS, IS e cronograma 2026-2033" },
+    { code: "EC 132/2023", label: "Reforma constitucional, IVA Dual" },
     { code: "LC 123/2006", label: "Simples Nacional e MEI" },
     { code: "LC 116/2003", label: "ISS (vigente até extinção gradual)" },
   ];

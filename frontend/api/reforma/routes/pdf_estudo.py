@@ -21,7 +21,7 @@ from reportlab.platypus.flowables import Flowable
 from ..engine.calculadora import (
     calcular_sistema_atual, calcular_sistema_novo, _irpj_csll_por_operacao,
 )
-from ..engine.regras import get_setor, get_cronograma, get_icms_uf
+from ..engine.regras import get_setor, get_cronograma, get_icms_uf, get_iss_padrao
 
 router = APIRouter(prefix="/api/py", tags=["pdf"])
 
@@ -1690,7 +1690,7 @@ def _reforma_section(
 
     pis_r = 0.0065 if inp.regime_atual == "lucro_presumido" else 0.0165
     cof_r = 0.030  if inp.regime_atual == "lucro_presumido" else 0.076
-    trib_r = so.get("iss_padrao", 0.03) if tipo == "servico" else icms_uf
+    trib_r = get_iss_padrao(so) if tipo == "servico" else icms_uf
 
     # ── CABECALHO ───────────────────────────────────────────────────────────
     elements.append(KeepTogether([

@@ -54,7 +54,7 @@
       "is_aplicavel": false,
       "icms_padrao": null,
       "iss_padrao": 0.03,
-      "obs": "Redução de 30% conforme LC 214/2025, Art. 127, VII – profissões regulamentadas (contador/contabilista). Simples Nacional: Fator R (Anexo III ou V). MEI vedado pelo CRC."
+      "obs": "Redução de 30% conforme LC 214/2025, Art. 127, VII, profissões regulamentadas (contador/contabilista). Simples Nacional: Fator R (Anexo III ou V). MEI vedado pelo CRC."
     },
     {
       "id": "servicos_advocacia",
@@ -68,7 +68,7 @@
       "is_aplicavel": false,
       "icms_padrao": null,
       "iss_padrao": 0.03,
-      "obs": "Redução de 30% conforme LC 214/2025, Art. 127, II – profissões regulamentadas (advogado). Simples Nacional: Fator R (Anexo III ou V). MEI vedado pela OAB."
+      "obs": "Redução de 30% conforme LC 214/2025, Art. 127, II, profissões regulamentadas (advogado). Simples Nacional: Fator R (Anexo III ou V). MEI vedado pela OAB."
     },
     {
       "id": "servicos_engenharia",
@@ -82,7 +82,7 @@
       "is_aplicavel": false,
       "icms_padrao": null,
       "iss_padrao": 0.03,
-      "obs": "Redução de 30% conforme LC 214/2025, Art. 127, III e XI – profissões regulamentadas (engenheiro/arquiteto/agrônomo). Simples Nacional: Fator R (Anexo III ou V). MEI vedado pelo CREA/CAU."
+      "obs": "Redução de 30% conforme LC 214/2025, Art. 127, III e XI, profissões regulamentadas (engenheiro/arquiteto/agrônomo). Simples Nacional: Fator R (Anexo III ou V). MEI vedado pelo CREA/CAU."
     },
     {
       "id": "servicos_medicina_veterinaria",
@@ -96,7 +96,7 @@
       "is_aplicavel": false,
       "icms_padrao": null,
       "iss_padrao": 0.02,
-      "obs": "Redução de 30% conforme LC 214/2025, Art. 127, XIII – profissão regulamentada (médico veterinário/zootecnista). Simples Nacional: Fator R (Anexo III ou V). MEI vedado pelo CRMV."
+      "obs": "Redução de 30% conforme LC 214/2025, Art. 127, XIII, profissão regulamentada (médico veterinário/zootecnista). Simples Nacional: Fator R (Anexo III ou V). MEI vedado pelo CRMV."
     },
     {
       "id": "medicina_clinicas",
@@ -110,7 +110,7 @@
       "is_aplicavel": false,
       "icms_padrao": null,
       "iss_padrao": 0.02,
-      "obs": "Redução de 60% conforme LC 214/2025, Art. 128, II e Art. 130 – serviços de saúde (Anexo III). O médico NÃO consta no rol de 30% do Art. 127; o serviço médico é tratado como serviço de saúde (60%). Simples Nacional: Fator R (Anexo III ou V). MEI vedado pelo CRM."
+      "obs": "Redução de 60% conforme LC 214/2025, Art. 128, II e Art. 130, serviços de saúde (Anexo III). O médico NÃO consta no rol de 30% do Art. 127; o serviço médico é tratado como serviço de saúde (60%). Simples Nacional: Fator R (Anexo III ou V). MEI vedado pelo CRM."
     },
     {
       "id": "odontologia",
@@ -124,7 +124,7 @@
       "is_aplicavel": false,
       "icms_padrao": null,
       "iss_padrao": 0.02,
-      "obs": "Redução de 60% conforme LC 214/2025, Art. 128, II e Art. 130 – serviços de saúde (Anexo III). O dentista NÃO consta no rol de 30% do Art. 127; o serviço odontológico é serviço de saúde (60%). Simples Nacional: Fator R (Anexo III ou V). MEI vedado pelo CRO."
+      "obs": "Redução de 60% conforme LC 214/2025, Art. 128, II e Art. 130, serviços de saúde (Anexo III). O dentista NÃO consta no rol de 30% do Art. 127; o serviço odontológico é serviço de saúde (60%). Simples Nacional: Fator R (Anexo III ou V). MEI vedado pelo CRO."
     },
     {
       "id": "psicologia_terapias",
@@ -138,7 +138,7 @@
       "is_aplicavel": false,
       "icms_padrao": null,
       "iss_padrao": 0.02,
-      "obs": "Redução de 60% conforme LC 214/2025, Art. 128, II e Art. 130 – serviços de saúde (Anexo III). Psicólogos, fonoaudiólogos e fisioterapeutas NÃO constam no rol de 30% do Art. 127; seus serviços são serviços de saúde (60%). Simples Nacional: Fator R (Anexo III ou V). MEI vedado pelo CRP/CREFITO."
+      "obs": "Redução de 60% conforme LC 214/2025, Art. 128, II e Art. 130, serviços de saúde (Anexo III). Psicólogos, fonoaudiólogos e fisioterapeutas NÃO constam no rol de 30% do Art. 127; seus serviços são serviços de saúde (60%). Simples Nacional: Fator R (Anexo III ou V). MEI vedado pelo CRP/CREFITO."
     },
     {
       "id": "nutricao_dietistas",
@@ -152,11 +152,11 @@
       "is_aplicavel": false,
       "icms_padrao": null,
       "iss_padrao": 0.02,
-      "obs": "Redução de 60% conforme LC 214/2025, Art. 128, II e Art. 130 – serviços de saúde (Anexo III). O nutricionista NÃO consta no rol de 30% do Art. 127; o serviço de nutrição clínica é serviço de saúde (60%). Simples Nacional: Fator R (Anexo III ou V). MEI vedado pelo CRN."
+      "obs": "Redução de 60% conforme LC 214/2025, Art. 128, II e Art. 130, serviços de saúde (Anexo III). O nutricionista NÃO consta no rol de 30% do Art. 127; o serviço de nutrição clínica é serviço de saúde (60%). Simples Nacional: Fator R (Anexo III ou V). MEI vedado pelo CRN."
     },
     {
       "id": "farmacia_profissional",
-      "nome": "Farmácia – Serviços Profissionais (farmacêutico clínico)",
+      "nome": "Farmácia, Serviços Profissionais (farmacêutico clínico)",
       "tipo": "servico",
       "anexo_simples": "FATOR_R",
       "mei_permitido": false,
@@ -166,7 +166,7 @@
       "is_aplicavel": false,
       "icms_padrao": null,
       "iss_padrao": 0.02,
-      "obs": "Redução de 60% — atenção farmacêutica tratada como serviço de saúde (LC 214/2025, Art. 128, II e Art. 130, Anexo III). O farmacêutico NÃO consta no rol de 30% do Art. 127. CONFIRMAR o enquadramento do serviço no Anexo III (NBS); se não enquadrado, aplica-se alíquota cheia. Simples Nacional: Fator R (Anexo III ou V). MEI vedado pelo CFF."
+      "obs": "Redução de 60%, atenção farmacêutica tratada como serviço de saúde (LC 214/2025, Art. 128, II e Art. 130, Anexo III). O farmacêutico NÃO consta no rol de 30% do Art. 127. CONFIRMAR o enquadramento do serviço no Anexo III (NBS); se não enquadrado, aplica-se alíquota cheia. Simples Nacional: Fator R (Anexo III ou V). MEI vedado pelo CFF."
     },
     {
       "id": "educacao_fisica_personal",
@@ -180,7 +180,7 @@
       "is_aplicavel": false,
       "icms_padrao": null,
       "iss_padrao": 0.02,
-      "obs": "Redução de 30% conforme LC 214/2025, Art. 127, X – profissão regulamentada (profissional de educação física). Simples Nacional: Fator R (Anexo III ou V). Personal trainer autônomo pode ser MEI (CNAE 8591-1/00 ou similar permitido)."
+      "obs": "Redução de 30% conforme LC 214/2025, Art. 127, X, profissão regulamentada (profissional de educação física). Simples Nacional: Fator R (Anexo III ou V). Personal trainer autônomo pode ser MEI (CNAE 8591-1/00 ou similar permitido)."
     },
     {
       "id": "administracao_negocios",
@@ -194,7 +194,7 @@
       "is_aplicavel": false,
       "icms_padrao": null,
       "iss_padrao": 0.03,
-      "obs": "Redução de 30% conforme LC 214/2025, Art. 127, I – profissão regulamentada (administrador). Simples Nacional: Fator R (Anexo III ou V). MEI vedado pelo CRA."
+      "obs": "Redução de 30% conforme LC 214/2025, Art. 127, I, profissão regulamentada (administrador). Simples Nacional: Fator R (Anexo III ou V). MEI vedado pelo CRA."
     },
     {
       "id": "economia_consultoria",
@@ -208,7 +208,7 @@
       "is_aplicavel": false,
       "icms_padrao": null,
       "iss_padrao": 0.03,
-      "obs": "Redução de 30% conforme LC 214/2025, Art. 127, VIII – profissão regulamentada (economista). Simples Nacional: Fator R (Anexo III ou V). MEI vedado pelo CORECON."
+      "obs": "Redução de 30% conforme LC 214/2025, Art. 127, VIII, profissão regulamentada (economista). Simples Nacional: Fator R (Anexo III ou V). MEI vedado pelo CORECON."
     },
     {
       "id": "saude_clinicas",
@@ -224,7 +224,7 @@
       "iss_padrao": 0.02,
       "presuncao_irpj": 0.08,
       "presuncao_csll": 0.12,
-      "obs": "Redução de 60% conforme LC 214/2025, Art. 128, II e Art. 130 – serviços de saúde (Anexo III): hospitais, clínicas com internação, laboratórios. IRPJ/CSLL: presunção hospitalar 8%/12% (RIR/2018 Art. 15, §1º, III e Solução de Consulta COSIT 21/2014). Simples Nacional: Anexo III. MEI incompatível com esta escala operacional."
+      "obs": "Redução de 60% conforme LC 214/2025, Art. 128, II e Art. 130, serviços de saúde (Anexo III): hospitais, clínicas com internação, laboratórios. IRPJ/CSLL: presunção hospitalar 8%/12% (RIR/2018 Art. 15, §1º, III e Solução de Consulta COSIT 21/2014). Simples Nacional: Anexo III. MEI incompatível com esta escala operacional."
     },
     {
       "id": "laboratorio_diagnostico",
@@ -239,7 +239,7 @@
       "icms_padrao": null,
       "iss_padrao": 0.02,
       "presuncao_irpj": 0.32,
-      "obs": "Redução de 60% conforme LC 214/2025, Art. 130 – Anexo III (análises clínicas, diagnóstico por imagem: raio-X, tomografia, ressonância magnética, ultrassom, patologia). IRPJ/CSLL: presunção 32% (serviço, não hospitalar). Simples Nacional: Anexo III. CNAE: 8640-2 (diagnóstico por imagem) e 8630-5 (atividades de atenção à saúde humana)."
+      "obs": "Redução de 60% conforme LC 214/2025, Art. 130, Anexo III (análises clínicas, diagnóstico por imagem: raio-X, tomografia, ressonância magnética, ultrassom, patologia). IRPJ/CSLL: presunção 32% (serviço, não hospitalar). Simples Nacional: Anexo III. CNAE: 8640-2 (diagnóstico por imagem) e 8630-5 (atividades de atenção à saúde humana)."
     },
     {
       "id": "fisioterapia_reabilitacao",
@@ -254,7 +254,7 @@
       "icms_padrao": null,
       "iss_padrao": 0.02,
       "presuncao_irpj": 0.32,
-      "obs": "Redução de 60% conforme LC 214/2025, Art. 130 – Anexo III (fisioterapia, terapia ocupacional, reabilitação física). IRPJ/CSLL: presunção 32%. Simples Nacional: Fator R (Anexo III ou V). MEI vedado pelo CREFITO. CNAE: 8650-0 (atividades de fisioterapia)."
+      "obs": "Redução de 60% conforme LC 214/2025, Art. 130, Anexo III (fisioterapia, terapia ocupacional, reabilitação física). IRPJ/CSLL: presunção 32%. Simples Nacional: Fator R (Anexo III ou V). MEI vedado pelo CREFITO. CNAE: 8650-0 (atividades de fisioterapia)."
     },
     {
       "id": "administradora_cartao_beneficio",
@@ -269,7 +269,7 @@
       "icms_padrao": null,
       "iss_padrao": 0.02,
       "presuncao_irpj": 0.32,
-      "obs": "Redução de 60% conforme LC 214/2025, Art. 130, Parágrafo Único – administradoras de cartão de benefício que intermedeiam serviços de saúde (médicos, dentistas, farmácias, laboratórios) para trabalhadores de outras organizações. Inovação da LC 214/2025: o benefício de 60% se estende ao intermediador. Requer mapeamento dos CNAEs dos prestadores credenciados e compliance. CNAE: 6422-9/00 ou equivalente de administração de benefícios corporativos."
+      "obs": "Redução de 60% conforme LC 214/2025, Art. 130, Parágrafo Único, administradoras de cartão de benefício que intermedeiam serviços de saúde (médicos, dentistas, farmácias, laboratórios) para trabalhadores de outras organizações. Inovação da LC 214/2025: o benefício de 60% se estende ao intermediador. Requer mapeamento dos CNAEs dos prestadores credenciados e compliance. CNAE: 6422-9/00 ou equivalente de administração de benefícios corporativos."
     },
     {
       "id": "operadoras_planos_saude_odontologicos",
@@ -287,8 +287,8 @@
       "cofins_aliquota_especial": 0.04,
       "regime_pis_cofins": "cumulativo",
       "regime_calculo": "margem",
-      "credito_obs": "Crédito AMPLO sobre aquisições operacionais (equipamentos, TI, serviços administrativos). VEDADO sobre sinistros, indenizações e despesas assistenciais — esses valores já são deduzidos da base de cálculo (Art. 235 LC 214/2025), e tomá-los como crédito configuraria duplo benefício. Adquirentes de planos de saúde também NÃO têm crédito (Art. 238), exceto quando o plano é obrigatório por ACT/CCT.",
-      "obs": "Redução de 60% conforme LC 214/2025, Art. 128, II e Art. 130 – serviços de saúde. REGIME ESPECÍFICO (Arts. 234–243): a base de cálculo não é o prêmio bruto, mas a MARGEM (prêmios recebidos menos sinistros, indenizações, cancelamentos e custos de intermediação). Operadoras têm crédito amplo sobre compras operacionais, mas vedado sobre despesas assistenciais já deduzidas da base. Operadoras reguladas pela ANS (Lei 9.656/1998 e Lei 9.961/2000 – CNAE 6511-1/01 e 6512-0/00). PIS/COFINS: regime cumulativo obrigatório — PIS 0,65% (Lei 9.715/1998) + COFINS 4% (Lei 9.718/1998), excluídas do regime não-cumulativo (Lei 10.637/2002, Art. 8 e Lei 10.833/2003, Art. 10). Simples Nacional: Anexo III. MEI vedado — exige autorização ANS, capital mínimo regulatório e reservas técnicas atuariais."
+      "credito_obs": "Crédito AMPLO sobre aquisições operacionais (equipamentos, TI, serviços administrativos). VEDADO sobre sinistros, indenizações e despesas assistenciais, esses valores já são deduzidos da base de cálculo (Art. 235 LC 214/2025), e tomá-los como crédito configuraria duplo benefício. Adquirentes de planos de saúde também NÃO têm crédito (Art. 238), exceto quando o plano é obrigatório por ACT/CCT.",
+      "obs": "Redução de 60% conforme LC 214/2025, Art. 128, II e Art. 130, serviços de saúde. REGIME ESPECÍFICO (Arts. 234, 243): a base de cálculo não é o prêmio bruto, mas a MARGEM (prêmios recebidos menos sinistros, indenizações, cancelamentos e custos de intermediação). Operadoras têm crédito amplo sobre compras operacionais, mas vedado sobre despesas assistenciais já deduzidas da base. Operadoras reguladas pela ANS (Lei 9.656/1998 e Lei 9.961/2000, CNAE 6511-1/01 e 6512-0/00). PIS/COFINS: regime cumulativo obrigatório, PIS 0,65% (Lei 9.715/1998) + COFINS 4% (Lei 9.718/1998), excluídas do regime não-cumulativo (Lei 10.637/2002, Art. 8 e Lei 10.833/2003, Art. 10). Simples Nacional: Anexo III. MEI vedado, exige autorização ANS, capital mínimo regulatório e reservas técnicas atuariais."
     },
     {
       "id": "farmacias_medicamentos",
@@ -302,7 +302,7 @@
       "is_aplicavel": false,
       "icms_padrao": 0.12,
       "iss_padrao": null,
-      "obs": "Redução de 60% conforme LC 214/2025, Art. 131 (dispositivos médicos, Anexo IV) e Art. 133 (medicamentos registrados na Anvisa, Anexo VI). Simples Nacional: Anexo I. Para medicamentos com alíquota zero (oncológicos/essenciais), use 'medicamentos_essenciais'."
+      "obs": "Redução de 60% conforme LC 214/2025, Art. 131 (dispositivos médicos, Anexo IV) e Art. 133 (medicamentos registrados na Anvisa). Simples Nacional: Anexo I. Para medicamentos com alíquota zero (oncológicos/essenciais), use 'medicamentos_essenciais'."
     },
     {
       "id": "medicamentos_essenciais",
@@ -316,7 +316,7 @@
       "is_aplicavel": false,
       "icms_padrao": 0.12,
       "iss_padrao": null,
-      "obs": "Alíquota zero de IBS e CBS conforme LC 214/2025, Art. 146 (Anexo XIV) – medicamentos oncológicos, antirretrovirais (HIV/AIDS), doenças raras e demais listados. Lista revisada a cada 120 dias por ato conjunto do Ministério da Fazenda e CGIBS. Requer estrutura especial incompatível com MEI."
+      "obs": "Alíquota zero de IBS e CBS conforme LC 214/2025, Art. 146 (Anexo XIV), medicamentos oncológicos, antirretrovirais (HIV/AIDS), doenças raras e demais listados. Lista revisada a cada 120 dias por ato conjunto do Ministério da Fazenda e CGIBS. Requer estrutura especial incompatível com MEI."
     },
     {
       "id": "educacao",
@@ -330,7 +330,7 @@
       "is_aplicavel": false,
       "icms_padrao": null,
       "iss_padrao": 0.02,
-      "obs": "Redução de 60% conforme LC 214/2025, Art. 128, I e Art. 129 – serviços de educação (Anexo II). Aplica-se apenas à contraprestação dos serviços educacionais listados (não a atividades-meio). Simples Nacional: Anexo III. Professor/instrutor autônomo pode ser MEI."
+      "obs": "Redução de 60% conforme LC 214/2025, Art. 128, I e Art. 129, serviços de educação (Anexo II). Aplica-se apenas à contraprestação dos serviços educacionais listados (não a atividades-meio). Simples Nacional: Anexo III. Professor/instrutor autônomo pode ser MEI."
     },
     {
       "id": "agronegocio",
@@ -358,7 +358,7 @@
       "is_aplicavel": false,
       "icms_padrao": 0.07,
       "iss_padrao": null,
-      "obs": "Alíquota zero de IBS e CBS – Cesta Básica Nacional de Alimentos (LC 214/2025, Anexo I): arroz, feijão, leite, carnes, pão, etc. Não confundir com 'alimentos para consumo humano' do Anexo VII (redução de 60%). Simples Nacional: Anexo I."
+      "obs": "Alíquota zero de IBS e CBS, Cesta Básica Nacional de Alimentos (LC 214/2025, Anexo I): arroz, feijão, leite, carnes, pão, etc. Não confundir com 'alimentos para consumo humano' do Anexo VII (redução de 60%). Simples Nacional: Anexo I."
     },
     {
       "id": "higiene_basica",
@@ -372,7 +372,7 @@
       "is_aplicavel": false,
       "icms_padrao": 0.18,
       "iss_padrao": null,
-      "obs": "Redução de 60% conforme LC 214/2025, Art. 136 – produtos de higiene pessoal e limpeza majoritariamente consumidos por famílias de baixa renda (Anexo VIII). Aplica-se apenas aos itens listados no Anexo VIII. Simples Nacional: Anexo I."
+      "obs": "Redução de 60% conforme LC 214/2025, Art. 136, produtos de higiene pessoal e limpeza majoritariamente consumidos por famílias de baixa renda (Anexo VIII). Aplica-se apenas aos itens listados no Anexo VIII. Simples Nacional: Anexo I."
     },
     {
       "id": "transporte_cargas",
@@ -404,7 +404,7 @@
       "iss_padrao": 0.03,
       "presuncao_irpj": 0.08,
       "presuncao_csll": 0.12,
-      "obs": "Alíquota cheia (regimes específicos de imóveis/incorporação têm regras próprias — ver setor imobiliário). IRPJ/CSLL: empreitada total (material + mão de obra) usa presunção 8%/12% (Lei 9.249/1995, Art. 15, §1º, I); empreitada só de mão de obra usa 32%/32% — aplicado 8%/12% como padrão. Simples Nacional: Anexo IV — CPP não incluso no DAS; pago separadamente via GPS (20% da folha). MEI permitido para pedreiro, eletricista, pintor, encanador e outros oficiais da construção."
+      "obs": "Alíquota cheia (regimes específicos de imóveis/incorporação têm regras próprias, ver setor imobiliário). IRPJ/CSLL: empreitada total (material + mão de obra) usa presunção 8%/12% (Lei 9.249/1995, Art. 15, §1º, I); empreitada só de mão de obra usa 32%/32%, aplicado 8%/12% como padrão. Simples Nacional: Anexo IV, CPP não incluso no DAS; pago separadamente via GPS (20% da folha). MEI permitido para pedreiro, eletricista, pintor, encanador e outros oficiais da construção."
     },
     {
       "id": "tabaco_cigarro",
@@ -466,7 +466,7 @@
       "is_aplicavel": false,
       "icms_padrao": 0.25,
       "iss_padrao": null,
-      "obs": "Combustíveis líquidos (gasolina, diesel, GLP) NÃO estão sujeitos ao Imposto Seletivo (LC 214/2025, Art. 409, §1º — o IS recai sobre veículos, embarcações/aeronaves, fumígenos, bebidas alcoólicas e açucaradas, bens minerais e carvão mineral). Têm regime de incidência ÚNICA/monofásica de IBS e CBS (Arts. 172 a 180). Alíquota cheia. MEI vedado (posto de combustível não é atividade permitida)."
+      "obs": "Combustíveis líquidos (gasolina, diesel, GLP) NÃO estão sujeitos ao Imposto Seletivo (LC 214/2025, Art. 409, §1º, o IS recai sobre veículos, embarcações/aeronaves, fumígenos, bebidas alcoólicas e açucaradas, bens minerais e carvão mineral). Têm regime de incidência ÚNICA/monofásica de IBS e CBS (Arts. 172 a 180). Alíquota cheia. MEI vedado (posto de combustível não é atividade permitida)."
     },
     {
       "id": "veiculos_alto_co2",
@@ -510,7 +510,7 @@
       "is_aplicavel": false,
       "icms_padrao": null,
       "iss_padrao": 0.03,
-      "obs": "Alíquota cheia na corretagem. Regime específico de bens imóveis (LC 214/2025, arts. 248-270): 'redutor de ajuste' na venda (Art. 257) e redutor social de R$ 600/mês na locação residencial (Art. 260). Simples Nacional: Anexo III. Corretor autônomo pode ser MEI (CRECI permite)."
+      "obs": "Alíquota cheia na corretagem. Regime específico de bens imóveis (LC 214/2025, arts. 251 e seguintes): 'redutor de ajuste' na venda (Art. 257) e redutor social de R$ 600/mês na locação residencial (Art. 260). Simples Nacional: Anexo III. Corretor autônomo pode ser MEI (CRECI permite)."
     },
     {
       "id": "restaurantes_bares",
@@ -525,7 +525,7 @@
       "is_aplicavel": false,
       "icms_padrao": 0.18,
       "iss_padrao": null,
-      "obs": "Regime específico de bares e restaurantes (LC 214/2025, Arts. 273 a 276). Art. 275: redução de 40% nas alíquotas de IBS e CBS. Art. 276: regime CUMULATIVO — sem direito a crédito sobre insumos (daí 'credito_vedado'). Art. 274: base = fornecimento de alimentação e bebidas, excluídas gorjetas repassadas ao empregado, taxa de entrega e intermediação de aplicativos. Art. 273, §2º: NÃO se aplica a bebidas alcoólicas (ver setor 'bebidas_alcoolicas'), alimentação fornecida por contrato a empresas, nem revenda de produtos sem preparo. Simples Nacional: Anexo I. MEI possível para pequenos negócios de alimentação."
+      "obs": "Regime específico de bares e restaurantes (LC 214/2025, Arts. 273 a 276). Art. 275: redução de 40% nas alíquotas de IBS e CBS. Art. 276: regime CUMULATIVO, sem direito a crédito sobre insumos (daí 'credito_vedado'). Art. 274: base = fornecimento de alimentação e bebidas, excluídas gorjetas repassadas ao empregado, taxa de entrega e intermediação de aplicativos. Art. 273, §2º: NÃO se aplica a bebidas alcoólicas (ver setor 'bebidas_alcoolicas'), alimentação fornecida por contrato a empresas, nem revenda de produtos sem preparo. Simples Nacional: Anexo I. MEI possível para pequenos negócios de alimentação."
     },
     {
       "id": "locacao_bens_moveis",
@@ -541,7 +541,7 @@
       "iss_padrao": null,
       "presuncao_irpj": 0.32,
       "presuncao_csll": 0.32,
-      "obs": "Alíquota cheia de IBS e CBS. LC 214/2025, Art. 3, §3: locação de bens classifica-se como operação com bens (produto) no novo sistema. Sistema atual: ISS NAO incide (Sumula Vinculante 31 do STF) e ICMS tambem NAO incide sobre locacao pura de bens moveis — incide apenas PIS/COFINS. IRPJ/CSLL: presuncao 32% para LP (Lei 9.249/1995, Art. 15, §1, III, c). Simples Nacional: Anexo III (classificado como servico para fins do SN). MEI permitido para locacao de equipamentos em pequena escala (CNAE 7721-7/00 e similares)."
+      "obs": "Alíquota cheia de IBS e CBS. LC 214/2025, Art. 3º, §3º: locação de bens classifica-se como operação com bens no novo sistema. Sistema atual: ISS não incide (Súmula Vinculante 31 do STF) e ICMS também não incide sobre locação pura de bens móveis, restando apenas PIS/COFINS (o simulador zera o ICMS quando icms_padrao é 0). IRPJ/CSLL: presunção de 32% no Lucro Presumido (Lei 9.249/1995, Art. 15, §1º, III, c). Simples Nacional: Anexo III. MEI permitido para locação de equipamentos em pequena escala (CNAE 7721-7/00 e similares)."
     },
     {
       "id": "alimentos_processados",
@@ -555,7 +555,7 @@
       "is_aplicavel": false,
       "icms_padrao": 0.12,
       "iss_padrao": null,
-      "obs": "Reducao de 60% conforme LC 214/2025, Art. 135 (Anexo VII): alimentos industrializados para consumo humano (massas, pao de forma, laticinios, conservas, enlatados, etc.). Distinto da Cesta Basica Nacional (Art. 125, aliquota zero) e das horticolas/frutas/ovos (Art. 148, aliquota zero). Simples Nacional: Anexo I. MEI permitido para pequenos produtores alimenticios."
+      "obs": "Redução de 60% conforme LC 214/2025, Art. 135 (Anexo VII): alimentos para consumo humano que não estão na Cesta Básica Nacional. Distinto da Cesta Básica (Art. 125, alíquota zero) e das hortícolas, frutas e ovos (Art. 148, alíquota zero). Confira o enquadramento do NCM no Anexo VII. Simples Nacional: Anexo I. MEI permitido para pequenos produtores."
     },
     {
       "id": "hortifrutigranjeiros",
@@ -569,7 +569,7 @@
       "is_aplicavel": false,
       "icms_padrao": 0.07,
       "iss_padrao": null,
-      "obs": "Aliquota zero de IBS e CBS conforme LC 214/2025, Art. 148 (Anexo XV): hortalicas, verduras, legumes, frutas e ovos in natura. Distinto da Cesta Basica Nacional (Art. 125, Anexo I: carnes, arroz, feijao etc.) e do agronegocio em geral (Art. 137, 60% de reducao). ICMS: aliquota reduzida na maioria dos estados (7% estimado). Simples Nacional: Anexo I."
+      "obs": "Alíquota zero de IBS e CBS conforme LC 214/2025, Art. 148 (Anexo XV): hortícolas, frutas e ovos. Distinto da Cesta Básica Nacional (Art. 125, Anexo I) e do agronegócio em geral (Art. 137, redução de 60%). ICMS: alíquota reduzida em boa parte dos estados (o simulador usa o ICMS da UF). Simples Nacional: Anexo I."
     },
     {
       "id": "transporte_passageiros",
@@ -581,11 +581,11 @@
       "mei_conselho": null,
       "reducao_aliquota": 1.0,
       "is_aplicavel": false,
-      "icms_padrao": 0.12,
-      "iss_padrao": null,
-      "presuncao_irpj": 0.08,
+      "icms_padrao": null,
+      "iss_padrao": 0.02,
+      "presuncao_irpj": 0.16,
       "presuncao_csll": 0.12,
-      "obs": "Isencao de IBS e CBS conforme LC 214/2025, Art. 157: transporte publico coletivo rodoviario e metroviario urbano, semiurbano e metropolitano. Distinto do transporte de cargas (aliquota cheia) e do transporte intermunicipal/interestadual de passageiros (aliquota cheia). Sistema atual: ICMS incide sobre transporte intermunicipal/interestadual (Art. 155 CF); transporte urbano tem imunidade ou isencao na maioria dos estados. IRPJ/CSLL: presuncao 8%/12% para transporte (Lei 9.249/1995, Art. 15, §1, II). Simples Nacional: Anexo III. MEI incompativel com operacao de empresa de transporte coletivo."
+      "obs": "Isenção de IBS e CBS conforme LC 214/2025, Art. 157: transporte público coletivo rodoviário e metroviário urbano, semiurbano e metropolitano. Distinto do transporte de cargas e do transporte intermunicipal/interestadual de passageiros (alíquota cheia). Sistema atual: transporte municipal sujeito a ISS (item 16 da LC 116/2003, mínimo de 2%, com isenção em alguns municípios); ICMS incide no intermunicipal/interestadual. IRPJ/CSLL: presunção de transporte de passageiros 16% (IRPJ) e 12% (CSLL), Lei 9.249/1995, Art. 15, §1º, II. Simples Nacional: Anexo III. MEI incompatível com operação de empresa de transporte coletivo."
     },
     {
       "id": "apostas_loterias",
@@ -601,7 +601,7 @@
       "iss_padrao": 0.05,
       "presuncao_irpj": 0.32,
       "presuncao_csll": 0.32,
-      "obs": "Regime especifico conforme LC 214/2025, Arts. 244-250. Inclui loterias estaduais e federais, apostas de quota fixa (Lei 14.790/2023), fantasy sports (Art. 244, par. unico) e turfe. Base de calculo = receita bruta menos premiacoes, bonus de boas-vindas e destinacoes legais obrigatorias — o simulador usa receita bruta como proxy (pode superestimar a carga de IBS/CBS). Vedado credito ao apostador (Art. 247). ISS: pode incidir em alguns municipios (5% maximo). IRPJ/CSLL: presuncao 32% para LP (atividade de servicos). Simples Nacional: Anexo III. MEI vedado."
+      "obs": "Regime específico conforme LC 214/2025, Arts. 244 a 250: loterias, apostas de quota fixa (Lei 14.790/2023), fantasy sports e turfe. A base legal é a receita menos premiações e destinações legais; o simulador usa a receita bruta como aproximação, o que pode superestimar IBS/CBS. Sem crédito ao apostador (Art. 247). ISS pode incidir em alguns municípios (máximo de 5%). IRPJ/CSLL: presunção de 32% no Lucro Presumido. Simples Nacional: Anexo III. MEI vedado."
     }
   ]
 }

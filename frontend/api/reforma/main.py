@@ -10,7 +10,7 @@ from .routes.simples import router as simples_router
 from .routes.ferramentas import router as ferramentas_router
 
 app = FastAPI(
-    title="Sistema Reforma Tributária – LC 214/2025",
+    title="Sistema Reforma Tributária, LC 214/2025",
     description=(
         "API para simulação de tributos IBS, CBS e IS conforme "
         "Lei Complementar nº 214, de 16 de janeiro de 2025."

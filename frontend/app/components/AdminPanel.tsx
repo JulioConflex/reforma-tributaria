@@ -489,7 +489,7 @@ export default function AdminPanel({ meId, meEmail }: { meId: string; meEmail: s
                               </div>
                               <div className="flex items-center gap-3 shrink-0">
                                 <span className={`text-[11px] font-semibold px-2 py-1 rounded-full ${PAPEL_BADGE[u.papel]}`}>{PAPEL_LABEL[u.papel]}</span>
-                                {souEu ? <span className="text-[12px] text-ink-300">—</span> : (
+                                {souEu ? <span className="text-[12px] text-ink-300">, </span> : (
                                   <select value={u.papel} onChange={(e) => alterarPapel(u, e.target.value as PapelUsuario)}
                                     className="text-[12px] font-medium text-ink-700 border border-ink-200 rounded-lg px-2 py-1 bg-white outline-none focus:border-brand-400 transition">
                                     <option value="basico">Básico</option>
@@ -634,7 +634,7 @@ export default function AdminPanel({ meId, meEmail }: { meId: string; meEmail: s
                                   <input
                                     type="text"
                                     value={draftVal != null ? toDisplay(draftVal as number) : ""}
-                                    placeholder={defVal != null ? toDisplay(defVal) : "—"}
+                                    placeholder={defVal != null ? toDisplay(defVal) : ", "}
                                     onChange={(e) => {
                                       const v = fromDisplay(e.target.value);
                                       setCronDrafts((prev) => ({
@@ -735,7 +735,7 @@ export default function AdminPanel({ meId, meEmail }: { meId: string; meEmail: s
                                   <input
                                     type="text"
                                     value={draftVal != null ? (draftVal * 100).toFixed(2) : ""}
-                                    placeholder={defVal != null ? (defVal * 100).toFixed(2) : "—"}
+                                    placeholder={defVal != null ? (defVal * 100).toFixed(2) : ", "}
                                     onChange={(e) => {
                                       const v = parsePct(e.target.value);
                                       setSetoresDrafts((prev) => ({

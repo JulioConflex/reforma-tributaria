@@ -1,5 +1,5 @@
 """
-Tabela de CST e cClassTrib para CBS e IBS — LC 214/2025.
+Tabela de CST e cClassTrib para CBS e IBS, LC 214/2025.
 """
 
 CST_CBS_IBS: list[dict] = [
@@ -12,7 +12,7 @@ CST_CBS_IBS: list[dict] = [
     },
     {
         "codigo": "10",
-        "nome": "Tributado com redução — transição",
+        "nome": "Tributado com redução, transição",
         "descricao": "Redução transitória de base de cálculo aplicável durante o período de migração (2026-2032). Alíquota efetiva reduzida proporcionalmente ao ano-calendário.",
         "quando_usar": "Operações em setores cujas alíquotas ainda estão sendo implementadas gradualmente.",
         "gera_credito": True,
@@ -26,14 +26,14 @@ CST_CBS_IBS: list[dict] = [
     },
     {
         "codigo": "30",
-        "nome": "Alíquota zero — Cesta Básica Nacional",
+        "nome": "Alíquota zero, Cesta Básica Nacional",
         "descricao": "Redução de 100% aplicada a produtos da Cesta Básica Nacional (CBN) conforme lista definida em lei: carnes, peixes, ovos, leite, arroz, feijão, trigo, sal, óleo, massas, café, etc.",
         "quando_usar": "Alimentos essenciais incluídos na Cesta Básica Nacional (CBN).",
         "gera_credito": False,
     },
     {
         "codigo": "40",
-        "nome": "Isento — outros casos",
+        "nome": "Isento, outros casos",
         "descricao": "Isenção de CBS/IBS prevista em lei específica fora da Cesta Básica Nacional, como benefícios regionais (Zona Franca de Manaus) ou setoriais.",
         "quando_usar": "Operações com isenção legal específica (ex.: produtos industrializados na ZFM).",
         "gera_credito": False,
@@ -61,7 +61,7 @@ CST_CBS_IBS: list[dict] = [
     },
     {
         "codigo": "80",
-        "nome": "Substituição tributária — retida pelo substituto",
+        "nome": "Substituição tributária, retida pelo substituto",
         "descricao": "O imposto foi retido e recolhido pelo substituto tributário a montante da cadeia; o substituído está liberado do recolhimento.",
         "quando_usar": "Substituídos tributários em operações com CBS/IBS retido na fonte pelo fabricante ou importador.",
         "gera_credito": True,

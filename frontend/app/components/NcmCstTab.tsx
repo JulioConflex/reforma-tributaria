@@ -173,7 +173,7 @@ export default function NcmCstTab() {
                         {ncmResult.codigo}
                       </div>
                       <div className="text-[13.5px] text-ink-500 mt-0.5">
-                        Capítulo {ncmResult.capitulo} — {ncmResult.descricao_capitulo}
+                        Capítulo {ncmResult.capitulo}, {ncmResult.descricao_capitulo}
                       </div>
                     </div>
                     <span className={`px-3 py-1 rounded-full text-[11.5px] font-semibold shrink-0 ${corCategoriaBadge(ncmResult.categoria)}`}>
@@ -249,7 +249,7 @@ export default function NcmCstTab() {
           {/* Tabela rápida */}
           <div className="rounded-2xl bg-white hairline-strong p-6">
             <h3 className="text-[13.5px] font-semibold text-ink-900 mb-4">
-              Categorias tributárias — referência rápida
+              Categorias tributárias, referência rápida
             </h3>
             <div className="grid sm:grid-cols-2 gap-3">
               {[
@@ -302,7 +302,7 @@ export default function NcmCstTab() {
             <>
               <div className="rounded-2xl bg-white hairline-strong p-6">
                 <h3 className="text-[15px] font-semibold text-ink-900 mb-1">
-                  CST — Código de Situação Tributária (CBS/IBS)
+                  CST, Código de Situação Tributária (CBS/IBS)
                 </h3>
                 <p className="text-[13px] text-ink-500 mb-5">
                   Campo obrigatório nos itens de NF-e, NFS-e e CT-e a partir de 2027. Indica o tratamento tributário da operação.
@@ -343,7 +343,7 @@ export default function NcmCstTab() {
 
               <div className="rounded-2xl bg-white hairline-strong p-6">
                 <h3 className="text-[15px] font-semibold text-ink-900 mb-1">
-                  cClassTrib — Classificação do destinatário
+                  cClassTrib, Classificação do destinatário
                 </h3>
                 <p className="text-[13px] text-ink-500 mb-5">
                   Novo campo que identifica a condição fiscal do comprador para cálculo e validação do crédito de CBS/IBS.

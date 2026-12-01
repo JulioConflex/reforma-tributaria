@@ -66,7 +66,7 @@ export default function ChatAssistente() {
       const d = await res.json();
       setMsgs((m) => [...m, { role: "bot", texto: d.resposta ?? "Não consegui responder.", fontes: d.fontes }]);
     } catch {
-      setMsgs((m) => [...m, { role: "bot", texto: "Não consegui responder agora — verifique se o servidor está no ar." }]);
+      setMsgs((m) => [...m, { role: "bot", texto: "Não consegui responder agora, verifique se o servidor está no ar." }]);
     } finally {
       setCarregando(false);
     }
@@ -183,7 +183,7 @@ export default function ChatAssistente() {
           </form>
 
           <div className="px-3 pb-2 text-[10px] text-ink-400 bg-white text-center shrink-0">
-            Respostas informativas — confirme com seu contador.
+            Respostas informativas, confirme com seu contador.
           </div>
         </div>
       )}
