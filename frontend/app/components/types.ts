@@ -4,6 +4,7 @@ export interface Setor {
   tipo: "produto" | "servico";
   reducao_aliquota: number;
   is_aplicavel: boolean;
+  credito_vedado?: boolean;         // regime específico sem crédito sobre insumos (ex.: bares e restaurantes)
   obs: string;
   // MEI + Simples Nacional metadata
   anexo_simples?: string;           // "I" | "II" | "III" | "IV" | "V" | "FATOR_R"
@@ -80,6 +81,7 @@ export interface ComparativoRegime {
   diferenca_percentual?: number | null;
   economia_anual_estimada?: number | null;
   irpj_csll_estimado?: number | null;
+  credito_aplicado?: number | null;  // % de crédito de entrada usado no cálculo deste regime
 }
 
 export interface ComparadorResult {

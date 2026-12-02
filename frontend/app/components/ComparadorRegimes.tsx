@@ -6,6 +6,14 @@ import { UFS, API } from "./types";
 import { useConfigOverrides } from "./ConfigOverridesContext";
 import { FieldLabel, SelectField, brl, CurrencyField, parseBRL, mensagemErro } from "./ui";
 import TransitionTimeline from "./Timeline";
+import CreditoEntrada, { type ModoCredito } from "./CreditoEntrada";
+
+// Espelha _CREDITO_POR_REGIME (api/reforma/routes/recomendacao.py), usado no modo automático.
+const PADROES_CREDITO = [
+  { rotulo: "MEI e Simples Nacional", pct: 0 },
+  { rotulo: "Lucro Presumido", pct: 30 },
+  { rotulo: "Lucro Real", pct: 50 },
+];
 
 interface Props {
   setores: Setor[];
@@ -20,6 +28,7 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
   const [valor, setValor] = useState("");
   const [faturamento, setFaturamento] = useState("");
   const [credito, setCredito] = useState(0);
+  const [creditoModo, setCreditoModo] = useState<ModoCredito>("automatico");
   const [setorId, setSetorId] = useState(sharedSetorId || "comercio_geral");
   const [uf, setUf] = useState(sharedUf || "SP");
   const [folhaPagamento, setFolhaPagamento] = useState("");
@@ -66,7 +75,7 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
     const t = setTimeout(() => comparar(), 280);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [valor, faturamento, credito, setorId, uf, ano, folhaPagamento, despesasMensais, issManual, setores.length]);
+  }, [valor, faturamento, credito, creditoModo, setorId, uf, ano, folhaPagamento, despesasMensais, issManual, setores.length]);
 
   const comparar = async () => {
     setCarregando(true);
@@ -77,7 +86,8 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
         setor_id: setorId,
         uf, ano,
         valor: parseBRL(valor),
-        percentual_credito_entrada: credito / 100,
+        percentual_credito_entrada: creditoModo === "personalizado" ? credito / 100 : 0,
+        credito_manual: creditoModo === "personalizado",
         config_overrides: configOverrides,
       };
       if (mostrarFatorR && parseBRL(folhaPagamento) > 0) {
@@ -122,7 +132,7 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
           setor_id: setorId,
           uf,
           ano,
-          percentual_credito_entrada: credito / 100,
+          percentual_credito_entrada: creditoModo === "personalizado" ? credito / 100 : 0,
           ...(faturamento ? { faturamento_anual: parseBRL(faturamento) } : {}),
           ...(mostrarFatorR && folhaPagamento ? { folha_pagamento_mensal: parseBRL(folhaPagamento) } : {}),
           ...(despesasMensais ? { despesas_mensais: parseBRL(despesasMensais) } : {}),
@@ -199,18 +209,15 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
           <p className="text-[11.5px] text-ink-400 mt-1.5">Inclui o IRPJ/CSLL do Lucro Real na comparação (carga total).</p>
         </div>
 
-        <div className="mb-4">
-          <FieldLabel>Crédito de entrada</FieldLabel>
-          <div className="flex items-center justify-between mb-1.5">
-            <div className="text-[13px] font-semibold text-ink-700 tab-num">{credito}%</div>
-          </div>
-          <input
-            type="range" min={0} max={80} step={5} value={credito}
-            onChange={(e) => setCredito(parseInt(e.target.value))}
-            className="rng w-full"
-          />
-          <p className="text-[11.5px] text-ink-400 mt-1.5">% de IBS/CBS que você recupera via créditos de entradas.</p>
-        </div>
+        <CreditoEntrada
+          modo={creditoModo}
+          onModo={setCreditoModo}
+          valor={credito}
+          onValor={setCredito}
+          faturamentoAnual={parseBRL(faturamento)}
+          setor={setor}
+          padroes={PADROES_CREDITO}
+        />
 
         <div className="grid grid-cols-3 gap-3 mb-4">
           <div className="col-span-2">
@@ -727,6 +734,9 @@ function RegimeRow({ c, melhor, ano }: { c: ComparativoRegime; melhor: boolean; 
             <div className="text-[11.5px] text-ink-500 mt-0.5">{c.descricao}</div>
             {ano >= 2027 && (c.regime === "simples_nacional" || c.regime === "mei") && (
               <div className="text-[10.5px] text-amber-700 mt-0.5 font-medium">Estimativa · regime híbrido</div>
+            )}
+            {(c.credito_aplicado ?? 0) > 0 && (
+              <div className="text-[10.5px] text-ink-400 mt-0.5">Crédito de entrada considerado: {c.credito_aplicado}%</div>
             )}
           </div>
         </div>

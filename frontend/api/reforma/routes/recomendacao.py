@@ -30,6 +30,13 @@ class ComparadorInput(BaseModel):
     uf: str = Field(default="SP", min_length=2, max_length=2)
     ano: int = Field(default=2027, ge=2026, le=2033)
     percentual_credito_entrada: float = Field(default=0.4, ge=0.0, le=1.0)
+    credito_manual: bool = Field(
+        default=False,
+        description=(
+            "True: usa percentual_credito_entrada em Lucro Presumido e Lucro Real "
+            "(mesmo direito a crédito de CBS/IBS). False: usa os padrões por regime."
+        ),
+    )
     valor: float = Field(default=10000.0, ge=0, description="Valor de operação base para comparação")
     folha_pagamento_mensal: Optional[float] = Field(
         default=None, gt=0,
@@ -117,7 +124,10 @@ def comparar_regimes(inp: ComparadorInput):
 
         fat = inp.faturamento_anual if regime_key in ("simples_nacional", "mei") else None
         # Usa crédito automático por regime, Simples/MEI sem crédito, LP 30%, LR 50%
-        credito = _CREDITO_POR_REGIME.get(regime_key, inp.percentual_credito_entrada)
+        if inp.credito_manual and regime_key in ("lucro_presumido", "lucro_real"):
+            credito = inp.percentual_credito_entrada
+        else:
+            credito = _CREDITO_POR_REGIME.get(regime_key, inp.percentual_credito_entrada)
         folha = inp.folha_pagamento_mensal if regime_key == "simples_nacional" else None
 
         cron_comp = get_cronograma(inp.ano, ov_cron or None)
@@ -153,6 +163,7 @@ def comparar_regimes(inp: ComparadorInput):
             "diferenca_percentual": round(diff / total_atual * 100, 2) if total_atual > 0 else 0.0,
             "economia_anual_estimada": round(diff * 12, 2),
             "irpj_csll_estimado": ic_op,
+            "credito_aplicado": round(credito * 100, 1),
         })
 
     # Ordenar: disponíveis primeiro (por total_novo), depois indisponíveis

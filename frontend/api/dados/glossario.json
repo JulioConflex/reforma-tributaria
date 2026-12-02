@@ -90,7 +90,7 @@
       "nome_completo": "Crédito de Entrada (Não-cumulatividade)",
       "resumo": "Direito de abater do imposto que você deve os impostos que você já pagou nas suas compras de insumos e mercadorias.",
       "analogia": "Quando você compra produtos de um fornecedor, ele cobra IBS/CBS no preço. O governo permite que você desconte esses impostos que já foram pagos pelo seu fornecedor. Assim, você não paga imposto duas vezes sobre o mesmo produto.",
-      "impacto": "Para empresas do Lucro Real e Presumido, isso reduz significativamente o imposto efetivo. Se 40% do seu custo veio de compras com imposto, você pode reduzir seu IBS/CBS em até 40%. No Simples Nacional, não há crédito.",
+      "impacto": "Lucro Presumido e Lucro Real têm o mesmo direito a crédito de CBS/IBS (ambos são regime regular): o que muda é o perfil de compras. Se o equivalente a 40% do seu faturamento vem de compras com nota e imposto destacado, você reduz seu IBS/CBS em até 40%. Não geram crédito: folha, compras sem nota e uso e consumo pessoal (Art. 57). Fornecedor do Simples comum dá crédito limitado ao que ele devia no Simples (Art. 47, §9); o do Simples Híbrido dá crédito integral. O optante do Simples não toma crédito.",
       "vigencia": "Aplicável ao CBS e IBS a partir de suas vigências."
     },
     "aliquota": {
