@@ -5,6 +5,7 @@ import type { Setor, MarkupResult } from "./types";
 import { REGIMES, UFS, API } from "./types";
 import { useConfigOverrides } from "./ConfigOverridesContext";
 import { FieldLabel, TextField, SelectField, NumberTicker, brl, CurrencyField, parseBRL } from "./ui";
+import AvisoSetor from "./AvisoSetor";
 import TooltipGlossario from "./TooltipGlossario";
 import TransitionTimeline from "./Timeline";
 import { AlertaOperadoraANS } from "./Simulador";
@@ -219,6 +220,7 @@ export default function MarkupTab({ setores, ano, setAno, sharedSetorId, sharedU
             <SelectField value={setorId} onChange={setSetorId}>
               {setores.map((s) => <option key={s.id} value={s.id}>{s.nome}</option>)}
             </SelectField>
+            <AvisoSetor setor={setor} />
             {setorId === "operadoras_planos_saude_odontologicos" && <AlertaOperadoraANS />}
           </div>
           <div>
@@ -322,10 +324,14 @@ export default function MarkupTab({ setores, ano, setAno, sharedSetorId, sharedU
                     Preços baseados em projeções, sujeitos a alteração
                   </p>
                   <p className="text-[12.5px] text-amber-800 leading-relaxed">
-                    As alíquotas de referência do IBS (~18,7%) e CBS (~9,3%) ainda não foram confirmadas pelo Senado Federal.
+                    A lei não fixa as alíquotas de referência: cabem ao Senado, por resolução, com cálculo do TCU
+                    (LC 214/2025, Arts. 18 e 349). O TCU já calculou a CBS de 2027 em 11,3%, valor que passa a valer em
+                    1º/1/2027 se o Senado não fixar outro no prazo, e o IBS ainda não tem referência definida. As alíquotas
+                    usadas neste cálculo são projeções do simulador e podem diferir desses valores.
                     {showSimples && ano >= 2027 && (
-                      <> Para o <strong>Simples Nacional</strong>, o modelo exato de integração do IBS/CBS ao DAS ainda não foi
-                      regulamentado pelo Comitê Gestor do IBS: a estimativa usada pode ser significativamente diferente do resultado real.</>
+                      <> Para o <strong>Simples Nacional</strong>, a LC 214/2025 traz as tabelas do DAS com CBS e IBS
+                      (Anexos XVIII a XXIII) e permite optar pelo regime regular de IBS/CBS (Art. 41, §3º): a estimativa usada pode
+                      diferir do resultado real.</>
                     )}
                     {" "}Os preços calculados poderão mudar quando os valores definitivos forem publicados.
                   </p>
@@ -422,7 +428,7 @@ export default function MarkupTab({ setores, ano, setAno, sharedSetorId, sharedU
                 </div>
                 <div className="mt-4 text-[11.5px] text-ink-500 leading-relaxed">
                   PV = Custo ÷ (1 − Margem − Despesas − Tributos residuais).
-                  CBS e IBS incidem por fora (Art. 9º) e são recolhidos pelo banco via Split Payment.
+                  CBS e IBS incidem por fora (Art. 12, §2º, I) e são separados pelo banco via Split Payment.
                 </div>
               </div>
             </div>
@@ -537,7 +543,7 @@ function MemoriaMarkup({ result }: { result: import("./types").MarkupResult }) {
             </div>
             {(result.cbs_ibs_sobre_preco_novo ?? 0) > 0 && (
               <div className="text-[11.5px] text-brand-700 mt-2 leading-snug">
-                + CBS/IBS por fora (Art. 9.º): {brl(result.cbs_ibs_sobre_preco_novo!)} (pago pelo comprador, repassado via Split Payment)
+                + CBS/IBS por fora (Art. 12, §2º, I): {brl(result.cbs_ibs_sobre_preco_novo!)} (pago pelo comprador, repassado via Split Payment)
               </div>
             )}
           </div>

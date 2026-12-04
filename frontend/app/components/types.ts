@@ -4,7 +4,17 @@ export interface Setor {
   tipo: "produto" | "servico";
   reducao_aliquota: number;
   is_aplicavel: boolean;
-  credito_vedado?: boolean;         // regime específico sem crédito sobre insumos (ex.: bares e restaurantes)
+  credito_adquirente?: string;      // "vedado": quem compra deste setor não toma crédito (ex.: bares e restaurantes, Art. 276)
+  simples_vedado?: boolean;         // atividade vedada ao Simples Nacional (LC 123, Art. 17)
+  simples_vedado_motivo?: string;
+  // Regime específico da LC 214/2025 (Título V) que o simulador não reproduz por inteiro
+  regime_especifico?: {
+    nome: string;
+    artigos?: string;
+    modelado: boolean;
+    aviso?: string;
+    bloquear_simulacao?: boolean;  // o resultado numérico não representa a carga real
+  };
   obs: string;
   // MEI + Simples Nacional metadata
   anexo_simples?: string;           // "I" | "II" | "III" | "IV" | "V" | "FATOR_R"
@@ -26,6 +36,7 @@ export interface DetalheTributo {
   formula?: string | null;
   informativo?: boolean;  // exibido mas não somado ao total (ex.: CBS/IBS simbólicos em 2026)
   separador?: boolean;    // linha de subtotal/contexto (base de cálculo), não é tributo
+  valor_bruto?: number | null; // CBS/IBS: débito destacado na nota, antes dos créditos (o que o split payment segrega)
 }
 
 export interface ResultadoSistema {

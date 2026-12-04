@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 from typing import Optional
-from ..engine.regras import get_setor, validar_mei, get_cronograma, get_icms_uf
+from ..engine.regras import get_setor, validar_mei, validar_simples, get_cronograma, get_icms_uf
 from ..engine.calculadora import (
     calcular_sistema_atual, calcular_sistema_novo, _irpj_csll_por_operacao,
 )
@@ -19,7 +19,6 @@ _CREDITO_POR_REGIME: dict[str, float] = {
 
 # Limite de faturamento anual por regime, acima disso o regime fica VEDADO no comparativo.
 _LIMITE_FATURAMENTO: dict[str, tuple[float, str]] = {
-    "simples_nacional": (4_800_000.0, "Faturamento anual acima do limite do Simples Nacional (R$ 4,8 milhões/ano)."),
     "lucro_presumido": (78_000_000.0, "Faturamento anual acima do limite do Lucro Presumido (R$ 78 milhões/ano), obrigatório Lucro Real."),
 }
 
@@ -102,15 +101,22 @@ def comparar_regimes(inp: ComparadorInput):
                 })
                 continue
 
-        # ── Vedação por limite de faturamento (Simples / Lucro Presumido) ─────
+        # ── Vedação por limite de faturamento ou por atividade (Simples / Lucro Presumido) ─────
         lim = _LIMITE_FATURAMENTO.get(regime_key)
-        if lim and inp.faturamento_anual > lim[0]:
+        motivo_vedado = None
+        if regime_key == "simples_nacional":
+            simples_ok, simples_motivo = validar_simples(setor, inp.faturamento_anual)
+            if not simples_ok:
+                motivo_vedado = simples_motivo
+        elif lim and inp.faturamento_anual > lim[0]:
+            motivo_vedado = lim[1]
+        if motivo_vedado:
             resultados.append({
                 "regime": regime_key,
                 "nome": regime_nome,
                 "descricao": descricao,
                 "disponivel": False,
-                "motivo_indisponivel": lim[1],
+                "motivo_indisponivel": motivo_vedado,
                 "total_atual": None,
                 "percentual_atual": None,
                 "total_novo": None,

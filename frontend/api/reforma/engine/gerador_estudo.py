@@ -6,6 +6,7 @@ from datetime import date
 from typing import Optional
 from pathlib import Path
 from ..models.schemas import SimulacaoComProjecaoOutput
+from .regras import get_cronograma
 
 # ─── Logo (WebP real, base64) ──────────────────────────────────────────────
 _B64_FILE = Path(__file__).parent.parent / "assets" / "conflex-logo-b64.txt"
@@ -27,6 +28,16 @@ def _n(x: float, dec: int = 2) -> str:
 
 def _pct(x: float) -> str:
     return f"{x:.2f}%"
+
+
+def _ref_plena() -> tuple[float, float]:
+    """CBS e IBS de referência plena (2033), em %, lidos do cronograma.json."""
+    c = get_cronograma(2033)
+    return c["cbs_percentual"] * 100, c["ibs_percentual"] * 100
+
+
+def _ref_txt(x: float) -> str:
+    return f"{x:.1f}".replace(".", ",") + "%"
 
 REGIME_LABEL = {
     "lucro_real": "Lucro Real",
@@ -211,7 +222,7 @@ def _p2_sumario(empresa: str) -> str:
         f'<div style="font-size:10px;color:#6B7592;line-height:1.65">'
         f'Este estudo foi elaborado com base na simulação tributária do Sistema Reforma Tributária Conflex, '
         f'utilizando as premissas informadas para a empresa {_esc(empresa)} e as regras da LC 214/2025. '
-        f'As alíquotas de CBS (8,8%) e IBS (19,2%) são provisórias e sujeitas a alteração. '
+        f'As alíquotas de CBS ({_ref_txt(_ref_plena()[0])}) e IBS ({_ref_txt(_ref_plena()[1])}) são provisórias e sujeitas a alteração. '
         f'Os valores projetados têm fins de planejamento e não constituem garantia de resultado.</div></div>'
     )
     return _wrap(body, 2, empresa)
@@ -581,8 +592,8 @@ def _p6_base_legal(empresa: str, r: SimulacaoComProjecaoOutput) -> str:
         f'<tr><td style="color:#C0392B;font-weight:600">PIS / COFINS</td><td>CBS, Contribuição sobre Bens e Serviços</td><td style="font-size:10px;color:#1A6B3C">Substituído</td><td style="font-size:10px">Lei 9.718/98 → LC 214/2025</td></tr>'
         f'<tr><td style="color:#C0392B;font-weight:600">ISS</td><td>IBS, Imposto sobre Bens e Serviços</td><td style="font-size:10px;color:#1A6B3C">Substituído</td><td style="font-size:10px">LC 116/2003 → LC 214/2025</td></tr>'
         f'<tr><td style="color:#334E6E;font-weight:500">IRPJ / CSLL</td><td>Mantido, incide sobre o lucro</td><td style="font-size:10px;color:#9BA8C2">Vigente</td><td style="font-size:10px">Lei 9.249/95 / Lei 7.689/88</td></tr>'
-        f'<tr><td style="color:#334E6E;font-weight:500">IBS</td><td>Alíquota provisória: {_pct((mc.ibs_percentual * 100) if mc else 19.2)}</td><td style="font-size:10px;color:#E8A838">Provisória</td><td style="font-size:10px">Comitê Gestor / Senado</td></tr>'
-        f'<tr><td style="color:#334E6E;font-weight:500">CBS</td><td>Alíquota provisória: {_pct((mc.cbs_percentual * 100) if mc else 8.8)}</td><td style="font-size:10px;color:#E8A838">Provisória</td><td style="font-size:10px">Resolução Senado Federal</td></tr>'
+        f'<tr><td style="color:#334E6E;font-weight:500">IBS</td><td>Alíquota provisória: {_pct((mc.ibs_percentual * 100) if mc else _ref_plena()[1])}</td><td style="font-size:10px;color:#E8A838">Provisória</td><td style="font-size:10px">Comitê Gestor / Senado</td></tr>'
+        f'<tr><td style="color:#334E6E;font-weight:500">CBS</td><td>Alíquota provisória: {_pct((mc.cbs_percentual * 100) if mc else _ref_plena()[0])}</td><td style="font-size:10px;color:#E8A838">Provisória</td><td style="font-size:10px">Resolução Senado Federal</td></tr>'
     )
 
     profile_items = [
@@ -1288,7 +1299,7 @@ def _p11_memoria(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict)
 def _p12_cronograma(empresa: str) -> str:
     body = (
         _sec("12", "Cronograma da Transição Tributária", "Período 2026-2033 · conforme LC 214/2025") +
-        '''<div style="position:relative;padding-left:24px">
+        f'''<div style="position:relative;padding-left:24px">
   <div style="position:absolute;left:11px;top:12px;bottom:12px;width:2px;background:#DCE3EF;border-radius:1px"></div>
 
   <div style="position:relative;margin-bottom:14px">
@@ -1314,7 +1325,7 @@ def _p12_cronograma(empresa: str) -> str:
     <div style="display:flex;gap:12px"><div style="min-width:52px;padding-top:3px;font-size:11px;font-weight:700;color:#9A6B00">2028</div>
     <div style="flex:1;border:1px solid #F3D88A;border-radius:8px;padding:10px 14px;background:#FFFBF0">
       <div style="font-size:11px;font-weight:700;color:#0A2540;margin-bottom:3px">Consolidação da CBS + testes do IBS</div>
-      <div style="font-size:9px;color:#6B7592;line-height:1.5">CBS em operação plena (8,8% provisório) · Período de testes e convivência para o IBS · Alíquotas definitivas pelo Comitê Gestor</div>
+      <div style="font-size:9px;color:#6B7592;line-height:1.5">CBS em operação plena ({_ref_txt(_ref_plena()[0])} provisório) · Período de testes e convivência para o IBS · Alíquotas definitivas pelo Comitê Gestor</div>
     </div></div>
   </div>
 
@@ -1323,7 +1334,7 @@ def _p12_cronograma(empresa: str) -> str:
     <div style="display:flex;gap:12px"><div style="min-width:52px;padding-top:3px;font-size:11px;font-weight:700;color:#0A2540">2029 ★</div>
     <div style="flex:1;border:1px solid #B6D0EE;border-radius:8px;padding:10px 14px;background:#EEF5FF">
       <div style="font-size:11px;font-weight:700;color:#0A2540;margin-bottom:3px">Entrada plena do IBS, Substituição do ISS</div>
-      <div style="font-size:9px;color:#3D5A8A;line-height:1.5">IBS pleno (19,2% provisório) · ISS extinto · CBS + IBS em operação conjunta · Split Payment completo · <strong>Ano de referência deste estudo</strong></div>
+      <div style="font-size:9px;color:#3D5A8A;line-height:1.5">IBS pleno ({_ref_txt(_ref_plena()[1])} provisório) · ISS extinto · CBS + IBS em operação conjunta · Split Payment completo · <strong>Ano de referência deste estudo</strong></div>
     </div></div>
   </div>
 
@@ -1362,11 +1373,11 @@ def _p13_reforma(empresa: str) -> str:
 <div style="display:flex;gap:10px">
   <div style="flex:1;border:1px solid #DCE3EF;border-radius:8px;padding:14px;border-top:3px solid #0A2540">
     <div style="font-size:10px;font-weight:700;color:#0A2540;margin-bottom:6px">CBS, Federal</div>
-    <div style="font-size:10px;color:#6B7592;line-height:1.6"><strong style="color:#0A2540">Alíquota:</strong> 8,8% (provisória)<br><strong style="color:#0A2540">Base:</strong> Operações com bens e serviços<br><strong style="color:#0A2540">Crédito:</strong> Não-cumulativo (aproveitamento pleno)<br><strong style="color:#0A2540">Vigência:</strong> A partir de jan/2027</div>
+    <div style="font-size:10px;color:#6B7592;line-height:1.6"><strong style="color:#0A2540">Alíquota:</strong> {_ref_txt(_ref_plena()[0])} (provisória)<br><strong style="color:#0A2540">Base:</strong> Operações com bens e serviços<br><strong style="color:#0A2540">Crédito:</strong> Não-cumulativo (aproveitamento pleno)<br><strong style="color:#0A2540">Vigência:</strong> A partir de jan/2027</div>
   </div>
   <div style="flex:1;border:1px solid #DCE3EF;border-radius:8px;padding:14px;border-top:3px solid #17A589">
     <div style="font-size:10px;font-weight:700;color:#0A2540;margin-bottom:6px">IBS, Estadual/Municipal</div>
-    <div style="font-size:10px;color:#6B7592;line-height:1.6"><strong style="color:#0A2540">Alíquota:</strong> 19,2% (provisória)<br><strong style="color:#0A2540">Base:</strong> Operações com bens e serviços<br><strong style="color:#0A2540">Crédito:</strong> Não-cumulativo (aproveitamento pleno)<br><strong style="color:#0A2540">Vigência:</strong> A partir de jan/2029</div>
+    <div style="font-size:10px;color:#6B7592;line-height:1.6"><strong style="color:#0A2540">Alíquota:</strong> {_ref_txt(_ref_plena()[1])} (provisória)<br><strong style="color:#0A2540">Base:</strong> Operações com bens e serviços<br><strong style="color:#0A2540">Crédito:</strong> Não-cumulativo (aproveitamento pleno)<br><strong style="color:#0A2540">Vigência:</strong> A partir de jan/2029</div>
   </div>
 </div>
 <div style="border:1px solid #DCE3EF;border-radius:8px;padding:14px">
@@ -1412,7 +1423,7 @@ def _p14_credito(empresa: str, today: str, contador_nome: Optional[str] = None, 
 </div>
 <div style="border:1px solid #DCE3EF;border-radius:8px;padding:12px 16px">
   <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#9BA8C2;margin-bottom:5px">Nota de Responsabilidade</div>
-  <div style="font-size:9px;color:#6B7592;line-height:1.65">Este estudo foi elaborado com base na legislação tributária vigente e na LC 214/2025. As alíquotas de CBS (8,8%) e IBS (19,2%) são provisórias e sujeitas a alteração. As projeções são estimativas para fins de planejamento e não constituem garantia de resultado. A decisão sobre alteração de regime deve ser precedida de análise contábil e jurídica específica.</div>
+  <div style="font-size:9px;color:#6B7592;line-height:1.65">Este estudo foi elaborado com base na legislação tributária vigente e na LC 214/2025. As alíquotas de CBS ({_ref_txt(_ref_plena()[0])}) e IBS ({_ref_txt(_ref_plena()[1])}) são provisórias e sujeitas a alteração. As projeções são estimativas para fins de planejamento e não constituem garantia de resultado. A decisão sobre alteração de regime deve ser precedida de análise contábil e jurídica específica.</div>
 </div>
 <div style="display:flex;justify-content:flex-end;margin-top:4px">
   <div style="text-align:right;border-top:1px solid #DCE3EF;padding-top:14px;min-width:260px">

@@ -11,10 +11,10 @@ export interface CronogramaItem {
 }
 
 export const CRONOGRAMA: CronogramaItem[] = [
-  { ano: 2026, fase: "Testes",    curto: "Fase de testes",          desc: "Alíquotas-teste: CBS 0,9% e IBS 0,1%. Você ainda paga PIS/COFINS/ICMS/ISS normalmente, use o ano para se preparar." },
-  { ano: 2027, fase: "CBS plena", curto: "CBS entra em vigor",      desc: "PIS e COFINS extintos. CBS em alíquota plena. Imposto Seletivo começa." },
-  { ano: 2028, fase: "Ajuste CBS",curto: "Ajuste fino da CBS",      desc: "CBS estabilizada. ICMS e ISS ainda em vigor. Última janela para revisar regime tributário antes do IBS." },
-  { ano: 2029, fase: "IBS 10%",   curto: "IBS começa",              desc: "IBS começa a substituir ICMS/ISS. 10% do IBS implementado; ICMS/ISS reduzidos em 10%." },
+  { ano: 2026, fase: "Testes",    curto: "Fase de testes",          desc: "Alíquotas de teste: CBS 0,9% e IBS 0,1%, compensadas com PIS/COFINS e dispensadas de recolhimento para quem cumprir as obrigações acessórias (Art. 348). Você segue pagando PIS, COFINS, ICMS e ISS normalmente. Use o ano para se preparar." },
+  { ano: 2027, fase: "CBS plena", curto: "CBS entra em vigor",      desc: "PIS e COFINS extintos. CBS em vigor pela alíquota de referência (menos 0,1 ponto percentual) e IBS de teste de 0,1%. Imposto Seletivo começa." },
+  { ano: 2028, fase: "Ajuste CBS",curto: "Ajuste fino da CBS",      desc: "CBS com referência recalculada para o ano e IBS ainda em 0,1% de teste. ICMS e ISS em vigor. Última janela para revisar o regime tributário antes do IBS." },
+  { ano: 2029, fase: "IBS 10%",   curto: "IBS começa",              desc: "IBS começa a substituir ICMS/ISS: 10% do IBS implementado e ICMS/ISS reduzidos em 10%. Cada Estado e Município fixa a sua alíquota." },
   { ano: 2030, fase: "IBS 20%",   curto: "Transição IBS",           desc: "IBS em 20% da alíquota plena. ICMS/ISS em 80%." },
   { ano: 2031, fase: "IBS 30%",   curto: "Transição IBS",           desc: "IBS em 30% da alíquota plena. ICMS/ISS em 70%." },
   { ano: 2032, fase: "IBS 40%",   curto: "Último ano duplo",        desc: "IBS em 40% da alíquota plena. ICMS/ISS em 60%. Último ano de coexistência." },

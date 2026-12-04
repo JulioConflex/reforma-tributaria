@@ -41,8 +41,9 @@ export default function ResultadoSimulacao({ resultado, ano, setAno, inputData }
               Resultados baseados em projeções, sujeitos a alteração
             </p>
             <p className="text-[12.5px] text-amber-800 leading-relaxed">
-              As alíquotas de referência do IBS (19,2%) e CBS (8,8%) são provisórias e sujeitas a Resolução do Senado Federal
-              (TCU calculou CBS em 11,3% para 2027, prazo de deliberação 22/12/2026).
+              A lei não fixa as alíquotas de referência: cabem ao Senado, por resolução, com cálculo do TCU (LC 214/2025, Arts. 18 e 349).
+              As usadas aqui (IBS 19,2% e CBS 8,8%) são projeções do simulador. O TCU já calculou a CBS de 2027 em 11,3%,
+              valor que passa a valer em 1º/1/2027 se o Senado não fixar outro no prazo (Art. 349, §2º); o IBS ainda não tem referência definida.
               Os valores exibidos são estimativas e <strong>poderão ser diferentes</strong> quando os valores definitivos forem divulgados.
               Consulte seu contador antes de tomar decisões estratégicas.
             </p>
@@ -480,29 +481,29 @@ function CashbackTributarioCard({ reducao }: { reducao: number }) {
   return (
     <div className="rounded-2xl bg-emerald-50 border border-emerald-200 px-6 py-5">
       <div className="text-[11px] uppercase tracking-[0.10em] text-emerald-700 font-semibold mb-1">
-        Cashback Tributario
+        Cashback tributário
       </div>
       <h3 className="font-display text-[16px] font-bold text-emerald-900 leading-tight mb-2">
-        Devolucao de CBS/IBS para familias de baixa renda (CadUnico)
+        Devolução de CBS/IBS para famílias de baixa renda (CadÚnico)
       </h3>
       {semCbsIbs ? (
         <p className="text-[12.5px] text-emerald-800 leading-relaxed">
-          Seu setor tem reducao total (aliquota zero), nao ha CBS/IBS a ser devolvido via cashback.
+          Seu setor tem redução total (alíquota zero), então não há CBS/IBS a ser devolvido via cashback.
         </p>
       ) : (
         <>
           <p className="text-[12.5px] text-emerald-800 leading-relaxed">
-            Para clientes inscritos no CadUnico, parte do CBS/IBS pago sera devolvido pelo governo:
+            Para clientes pessoas físicas de famílias inscritas no CadÚnico (renda per capita de até meio salário mínimo),
+            parte do CBS/IBS pago no consumo é devolvida, a CBS pela União e o IBS por Estados, DF e Municípios:
           </p>
           <ul className="mt-2 space-y-1 text-[12px] text-emerald-800 leading-relaxed list-none">
-            <li>• Gas de cozinha (GLP 13 kg): 100% da CBS devolvida a partir de 2027</li>
-            <li>• Energia eletrica, agua e telecom: 100% CBS + 20% IBS (2027/2029)</li>
-            <li>• Demais setores essenciais: CBS + IBS proporcional a partir de 2027</li>
+            <li>• Botijão de gás de até 13 kg, energia elétrica, água, esgoto, gás canalizado e telecomunicações: 100% da CBS e 20% do IBS</li>
+            <li>• Demais consumos: 20% da CBS e 20% do IBS</li>
           </ul>
         </>
       )}
       <p className="mt-3 text-[11px] text-emerald-600 leading-snug">
-        Base legal: LC 214/2025, Arts. 162-180 (CBS) e Arts. 231-248 (IBS). CBS a partir de 2027, IBS a partir de 2029.
+        Base legal: LC 214/2025, Arts. 112 a 124 (percentuais no Art. 118). A devolução da CBS vale para o consumo a partir de janeiro de 2027 e a do IBS a partir de janeiro de 2029 (Art. 123).
       </p>
     </div>
   );
@@ -653,9 +654,9 @@ function SimplesGuiaCard({ ano }: { ano: number }) {
           </div>
           <div className="space-y-2">
             {[
-              { prazo: "Set/2026 (urgente)", desc: "Define a opção para Jan, Jun 2027. Prazo: 01 a 30 de setembro de 2026.", urgente: true },
-              { prazo: "Mar/2027", desc: "Define a opção para Jul, Dez 2027. Possível mudar se perdeu setembro.", urgente: false },
-              { prazo: "Semestral", desc: "A partir de 2027, revisão a cada 6 meses (Set e Mar de cada ano).", urgente: false },
+              { prazo: "Set/2026 (encerrada)", desc: "Foi a janela para optar pelo regime regular de IBS e CBS no semestre de jan a jun de 2027 (LC 123, Art. 13, § 10). Quem não optou segue no DAS comum nesse semestre.", urgente: false },
+              { prazo: "Mar/2027 (próxima janela)", desc: "Define a opção para o semestre de jul a dez de 2027. A opção é irretratável no semestre.", urgente: true },
+              { prazo: "Semestral", desc: "Depois disso, uma janela a cada seis meses: setembro (para o semestre iniciado em janeiro) e março (para o iniciado em julho).", urgente: false },
             ].map(({ prazo, desc, urgente }) => (
               <div key={prazo} className={`rounded-lg px-3.5 py-2.5 flex gap-3 items-start ${urgente ? "bg-amber-50 border border-amber-200" : "bg-ink-50 border border-ink-100"}`}>
                 <span className={`text-[11px] font-bold shrink-0 mt-0.5 ${urgente ? "text-amber-700" : "text-ink-500"}`}>{prazo}</span>
@@ -711,7 +712,7 @@ function SimplesGuiaCard({ ano }: { ano: number }) {
               "Quitar todos os débitos fiscais (obrigatório para exercer a opção)",
               "Mapear perfil da clientela: % B2B x B2C, clientes PJ precisam de crédito?",
               "Simular com o contador: Tradicional vs Híbrido (carga x competitividade)",
-              "Atualizar software de NF para o Emissor Nacional (prazo: 01/09/2026)",
+              "Atualizar software de NF para o Emissor Nacional (obrigatório a partir de 01/09/2026)",
               "Verificar NBS e cClassTrib corretos para cada serviço/produto",
               "Revisar contratos B2B, fim do crédito presumido de 9,25% pode pressionar preços",
             ].map((item) => (
@@ -802,8 +803,8 @@ function ProjectionDetail({ r, ano, setAno }: { r: SimulacaoResult; ano: number;
       </div>
       <p className="text-xs text-ink-400 mt-3 pt-3 border-t border-ink-100">
         <span className="font-semibold text-amber-600">Estimativa</span> Anos 2027-2033: valores estimados com alíquotas de referência provisórias
-        (CBS 8,8% + IBS 19,2% = 28%), sujeitas a confirmação pelo Senado Federal.
-        Cronograma: LC 214/2025, Arts. 350-357.
+        (CBS 8,8% + IBS 19,2% = 28%), sujeitas a fixação pelo Senado Federal com cálculo do TCU (Arts. 18 e 349).
+        Cronograma da transição: LC 214/2025, Arts. 342 a 348; fixação das alíquotas de referência: Arts. 349 a 369.
       </p>
     </div>
   );
@@ -955,7 +956,7 @@ function BaseLegal() {
         ))}
       </ul>
       <p className="mt-4 pt-4 border-t border-ink-100 text-[11.5px] text-ink-400 leading-relaxed">
-        Alíquotas de referência do IBS (19,2%) e CBS (8,8%) são estimativas sujeitas a resolução do Senado Federal.
+        Alíquotas de referência do IBS (19,2%) e CBS (8,8%) são projeções do simulador, sujeitas a resolução do Senado Federal com cálculo do TCU (LC 214/2025, Arts. 18 e 349).
       </p>
     </div>
   );

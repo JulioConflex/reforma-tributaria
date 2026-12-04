@@ -2,7 +2,8 @@ from fastapi import APIRouter, Query
 from pydantic import BaseModel
 from typing import Optional
 
-from ..engine.ncm_data import buscar_ncm, CATEGORIAS, CAPITULOS, CBS_REFERENCIA, IBS_REFERENCIA
+from ..engine.ncm_data import buscar_ncm, listar_capitulos, aliquotas_referencia, CBS_REFERENCIA, IBS_REFERENCIA
+from ..engine.anexos_lc214 import buscar_itens
 from ..engine.cst_data import CST_CBS_IBS, CST_IS, CCLASS_TRIB
 
 router = APIRouter(prefix="/api/py", tags=["ferramentas"])
@@ -17,24 +18,15 @@ async def consultar_ncm(codigo: str):
 
 @router.get("/ncm")
 async def listar_ncm(q: str = Query(default="", description="Busca textual")):
-    q_lower = q.lower().strip()
-    resultados = []
-    for cap, dados in CAPITULOS.items():
-        if not q_lower or q_lower in dados["descricao"].lower() or q_lower == cap:
-            cat = CATEGORIAS[dados["categoria"]]
-            cbs_ef = CBS_REFERENCIA * (1 - cat["reducao_pct"])
-            ibs_ef = IBS_REFERENCIA * (1 - cat["reducao_pct"])
-            resultados.append({
-                "capitulo": cap,
-                "descricao": dados["descricao"],
-                "categoria": dados["categoria"],
-                "categoria_nome": cat["nome"],
-                "cbs_efetiva": round(cbs_ef * 100, 2),
-                "ibs_efetiva": round(ibs_ef * 100, 2),
-                "total": round((cbs_ef + ibs_ef) * 100, 2),
-                "reducao_pct": cat["reducao_pct"] * 100,
-            })
-    return {"resultados": resultados[:50]}
+    return {
+        "resultados": listar_capitulos(q)[:50],
+        "itens_anexos": buscar_itens(q),
+    }
+
+
+@router.get("/aliquotas-referencia")
+async def consultar_aliquotas_referencia():
+    return aliquotas_referencia()
 
 
 # CST
@@ -82,6 +74,8 @@ async def simular_documento(req: SimularDocumentoRequest):
             cclasstrib = "000001"
             reducao_pct = 0.0
             gera_credito = True
+            anexo = artigo = base_legal = condicao = None
+            ambiguo = False
         else:
             cat_nome = dados_ncm["categoria_nome"]
             cbs_ef_pct = dados_ncm["cbs_efetiva"]
@@ -91,6 +85,11 @@ async def simular_documento(req: SimularDocumentoRequest):
             cclasstrib = dados_ncm["cclasstrib_sugerido"]
             reducao_pct = dados_ncm["reducao_pct"]
             gera_credito = reducao_pct < 100.0
+            anexo = dados_ncm.get("anexo")
+            artigo = dados_ncm.get("artigo")
+            base_legal = dados_ncm.get("base_legal")
+            condicao = dados_ncm.get("condicao")
+            ambiguo = bool(dados_ncm.get("ambiguo"))
 
         cbs_item = item.valor * cbs_ef_pct / 100
         ibs_item = item.valor * ibs_ef_pct / 100
@@ -116,8 +115,14 @@ async def simular_documento(req: SimularDocumentoRequest):
             "cst": cst,
             "cclasstrib": cclasstrib,
             "gera_credito": gera_credito and gera_credito_comprador,
+            "anexo": anexo,
+            "artigo": artigo,
+            "base_legal": base_legal,
+            "condicao": condicao,
+            "ambiguo": ambiguo,
         })
 
+    ref = aliquotas_referencia()
     valor_total = sum(i.valor for i in req.itens)
     total_tributos = total_cbs + total_ibs + total_is
 
@@ -134,5 +139,8 @@ async def simular_documento(req: SimularDocumentoRequest):
             "credito_b2b_pct": round(total_credito_b2b / valor_total * 100, 2) if valor_total else 0,
         },
         "regime_comprador": req.regime_comprador,
-        "observacao": "Alíquotas de referência 2033, LC 214/2025. Simulação estimada para fins de planejamento.",
+        "observacao": (
+            f"Alíquotas de referência {ref['ano']} (CBS {ref['cbs_pct']:.1f}% e IBS {ref['ibs_pct']:.1f}%), "
+            "LC 214/2025. Simulação estimada para fins de planejamento."
+        ),
     }

@@ -26,7 +26,7 @@
       "is_aplicavel": false,
       "icms_padrao": 0.18,
       "iss_padrao": null,
-      "obs": "IPI tem aliquota zero a partir de 2027 (LC 214/2025, Art. 410). Excecoes: produtos ZFM (motocicletas, TVs, ar-condicionado acima do limiar ZFM de 6,5%) e bens de TIC. Simples Nacional: Anexo II."
+      "obs": "O IPI tem alíquota zero a partir de 2027 pela regra constitucional (ADCT, art. 126, III, 'a', incluído pela EC 132/2023), com exceção dos produtos de industrialização incentivada na Zona Franca de Manaus, cujos critérios a LC 214/2025 fixa no Art. 454: zera o IPI dos produtos com alíquota da TIPI inferior a 6,5% industrializados na ZFM em 2024 ou com projeto aprovado pela Suframa até a publicação da lei, sem alcançar os bens de TIC (§2º); o Poder Executivo divulga a lista dos produtos (§3º). Produtos sujeitos ao Imposto Seletivo (veículos, bebidas, fumígenos e demais do Anexo XVII) têm regime próprio (Art. 409). Simples Nacional: Anexo II."
     },
     {
       "id": "servicos_ti",
@@ -46,7 +46,7 @@
       "id": "servicos_contabilidade",
       "nome": "Serviços Contábeis / Auditoria",
       "tipo": "servico",
-      "anexo_simples": "FATOR_R",
+      "anexo_simples": "III",
       "mei_permitido": false,
       "mei_restricao": "profissao_regulamentada",
       "mei_conselho": "CRC",
@@ -54,13 +54,13 @@
       "is_aplicavel": false,
       "icms_padrao": null,
       "iss_padrao": 0.03,
-      "obs": "Redução de 30% conforme LC 214/2025, Art. 127, VII, profissões regulamentadas (contador/contabilista). Simples Nacional: Fator R (Anexo III ou V). MEI vedado pelo CRC."
+      "obs": "Redução de 30% conforme LC 214/2025, Art. 127, VII, profissões regulamentadas (contador/contabilista). Simples Nacional: Anexo III (LC 123, Art. 18, § 5º-B), sem Fator R. MEI vedado pelo CRC."
     },
     {
       "id": "servicos_advocacia",
       "nome": "Serviços Advocatícios / Jurídicos",
       "tipo": "servico",
-      "anexo_simples": "FATOR_R",
+      "anexo_simples": "IV",
       "mei_permitido": false,
       "mei_restricao": "profissao_regulamentada",
       "mei_conselho": "OAB",
@@ -68,7 +68,7 @@
       "is_aplicavel": false,
       "icms_padrao": null,
       "iss_padrao": 0.03,
-      "obs": "Redução de 30% conforme LC 214/2025, Art. 127, II, profissões regulamentadas (advogado). Simples Nacional: Fator R (Anexo III ou V). MEI vedado pela OAB."
+      "obs": "Redução de 30% conforme LC 214/2025, Art. 127, II, profissões regulamentadas (advogado). Simples Nacional: Anexo IV (LC 123, Art. 18, § 5º-C), com o CPP fora do DAS. MEI vedado pela OAB."
     },
     {
       "id": "servicos_engenharia",
@@ -180,7 +180,7 @@
       "is_aplicavel": false,
       "icms_padrao": null,
       "iss_padrao": 0.02,
-      "obs": "Redução de 30% conforme LC 214/2025, Art. 127, X, profissão regulamentada (profissional de educação física). Simples Nacional: Fator R (Anexo III ou V). Personal trainer autônomo pode ser MEI (CNAE 8591-1/00 ou similar permitido)."
+      "obs": "Redução de 30% conforme LC 214/2025, Art. 127, X, profissão regulamentada (profissional de educação física). Pessoa física: vale para serviços vinculados à habilitação (§1º, I). Pessoa jurídica: o §3º diz que os requisitos do §1º, II (sócios habilitados, sem sócio pessoa jurídica etc.) e o §2º não se aplicam à educação física, desde que a empresa seja fiscalizada pelo conselho profissional; a redação é ambígua, confirme o enquadramento com o contador. Simples Nacional: Fator R (Anexo III ou V). Personal trainer autônomo pode ser MEI (CNAE 8591-1/00 ou similar permitido)."
     },
     {
       "id": "administracao_negocios",
@@ -287,8 +287,15 @@
       "cofins_aliquota_especial": 0.04,
       "regime_pis_cofins": "cumulativo",
       "regime_calculo": "margem",
+      "credito_adquirente": "vedado",
+      "regime_especifico": {
+        "nome": "Planos de assistência à saúde",
+        "artigos": "Arts. 234 a 243 e 300 a 303",
+        "modelado": false,
+        "aviso": "A base legal é a margem (prêmios e contraprestações recebidos menos indenizações e demais deduções do Art. 235). O simulador aplica a alíquota sobre o valor informado: informe a margem como valor da operação."
+      },
       "credito_obs": "Crédito AMPLO sobre aquisições operacionais (equipamentos, TI, serviços administrativos). VEDADO sobre sinistros, indenizações e despesas assistenciais, esses valores já são deduzidos da base de cálculo (Art. 235 LC 214/2025), e tomá-los como crédito configuraria duplo benefício. Adquirentes de planos de saúde também NÃO têm crédito (Art. 238), exceto quando o plano é obrigatório por ACT/CCT.",
-      "obs": "Redução de 60% conforme LC 214/2025, Art. 128, II e Art. 130, serviços de saúde. REGIME ESPECÍFICO (Arts. 234, 243): a base de cálculo não é o prêmio bruto, mas a MARGEM (prêmios recebidos menos sinistros, indenizações, cancelamentos e custos de intermediação). Operadoras têm crédito amplo sobre compras operacionais, mas vedado sobre despesas assistenciais já deduzidas da base. Operadoras reguladas pela ANS (Lei 9.656/1998 e Lei 9.961/2000, CNAE 6511-1/01 e 6512-0/00). PIS/COFINS: regime cumulativo obrigatório, PIS 0,65% (Lei 9.715/1998) + COFINS 4% (Lei 9.718/1998), excluídas do regime não-cumulativo (Lei 10.637/2002, Art. 8 e Lei 10.833/2003, Art. 10). Simples Nacional: Anexo III. MEI vedado, exige autorização ANS, capital mínimo regulatório e reservas técnicas atuariais."
+      "obs": "Redução de 60% nas alíquotas de IBS e CBS no regime específico de planos de assistência à saúde (LC 214/2025, Art. 237, cClassTrib 011002; Arts. 234 a 243). Vale para seguradoras de saúde, administradoras de benefícios, cooperativas operadoras e demais operadoras (Art. 234). Os planos de assistência funerária seguem o mesmo regime (Art. 236, cClassTrib 011001) e os planos de saúde de animais domésticos têm redução de 30% (Art. 243; ver setor 'planos_saude_animal'). Base de cálculo (Art. 235): prêmios e contraprestações efetivamente recebidos (regime de caixa) mais as receitas financeiras dos ativos garantidores efetivamente liquidadas, menos as indenizações por eventos ocorridos efetivamente pagas (inclui reembolsos e corresponsabilidade cedida), cancelamentos e restituições, intermediação e taxa de administração paga a administradoras de benefícios. Ou seja, a base é a MARGEM, e o simulador usa o valor informado como base. Crédito: a operadora credita sobre suas compras operacionais pelas regras gerais (Art. 302), mas é vedado o crédito sobre valores deduzidos da base (Art. 303); o adquirente do plano não tem crédito (Art. 238), exceto o contratante empregador em plano por acordo ou convenção coletiva (Art. 238, parágrafo único, e Art. 57, §3º, IV, f). A intermediação de planos paga a mesma alíquota (Art. 240). Operadoras reguladas pela ANS (Lei 9.656/1998 e Lei 9.961/2000, CNAE 6511-1/01 e 6512-0/00). PIS/COFINS: regime cumulativo obrigatório, PIS 0,65% (Lei 9.715/1998) + COFINS 4% (Lei 9.718/1998), excluídas do regime não-cumulativo (Lei 10.637/2002, Art. 8 e Lei 10.833/2003, Art. 10). Simples Nacional: Anexo III. MEI vedado, exige autorização ANS, capital mínimo regulatório e reservas técnicas atuariais."
     },
     {
       "id": "farmacias_medicamentos",
@@ -302,11 +309,11 @@
       "is_aplicavel": false,
       "icms_padrao": 0.12,
       "iss_padrao": null,
-      "obs": "Redução de 60% conforme LC 214/2025, Art. 131 (dispositivos médicos, Anexo IV) e Art. 133 (medicamentos registrados na Anvisa). Simples Nacional: Anexo I. Para medicamentos com alíquota zero (oncológicos/essenciais), use 'medicamentos_essenciais'."
+      "obs": "Redução de 60% conforme LC 214/2025, Art. 131 (dispositivos médicos, Anexo IV) e Art. 133 (medicamentos registrados na Anvisa ou de farmácias de manipulação). Os medicamentos só têm a redução se o fabricante ou importador tiver compromisso de ajustamento de conduta ou cumprir a sistemática da CMED (Art. 133, §2º); os dispositivos do Anexo IV exigem regularização na Anvisa (Art. 131, §1º). Simples Nacional: Anexo I. Para medicamentos com alíquota zero (Art. 146) use 'medicamentos_essenciais'; para dispositivos médicos e de acessibilidade use 'dispositivos_medicos' e 'dispositivos_medicos_zero'."
     },
     {
       "id": "medicamentos_essenciais",
-      "nome": "Medicamentos Essenciais / Oncológicos / HIV-AIDS",
+      "nome": "Medicamentos com Alíquota Zero (doenças raras, oncologia, HIV/aids, diabetes, Farmácia Popular)",
       "tipo": "produto",
       "anexo_simples": "I",
       "mei_permitido": false,
@@ -316,11 +323,11 @@
       "is_aplicavel": false,
       "icms_padrao": 0.12,
       "iss_padrao": null,
-      "obs": "Alíquota zero de IBS e CBS conforme LC 214/2025, Art. 146 (Anexo XIV), medicamentos oncológicos, antirretrovirais (HIV/AIDS), doenças raras e demais listados. Lista revisada a cada 120 dias por ato conjunto do Ministério da Fazenda e CGIBS. Requer estrutura especial incompatível com MEI."
+      "obs": "Alíquota zero de IBS e CBS conforme LC 214/2025, Art. 146 (redação da LC 227/2026): medicamentos registrados na Anvisa destinados, pelo registro sanitário, a doenças raras, doenças negligenciadas, oncologia, diabetes, HIV/aids e outras IST, doenças cardiovasculares e ao Programa Farmácia Popular; também os adquiridos por órgãos públicos e por entidades de saúde imunes com CEBAS e os soros e vacinas (§1º). A lista é divulgada a cada 120 dias por ato conjunto do Ministério da Fazenda e do CGIBS (§3º). Requer estrutura especial incompatível com MEI."
     },
     {
       "id": "educacao",
-      "nome": "Educação (escolas, cursos, universidades)",
+      "nome": "Educação Formal (infantil, fundamental, médio, técnico, jovens e adultos, superior)",
       "tipo": "servico",
       "anexo_simples": "III",
       "mei_permitido": true,
@@ -330,7 +337,7 @@
       "is_aplicavel": false,
       "icms_padrao": null,
       "iss_padrao": 0.02,
-      "obs": "Redução de 60% conforme LC 214/2025, Art. 128, I e Art. 129, serviços de educação (Anexo II). Aplica-se apenas à contraprestação dos serviços educacionais listados (não a atividades-meio). Simples Nacional: Anexo III. Professor/instrutor autônomo pode ser MEI."
+      "obs": "Redução de 60% conforme LC 214/2025, Arts. 128, I e 129 (Anexo II): ensino infantil (inclusive creche e pré-escola), fundamental, médio, técnico de nível médio, jovens e adultos, superior (graduação, pós-graduação, extensão e cursos sequenciais), ensino de sistemas visomotores e de escrita tátil, de línguas nativas de povos originários e educação especial. A redução incide só sobre a contraprestação desses serviços, não sobre outras operações da escola (Art. 129, parágrafo único). Cursos livres, idiomas, preparatórios e treinamentos fora do Anexo II ficam na alíquota padrão: use 'educacao_outros_cursos'. Bolsas do Prouni: 'ensino_superior_prouni'. Simples Nacional: Anexo III. Professor/instrutor autônomo pode ser MEI."
     },
     {
       "id": "agronegocio",
@@ -344,7 +351,7 @@
       "is_aplicavel": false,
       "icms_padrao": 0.12,
       "iss_padrao": null,
-      "obs": "Redução de 60% conforme LC 214/2025, Art. 137 (produtos agropecuários, aquícolas, pesqueiros e florestais in natura) e Art. 138 (insumos agropecuários e aquícolas, Anexo IX). Simples Nacional: Anexo I. Produtor rural PF pode optar por ser ou não contribuinte (Arts. 164 e 168)."
+      "obs": "Redução de 60% conforme LC 214/2025, Art. 137 (produtos agropecuários, aquícolas, pesqueiros, florestais e extrativistas vegetais in natura, inclusive serviços ambientais de conservação ou recuperação da vegetação nativa, §3º) e Art. 138 (insumos agropecuários e aquícolas do Anexo IX, com registro no Ministério da Agricultura quando exigido; há diferimento nas operações do §2º). Produtor rural com receita anual inferior a R$ 3,6 milhões não é contribuinte (Art. 164) e pode optar pelo regime regular (Art. 165); quem compra dele apropria crédito presumido (Art. 168). Simples Nacional: Anexo I."
     },
     {
       "id": "cesta_basica",
@@ -398,13 +405,19 @@
       "mei_permitido": true,
       "mei_restricao": null,
       "mei_conselho": null,
-      "reducao_aliquota": 0.0,
+      "reducao_aliquota": 0.5,
       "is_aplicavel": false,
       "icms_padrao": null,
       "iss_padrao": 0.03,
       "presuncao_irpj": 0.08,
       "presuncao_csll": 0.12,
-      "obs": "Alíquota cheia (regimes específicos de imóveis/incorporação têm regras próprias, ver setor imobiliário). IRPJ/CSLL: empreitada total (material + mão de obra) usa presunção 8%/12% (Lei 9.249/1995, Art. 15, §1º, I); empreitada só de mão de obra usa 32%/32%, aplicado 8%/12% como padrão. Simples Nacional: Anexo IV, CPP não incluso no DAS; pago separadamente via GPS (20% da folha). MEI permitido para pedreiro, eletricista, pintor, encanador e outros oficiais da construção."
+      "regime_especifico": {
+        "nome": "Bens imóveis: serviços de construção civil",
+        "artigos": "Arts. 252, V, 255, §§ 5º e 6º, 261 e 270",
+        "modelado": true,
+        "aviso": "A redução de 50% está no cálculo. Não entram no simulador a apuração separada por obra e o limite do crédito de materiais quando o serviço é prestado a não contribuinte (Art. 255, §5º)."
+      },
+      "obs": "Redução de 50% nas alíquotas de IBS e CBS: os serviços de construção civil integram o regime específico de bens imóveis (LC 214/2025, Art. 252, V) e o Art. 261 reduz em 50% as alíquotas das operações desse capítulo (cClassTrib 200046). O conceito abrange a execução por administração, empreitada ou subempreitada de obras e serviços de edificações, urbanização e infraestrutura, inclusive serviços auxiliares típicos (descrito no Art. 162, II). O fato gerador ocorre no fornecimento (Art. 254, V) e a apuração é feita por obra, com CNPJ ou CPF específico e cada obra como centro de custo (Art. 270). Na prestação a não contribuinte do regime regular com fornecimento de materiais, o crédito dos materiais fica limitado ao débito do serviço (Art. 255, §5º), regra que não vale para a administração pública (§6º) e que o simulador não modela. IRPJ/CSLL: empreitada total (material + mão de obra) usa presunção 8%/12% (Lei 9.249/1995, Art. 15, §1º, I); empreitada só de mão de obra usa 32%/32%, aplicado 8%/12% como padrão. Simples Nacional: Anexo IV, CPP não incluso no DAS; pago separadamente via GPS (20% da folha). MEI permitido para pedreiro, eletricista, pintor, encanador e outros oficiais da construção."
     },
     {
       "id": "tabaco_cigarro",
@@ -416,11 +429,12 @@
       "mei_conselho": null,
       "reducao_aliquota": 0.0,
       "is_aplicavel": true,
-      "aviso_estimativa": false,
+      "aviso_estimativa": true,
       "is_estimado": 0.667,
+      "is_base_fator": 0.15,
       "icms_padrao": 0.27,
       "iss_padrao": null,
-      "obs": "Imposto Seletivo (IS) de 66,7% conforme MP 1.399/2026, vigência 02/02/2027 (LC 214/2025, Art. 409, §1º, III). Cigarros e cigarrilhas também têm parcela específica de R$ 3,50/maço (ad rem, não modelado neste simulador). Outros fumígenos: 37,5%. IS compõe a base de CBS/IBS. MEI vedado."
+      "obs": "Imposto Seletivo sobre produtos fumígenos (LC 214/2025, Art. 409, §1º, III; NCM 2401 a 2404, Anexo XVII). A LC não fixa alíquotas (Art. 422, §§ 1º e 3º remetem à lei ordinária); para 2027 vale a MP 1.399/2026 (Anexo IV), com efeitos desde 02/02/2027 e vigência até a lei de 2028, que o Executivo deve propor até 31/05/2027 (Arts. 15 e 19). Cigarros e cigarrilhas (2402.20.00 e Ex 01 do 2402.10.00): 66,7% ad valorem sobre o valor de referência, que é 15% do preço de venda a varejo (LC Art. 414, III, c; MP Art. 6º, I, a), mais R$ 3,50 por vintena (alíquota específica, que o simulador não calcula: o IS exibido considera só a parcela ad valorem). Demais fumígenos (2401, 2403 e 2404): 37,5%. A base é o valor de referência (Art. 414, III, c), que em 2027 é 15% do preço de venda a varejo tabelado (MP, Art. 6º, I, a); o simulador aplica a alíquota ad valorem sobre o valor da operação, por isso o resultado é apenas uma estimativa. O IS incide uma única vez, sem crédito (Art. 410), e compõe a base de CBS e IBS (Art. 12, §1º, V). Os fumígenos não têm o regime favorecido da ZFM (Art. 441, b). A calculadora da Receita ainda traz alíquotas de teste diferentes das da MP. MEI vedado."
     },
     {
       "id": "bebidas_alcoolicas",
@@ -436,11 +450,11 @@
       "is_estimado": 0.042,
       "icms_padrao": 0.25,
       "iss_padrao": null,
-      "obs": "Imposto Seletivo (IS) conforme MP 1.399/2026, vigência 02/02/2027 (LC 214/2025, Art. 409, §1º, IV). Alíquotas: cervejas de malte 4,2% (valor usado neste simulador como referência), vinhos (Madeira/Porto/Xerez) 13%, destilados e demais categorias pendentes de regulamentação complementar. IS compõe a base de CBS/IBS. MEI vedado (fabricação requer licença MAPA)."
+      "obs": "Imposto Seletivo sobre bebidas alcoólicas (LC 214/2025, Art. 409, §1º, IV; NCM 2203, 2204, 2205, 2206 e 2208, Anexo XVII). A LC admite alíquotas por categoria e progressivas pelo teor alcoólico (Art. 422, §4º) e remete os valores à lei ordinária. Para 2027 valem as alíquotas finais da MP 1.399/2026, Anexo IV (alíquota inicial x fator de conversão), com efeitos desde 02/02/2027: cervejas de malte (22.03) 4,2%, que é o valor usado neste simulador como referência; vinhos das posições 22.04 e 22.06 (exceto os citados a seguir) 8,0%; vermutes (22.05) 12,0%; vinhos da madeira, do porto e de xerez, bebidas acima de 14% (2206.00.90) e refrescantes abaixo de 8% (2208.90.00) 16,0%; aguardentes de cana (2208.40.00, exceto de melaço) 20,0%; demais bebidas da posição 22.08 24,0%. As alíquotas específicas por litro de álcool ficam em zero até 31/12/2027 (MP, Art. 6º, II) e pequenos produtores (até 250 mil litros de álcool) têm redução de 40%, 20% ou 10% conforme o volume (Anexo VI). Os valores só valem para 2027: a lei de 2028 deve ser proposta até 31/05/2027 e o Art. 422, §5º prevê escalonamento de 2029 a 2033. O IS incide uma única vez, sem crédito (Art. 410), e compõe a base de CBS e IBS (Art. 12, §1º, V). As bebidas alcoólicas não têm o regime favorecido da ZFM (Art. 441, c). MEI vedado (fabricação requer licença MAPA)."
     },
     {
       "id": "bebidas_acucaradas",
-      "nome": "Bebidas Açucaradas (refrigerantes, sucos industriais)",
+      "nome": "Bebidas Açucaradas (refrigerantes e águas adoçadas ou aromatizadas)",
       "tipo": "produto",
       "anexo_simples": "I",
       "mei_permitido": false,
@@ -452,7 +466,7 @@
       "is_estimado": 0.026,
       "icms_padrao": 0.18,
       "iss_padrao": null,
-      "obs": "Imposto Seletivo (IS) de 2,6% conforme MP 1.399/2026, vigência 02/02/2027 (LC 214/2025, Art. 409, §1º, V). Inclui refrigerantes, sucos industrializados com açúcar adicionado e bebidas energéticas. IS compõe a base de CBS/IBS. MEI vedado (fabricação industrial)."
+      "obs": "Imposto Seletivo sobre bebidas açucaradas (LC 214/2025, Art. 409, §1º, V). O Anexo XVII lista apenas o NCM 2202.10.00 (águas, incluídas as minerais e as gaseificadas, adicionadas de açúcar ou de outros edulcorantes ou aromatizadas, o que abrange os refrigerantes); sucos de fruta e néctares (posição 20.09) não constam da lista, e as bebidas energéticas dependem do enquadramento no NCM 2202.10.00. Para 2027, a MP 1.399/2026 (Anexo IV) fixa 2,6% (alíquota inicial 2,6% x fator de conversão 1,00), com efeitos desde 02/02/2027. O valor só vale para 2027: a lei de 2028 deve ser proposta até 31/05/2027 e o Art. 422, §5º prevê escalonamento de 2029 a 2033. O IS incide uma única vez, sem crédito (Art. 410), e compõe a base de CBS e IBS (Art. 12, §1º, V). MEI vedado (fabricação industrial)."
     },
     {
       "id": "combustiveis_fosseis",
@@ -466,11 +480,18 @@
       "is_aplicavel": false,
       "icms_padrao": 0.25,
       "iss_padrao": null,
-      "obs": "Combustíveis líquidos (gasolina, diesel, GLP) NÃO estão sujeitos ao Imposto Seletivo (LC 214/2025, Art. 409, §1º, o IS recai sobre veículos, embarcações/aeronaves, fumígenos, bebidas alcoólicas e açucaradas, bens minerais e carvão mineral). Têm regime de incidência ÚNICA/monofásica de IBS e CBS (Arts. 172 a 180). Alíquota cheia. MEI vedado (posto de combustível não é atividade permitida)."
+      "regime_especifico": {
+        "nome": "Combustíveis: incidência única (monofásica)",
+        "artigos": "Arts. 172 a 180",
+        "modelado": false,
+        "bloquear_simulacao": true,
+        "aviso": "Combustíveis têm incidência única de IBS e CBS, por alíquota específica em reais por unidade (litro, quilo ou m3), cobrada de refinaria, formulador, produtor ou importador. Quem revende não recolhe de novo nem toma crédito (Art. 180). O simulador calcula percentual sobre o preço e não representa esse regime."
+      },
+      "obs": "Combustíveis líquidos (gasolina, diesel, GLP) NÃO estão sujeitos ao Imposto Seletivo (LC 214/2025, Art. 409, §1º, o IS recai sobre veículos, embarcações/aeronaves, fumígenos, bebidas alcoólicas e açucaradas, bens minerais e carvão mineral). Têm regime específico de incidência ÚNICA (monofásica) de IBS e CBS (Arts. 172 a 180): a base é a quantidade (litro, quilo ou m3, Art. 173) e a alíquota é específica por unidade, uniforme no país e diferenciada por produto (Art. 174), cobrada de refinaria, central petroquímica, formulador, produtor de biocombustíveis e importador (Art. 176). A CBS de 2027 não pode exceder a carga dos tributos federais extintos e o IBS fica limitado a 10% (2029), 20% (2030), 30% (2031) e 40% (2032) da carga estadual e municipal extinta, chegando a 100% em 2033 (Art. 174, §§ 1º e 4º). Biocombustíveis e hidrogênio de baixa emissão pagam entre 40% e 90% da alíquota do combustível fóssil comparável (Art. 175). Na revenda não há nova incidência e é vedado o crédito na aquisição para distribuição, comercialização ou revenda (Art. 180). O Imposto Seletivo incide na extração de bens minerais, entre eles petróleo bruto (2709.00.10) e gás natural (2711.11.00 e 2711.21.00), com alíquota máxima de 0,25% (Art. 422, §2º) e zero em 2027 pela MP 1.399/2026 (Art. 6º, III, a, 3); o gás natural destinado a insumo industrial e a combustível de transporte tem alíquota zero (Art. 423). MEI vedado (posto de combustível não é atividade permitida)."
     },
     {
       "id": "veiculos_alto_co2",
-      "nome": "Veículos de Alta Emissão de CO₂",
+      "nome": "Veículos (automóveis, picapes e utilitários)",
       "tipo": "produto",
       "anexo_simples": "I",
       "mei_permitido": false,
@@ -478,11 +499,11 @@
       "mei_conselho": null,
       "reducao_aliquota": 0.0,
       "is_aplicavel": true,
-      "aviso_estimativa": false,
-      "is_estimado": 0.063,
+      "aviso_estimativa": true,
+      "is_estimado": 0.0762,
       "icms_padrao": 0.12,
       "iss_padrao": null,
-      "obs": "Imposto Seletivo (IS) de 6,3% conforme MP 1.399/2026, vigência 02/02/2027 (LC 214/2025, Art. 409, §1º, I). Alíquota majoritária para veículos em geral; alguns NCMs têm 3,9%. Veículos PcD/táxi: alíquota zero. Caminhões >3.500 kg: não incidência. IS compõe a base de CBS/IBS. MEI vedado (concessionária/montadora não compatível com MEI)."
+      "obs": "Imposto Seletivo sobre veículos (LC 214/2025, Art. 409, §1º, I; NCM 87.03 e 8704.21, 8704.31, 8704.41.00, 8704.51.00, 8704.60.00 e 8704.90.00, exceto caminhões, Anexo XVII). A LC remete as alíquotas à lei ordinária, graduadas por potência, eficiência energética, segurança, reciclabilidade, pegada de carbono e outros critérios (Art. 419). Para 2027, a MP 1.399/2026 define a alíquota-base de 6,3% (posição 87.03) ou 3,9% (picapes e demais códigos do 8704), somada a ajustes em pontos percentuais por tecnologia de propulsão, eficiência energética, potência, segurança e reciclabilidade (Anexos II e III) e multiplicada pelo fator de conversão 1,21 (Anexo V); sem ajustes, 6,3% vira 7,6%. O simulador usa a alíquota-base de 6,3% como referência, sem ajustes nem fator, por isso é estimativa. Alíquota zero para veículos de PcD, pessoas com TEA e taxistas com benefício reconhecido pela Receita (Art. 420 da LC, com limite de R$ 200 mil para PcD e TEA, e MP, Art. 4º, I) e para veículos de versão sustentável (MP, Art. 4º, II). Não incide sobre caminhões (peso bruto de 3.500 kg ou mais, exceto picapes) nem sobre veículos de uso operacional das Forças Armadas e da segurança pública (MP, Art. 5º). Na importação há fator de ajuste de 1,17 (MP, Art. 8º). O valor só vale para 2027: a lei de 2028 deve ser proposta até 31/05/2027. O IS incide uma única vez, sem crédito (Art. 410), e compõe a base de CBS e IBS (Art. 12, §1º, V). Automóveis de passageiros não têm o regime favorecido da ZFM (Art. 441, d). MEI vedado (concessionária ou montadora não é compatível com MEI)."
     },
     {
       "id": "cultura_esporte",
@@ -496,7 +517,7 @@
       "is_aplicavel": false,
       "icms_padrao": null,
       "iss_padrao": 0.02,
-      "obs": "Redução de 60% conforme LC 214/2025, Art. 128, X (produções nacionais artísticas, culturais, de eventos, jornalísticas e audiovisuais) e XII (atividades desportivas). Simples Nacional: Anexo III. Artistas, músicos e instrutores esportivos podem ser MEI."
+      "obs": "Redução de 60% conforme LC 214/2025, Art. 139 e Anexo X (produções nacionais artísticas, culturais, de eventos, jornalísticas e audiovisuais: espetáculos teatrais, circenses e de dança, shows, desfiles, eventos acadêmicos e científicos, feiras de negócios, exposições, programas, filmes, séries e obras de arte; vale para produções realizadas no País com maioria de obras e artistas brasileiros, §§1º a 3º) e Art. 141 (educação desportiva e gestão e exploração do desporto por associações e clubes filiados). Academias de ginástica e lazer em geral não estão nas listas. Simples Nacional: Anexo III. Artistas, músicos e instrutores esportivos podem ser MEI."
     },
     {
       "id": "imobiliario",
@@ -506,11 +527,17 @@
       "mei_permitido": true,
       "mei_restricao": null,
       "mei_conselho": null,
-      "reducao_aliquota": 0.0,
+      "reducao_aliquota": 0.5,
       "is_aplicavel": false,
       "icms_padrao": null,
       "iss_padrao": 0.03,
-      "obs": "Alíquota cheia de IBS e CBS na corretagem, intermediação e administração de imóveis (sem classificação com redução na tabela oficial cClassTrib da Receita Federal). Locação, cessão onerosa e arrendamento de imóveis têm redução de 70% (cClassTrib 200027, Art. 261, parágrafo único; ver setor 'locacao_imoveis') e a alienação de imóveis tem redução de 50% (cClassTrib 200046, Art. 261; ver setor 'venda_imoveis_incorporacao'). O regime específico de bens imóveis (LC 214/2025, Arts. 251 e seguintes) tem também redutores de ajuste e social que o simulador não modela. IRPJ/CSLL no Lucro Presumido: presunção de 32% (serviços). Simples Nacional: Anexo III. Corretor autônomo pode ser MEI (CRECI permite)."
+      "regime_especifico": {
+        "nome": "Bens imóveis: administração e intermediação",
+        "artigos": "Arts. 252, IV, 254, IV, 255, §§ 3º e 4º, e 261",
+        "modelado": true,
+        "aviso": "A redução de 50% está no cálculo. Na intermediação por mais de um corretor, informe só a sua parte da remuneração (Art. 255, §3º)."
+      },
+      "obs": "Redução de 50% nas alíquotas de IBS e CBS nos serviços de administração e intermediação de imóveis, que integram o regime específico de bens imóveis (LC 214/2025, Art. 252, IV, e Art. 261, cClassTrib 200046). O fato gerador ocorre no pagamento (Art. 254, IV) e, na intermediação por mais de um corretor, cada um tributa a sua parte da remuneração (Art. 255, §3º). Locação, cessão onerosa e arrendamento de imóveis têm redução de 70% (Art. 261, parágrafo único, cClassTrib 200027; ver setor 'locacao_imoveis') e a alienação de imóveis tem redução de 50% (ver setor 'venda_imoveis_incorporacao'). IRPJ/CSLL no Lucro Presumido: presunção de 32% (serviços). Simples Nacional: Anexo III. Corretor autônomo pode ser MEI (CRECI permite)."
     },
     {
       "id": "restaurantes_bares",
@@ -521,11 +548,17 @@
       "mei_restricao": null,
       "mei_conselho": null,
       "reducao_aliquota": 0.4,
-      "credito_vedado": true,
+      "credito_adquirente": "vedado",
       "is_aplicavel": false,
       "icms_padrao": 0.18,
       "iss_padrao": null,
-      "obs": "Regime específico de bares e restaurantes (LC 214/2025, Arts. 273 a 276). Art. 275: redução de 40% nas alíquotas de IBS e CBS. Art. 276: regime CUMULATIVO, sem direito a crédito sobre insumos (daí 'credito_vedado'). Art. 274: base = fornecimento de alimentação e bebidas, excluídas gorjetas repassadas ao empregado, taxa de entrega e intermediação de aplicativos. Art. 273, §2º: NÃO se aplica a bebidas alcoólicas (ver setor 'bebidas_alcoolicas'), alimentação fornecida por contrato a empresas, nem revenda de produtos sem preparo. Simples Nacional: Anexo I. MEI possível para pequenos negócios de alimentação."
+      "regime_especifico": {
+        "nome": "Bares e restaurantes",
+        "artigos": "Arts. 273 a 276",
+        "modelado": true,
+        "aviso": "A redução de 40% está no cálculo. Desconte do valor informado a gorjeta repassada e os valores de plataforma de entrega que não ficam com o restaurante. Quem compra a refeição não toma crédito (Art. 276)."
+      },
+      "obs": "Regime específico de bares e restaurantes (LC 214/2025, Arts. 273 a 276, cClassTrib 200047). Art. 275: redução de 40% nas alíquotas de IBS e CBS. Art. 276: é vedada a apropriação de créditos pelos ADQUIRENTES da alimentação e das bebidas fornecidas por bares e restaurantes (quem compra a refeição não toma crédito); o restaurante, como fornecedor, mantém o crédito sobre os seus insumos pelas regras gerais (Art. 307 remete aos Arts. 47 a 56), por isso o setor NÃO usa mais o indicador de crédito vedado. Art. 274: base = valor do fornecimento de alimentação e das bebidas não alcoólicas preparadas no estabelecimento, excluídas a gorjeta repassada integralmente ao empregado (até 15% do total) e os valores de entrega e intermediação por plataforma digital não repassados ao restaurante. Art. 273, §2º: ficam fora do regime a alimentação para pessoa jurídica sob contrato (NBS 1.0301.31.00, 1.0301.32.00 e 1.0301.39.00 ou CNAE 5620-1/01), os produtos adquiridos de terceiros sem preparo e as bebidas alcoólicas (ver setor 'bebidas_alcoolicas'). Simples Nacional: Anexo I. MEI possível para pequenos negócios de alimentação."
     },
     {
       "id": "locacao_bens_moveis",
@@ -585,7 +618,8 @@
       "iss_padrao": 0.02,
       "presuncao_irpj": 0.16,
       "presuncao_csll": 0.12,
-      "obs": "Isenção de IBS e CBS conforme LC 214/2025, Art. 157 (cClassTrib 400001 e 400002, sem alíquota): transporte público coletivo rodoviário e metroviário urbano, semiurbano e metropolitano. Transporte ferroviário e hidroviário urbano também tem alíquota zero (cClassTrib 200021, Art. 285, I). Transporte coletivo rodoviário intermunicipal e interestadual, ferroviário e hidroviário (não urbano) tem redução de 40% (cClassTrib 200049, Art. 286): use o setor 'transporte_passageiros_intermunicipal'. Sistema atual: transporte municipal sujeito a ISS (item 16 da LC 116/2003, mínimo de 2%, com isenção em alguns municípios). IRPJ/CSLL: presunção de transporte de passageiros, 16% (IRPJ) e 12% (CSLL), Lei 9.249/1995, Art. 15, §1º, II. Simples Nacional: Anexo III. MEI incompatível com operação de empresa de transporte coletivo."
+      "credito_adquirente": "vedado",
+      "obs": "Isenção de IBS e CBS conforme LC 214/2025, Art. 157 (cClassTrib 400001 e 400002, sem alíquota): transporte público coletivo rodoviário e metroviário urbano, semiurbano e metropolitano. Transporte ferroviário e hidroviário urbano também tem alíquota zero (cClassTrib 200021, Art. 285, I); nesses serviços o adquirente não toma crédito e o fornecedor também não credita as suas aquisições (Art. 285, II e III). Transporte coletivo rodoviário intermunicipal e interestadual, ferroviário e hidroviário (não urbano) tem redução de 40% (cClassTrib 200049, Art. 286): use o setor 'transporte_passageiros_intermunicipal'. Sistema atual: transporte municipal sujeito a ISS (item 16 da LC 116/2003, mínimo de 2%, com isenção em alguns municípios). IRPJ/CSLL: presunção de transporte de passageiros, 16% (IRPJ) e 12% (CSLL), Lei 9.249/1995, Art. 15, §1º, II. Simples Nacional: Anexo III. MEI incompatível com operação de empresa de transporte coletivo."
     },
     {
       "id": "apostas_loterias",
@@ -596,18 +630,29 @@
       "mei_restricao": "atividade_vedada",
       "mei_conselho": null,
       "reducao_aliquota": 0.0,
-      "is_aplicavel": false,
+      "is_aplicavel": true,
+      "is_estimado": 0.005,
+      "aviso_estimativa": true,
       "icms_padrao": null,
       "iss_padrao": 0.05,
       "presuncao_irpj": 0.32,
       "presuncao_csll": 0.32,
-      "obs": "Regime específico conforme LC 214/2025, Arts. 244 a 250: loterias, apostas de quota fixa (Lei 14.790/2023), fantasy sports e turfe. A base legal é a receita menos premiações e destinações legais; o simulador usa a receita bruta como aproximação, o que pode superestimar IBS/CBS. Sem crédito ao apostador (Art. 247). ISS pode incidir em alguns municípios (máximo de 5%). IRPJ/CSLL: presunção de 32% no Lucro Presumido. Simples Nacional: Anexo III. MEI vedado."
+      "credito_adquirente": "vedado",
+      "regime_especifico": {
+        "nome": "Concursos de prognósticos",
+        "artigos": "Arts. 244 a 250 e 300 a 303",
+        "modelado": false,
+        "aviso": "A base legal é a receita própria (arrecadação menos prêmios pagos e destinações obrigatórias por lei), não o volume apostado. Informe essa receita líquida como valor da operação; a alíquota é a de referência, sem redução."
+      },
+      "obs": "Regime específico de concursos de prognósticos (LC 214/2025, Arts. 244 a 250, cClassTrib 011004): loterias, apostas de quota fixa (Lei 14.790/2023), sweepstakes, turfe, demais apostas e fantasy sport (Art. 244). A base de cálculo é a receita própria da entidade, isto é, o produto da arrecadação menos as premiações pagas e as destinações obrigatórias por lei a órgão ou fundo público e demais beneficiários (Art. 245); as premiações não sofrem incidência. A alíquota é nacionalmente uniforme e igual à soma das alíquotas de referência, sem redução (Art. 246). É vedado o crédito aos apostadores (Art. 247). A apuração é mensal e a base negativa pode ser deduzida das bases positivas dos 5 anos seguintes (Arts. 300 e 301). O simulador usa o valor informado como base: informe a receita líquida (arrecadação menos prêmios e destinações), não o volume apostado. ISS pode incidir em alguns municípios (máximo de 5%). IRPJ/CSLL: presunção de 32% no Lucro Presumido. Simples Nacional: Anexo III. MEI vedado."
     },
     {
       "id": "locacao_imoveis",
       "nome": "Locação, Cessão Onerosa e Arrendamento de Imóveis",
       "tipo": "produto",
       "anexo_simples": "III",
+      "simples_vedado": true,
+      "simples_vedado_motivo": "A locação de imóveis próprios é vedada ao Simples Nacional (LC 123, Art. 17, XV, redação da LC 214/2025, Art. 516). Fica no Lucro Presumido ou no Lucro Real.",
       "mei_permitido": false,
       "mei_restricao": "atividade_vedada",
       "mei_conselho": null,
@@ -617,7 +662,13 @@
       "iss_padrao": null,
       "presuncao_irpj": 0.32,
       "presuncao_csll": 0.32,
-      "obs": "Redução de 70% nas alíquotas de IBS e CBS conforme LC 214/2025, Art. 261, parágrafo único (cClassTrib 200027, vigência desde 01/01/2026). Locação em zonas de reabilitação urbana aprovadas tem redução de 80% (cClassTrib 200026, Art. 158, parágrafo único), não modelada aqui. Há também regime com alíquota sobre a receita para locação (cClassTrib 221001) e redutores de ajuste e social do regime de bens imóveis (Arts. 251 e seguintes), não modelados. Sistema atual: sem ISS nem ICMS sobre locação de imóveis, restando PIS/COFINS (o simulador zera o ICMS quando icms_padrao é 0). IRPJ/CSLL no Lucro Presumido: presunção de 32% (Lei 9.249/1995, Art. 15, §1º, III). Simples Nacional: Anexo III (confirme o enquadramento com o contador). MEI vedado (aluguel de imóveis próprios não consta na lista de atividades do MEI)."
+      "regime_especifico": {
+        "nome": "Bens imóveis: locação, cessão onerosa e arrendamento",
+        "artigos": "Arts. 251, 253, 255, § 2º, 260 e 261, parágrafo único",
+        "modelado": false,
+        "aviso": "A redução de 70% está no cálculo, mas na locação residencial a base legal desconta o redutor social de R$ 600,00 por mês e por imóvel (Art. 260). Desconte-o do valor informado. Pessoa física só é contribuinte acima de R$ 240 mil de aluguéis por ano e mais de 3 imóveis (Art. 251)."
+      },
+      "obs": "Redução de 70% nas alíquotas de IBS e CBS conforme LC 214/2025, Art. 261, parágrafo único (cClassTrib 200027, vigência desde 01/01/2026). Na locação, cessão onerosa ou arrendamento de imóvel para uso residencial por contribuinte do regime regular, a base de cálculo pode ser reduzida do redutor social de R$ 600,00 por mês e por imóvel, até o limite da base, atualizado pelo IPCA (Art. 260); não entram na base os tributos e emolumentos do imóvel nem as despesas de condomínio (Art. 255, §2º). A pessoa física só é contribuinte do regime regular se a receita com essas operações no ano anterior exceder R$ 240.000 e envolver mais de 3 imóveis distintos (Art. 251, §1º, I). A locação residencial por temporada de até 90 dias ininterruptos é tributada como hotelaria, com redução de 40% (Art. 253; ver setor 'hotelaria_turismo'). O fato gerador ocorre no pagamento (Art. 254, III). Locação em zonas de reabilitação urbana aprovadas tem redução de 80% (cClassTrib 200026, Art. 158, parágrafo único), não modelada aqui. Há também regime com alíquota sobre a receita para locação (cClassTrib 221001) e redutores de ajuste e social do regime de bens imóveis (Arts. 251 e seguintes), não modelados. Sistema atual: sem ISS nem ICMS sobre locação de imóveis, restando PIS/COFINS (o simulador zera o ICMS quando icms_padrao é 0). IRPJ/CSLL no Lucro Presumido: presunção de 32% (Lei 9.249/1995, Art. 15, §1º, III). Simples Nacional: Anexo III (confirme o enquadramento com o contador). MEI vedado (aluguel de imóveis próprios não consta na lista de atividades do MEI)."
     },
     {
       "id": "venda_imoveis_incorporacao",
@@ -633,7 +684,13 @@
       "iss_padrao": null,
       "presuncao_irpj": 0.08,
       "presuncao_csll": 0.12,
-      "obs": "Redução de 50% nas alíquotas de IBS e CBS na alienação de bens imóveis conforme LC 214/2025, Art. 261 (cClassTrib 200046, vigência desde 01/01/2026). Incorporação imobiliária no regime especial de tributação e alienação decorrente de parcelamento do solo têm classificações próprias (cClassTrib 220001 a 220003 e 221002 a 221004) e regras de transição para operações iniciadas antes de 2029, não modeladas aqui. Não há tributação para pessoa física não contribuinte (cClassTrib 410028). Sistema atual: sem ICMS nem ISS sobre a venda de imóveis (o simulador zera o ICMS quando icms_padrao é 0); PIS/COFINS incidem. IRPJ/CSLL no Lucro Presumido: presunção de 8% e 12% (atividade imobiliária, Lei 9.249/1995, Art. 15). Simples Nacional: enquadramento a confirmar com o contador. MEI vedado."
+      "regime_especifico": {
+        "nome": "Bens imóveis: alienação, incorporação e parcelamento do solo",
+        "artigos": "Arts. 251 a 262 e 270",
+        "modelado": false,
+        "aviso": "A redução de 50% está no cálculo, mas a base legal desconta o redutor de ajuste (Arts. 257 e 258) e, na venda de imóvel residencial novo ou lote residencial, o redutor social de R$ 100.000,00 ou R$ 30.000,00 (Art. 259). Sem eles o simulador superestima o imposto: desconte-os do valor informado."
+      },
+      "obs": "Redução de 50% nas alíquotas de IBS e CBS na alienação de bens imóveis conforme LC 214/2025, Art. 261 (cClassTrib 200046, vigência desde 01/01/2026). Base de cálculo (Art. 255): valor da operação, incluídos juros e atualização monetária, menos o redutor de ajuste, que é o valor de aquisição ou de referência do imóvel acrescido de ITBI, laudêmio e contrapartidas urbanísticas (Arts. 257 e 258), e, na venda de imóvel residencial novo ou de lote residencial por contribuinte do regime regular, menos o redutor social de R$ 100.000,00 por imóvel ou R$ 30.000,00 por lote, usado uma única vez por imóvel (Art. 259). Na incorporação e no parcelamento do solo o imposto é devido a cada pagamento, com compensação de créditos e ressarcimento de saldo credor pela conta do patrimônio de afetação (Art. 262), e a apuração é feita por empreendimento, com CNPJ ou CPF próprio (Art. 270). Incorporação imobiliária no regime especial de tributação e alienação decorrente de parcelamento do solo têm classificações próprias (cClassTrib 220001 a 220003 e 221002 a 221004) e regras de transição para operações iniciadas antes de 2029, não modeladas aqui. Não há tributação para pessoa física não contribuinte (cClassTrib 410028). Sistema atual: sem ICMS nem ISS sobre a venda de imóveis (o simulador zera o ICMS quando icms_padrao é 0); PIS/COFINS incidem. IRPJ/CSLL no Lucro Presumido: presunção de 8% e 12% (atividade imobiliária, Lei 9.249/1995, Art. 15). Simples Nacional: enquadramento a confirmar com o contador. MEI vedado."
     },
     {
       "id": "transporte_passageiros_intermunicipal",
@@ -649,11 +706,11 @@
       "iss_padrao": null,
       "presuncao_irpj": 0.16,
       "presuncao_csll": 0.12,
-      "obs": "Redução de 40% nas alíquotas de IBS e CBS conforme LC 214/2025, Art. 286 (cClassTrib 200049): transporte coletivo de passageiros rodoviário intermunicipal e interestadual, ferroviário e hidroviário. Não confundir com o transporte urbano e metropolitano (isento, Art. 157; setor 'transporte_passageiros'). Sistema atual: ICMS sobre o serviço de transporte (modelado com alíquota de 12%, limitada à alíquota da UF; varia por estado e por tipo de trajeto). IRPJ/CSLL no Lucro Presumido: presunção de transporte de passageiros, 16% (IRPJ) e 12% (CSLL). Simples Nacional: Anexo III. MEI incompatível."
+      "obs": "Redução de 40% nas alíquotas de IBS e CBS conforme LC 214/2025, Art. 286 (cClassTrib 200049): transporte coletivo de passageiros rodoviário intermunicipal e interestadual, ferroviário e hidroviário. Não confundir com o transporte urbano e metropolitano (isento, Art. 157; setor 'transporte_passageiros'). O regime vale apenas para o transporte público coletivo, sob autorização, permissão ou concessão pública, acessível a toda a população mediante cobrança individualizada (Art. 284, §§ 1º, I, e 4º), o que, em princípio, deixa de fora fretamento e turismo. O adquirente pode tomar crédito (Art. 284, §2º) e o fornecedor no regime regular também (Art. 286, parágrafo único). Sistema atual: ICMS sobre o serviço de transporte (modelado com alíquota de 12%, limitada à alíquota da UF; varia por estado e por tipo de trajeto). IRPJ/CSLL no Lucro Presumido: presunção de transporte de passageiros, 16% (IRPJ) e 12% (CSLL). Simples Nacional: Anexo III. MEI incompatível."
     },
     {
       "id": "hotelaria_turismo",
-      "nome": "Hotelaria, Parques de Diversão, Parques Temáticos e Agências de Turismo",
+      "nome": "Hotelaria, Parques de Diversão e Parques Temáticos",
       "tipo": "servico",
       "anexo_simples": "III",
       "mei_permitido": false,
@@ -665,7 +722,8 @@
       "iss_padrao": 0.03,
       "presuncao_irpj": 0.32,
       "presuncao_csll": 0.32,
-      "obs": "Redução de 40% nas alíquotas de IBS e CBS conforme LC 214/2025: hotelaria, parques de diversão e parques temáticos (Art. 281, cClassTrib 200048) e agências de turismo (Art. 289, II, cClassTrib 200051). Locação residencial por temporada de até 90 dias é tributada como hotelaria (Art. 253). Sistema atual: ISS municipal (hospedagem e diversões, de 2% a 5%; o simulador usa 3% como padrão, ajustável). IRPJ/CSLL no Lucro Presumido: presunção de 32% (serviços). Simples Nacional: Anexo III. MEI vedado."
+      "credito_adquirente": "vedado",
+      "obs": "Redução de 40% nas alíquotas de IBS e CBS no regime específico de hotelaria, parques de diversão e parques temáticos (LC 214/2025, Arts. 277 a 283; Art. 281, cClassTrib 200048). Hotelaria é o alojamento temporário e os serviços incluídos na hospedagem, em unidades de uso exclusivo dos hóspedes ou em imóvel residencial mobiliado (Art. 278). A alimentação e as bebidas fornecidas pelo estabelecimento seguem o regime de bares e restaurantes (Art. 280, parágrafo único; também 40%, ver setor 'restaurantes_bares'). O fornecedor apropria créditos nas suas aquisições (Art. 282), mas o adquirente do serviço não tem crédito (Art. 283). A locação residencial por temporada, de até 90 dias ininterruptos, por contribuinte do regime regular, é tributada como hotelaria (Art. 253). As agências de turismo têm regime próprio (ver setor 'agencias_turismo'). Sistema atual: ISS municipal (hospedagem e diversões, de 2% a 5%; o simulador usa 3% como padrão, ajustável). IRPJ/CSLL no Lucro Presumido: presunção de 32% (serviços). Simples Nacional: Anexo III. MEI vedado."
     },
     {
       "id": "transporte_aereo_regional",
@@ -681,7 +739,297 @@
       "iss_padrao": null,
       "presuncao_irpj": 0.16,
       "presuncao_csll": 0.12,
-      "obs": "Redução de 40% nas alíquotas de IBS e CBS conforme LC 214/2025 (cClassTrib 200050, Título V, Cap. VII, Seção III, Arts. 285 a 287): serviços de transporte aéreo regional coletivo de passageiros ou de carga. A redução depende de o serviço se enquadrar como transporte aéreo regional nos termos da lei. Sistema atual: ICMS sobre o serviço de transporte (modelado com alíquota de 12%, limitada à alíquota da UF; muitos estados concedem isenção). IRPJ/CSLL no Lucro Presumido: presunção de 16% (passageiros; transporte de carga usa 8%) e 12% de CSLL. Simples Nacional: Anexo III. MEI incompatível."
+      "obs": "Redução de 40% nas alíquotas de IBS e CBS conforme LC 214/2025, Art. 287 (cClassTrib 200050): serviços de transporte aéreo regional coletivo de passageiros ou de carga. Transporte aéreo regional é a aviação doméstica com voos com origem ou destino na Amazônia Legal ou em capitais regionais, centros sub-regionais, centros de zona ou centros locais definidos pelo IBGE (Art. 284, IV, e §1º, VIII); as rotas são definidas por ato conjunto do CGIBS e do Ministro da Fazenda, com base em classificação da ANAC, e não podem ser excluídas em menos de 2 anos (Art. 284, §3º). O adquirente pode tomar crédito (Art. 284, §2º). Sistema atual: ICMS sobre o serviço de transporte (modelado com alíquota de 12%, limitada à alíquota da UF; muitos estados concedem isenção). IRPJ/CSLL no Lucro Presumido: presunção de 16% (passageiros; transporte de carga usa 8%) e 12% de CSLL. Simples Nacional: Anexo III. MEI incompatível."
+    },
+    {
+      "id": "servicos_financeiros",
+      "nome": "Serviços Financeiros, Seguros e Intermediação",
+      "tipo": "servico",
+      "anexo_simples": "III",
+      "mei_permitido": false,
+      "mei_restricao": "atividade_vedada",
+      "mei_conselho": null,
+      "reducao_aliquota": 0.0,
+      "is_aplicavel": false,
+      "icms_padrao": null,
+      "iss_padrao": 0.05,
+      "credito_adquirente": "parcial",
+      "regime_especifico": {
+        "nome": "Serviços financeiros",
+        "artigos": "Arts. 181 a 233 e 300 a 303",
+        "modelado": false,
+        "bloquear_simulacao": true,
+        "aviso": "Serviços financeiros têm alíquota própria (soma de IBS e CBS de 10,85% em 2027 e 2028, 11,00% em 2029, 11,15% em 2030, 11,30% em 2031, 11,50% em 2032 e 12,50% em 2033) sobre receitas com deduções específicas, não sobre o faturamento bruto. O simulador não calcula esse regime."
+      },
+      "obs": "Regime específico de serviços financeiros (LC 214/2025, Arts. 181 a 233, cClassTrib 010002). Abrange operações de crédito, câmbio, títulos e valores mobiliários, securitização, faturização (factoring), arrendamento mercantil, administração de consórcio, gestão e administração de recursos e fundos, arranjos de pagamento e programas de fidelização, mercados organizados e depositárias, seguros, resseguros, previdência complementar, capitalização, intermediação de consórcios, seguros, previdência e capitalização, ativos virtuais e proteção patrimonial mutualista (Art. 182), prestados por instituições supervisionadas e demais fornecedores (Art. 183). Tarifas e comissões de serviços exclusivos de bancos, como manutenção de conta, seguem as regras gerais (Art. 184). Alíquota: soma de IBS e CBS de 10,85% em 2027 e 2028, 11,00% em 2029, 11,15% em 2030, 11,30% em 2031, 11,50% em 2032 e 12,50% em 2033, mantida a de 2033 a partir de 2034 (Arts. 189 e 233), incidente sobre o valor dos serviços sem IBS, CBS e ISS (Art. 233, §9º); nos serviços sujeitos a ISS a soma é reduzida em 2 p.p. em 2027 e 2028, 1,8 p.p. em 2029, 1,6 p.p. em 2030, 1,4 p.p. em 2031 e 1,2 p.p. em 2032 (Art. 233, §10). Base de cálculo: receitas das operações com as deduções de cada atividade, como despesas de captação, câmbio, perdas e sinistros pagos (Arts. 185 a 230), vedada a dedução de despesa administrativa (Art. 187). Crédito: o adquirente só credita nos casos expressos dos Arts. 194 a 198, sendo vedado no mais (Art. 199) e na previdência complementar (Art. 226); o fornecedor credita suas aquisições pelas regras gerais (Art. 302), sem crédito sobre valores deduzidos da base (Art. 303). Resseguro e retrocessão têm alíquota zero (Art. 223, §4º) e a exportação de serviços financeiros é imune (Art. 232). Optantes do Simples que intermediam consórcios, seguros, previdência ou capitalização continuam no Simples, salvo opção pelo regime regular (Arts. 206 e 228). A apuração é mensal e a base negativa pode ser deduzida das bases positivas dos 5 anos seguintes (Arts. 300 e 301). Em regra instituições financeiras e seguradoras são obrigadas ao Lucro Real (Lei 9.718/1998, Art. 14). O simulador não calcula este regime: consulte o contador."
+    },
+    {
+      "id": "planos_saude_animal",
+      "nome": "Planos de Saúde de Animais Domésticos",
+      "tipo": "servico",
+      "anexo_simples": "III",
+      "mei_permitido": false,
+      "mei_restricao": "atividade_vedada",
+      "mei_conselho": null,
+      "reducao_aliquota": 0.3,
+      "is_aplicavel": false,
+      "icms_padrao": null,
+      "iss_padrao": 0.02,
+      "presuncao_irpj": 0.32,
+      "presuncao_csll": 0.32,
+      "credito_adquirente": "vedado",
+      "regime_especifico": {
+        "nome": "Planos de assistência à saúde de animais domésticos",
+        "artigos": "Arts. 234 a 243",
+        "modelado": false,
+        "aviso": "A base legal é a margem (prêmios e contraprestações recebidos menos indenizações e demais deduções do Art. 235). O simulador aplica a alíquota sobre o valor informado: informe a margem como valor da operação."
+      },
+      "obs": "Redução de 30% sobre a soma das alíquotas de referência nos planos de assistência à saúde de animais domésticos (LC 214/2025, Art. 243, cClassTrib 011005), que seguem o regime específico dos Arts. 234 a 242 (base de cálculo pela margem, Art. 235), com vedação de crédito ao adquirente do plano. Serviços prestados diretamente por clínicas veterinárias (consulta, cirurgia, exames) não entram aqui: use o setor 'servicos_medicina_veterinaria'. Sistema atual: ISS municipal (o simulador usa 2% como padrão, ajustável). IRPJ/CSLL no Lucro Presumido: presunção de 32% (serviços). Simples Nacional: Anexo III (confirme o enquadramento com o contador). MEI vedado."
+    },
+    {
+      "id": "agencias_turismo",
+      "nome": "Agências de Turismo",
+      "tipo": "servico",
+      "anexo_simples": "III",
+      "mei_permitido": false,
+      "mei_restricao": "atividade_vedada",
+      "mei_conselho": null,
+      "reducao_aliquota": 0.4,
+      "is_aplicavel": false,
+      "icms_padrao": null,
+      "iss_padrao": 0.03,
+      "presuncao_irpj": 0.32,
+      "presuncao_csll": 0.32,
+      "regime_especifico": {
+        "nome": "Agências de turismo",
+        "artigos": "Arts. 288 a 291",
+        "modelado": false,
+        "aviso": "A redução de 40% está no cálculo, mas a base legal é o valor cobrado do cliente menos os repasses aos fornecedores intermediados (Art. 289, I). Informe a margem da agência como valor da operação, não o valor total da viagem."
+      },
+      "obs": "Redução de 40% nas alíquotas de IBS e CBS na intermediação de serviços turísticos por agências de turismo, com a mesma alíquota da hotelaria e dos parques (LC 214/2025, Art. 289, II, cClassTrib 200051; Arts. 288 a 291). Base de cálculo: o valor da operação, que compreende o total cobrado do usuário (todos os bens e serviços intermediados, mais a margem da agência e outros acréscimos), deduzidos os valores repassados aos fornecedores intermediados, conforme o documento do agenciamento (Art. 289, I e §1º); comissões e incentivos pagos por terceiros em razão da atuação da agência integram a base (§2º). O adquirente pode apropriar o crédito do serviço de intermediação (Art. 290) e a agência credita as suas aquisições, exceto os valores deduzidos da base (Art. 291). Sistema atual: ISS municipal sobre agenciamento de viagens (2% a 5%; o simulador usa 3% como padrão, ajustável). IRPJ/CSLL no Lucro Presumido: presunção de 32% (serviços). Simples Nacional: Anexo III. MEI vedado."
+    },
+    {
+      "id": "sociedade_anonima_futebol",
+      "nome": "Sociedade Anônima do Futebol (SAF)",
+      "tipo": "servico",
+      "anexo_simples": "III",
+      "mei_permitido": false,
+      "mei_restricao": "atividade_vedada",
+      "mei_conselho": null,
+      "reducao_aliquota": 0.0,
+      "is_aplicavel": false,
+      "icms_padrao": null,
+      "iss_padrao": 0.03,
+      "credito_adquirente": "vedado",
+      "regime_especifico": {
+        "nome": "Tributação Específica do Futebol (TEF)",
+        "artigos": "Arts. 292 a 296",
+        "modelado": false,
+        "bloquear_simulacao": true,
+        "aviso": "A SAF paga um valor mensal unificado sobre as receitas recebidas no mês: 4% de tributos federais (IRPJ, CSLL e contribuições previdenciárias patronais), 1% de CBS e 1% de IBS, com redução e escalonamento na transição. O simulador não calcula esse regime."
+      },
+      "obs": "Regime específico da Sociedade Anônima do Futebol (LC 214/2025, Arts. 292 a 296): a SAF recolhe mensalmente, pelo regime de caixa, um valor unificado de IRPJ, CSLL, contribuições previdenciárias patronais (Lei 8.212/1991, Art. 22, incisos I a III e §6º), CBS e IBS (Art. 293, §1º), sobre a totalidade das receitas recebidas no mês, inclusive sócio-torcedor, cessão e transferência de direitos desportivos de atletas e cessão de direitos de imagem (§3º). Alíquotas (Art. 293, §4º): 4% para os tributos federais, 1% para a CBS e 1% para o IBS (metade estadual e metade municipal). Na transição, de 2027 a 2032 (Art. 294), a CBS é reduzida em 0,1 p.p. em 2027 e 2028 e o IBS é de 0,1% em 2027 e 2028, 0,3% em 2029, 0,6% em 2030, 0,9% em 2031 e 1,2% em 2032, passando ao percentual integral em 2033 (texto da lei, confira a redação em vigor). Repartição do valor recolhido: 43,5% IRPJ, 18,6% CSLL e 37,9% contribuições previdenciárias (Art. 293, §7º). Créditos de IBS e CBS: a SAF só credita a aquisição de direitos desportivos de atletas (Art. 293, §5º) e os adquirentes dos seus bens e serviços não têm crédito, salvo na aquisição de direitos desportivos (§6º). A importação de direitos desportivos paga as mesmas alíquotas (Art. 295) e a cessão a residente no exterior para atividade predominantemente no exterior é exportação imune (Art. 296). O simulador não calcula este regime: consulte o contador."
+    },
+    {
+      "id": "cooperativas_regime_especifico",
+      "nome": "Sociedades Cooperativas (opção pelo regime específico)",
+      "tipo": "servico",
+      "anexo_simples": "III",
+      "mei_permitido": false,
+      "mei_restricao": "atividade_vedada",
+      "mei_conselho": null,
+      "reducao_aliquota": 0.0,
+      "is_aplicavel": false,
+      "icms_padrao": null,
+      "iss_padrao": 0.03,
+      "regime_especifico": {
+        "nome": "Sociedades cooperativas",
+        "artigos": "Arts. 271 e 272",
+        "modelado": false,
+        "bloquear_simulacao": true,
+        "aviso": "A cooperativa pode optar por um regime em que a operação do associado com a cooperativa, e a da cooperativa com o associado no regime regular, tem alíquota zero de IBS e CBS. O resultado depende de cada operação e o simulador não calcula esse regime."
+      },
+      "obs": "Regime específico opcional das sociedades cooperativas (LC 214/2025, Arts. 271 e 272). Quem opta tem alíquota zero de IBS e CBS na operação em que o associado fornece bem ou serviço à cooperativa e na operação em que a cooperativa fornece bem ou serviço a associado sujeito ao regime regular (Art. 271, I e II). Vale também entre cooperativas singulares, centrais, federações, confederações e bancos cooperativos (§1º, I), no fornecimento de bem material pela cooperativa de produção agropecuária a associado fora do regime regular, desde que anulados os créditos apropriados (§1º, II; cClassTrib 200054), e no fornecimento de serviços financeiros a associados, inclusive tarifas e comissões (§2º). Não vale para insumos agropecuários e aquícolas com diferimento (§4º). A opção é exercida no ano-calendário anterior ao do início dos efeitos ou no início das operações (§3º). O associado no regime regular pode transferir à cooperativa os créditos das operações antecedentes e os créditos presumidos (Art. 272). Cooperativa que fornece serviços financeiros e opta pelo regime deve reverter o efeito das deduções da base na proporção das operações com alíquota zero (Art. 188), e os tomadores associados de crédito não apropriam créditos (Art. 197). As demais operações da cooperativa seguem as regras gerais ou o regime do bem ou serviço fornecido. O simulador não calcula este regime: consulte o contador."
+    },
+    {
+      "id": "ensino_superior_prouni",
+      "nome": "Ensino Superior Privado com Prouni",
+      "tipo": "servico",
+      "anexo_simples": "III",
+      "mei_permitido": false,
+      "mei_restricao": "atividade_vedada",
+      "mei_conselho": null,
+      "reducao_aliquota": 0.6,
+      "reducao_cbs": 1.0,
+      "reducao_ibs": 0.6,
+      "is_aplicavel": false,
+      "icms_padrao": null,
+      "iss_padrao": 0.02,
+      "presuncao_irpj": 0.32,
+      "presuncao_csll": 0.32,
+      "regime_especifico": {
+        "nome": "Prouni: CBS com alíquota zero",
+        "artigos": "Art. 308",
+        "modelado": false,
+        "aviso": "A CBS é zerada na proporção das bolsas do Prouni efetivamente ocupadas (Art. 308, §1º, II) e o IBS tem a redução de 60% da educação. O simulador aplica 60% à CBS e ao IBS e ignora a proporção das bolsas."
+      },
+      "obs": "Instituição privada de ensino superior, com ou sem fins lucrativos, aderente ao Programa Universidade para Todos (Prouni): alíquota ZERO de CBS sobre o fornecimento de serviços de educação de ensino superior durante a adesão e vinculação ao programa (LC 214/2025, Art. 308, cClassTrib 200025). A redução vale sobre a receita de cursos de graduação ou sequenciais de formação específica (§1º, I) e na proporção da ocupação efetiva das bolsas devidas no Prouni, nos termos de ato do Poder Executivo (§1º, II); se a instituição for desvinculada, a CBS é exigida a partir do termo inicial dos demais tributos federais do programa (§2º). O IBS segue a redução de 60% dos serviços de educação (cClassTrib 200025: CBS 100% e IBS 60%). Os campos reducao_cbs e reducao_ibs documentam a redução por tributo, mas o motor aplica o campo reducao_aliquota (60%) a CBS e IBS. Sistema atual: ISS municipal (o simulador usa 2% como padrão, ajustável). IRPJ/CSLL no Lucro Presumido: presunção de 32% (serviços). Simples Nacional: Anexo III (confirme com o contador). MEI vedado."
+    },
+    {
+      "id": "profissoes_regulamentadas_outras",
+      "nome": "Outras Profissões Regulamentadas (assistente social, biólogo, químico, estatístico, relações públicas, técnicos)",
+      "tipo": "servico",
+      "anexo_simples": "FATOR_R",
+      "mei_permitido": false,
+      "mei_restricao": "profissao_regulamentada",
+      "mei_conselho": "CRESS/CRB/CRBio/CRQ/CONRE/CONRERP/CFT/CFTA",
+      "reducao_aliquota": 0.3,
+      "is_aplicavel": false,
+      "icms_padrao": null,
+      "iss_padrao": 0.03,
+      "obs": "Redução de 30% conforme LC 214/2025, Art. 127, incisos IV, V, VI, IX, XII, XIV, XV, XVI, XVII e XVIII: assistentes sociais, bibliotecários, biólogos, economistas domésticos, estatísticos, museólogos, químicos, profissionais de relações públicas, técnicos industriais e técnicos agrícolas, com fiscalização por conselho profissional. Pessoa física: serviços vinculados à habilitação. Pessoa jurídica: sócios habilitados, sem sócio pessoa jurídica, sem participação em outra pessoa jurídica, sem atividade diversa das habilitações e com serviços prestados diretamente pelos sócios (Art. 127, §1º, II). Simples Nacional: Fator R (Anexo III ou V), confirme com o contador. MEI vedado para profissões regulamentadas."
+    },
+    {
+      "id": "educacao_outros_cursos",
+      "nome": "Cursos Livres, Idiomas, Preparatórios e Treinamentos (fora do Anexo II)",
+      "tipo": "servico",
+      "anexo_simples": "III",
+      "mei_permitido": true,
+      "mei_restricao": null,
+      "mei_conselho": null,
+      "reducao_aliquota": 0.0,
+      "is_aplicavel": false,
+      "icms_padrao": null,
+      "iss_padrao": 0.02,
+      "obs": "Alíquota padrão de IBS e CBS. A redução de 60% da educação (LC 214/2025, Art. 129 e Anexo II) cobre apenas ensino infantil, fundamental, médio, técnico de nível médio, jovens e adultos, superior e educação especial, e só sobre a contraprestação desses serviços (parágrafo único). Cursos livres, escolas de idiomas, preparatórios, treinamentos corporativos, autoescolas e demais cursos não listados no Anexo II não têm redução. Simples Nacional: Anexo III. Professor/instrutor autônomo pode ser MEI."
+    },
+    {
+      "id": "servicos_funerarios",
+      "nome": "Serviços Funerários, Cremação e Embalsamamento",
+      "tipo": "servico",
+      "anexo_simples": "III",
+      "mei_permitido": false,
+      "mei_restricao": "atividade_vedada",
+      "mei_conselho": null,
+      "reducao_aliquota": 0.6,
+      "is_aplicavel": false,
+      "icms_padrao": null,
+      "iss_padrao": 0.03,
+      "obs": "Redução de 60% conforme LC 214/2025, Art. 130 e Anexo III, item 30 (NBS 1.2603.00.00): serviços funerários, de cremação e de embalsamamento. Planos de assistência funerária têm regime específico (Art. 236). Simples Nacional: confirme o anexo com o contador (em geral Anexo III)."
+    },
+    {
+      "id": "cuidado_idosos",
+      "nome": "Cuidado e Acolhimento de Idosos e Pessoas com Deficiência (casas de repouso, serviços domiciliares)",
+      "tipo": "servico",
+      "anexo_simples": "III",
+      "mei_permitido": false,
+      "mei_restricao": "escala_industrial",
+      "mei_conselho": null,
+      "reducao_aliquota": 0.6,
+      "is_aplicavel": false,
+      "icms_padrao": null,
+      "iss_padrao": 0.02,
+      "obs": "Redução de 60% conforme LC 214/2025, Art. 130 e Anexo III, itens 27 (cuidado e assistência a idosos e pessoas com deficiência em unidades de acolhimento, NBS 1.2302) e 28 (serviços domiciliares de apoio a adultos, idosos, crianças, adolescentes, pessoas com transtornos mentais e com deficiências, NBS 1.2301.99.00). Simples Nacional: Anexo III, confirme com o contador."
+    },
+    {
+      "id": "dispositivos_medicos",
+      "nome": "Dispositivos Médicos e de Acessibilidade (Anexos IV e V)",
+      "tipo": "produto",
+      "anexo_simples": "I",
+      "mei_permitido": true,
+      "mei_restricao": null,
+      "mei_conselho": null,
+      "reducao_aliquota": 0.6,
+      "is_aplicavel": false,
+      "icms_padrao": 0.12,
+      "iss_padrao": null,
+      "obs": "Redução de 60% conforme LC 214/2025, Art. 131 (dispositivos médicos do Anexo IV, regularizados na Anvisa) e Art. 132 (dispositivos de acessibilidade para pessoas com deficiência do Anexo V). Alíquota zero quando adquiridos por órgãos públicos ou por entidades de saúde imunes com CEBAS (Arts. 144, II e 145, II). As listas são revisadas a cada 120 dias por ato conjunto. Para os itens dos Anexos XII e XIII, de alíquota zero, use 'dispositivos_medicos_zero'. Simples Nacional: Anexo I (comércio) ou II (indústria)."
+    },
+    {
+      "id": "dispositivos_medicos_zero",
+      "nome": "Dispositivos Médicos e de Acessibilidade com Alíquota Zero (Anexos XII e XIII)",
+      "tipo": "produto",
+      "anexo_simples": "I",
+      "mei_permitido": false,
+      "mei_restricao": "atividade_vedada",
+      "mei_conselho": null,
+      "reducao_aliquota": 1.0,
+      "is_aplicavel": false,
+      "icms_padrao": 0.12,
+      "iss_padrao": null,
+      "obs": "Alíquota zero de IBS e CBS conforme LC 214/2025, Art. 144, I (dispositivos médicos do Anexo XII: eletrocardiógrafos e outros aparelhos de eletrodiagnóstico, ultrassom, ressonância, tomografia, raio X móvel, respirador, bomba de infusão, monitor multiparâmetros, órteses e próteses) e Art. 145, I (dispositivos de acessibilidade do Anexo XIII: barras de apoio, cadeiras de rodas, aparelhos auditivos e implantes cocleares). Exige atendimento aos requisitos da Anvisa ou de norma de órgão público competente. Em emergência de saúde pública, ato conjunto pode incluir outros itens (Art. 144, §3º). Simples Nacional: Anexo I (comércio) ou II (indústria)."
+    },
+    {
+      "id": "comunicacao_institucional",
+      "nome": "Comunicação Institucional para a Administração Pública",
+      "tipo": "servico",
+      "anexo_simples": "FATOR_R",
+      "mei_permitido": false,
+      "mei_restricao": "atividade_vedada",
+      "mei_conselho": null,
+      "reducao_aliquota": 0.6,
+      "is_aplicavel": false,
+      "icms_padrao": null,
+      "iss_padrao": 0.03,
+      "obs": "Redução de 60% conforme LC 214/2025, Art. 140: serviços de comunicação institucional (páginas eletrônicas, redes sociais, relações com a imprensa e relações públicas) fornecidos à administração pública direta, autarquias e fundações públicas. Para os demais adquirentes vale a alíquota padrão (Art. 140, parágrafo único), então a simulação só se aplica à parcela da receita com órgãos públicos. Simples Nacional: Fator R (Anexo III ou V), confirme com o contador."
+    },
+    {
+      "id": "seguranca_nacional_cibernetica",
+      "nome": "Segurança Nacional, da Informação e Cibernética (Anexo XI)",
+      "tipo": "servico",
+      "anexo_simples": "FATOR_R",
+      "mei_permitido": false,
+      "mei_restricao": "atividade_vedada",
+      "mei_conselho": null,
+      "reducao_aliquota": 0.6,
+      "is_aplicavel": false,
+      "icms_padrao": null,
+      "iss_padrao": 0.02,
+      "obs": "Redução de 60% conforme LC 214/2025, Art. 142 e Anexo XI: bens e serviços relacionados à soberania e à segurança nacional, à segurança da informação e à segurança cibernética fornecidos à administração pública direta, autarquias e fundações; os serviços de segurança da informação e cibernética também valem quando prestados por sociedade com sócio brasileiro com ao menos 20% do capital (Art. 142, II). Parte dos itens do Anexo XI ainda está pendente de classificação na lei. Simples Nacional: Fator R (Anexo III ou V), confirme com o contador."
+    },
+    {
+      "id": "higiene_menstrual",
+      "nome": "Produtos de Higiene Menstrual (absorventes, tampões, coletores)",
+      "tipo": "produto",
+      "anexo_simples": "I",
+      "mei_permitido": true,
+      "mei_restricao": null,
+      "mei_conselho": null,
+      "reducao_aliquota": 1.0,
+      "is_aplicavel": false,
+      "icms_padrao": 0.18,
+      "iss_padrao": null,
+      "obs": "Alíquota zero de IBS e CBS conforme LC 214/2025, Art. 147: tampões higiênicos, absorventes higiênicos internos ou externos (descartáveis ou reutilizáveis), calcinhas absorventes e coletores menstruais (NCM 9619.00.00), desde que atendam aos requisitos da Anvisa. Fraldas e artigos semelhantes da mesma NCM têm redução de 60% (Art. 136, Anexo VIII, item 7). Simples Nacional: Anexo I."
+    },
+    {
+      "id": "ict_pesquisa",
+      "nome": "Pesquisa e Desenvolvimento por ICT sem Fins Lucrativos",
+      "tipo": "servico",
+      "anexo_simples": "III",
+      "mei_permitido": false,
+      "mei_restricao": "atividade_vedada",
+      "mei_conselho": null,
+      "reducao_aliquota": 1.0,
+      "is_aplicavel": false,
+      "icms_padrao": null,
+      "iss_padrao": 0.02,
+      "obs": "Alíquota zero de IBS e CBS conforme LC 214/2025, Art. 156: serviços de pesquisa e desenvolvimento prestados por Instituição Científica, Tecnológica e de Inovação (ICT) sem fins lucrativos, e por fundações de apoio credenciadas, à administração pública direta, autarquias e fundações ou a contribuinte do regime regular. A ICT precisa ter pesquisa ou desenvolvimento no objetivo social e cumprir as condições da imunidade do Art. 9º, III (parágrafo único). O Simples Nacional não se aplica na prática: são entidades sem fins lucrativos."
+    },
+    {
+      "id": "reabilitacao_urbana",
+      "nome": "Obras e Serviços em Reabilitação Urbana (zonas históricas e áreas críticas)",
+      "tipo": "servico",
+      "anexo_simples": "IV",
+      "mei_permitido": false,
+      "mei_restricao": "escala_industrial",
+      "mei_conselho": null,
+      "reducao_aliquota": 0.6,
+      "is_aplicavel": false,
+      "icms_padrao": null,
+      "iss_padrao": 0.03,
+      "presuncao_irpj": 0.08,
+      "presuncao_csll": 0.12,
+      "obs": "Redução de 60% conforme LC 214/2025, Arts. 158 a 163: projetos, obras (empreitada e subempreitada), reparação, restauração e serviços de engenharia, limpeza, meio ambiente e saneamento em projetos de reabilitação urbana de zonas históricas e áreas críticas delimitadas por lei municipal e aprovados pela Comissão Tripartite; vale até o prazo de conclusão do projeto (Art. 162, parágrafo único). A primeira alienação do imóvel reabilitado em até 5 anos do habite-se tem 60% e a locação por 5 anos, 80% (Art. 158, parágrafo único). IRPJ/CSLL: empreitada total usa 8%/12%; só mão de obra usa 32%. Simples Nacional: Anexo IV."
     }
   ]
 }

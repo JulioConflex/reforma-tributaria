@@ -148,23 +148,80 @@ def calcular_fator_r(folha_mensal_12m: float, rbt12: float) -> float:
     return round(folha_mensal_12m / rbt12, 4)
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# Simples Nacional na LC 214/2025: nova redação dos Anexos I a V da LC 123 (Anexos XVIII a XXII
+# da LC 214) e Anexo VII do MEI (Anexo XXIII). Dados transcritos em dados/simples_lc123.json.
+# ─────────────────────────────────────────────────────────────────────────────
+
+LIMITE_SIMPLES = 4_800_000.0
+SUBLIMITE_SIMPLES = 3_600_000.0
+_SUBNACIONAIS = ("ICMS", "ISS", "IBS")
+
+
+def _simples_lc123() -> dict:
+    return _load("simples_lc123")
+
+
+def _entrada_do_ano(entradas: list[dict], ano: int) -> dict | None:
+    for e in entradas:
+        if e["inicio"] <= ano and (e["fim"] is None or ano <= e["fim"]):
+            return e
+    return None
+
+
+def _anexo_para_ano(anexo_id: str, ano: int | None) -> str:
+    """
+    LC 123, Art. 18, §§ 4º e 5º (redação da LC 214/2025, efeitos a partir de 1º/1/2027): a indústria
+    passa a ser tributada pelo Anexo I; só a venda de mercadorias com IPI mantido (ZFM) segue no Anexo II.
+    """
+    if ano is not None and ano >= 2027 and anexo_id == "II":
+        return "I"
+    return anexo_id
+
+
+def _tabela_do_ano(anexo_id: str, ano: int | None) -> list:
+    """Linhas (limite_superior, aliquota_nominal, parcela_a_deduzir) do anexo para o ano."""
+    if ano is None or ano < 2027 or anexo_id not in _TABELAS:
+        return _TABELAS.get(anexo_id, _ANEXO_III)
+    ent = _entrada_do_ano(_simples_lc123()["anexos"][anexo_id]["tabelas"], ano)
+    if ent is None:
+        return _TABELAS[anexo_id]
+    return [(f["limite_superior"], f["aliquota_nominal"], f["valor_deduzir"]) for f in ent["faixas"]]
+
+
+def _anexo_efetivo(setor: dict, faturamento_anual: float, folha_pagamento_mensal: float | None, ano: int | None) -> str:
+    anexo_id = setor.get("anexo_simples", "III")
+    if anexo_id == "FATOR_R":
+        if folha_pagamento_mensal is None:
+            return "V"
+        fr = calcular_fator_r(folha_pagamento_mensal * 12, faturamento_anual)
+        return "III" if fr >= FATOR_R_THRESHOLD else "V"
+    if anexo_id in _TABELAS:
+        return _anexo_para_ano(anexo_id, ano)
+    return "III"
+
+
 def get_aliquota_simples(
     setor: dict,
     faturamento_anual: float | None,
     folha_pagamento_mensal: float | None = None,
+    ano: int | None = None,
 ) -> tuple[float, str, str | None]:
     """
     Retorna (alíquota_efetiva, base_legal_descricao, aviso_extra | None).
 
     Lógica de seleção do Anexo:
     - anexo_simples "I"       → Anexo I (Comércio)
-    - anexo_simples "II"      → Anexo II (Indústria)
-    - anexo_simples "III"     → Anexo III (Serviços gerais)
-    - anexo_simples "IV"      → Anexo IV (Construção/Limpeza/Vigilância, CPP SEPARADO via GPS)
+    - anexo_simples "II"      → Anexo II (Indústria); a partir de 2027 vai ao Anexo I
+    - anexo_simples "III"     → Anexo III (Serviços gerais e locação de bens móveis)
+    - anexo_simples "IV"      → Anexo IV (Construção/Limpeza/Vigilância/Advocacia, CPP SEPARADO via GPS)
     - anexo_simples "V"       → Anexo V (Serviços intelectuais)
     - anexo_simples "FATOR_R" → Fator R decide III vs V
                                  Se folha informada: usa o Anexo correto
                                  Se não informada: usa Anexo V (conservador) + aviso
+
+    Com `ano` >= 2027 usa as tabelas dos Anexos XVIII a XXII da LC 214/2025 (nova redação dos
+    Anexos I a V da LC 123). Sem `ano` (ou antes de 2027) mantém as tabelas atuais da LC 123.
     """
     fat = faturamento_anual or 360_000.0
     anexo_id = setor.get("anexo_simples", "III")
@@ -176,11 +233,9 @@ def get_aliquota_simples(
             folha_12m = folha_pagamento_mensal * 12
             fr = calcular_fator_r(folha_12m, fat)
             if fr >= FATOR_R_THRESHOLD:
-                tabela = _ANEXO_III
                 nome_anexo = "III"
                 aviso = f"Fator R = {fr*100:.1f}% ≥ 28% → Anexo III aplicável."
             else:
-                tabela = _ANEXO_V
                 nome_anexo = "V"
                 folha_min = fat * FATOR_R_THRESHOLD / 12
                 aviso = (
@@ -189,7 +244,6 @@ def get_aliquota_simples(
                 )
         else:
             # Sem folha informada: usar Anexo V (conservador)
-            tabela = _ANEXO_V
             nome_anexo = "V"
             folha_min = fat * FATOR_R_THRESHOLD / 12
             aviso = (
@@ -198,57 +252,225 @@ def get_aliquota_simples(
                 f"e o Anexo III seria aplicável (alíquota menor)."
             )
     elif anexo_id in _TABELAS:
-        tabela = _TABELAS[anexo_id]
-        nome_anexo = anexo_id
+        nome_anexo = _anexo_para_ano(anexo_id, ano)
         if anexo_id == "IV":
             aviso = (
                 "Atenção (Anexo IV): o CPP (Contribuição Patronal Previdenciária) NÃO está "
                 "incluso no DAS e deve ser recolhido separadamente via GPS, à alíquota de 20% "
                 "sobre a folha de pagamento."
             )
+        elif nome_anexo != anexo_id:
+            aviso = (
+                "A partir de 2027 a indústria optante pelo Simples usa o Anexo I (LC 123, Art. 18, §§ 4º e 5º, "
+                "redação da LC 214/2025); só a venda de mercadorias com IPI mantido (ZFM) segue no Anexo II."
+            )
     else:
         # Fallback para Anexo III
-        tabela = _ANEXO_III
         nome_anexo = "III"
 
-    aliq, descricao = _aliq_efetiva(fat, tabela)
-    base_legal = (
-        f"LC 123/2006, Anexo {nome_anexo}, {descricao}"
-    )
+    aliq, descricao = _aliq_efetiva(fat, _tabela_do_ano(nome_anexo, ano))
+    if ano is not None and ano >= 2027:
+        base_legal = f"LC 123/2006, Anexo {nome_anexo} (LC 214/2025, Anexos XVIII a XXII), {descricao}"
+    else:
+        base_legal = f"LC 123/2006, Anexo {nome_anexo}, {descricao}"
     return aliq, base_legal, aviso
 
 
 def get_aliquota_simples_por_anexo(
     faturamento_anual: float,
     anexo_id: str,
+    ano: int | None = None,
 ) -> tuple[float, str]:
     """
     Retorna (alíquota_efetiva, descrição_faixa) para um Anexo específico.
     Usado internamente para calcular ambos os cenários do Fator R.
     """
-    tabela = _TABELAS.get(anexo_id, _ANEXO_III)
-    return _aliq_efetiva(faturamento_anual, tabela)
+    return _aliq_efetiva(faturamento_anual, _tabela_do_ano(anexo_id, ano))
 
 
-def get_mei_das_mensal(setor: dict) -> float:
+def get_simples_composicao(
+    setor: dict,
+    faturamento_anual: float | None,
+    folha_pagamento_mensal: float | None = None,
+    ano: int | None = 2027,
+) -> dict:
     """
-    DAS fixo mensal do MEI:
-      - INSS: 5% do salário mínimo
-      - ICMS (produto): R$ 1,00
-      - ISS (serviço): R$ 5,00
+    Composição do DAS por tributo, conforme a partilha dos Anexos XVIII a XXII da LC 214/2025.
+
+    As parcelas vêm como fração da RECEITA (alíquota efetiva x percentual de repartição da faixa).
+    Antes de 2027 não há CBS/IBS no DAS (Art. 348, III, c) e `disponivel` é False.
+
+    Regras aplicadas:
+    - acima de R$ 3,6 milhões (6ª faixa) ICMS, ISS e IBS são recolhidos fora do DAS (LC 123, Art. 13-A);
+    - Anexos III e IV, 5ª faixa: teto de ISS (5%, 4,5%, 4%, 3,5% e 3% de 2027 a 2032) e repartição do
+      excedente entre os demais tributos pelos coeficientes da lei.
     """
-    inss = _SALARIO_MINIMO_2026 * 0.05   # R$ 75,90
-    tipo = setor.get("tipo", "servico")
-    adicional = 1.0 if tipo == "produto" else 5.0
-    return round(inss + adicional, 2)
+    fat = faturamento_anual or 360_000.0
+    nome = _anexo_efetivo(setor, fat, folha_pagamento_mensal, ano)
+    tabela = _tabela_do_ano(nome, ano)
+    aliq, _ = _aliq_efetiva(fat, tabela)
+    faixa = 6
+    for k, (limite, _n, _d) in enumerate(tabela, start=1):
+        if fat <= limite:
+            faixa = k
+            break
+    comp = {
+        "anexo": nome,
+        "faixa": faixa,
+        "ano": ano,
+        "aliquota_efetiva": aliq,
+        "disponivel": False,
+        "partilha": None,
+        "cbs": 0.0,
+        "ibs": 0.0,
+        "cbs_ibs": 0.0,
+        "fora_do_das": [],
+        "teto_iss_aplicado": False,
+        "acima_do_sublimite": fat > SUBLIMITE_SIMPLES,
+        "acima_do_teto": fat > LIMITE_SIMPLES,
+    }
+    if ano is None or ano < 2027:
+        return comp
+
+    dados = _simples_lc123()["anexos"][nome]
+    part = _entrada_do_ano(dados["partilhas"], ano)
+    if part is None:
+        return comp
+    linha = part["faixas"][str(faixa)]
+    partes = {c: aliq * v for c, v in linha.items()}
+
+    teto = _entrada_do_ano(dados.get("teto_iss", []), ano)
+    if teto and faixa == teto["faixa"] and aliq > teto["aliquota_efetiva_acima_de"]:
+        t = teto["teto_iss"]
+        partes = {c: 0.0 for c in linha}
+        for c, v in teto["coeficientes"].items():
+            partes[c] = t if v == "FIXO" else (aliq - t) * v
+        comp["teto_iss_aplicado"] = True
+
+    comp["partilha"] = {c: round(v, 6) for c, v in partes.items()}
+    comp["cbs"] = round(partes.get("CBS", 0.0), 6)
+    comp["ibs"] = round(partes.get("IBS", 0.0), 6)
+    comp["cbs_ibs"] = round(comp["cbs"] + comp["ibs"], 6)
+    comp["fora_do_das"] = [c for c in _SUBNACIONAIS if c in linha] if faixa == 6 else []
+    comp["disponivel"] = True
+    return comp
 
 
-def get_mei_aliquota_efetiva(setor: dict, faturamento_anual: float | None) -> float:
+def calcular_simples_hibrido(
+    valor: float,
+    setor: dict,
+    cron: dict,
+    ano: int,
+    faturamento_anual: float | None,
+    folha_pagamento_mensal: float | None,
+    percentual_credito: float,
+) -> dict:
+    """
+    DAS comum x opção pelo regime regular de IBS e CBS (Simples Híbrido), em reais sobre `valor`.
+
+    Base legal: LC 123, Art. 13, §§ 9º a 11 (LC 214/2025, Art. 517; LC 227/2026): quem opta apura IBS e
+    CBS pelo regime regular e "as parcelas a eles relativas não serão cobradas pelo regime único", ou seja,
+    sai do DAS a parcela de CBS e IBS da partilha. O adquirente do regime regular se credita, na compra de
+    optante que não aderiu, em montante equivalente ao devido no regime único (LC 214/2025, Art. 47, § 9º,
+    II; LC 123, Art. 23, §§ 1º-A e 2º); na compra de quem aderiu, credita-se do IBS e da CBS destacados.
+
+    Acima do sublimite (6ª faixa) o IBS já é recolhido fora do DAS pelo regime regular nas duas opções.
+    """
+    comp = get_simples_composicao(setor, faturamento_anual, folha_pagamento_mensal, ano)
+    aliq = comp["aliquota_efetiva"]
+    das = valor * aliq
+    fator = 1.0 - setor.get("reducao_aliquota", 0.0)
+
+    cbs_ref = cron.get("cbs_percentual", 0.0) - cron.get("cbs_reducao_transicao_pp", 0.0)
+    cbs_bruto = valor * cbs_ref * fator
+    ibs_bruto = valor * cron.get("ibs_percentual", 0.0) * fator
+    cbs_regular = cbs_bruto * (1.0 - percentual_credito)
+    ibs_regular = ibs_bruto * (1.0 - percentual_credito)
+
+    if not comp["disponivel"]:
+        return {
+            "composicao": comp, "das": das, "cbs_ibs_no_das": 0.0, "das_hibrido": das,
+            "cbs_bruto": 0.0, "ibs_bruto": 0.0, "cbs_regular": 0.0, "ibs_regular": 0.0,
+            "ibs_fora_do_das": 0.0, "total_normal": das, "total_hibrido": das,
+            "credito_normal": 0.0, "credito_hibrido": 0.0,
+        }
+
+    cbs_ibs_das = valor * comp["cbs_ibs"]
+    das_hibrido = das - cbs_ibs_das
+    ibs_fora = ibs_regular if "IBS" in comp["fora_do_das"] else 0.0
+    ibs_bruto_fora = ibs_bruto if "IBS" in comp["fora_do_das"] else 0.0
+
+    return {
+        "composicao": comp,
+        "das": das,
+        "cbs_ibs_no_das": cbs_ibs_das,
+        "das_hibrido": das_hibrido,
+        "cbs_bruto": cbs_bruto,
+        "ibs_bruto": ibs_bruto,
+        "cbs_regular": cbs_regular,
+        "ibs_regular": ibs_regular,
+        "ibs_fora_do_das": ibs_fora,
+        "total_normal": das + ibs_fora,
+        "total_hibrido": das_hibrido + cbs_regular + ibs_regular,
+        "credito_normal": cbs_ibs_das + ibs_bruto_fora,
+        "credito_hibrido": cbs_bruto + ibs_bruto,
+    }
+
+
+def get_mei_tributos_mensais(setor: dict, ano: int | None = None) -> dict:
+    """
+    Valores fixos mensais do MEI, em reais:
+      - INSS: 5% do salário mínimo;
+      - ICMS (produto) ou ISS (serviço);
+      - CBS e IBS a partir de 2027 (LC 123, Art. 18-A, § 3º, V, e Anexo VII, LC 214/2025 Anexo XXIII).
+    Antes de 2027: ICMS R$ 1,00 ou ISS R$ 5,00. De 2027 a 2032 os valores de ICMS e ISS caem e o IBS
+    sobe (Anexo VII); em 2033 restam CBS R$ 1,00 e IBS R$ 2,00.
+    """
+    inss = _SALARIO_MINIMO_2026 * 0.05
+    produto = setor.get("tipo", "servico") == "produto"
+    icms = iss = cbs = ibs = 0.0
+    ent = _entrada_do_ano(_simples_lc123()["mei"], ano) if (ano is not None and ano >= 2027) else None
+    if ent is None:
+        icms = 1.0 if produto else 0.0
+        iss = 0.0 if produto else 5.0
+    else:
+        icms = ent.get("ICMS", 0.0) if produto else 0.0
+        iss = 0.0 if produto else ent.get("ISS", 0.0)
+        cbs = ent.get("CBS", 0.0)
+        ibs = ent.get("IBS", 0.0)
+    total = round(inss + icms + iss + cbs + ibs, 2)
+    return {"inss": round(inss, 2), "icms": icms, "iss": iss, "cbs": cbs, "ibs": ibs, "total": total}
+
+
+def get_mei_das_mensal(setor: dict, ano: int | None = None) -> float:
+    """DAS fixo mensal do MEI (INSS + ICMS/ISS + CBS/IBS). Ver get_mei_tributos_mensais."""
+    return get_mei_tributos_mensais(setor, ano)["total"]
+
+
+def get_mei_aliquota_efetiva(setor: dict, faturamento_anual: float | None, ano: int | None = None) -> float:
     """Alíquota efetiva MEI = (DAS mensal × 12) / faturamento anual."""
-    das_mensal = get_mei_das_mensal(setor)
+    das_mensal = get_mei_das_mensal(setor, ano)
     fat = faturamento_anual or (_LIMITE_MEI / 2)  # default: metade do teto MEI
     aliq = (das_mensal * 12) / fat
     return round(aliq, 6)
+
+
+def validar_simples(setor: dict, faturamento_anual: float | None) -> tuple[bool, str | None]:
+    """
+    Verifica se a atividade pode optar pelo Simples Nacional.
+    Retorna (permitido: bool, motivo_bloqueio: str | None).
+
+    Vedação por atividade: campo `simples_vedado` do setor (por exemplo a locação de imóveis próprios,
+    LC 123, Art. 17, XV, redação da LC 214/2025, Art. 516).
+    """
+    if setor.get("simples_vedado"):
+        return False, setor.get("simples_vedado_motivo") or "Atividade vedada ao Simples Nacional (LC 123, Art. 17)."
+    if faturamento_anual is not None and faturamento_anual > LIMITE_SIMPLES:
+        return False, (
+            f"Faturamento anual informado (R$ {faturamento_anual:,.0f}) acima do limite do Simples Nacional "
+            f"(R$ {LIMITE_SIMPLES:,.0f}/ano). (LC 123, Art. 3º, II)"
+        )
+    return True, None
 
 
 def validar_mei(setor: dict, faturamento_anual: float | None) -> tuple[bool, str | None]:

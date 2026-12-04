@@ -88,6 +88,7 @@ class DetalheTributo(BaseModel):
     formula: Optional[str] = None  # memória de cálculo: como o valor foi obtido
     informativo: bool = False      # True = exibido mas NÃO somado ao total (ex.: CBS/IBS simbólicos em 2026)
     separador: bool = False        # True = linha de subtotal/contexto (base de cálculo), não é tributo
+    valor_bruto: Optional[float] = None  # CBS/IBS: débito destacado na nota, antes dos créditos de entrada (é o que o split payment segrega)
 
 
 class ResultadoSistema(BaseModel):

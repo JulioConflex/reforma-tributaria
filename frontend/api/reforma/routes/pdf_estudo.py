@@ -526,11 +526,11 @@ def _base_legal_section(
         f"Alíquotas de referencia (plenas, 2033): CBS {round(cbs_ref*100, 1)}%, IBS {round(ibs_ref*100, 1)}%.\n"
         f"Redução setorial, {setor_nome}: {red_pct}%.\n"
         f"Alíquotas efetivas para este setor: CBS {cbs_ef_pct}%, IBS {ibs_ef_pct}%.\n"
-        "Cobrados por fora (Art. 9.o, LC 214/2025): não integram o preco da operação."
+        "Cobrados por fora (Art. 12, §2º, I, LC 214/2025): não integram o preco da operação."
     )
     rows_bl.append([
         Paragraph("<b>CBS / IBS</b>\nNovos Tributos, Reforma Tributária", ST["cell_l"]),
-        Paragraph("EC 132/2023\nLC 214/2025\nArt. 9.o (por fora)", ST["cell_l"]),
+        Paragraph("EC 132/2023\nLC 214/2025\nArt. 12, §2º, I (por fora)", ST["cell_l"]),
         Paragraph(cbs_ibs_txt, ST["cell_l"]),
     ])
 
@@ -615,7 +615,7 @@ def _dre_section(
         Paragraph(
             f"DRE simplificada para o <b>{regime_nome}</b> com faturamento anual de "
             f"<b>{brl(faturamento_anual)}</b>. No novo sistema, CBS e IBS sao cobrados por fora "
-            f"(Art. 9.o, LC 214/2025): não reduzem a Receita Líquida, mas representam "
+            f"(Art. 12, §2º, I, LC 214/2025): não reduzem a Receita Líquida, mas representam "
             "uma obrigação tributária separada paga via Split Payment.",
             ST["body_j"]),
         Spacer(1, 4),
@@ -1214,7 +1214,7 @@ def _simples_nacional_section(
     elements.append(t_ck)
     elements.append(Spacer(1, 3))
     elements.append(Paragraph(
-        "Base legal: LC 214/2025 (Arts. 350-352, Simples Nacional), LC 227/2026, LC 123/2006.",
+        "Base legal: LC 214/2025 (Art. 41, Simples Nacional; Art. 348, III, c, para 2026), LC 227/2026, LC 123/2006.",
         ST["small_j"]))
 
     return elements
@@ -1376,8 +1376,9 @@ def _direito_credito_section(
     elements.append(t_cred)
     elements.append(Spacer(1, 3))
     elements.append(Paragraph(
-        "Base legal: LC 214/2025, Arts. 28-67 (creditos de CBS) e Arts. 130-148 (creditos de IBS). "
-        "Vedacoes: Art. 60 (LC 214/2025).",
+        "Base legal: LC 214/2025, Arts. 47 a 57 (créditos de CBS e IBS, apropriados separadamente). "
+        "Vedações: Art. 49 (alíquota zero, isenção e imunidade), Art. 57 (uso e consumo pessoal) "
+        "e Art. 276 (refeições de bares e restaurantes).",
         ST["small_j"]))
 
     # Cálculo estimado do credito, so se não for Simples/MEI
@@ -1768,7 +1769,7 @@ def _reforma_section(
         elements.append(Spacer(1, 3))
         elements.append(Paragraph(
             f"(*) Redução de <b>{red_pct}%</b> nas alíquotas de CBS e IBS para o setor "
-            f"<b>{setor_nome}</b>, conforme LC 214/2025, Arts. 130-133 (Anexo III). "
+            f"<b>{setor_nome}</b>, conforme a LC 214/2025 (Título IV, regimes diferenciados). "
             f"CBS: 8,8% reduzida para {cbs_ef_pct}%; IBS: 19,2% reduzida para {ibs_ef_pct}%.",
             ST["small_j"]))
 
@@ -1847,7 +1848,7 @@ def _reforma_section(
             f"destaque opcional de CBS/IBS na NF para gerar credito ao comprador PJ, "
             f"ao custo de alíquota maior sobre essas operações. "
             f"Empresas com clientes predominantemente B2B devem avaliar essa opcao. "
-            f"Em 2026, optantes do Simples estao dispensados do CBS/IBS-teste (Art. 350 LC 214/2025)."
+            f"Em 2026, optantes do Simples estao dispensados do CBS/IBS-teste (Art. 348, III, c, LC 214/2025)."
         )
     elif inp.regime_atual == "mei":
         nao_cum_txt = (
@@ -2103,7 +2104,7 @@ def _reforma_section(
             f"<b>CNAE, condicao para o beneficio fiscal:</b> a redução de {red_pct}% nas "
             f"alíquotas de CBS/IBS e condicionada ao CNAE correto cadastrado na Receita Federal "
             f"e na Prefeitura. Auditar e atualizar o CNAE e indispensavel para garantir o "
-            f"beneficio desde o inicio da CBS em 2027 (LC 214/2025, Arts. 130-133).")
+            f"beneficio desde o inicio da CBS em 2027 (LC 214/2025, Título IV).")
     if inp.perfil_clientes in ("pj", "misto"):
         atenção.append(
             "<b>Clientes B2B, credito de CBS/IBS:</b> compradores no Lucro Real ou Presumido "

@@ -5,6 +5,7 @@ import type { Setor, SimulacaoResult, DetalheTributo } from "./types";
 import { REGIMES, UFS, API } from "./types";
 import { useConfigOverrides } from "./ConfigOverridesContext";
 import { FieldLabel, SelectField, CurrencyField, parseBRL, brl, NumberTicker } from "./ui";
+import AvisoSetor from "./AvisoSetor";
 import { AlertaOperadoraANS } from "./Simulador";
 
 const CREDITO_AUTO: Record<string, number> = {
@@ -78,11 +79,16 @@ export default function SplitPaymentTab({ setores }: Props) {
   // Extrai IBS e CBS do resultado
   const ibs = result?.sistema_novo.detalhes.find((d: DetalheTributo) => d.nome.startsWith("IBS") && !d.separador && !d.informativo);
   const cbs = result?.sistema_novo.detalhes.find((d: DetalheTributo) => d.nome.startsWith("CBS") && !d.separador && !d.informativo);
-  const totalRetido = (ibs?.valor ?? 0) + (cbs?.valor ?? 0);
-  const valorLiquido = (result?.valor_operacao ?? 0) - totalRetido;
-  const pctRetido = result && result.valor_operacao > 0
-    ? (totalRetido / result.valor_operacao) * 100
-    : 0;
+  // O split payment segrega o débito destacado na nota (antes dos créditos de entrada), Arts. 31 e 32.
+  // O IBS e a CBS são cobrados do cliente por fora do preço (Art. 12, §2º, I): o vendedor recebe o preço.
+  const ibsRetido = ibs?.valor_bruto ?? ibs?.valor ?? 0;
+  const cbsRetida = cbs?.valor_bruto ?? cbs?.valor ?? 0;
+  const totalRetido = ibsRetido + cbsRetida;
+  const impostoLiquido = (ibs?.valor ?? 0) + (cbs?.valor ?? 0);
+  const creditoRecuperavel = Math.max(0, totalRetido - impostoLiquido);
+  const totalCliente = (result?.valor_operacao ?? 0) + totalRetido;
+  const valorLiquido = result?.valor_operacao ?? 0;
+  const pctRetido = totalCliente > 0 ? (totalRetido / totalCliente) * 100 : 0;
 
   return (
     <div className="grid lg:grid-cols-[400px_1fr] gap-6 mt-7">
@@ -97,7 +103,7 @@ export default function SplitPaymentTab({ setores }: Props) {
         </div>
 
         <div className="mb-4">
-          <FieldLabel>Valor da nota / operação</FieldLabel>
+          <FieldLabel>Preço da operação (sem IBS/CBS)</FieldLabel>
           <CurrencyField value={valor} onChange={setValor} placeholder="100.000,00" />
         </div>
 
@@ -146,6 +152,7 @@ export default function SplitPaymentTab({ setores }: Props) {
             <SelectField value={setorId} onChange={setSetorId}>
               {setores.map((s) => <option key={s.id} value={s.id}>{s.nome}</option>)}
             </SelectField>
+            <AvisoSetor setor={setores.find((s) => s.id === setorId)} />
             {setorId === "operadoras_planos_saude_odontologicos" && <AlertaOperadoraANS />}
           </div>
           <div>
@@ -221,9 +228,10 @@ export default function SplitPaymentTab({ setores }: Props) {
                     <NumberTicker value={totalRetido} />
                   </div>
                   <p className="text-[14px] text-ink-200 mt-3 leading-relaxed max-w-md">
-                    De cada <strong className="text-white tab-num">{brl(result.valor_operacao)}</strong> recebido,
-                    o banco separa <strong className="text-brand-300 tab-num">{brl(totalRetido)}</strong> direto
-                    para o governo antes de depositar na sua conta.
+                    Numa operação de <strong className="text-white tab-num">{brl(result.valor_operacao)}</strong> (preço, sem IBS/CBS),
+                    o cliente paga <strong className="text-white tab-num">{brl(totalCliente)}</strong>: o banco separa{" "}
+                    <strong className="text-brand-300 tab-num">{brl(totalRetido)}</strong> direto para o governo
+                    e deposita o preço na sua conta.
                   </p>
                 </div>
                 <div className="relative w-[150px] h-[150px] shrink-0 mx-auto">
@@ -252,12 +260,14 @@ export default function SplitPaymentTab({ setores }: Props) {
                       </div>
                       <p className="text-[12px] text-ink-500 leading-snug ml-[18px]">{desc}</p>
                       <div className="mt-2 ml-[18px]">
-                        <BarraTributo valor={tributo?.valor ?? 0} max={totalRetido > 0 ? totalRetido : 1} cor={cor} />
+                        <BarraTributo valor={tributo?.valor_bruto ?? tributo?.valor ?? 0} max={totalRetido > 0 ? totalRetido : 1} cor={cor} />
                       </div>
                     </div>
                     <div className="text-right shrink-0">
-                      <div className="font-display text-[20px] font-bold tab-num text-ink-900">{brl(tributo?.valor ?? 0)}</div>
-                      <div className="text-[12px] text-ink-400 tab-num">{(tributo?.aliquota_aplicada ?? 0).toFixed(2)}% efetivo</div>
+                      <div className="font-display text-[20px] font-bold tab-num text-ink-900">{brl(tributo?.valor_bruto ?? tributo?.valor ?? 0)}</div>
+                      <div className="text-[12px] text-ink-400 tab-num">
+                        {(result.valor_operacao > 0 ? ((tributo?.valor_bruto ?? tributo?.valor ?? 0) / result.valor_operacao) * 100 : 0).toFixed(2).replace(".", ",")}% do preço
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -270,19 +280,27 @@ export default function SplitPaymentTab({ setores }: Props) {
               <h3 className="font-display text-[17px] font-bold text-ink-900 mb-5">O que entra na sua conta</h3>
 
               <div className="space-y-3">
-                <LinhaFluxo label="Valor da nota (cobrado do cliente)" valor={result.valor_operacao} tipo="neutro" />
-                <LinhaFluxo label={`IBS retido (${ano})`} valor={-(ibs?.valor ?? 0)} tipo="saida" />
-                <LinhaFluxo label={`CBS retida (${ano})`} valor={-(cbs?.valor ?? 0)} tipo="saida" />
+                <LinhaFluxo label="Total pago pelo cliente (preço + IBS + CBS)" valor={totalCliente} tipo="neutro" />
+                <LinhaFluxo label={`IBS separado pelo banco (${ano})`} valor={-ibsRetido} tipo="saida" />
+                <LinhaFluxo label={`CBS separada pelo banco (${ano})`} valor={-cbsRetida} tipo="saida" />
                 <div className="border-t border-ink-200 pt-3">
-                  <LinhaFluxo label="Valor líquido depositado na conta" valor={valorLiquido} tipo="entrada" destaque />
+                  <LinhaFluxo label="Valor depositado na sua conta (o preço da operação)" valor={valorLiquido} tipo="entrada" destaque />
                 </div>
               </div>
 
-              {credito > 0 && (
+              <p className="mt-4 text-[12px] text-ink-500 leading-snug">
+                O imposto não é descontado do seu preço: ele é cobrado do cliente por fora (Art. 12, §2º, I). O que muda é que
+                ele deixa de passar pelo seu caixa até o vencimento, o que reduz o capital de giro.
+              </p>
+
+              {credito > 0 && creditoRecuperavel > 0 && (
                 <div className="mt-4 rounded-xl bg-emerald-50 border border-emerald-100 px-4 py-3">
-                  <div className="text-[12px] font-semibold text-emerald-800 mb-0.5">+ Crédito de entrada estimado ({credito}%)</div>
+                  <div className="text-[12px] font-semibold text-emerald-800 mb-0.5">Crédito de entrada estimado ({credito}%)</div>
                   <p className="text-[12px] text-emerald-700 leading-snug">
-                    Você pode recuperar <strong className="tab-num">{brl(totalRetido * credito / 100)}</strong> via compensação na apuração mensal, o banco retém o bruto, mas seus créditos de compras reduzem o saldo devedor.
+                    O banco separa o débito destacado na nota, mas seus créditos de compras reduzem o imposto a pagar de{" "}
+                    <strong className="tab-num">{brl(totalRetido)}</strong> para <strong className="tab-num">{brl(impostoLiquido)}</strong>.
+                    Os <strong className="tab-num">{brl(creditoRecuperavel)}</strong> separados a mais viram saldo a recuperar na apuração mensal
+                    (Art. 45, §3º, II), que você compensa ou pede em ressarcimento, em 30, 60 ou 180 dias (Art. 39).
                   </p>
                 </div>
               )}
@@ -290,7 +308,7 @@ export default function SplitPaymentTab({ setores }: Props) {
 
             {/* Aviso legal */}
             <div className="rounded-2xl bg-amber-50 border border-amber-100 px-5 py-4 text-[12.5px] text-amber-800 leading-relaxed">
-              <strong>Atenção:</strong> o Split Payment passa a vigorar a partir de 2029 (Art. 50 LC 214/2025). Para 2026-2028 os tributos de transição ainda são recolhidos pelo próprio contribuinte. Os valores acima refletem a alíquota do ano selecionado.
+              <strong>Atenção:</strong> o split payment será implantado de forma gradual, em datas definidas por ato conjunto do Comitê Gestor do IBS e da RFB (LC 214/2025, Arts. 31 a 35). Em 2026, o IBS e a CBS são dispensados para quem cumprir as obrigações acessórias (Art. 348, §1º). Os valores acima mostram o procedimento padrão (débito destacado na nota), com a alíquota do ano selecionado. No procedimento simplificado, o banco retém um percentual preestabelecido por setor ou contribuinte (Art. 33) e o comprador não toma crédito sobre o valor retido (Art. 33, §7º, II).
             </div>
           </>
         )}

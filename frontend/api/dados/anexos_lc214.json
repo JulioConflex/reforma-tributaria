@@ -1,0 +1,6827 @@
+{
+ "fonte": "LC 214/2025, texto vigente (compilado da Planalto com as alterações da LC 227/2026)",
+ "gerado_em": "2026-12-04",
+ "precedencia": "Alíquota zero prevalece sobre redução de 60% (Art. 7º-A); o Imposto Seletivo incide à parte.",
+ "anexos": [
+  {
+   "id": "I",
+   "titulo": "PRODUTOS DESTINADOS À ALIMENTAÇÃO HUMANA SUBMETIDOS À REDUÇÃO A ZERO DAS ALÍQUOTAS DO IBS E DA CBS (EXCLUSIVE PRODUTOS HORTÍCOLAS, FRUTAS E OVOS, RELACIONADOS NO ANEXO XV)",
+   "tratamento": "zero",
+   "reducao_pct": 100,
+   "artigo": "Art. 125",
+   "cclasstrib": "200003",
+   "tipo": "NCM",
+   "condicao": null,
+   "itens": [
+    {
+     "item": "1",
+     "descricao": "Arroz das subposições 1006.20 e 1006.30 e do código 1006.40.00 da NCM/SH",
+     "ncm": [
+      "100620",
+      "100630",
+      "10064000"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "2",
+     "descricao": "Leite, em conformidade com os requisitos da legislação específica relativos ao consumo direto pela população, classificado nos códigos 0401.10.10, 0401.10.90, 0401.20.10, 0401.20.90, 0401.40.10 e 0401.50.10 da NCM/SH",
+     "ncm": [
+      "04011010",
+      "04011090",
+      "04012010",
+      "04012090",
+      "04014010",
+      "04015010"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "3",
+     "descricao": "Leite em pó, em conformidade com os requisitos da legislação específica, classificado nos códigos 0402.10.10, 0402.10.90, 0402.21.10, 0402.21.20, 0402.29.10 e 0402.29.20 da NCM/SH",
+     "ncm": [
+      "04021010",
+      "04021090",
+      "04022110",
+      "04022120",
+      "04022910",
+      "04022920"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "4",
+     "descricao": "Fórmulas infantis, em conformidade com os requisitos da legislação específica, classificadas nos códigos 1901.10.10, 1901.10.90 e 2106.90.90 da NCM/SH",
+     "ncm": [
+      "19011010",
+      "19011090",
+      "21069090"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "5",
+     "descricao": "Manteiga do código 0405.10.00 da NCM/SH",
+     "ncm": [
+      "04051000"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "6",
+     "descricao": "Margarina do código 1517.10.00 da NCM/SH",
+     "ncm": [
+      "15171000"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "7",
+     "descricao": "Feijões dos códigos 0713.33.19, 0713.33.29, 0713.33.99 e 0713.35.90 da NCM/SH",
+     "ncm": [
+      "07133319",
+      "07133329",
+      "07133399",
+      "07133590"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "8",
+     "descricao": "Café da posição 09.01 e da subposição 2101.1, ambos da NCM/SH",
+     "ncm": [
+      "0901",
+      "21011"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "9",
+     "descricao": "Óleo de babaçu do código 1513.21.20 da NCM/SH, em conformidade com os requisitos da legislação específica relativos ao consumo como alimento",
+     "ncm": [
+      "15132120"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "10",
+     "descricao": "Farinha de mandioca classificada no código 1106.20.00 da NCM/SH e tapioca e seus sucedâneos do código 1903.00.00 da NCM/SH",
+     "ncm": [
+      "11062000",
+      "19030000"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "11",
+     "descricao": "Farinha, grumos e sêmolas, de milho, dos códigos 1102.20.00 e 1103.13.00 da NCM",
+     "ncm": [
+      "11022000",
+      "11031300"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "12",
+     "descricao": "Grãos de milho classificados no código 1104.19.00 e do código 1104.23.00 da NCM/SH",
+     "ncm": [
+      "11041900",
+      "11042300"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "13",
+     "descricao": "Farinha de trigo do código 1101.00.10 da NCM/SH",
+     "ncm": [
+      "11010010"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "14",
+     "descricao": "Açúcar classificado nos códigos 1701.14.00 e 1701.99.00 da NCM/SH",
+     "ncm": [
+      "17011400",
+      "17019900"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "15",
+     "descricao": "Massas alimentícias da subposição 1902.1 da NCM/SH",
+     "ncm": [
+      "19021"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "16",
+     "descricao": "Pão comumente denominado pão francês, de formato cilíndrico e alongado, com miolo branco creme e macio, e casca dourada e crocante, elaborado a partir da mistura ou pré-mistura de farinha de trigo, fermento biológico, água, sal, açúcar, aditivos alimentares e produtos de fortificação de farinhas, em conformidade com a legislação vigente, classificado no código 1905.90.90 da NCM/SH e a pré-mistura ou massa, para preparação do pão comumente denominado pão francês, dos códigos 1901.20.10 e 1901.20.90 da NCM/SH",
+     "ncm": [
+      "19059090",
+      "19012010",
+      "19012090"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "17",
+     "descricao": "Grãos de aveia dos códigos 1104.12.00 e 1104.22.00 da NCM/SH",
+     "ncm": [
+      "11041200",
+      "11042200"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "18",
+     "descricao": "Farinha de aveia classificada no código 1102.90.00 da NCM/SH",
+     "ncm": [
+      "11029000"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "19",
+     "descricao": "Carnes bovina, suína, ovina, caprina e de aves e produtos de origem animal (exceto foies gras) dos seguintes códigos, subposições e posições da NCM/SH: a) 02.01, 02.02, 0206.10.00, 0206.2 e 0210.20.00; b) 02.03, 0206.30.00, 0206.4, 0209.10 e 0210.1; c) 02.04 e 0210.99.20, carne caprina classificada no código 0210.99.90 e miudezas comestíveis de ovinos e caprinos classificadas nos códigos 0206.80.00 e 0206.90.00; d) 02.07, 0209.90.00 e 0210.99.1, exceto os produtos dos códigos 0207.43.00 e 0207.53.00",
+     "ncm": [
+      "0201",
+      "0202",
+      "02061000",
+      "02062",
+      "02102000",
+      "0203",
+      "02063000",
+      "02064",
+      "020910",
+      "02101",
+      "0204",
+      "02109920",
+      "02109990",
+      "02068000",
+      "02069000",
+      "0207",
+      "02099000",
+      "0210991"
+     ],
+     "ncm_excecoes": [
+      "02074300",
+      "02075300"
+     ],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [
+      "exceto foies gras"
+     ]
+    },
+    {
+     "item": "20",
+     "descricao": "Peixes e carnes de peixes (exceto salmonídeos, atuns, bacalhaus, hadoque, saithe e ovas e outros subprodutos) dos seguintes códigos, subposições e posições da NCM/SH: a) 03.02; exceto os produtos das subposições e dos códigos 0302.1, 0302.3, 0302.51.00, 0302.52.00, 0302.53.00 e 0302.9 da NCM/SH; b) 03.03; exceto os produtos das subposições e dos códigos 0303.1, 0303.4, 0303.63.00, 0303.64.00, 0303.65.00 e 0303.9 da NCM/SH; c) 03.04; exceto os salmonídeos, atuns, bacalhaus, hadoque e saithe classificados nas subposições 0304.4, 0304.5, 0304.7, 0304.8 e 0304.9 da NCM/SH",
+     "ncm": [
+      "0302",
+      "0303",
+      "0304"
+     ],
+     "ncm_excecoes": [
+      "03021",
+      "03023",
+      "03025100",
+      "03025200",
+      "03025300",
+      "03029",
+      "03031",
+      "03034",
+      "03036300",
+      "03036400",
+      "03036500",
+      "03039",
+      "03044",
+      "03045",
+      "03047",
+      "03048",
+      "03049"
+     ],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [
+      "exceto salmonídeos, atuns, bacalhaus, hadoque, saithe e ovas e outros subprodutos"
+     ]
+    },
+    {
+     "item": "21",
+     "descricao": "Queijos tipo mozarela, minas, prato, queijo de coalho, ricota, requeijão, queijo provolone, queijo parmesão, queijo fresco não maturado e queijo do reino classificados nos códigos 0406.10.10, 0406.10.90, 0406.20.00, 0406.90.10, 0406.90.20 e 0406.90.30 da NCM/SH",
+     "ncm": [
+      "04061010",
+      "04061090",
+      "04062000",
+      "04069010",
+      "04069020",
+      "04069030"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "22",
+     "descricao": "Sal em conformidade com os requisitos da legislação específica relativos ao teor de iodo enquadrado nos limites próprios para consumo humano classificado nos códigos 2501.00.20 e 2501.00.90 da NCM/SH",
+     "ncm": [
+      "25010020",
+      "25010090"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "23",
+     "descricao": "Mate da posição 09.03 da NCM/SH",
+     "ncm": [
+      "0903"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "24",
+     "descricao": "Farinha com baixo teor de proteína para pessoas com aminoacidopatias, acidemias e defeitos do ciclo da uréia da NCM 1901.90.90",
+     "ncm": [
+      "19019090"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "25",
+     "descricao": "Massas com baixo teor de proteína para pessoas com aminoacidopatias, acidemias e defeitos do ciclo da uréia da NCM 1902.19.00",
+     "ncm": [
+      "19021900"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "26",
+     "descricao": "Fórmulas Dietoterápicas para Erros Inatos do Metabolismo da NCM 2106.9090",
+     "ncm": [
+      "21069090"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    }
+   ]
+  },
+  {
+   "id": "II",
+   "titulo": "SERVIÇOS DE EDUCAÇÃO SUBMETIDOS À REDUÇÃO DE 60% (SESSENTA POR CENTO) DAS ALÍQUOTAS DO IBS E DA CBS",
+   "tratamento": "reducao_60",
+   "reducao_pct": 60,
+   "artigo": "Art. 129",
+   "cclasstrib": "200028",
+   "tipo": "NBS",
+   "condicao": "Vale só para a contraprestação dos serviços listados, não para outras operações da escola (Art. 129, parágrafo único).",
+   "itens": [
+    {
+     "item": "1",
+     "descricao": "Ensino Infantil, inclusive creche e pré-escola",
+     "ncm": [],
+     "nbs": [
+      "1.2201.1"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2",
+     "descricao": "Ensino Fundamental",
+     "ncm": [],
+     "nbs": [
+      "1.2201.20.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "3",
+     "descricao": "Ensino Médio",
+     "ncm": [],
+     "nbs": [
+      "1.2201.30.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "4",
+     "descricao": "Ensino Técnico de Nível Médio",
+     "ncm": [],
+     "nbs": [
+      "1.2202.00.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "5",
+     "descricao": "Ensino para jovens e adultos destinado àqueles que não tiveram acesso ou continuidade de estudos no ensino fundamental e médio na idade própria",
+     "ncm": [],
+     "nbs": [
+      "1.2203"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "6",
+     "descricao": "Ensino Superior, compreendidos os cursos e programas de graduação, pós-graduação, de extensão e cursos sequenciais",
+     "ncm": [],
+     "nbs": [
+      "1.2204"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "7",
+     "descricao": "Ensino de sistemas linguísticos de natureza visomotora e de escrita tátil",
+     "ncm": [],
+     "nbs": [
+      "1.2205.13.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "8",
+     "descricao": "Ensino de línguas nativas de povos originários",
+     "ncm": [],
+     "nbs": [
+      "1.2205.13.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "9",
+     "descricao": "Educação especial destinada a pessoas com deficiência, transtornos globais do desenvolvimento e altas habilidades ou superdotação, de modo isolado ou agregado a qualquer das etapas de educação tratadas neste Anexo",
+     "ncm": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    }
+   ]
+  },
+  {
+   "id": "III",
+   "titulo": "SERVIÇOS DE SAÚDE SUBMETIDOS À REDUÇÃO DE 60% (SESSENTA POR CENTO) DAS ALÍQUOTAS DO IBS E DA CBS",
+   "tratamento": "reducao_60",
+   "reducao_pct": 60,
+   "artigo": "Art. 130",
+   "cclasstrib": "200029",
+   "tipo": "NBS",
+   "condicao": "Glosas de auditoria médica de planos de saúde não integram a base (Art. 130, parágrafo único).",
+   "itens": [
+    {
+     "item": "1",
+     "descricao": "Serviços cirúrgicos",
+     "ncm": [],
+     "nbs": [
+      "1.2301.11.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2",
+     "descricao": "Serviços ginecológicos e obstétricos",
+     "ncm": [],
+     "nbs": [
+      "1.2301.12.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "3",
+     "descricao": "Serviços psiquiátricos",
+     "ncm": [],
+     "nbs": [
+      "1.2301.13.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "4",
+     "descricao": "Serviços prestados em Unidades de Terapia Intensiva",
+     "ncm": [],
+     "nbs": [
+      "1.2301.14.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "5",
+     "descricao": "Serviços de atendimento de urgência",
+     "ncm": [],
+     "nbs": [
+      "1.2301.15.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "6",
+     "descricao": "Serviços hospitalares não classificados em subposições anteriores",
+     "ncm": [],
+     "nbs": [
+      "1.2301.19.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "7",
+     "descricao": "Serviços de clínica médica",
+     "ncm": [],
+     "nbs": [
+      "1.2301.21.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "8",
+     "descricao": "Serviços médicos especializados",
+     "ncm": [],
+     "nbs": [
+      "1.2301.22.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "9",
+     "descricao": "Serviços odontológicos",
+     "ncm": [],
+     "nbs": [
+      "1.2301.23.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "10",
+     "descricao": "Serviços de enfermagem",
+     "ncm": [],
+     "nbs": [
+      "1.2301.91.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "11",
+     "descricao": "Serviços de fisioterapia",
+     "ncm": [],
+     "nbs": [
+      "1.2301.92.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "12",
+     "descricao": "Serviços laboratoriais",
+     "ncm": [],
+     "nbs": [
+      "1.2301.93.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "13",
+     "descricao": "Serviços de diagnóstico por imagem",
+     "ncm": [],
+     "nbs": [
+      "1.2301.94.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "14",
+     "descricao": "Serviços de bancos de material biológico humano",
+     "ncm": [],
+     "nbs": [
+      "1.2301.95.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "15",
+     "descricao": "Serviços de ambulância",
+     "ncm": [],
+     "nbs": [
+      "1.2301.96.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "16",
+     "descricao": "Serviços de assistência ao parto e pós-parto",
+     "ncm": [],
+     "nbs": [
+      "1.2301.97.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "17",
+     "descricao": "Serviços de psicologia",
+     "ncm": [],
+     "nbs": [
+      "1.2301.98.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "18",
+     "descricao": "Serviços de vigilância sanitária",
+     "ncm": [],
+     "nbs": [
+      "1.2301.99.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "19",
+     "descricao": "Serviços de epidemiologia",
+     "ncm": [],
+     "nbs": [
+      "1.2301.99.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "20",
+     "descricao": "Serviços de vacinação",
+     "ncm": [],
+     "nbs": [
+      "1.2301.99.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "21",
+     "descricao": "Serviços de fonoaudiologia",
+     "ncm": [],
+     "nbs": [
+      "1.2301.99.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "22",
+     "descricao": "Serviços de nutrição",
+     "ncm": [],
+     "nbs": [
+      "1.2301.99.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "23",
+     "descricao": "Serviços de optometria",
+     "ncm": [],
+     "nbs": [
+      "1.2301.99.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "24",
+     "descricao": "Serviços de instrumentação cirúrgica",
+     "ncm": [],
+     "nbs": [
+      "1.2301.99.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "25",
+     "descricao": "Serviços de biomedicina",
+     "ncm": [],
+     "nbs": [
+      "1.2301.99.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "26",
+     "descricao": "Serviços farmacêuticos",
+     "ncm": [],
+     "nbs": [
+      "1.2301.99.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "27",
+     "descricao": "Serviços de cuidado e assistência a idosos e pessoas com deficiência em unidades de acolhimento",
+     "ncm": [],
+     "nbs": [
+      "1.2302"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "28",
+     "descricao": "Serviços domiciliares de apoio a pessoas adultas, idosas, crianças, adolescentes, pessoas com transtornos mentais e com deficiências",
+     "ncm": [],
+     "nbs": [
+      "1.2301.99.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "29",
+     "descricao": "Serviços de esterilização",
+     "ncm": [],
+     "nbs": [
+      "1.2301.99.0"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "30",
+     "descricao": "Serviços funerários, de cremação e de embalsamamento",
+     "ncm": [],
+     "nbs": [
+      "1.2603.00.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    }
+   ]
+  },
+  {
+   "id": "IV",
+   "titulo": "DISPOSITIVOS MÉDICOS SUBMETIDOS À REDUÇÃO DE 60% (SESSENTA POR CENTO) DAS ALÍQUOTAS DO IBS E DA CBS",
+   "tratamento": "reducao_60",
+   "reducao_pct": 60,
+   "artigo": "Art. 131",
+   "cclasstrib": "200030",
+   "tipo": "NCM",
+   "condicao": "Somente dispositivos regularizados na Anvisa (Art. 131, §1º). Alíquota zero quando adquiridos por órgãos públicos ou entidades de saúde imunes com CEBAS (Art. 144, II).",
+   "alternativa_zero": {
+    "artigo": "Art. 144, II",
+    "cclasstrib": "200005",
+    "reducao_pct": 100,
+    "condicao": "Alíquota zero quando adquiridos por órgãos públicos ou por entidades de saúde imunes com CEBAS."
+   },
+   "itens": [
+    {
+     "item": "1",
+     "descricao": "Bolsa para drenagem",
+     "ncm": [
+      "39269030"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2",
+     "descricao": "Sistema para drenagem com conjunto intermediário para medição contínua da diurese",
+     "ncm": [
+      "90189099"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "3",
+     "descricao": "Chapas e filmes para raios-X, sensibilizados em uma face",
+     "ncm": [
+      "37011010"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "4",
+     "descricao": "Cimentos para reconstituição óssea",
+     "ncm": [
+      "30064020"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "5",
+     "descricao": "Substitutos de enxerto ósseo",
+     "ncm": [
+      "30049099"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "6",
+     "descricao": "Coletor para unidade de drenagem externa",
+     "ncm": [
+      "39269040"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "7",
+     "descricao": "Conector completo com tampa",
+     "ncm": [
+      "391740"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "8",
+     "descricao": "Conector em Y",
+     "ncm": [
+      "391740"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "9",
+     "descricao": "Conjuntos de troca e concentrados polieletrolíticos para diálise",
+     "ncm": [
+      "30049099"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "10",
+     "descricao": "Conjunto para autotransfusão",
+     "ncm": [
+      "90189010"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "11",
+     "descricao": "Conjunto para hidrocefalia de baixo perfil",
+     "ncm": [
+      "90219019"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "12",
+     "descricao": "Conjunto para hidrocefalia standard",
+     "ncm": [
+      "90219019",
+      "90219080"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "13",
+     "descricao": "Eletrodo endocárdico definitivo",
+     "ncm": [
+      "90219091"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "14",
+     "descricao": "Eletrodo epicárdico definitivo",
+     "ncm": [
+      "90219091"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "15",
+     "descricao": "Eletrodo para marcapasso temporário endocárdico",
+     "ncm": [
+      "90219091"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "16",
+     "descricao": "Eletrodo para marcapasso temporário epicárdico",
+     "ncm": [
+      "90219091"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "17",
+     "descricao": "Espaçador de tendão",
+     "ncm": [
+      "90219019"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "18",
+     "descricao": "Filmes especiais para raios-X sensibilizados em ambas as faces",
+     "ncm": [
+      "37021020"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "19",
+     "descricao": "Filmes especiais para raios-X sensibilizados em uma face",
+     "ncm": [
+      "37021010"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "20",
+     "descricao": "Filtro de linha arterial e venoso",
+     "ncm": [
+      "84212990"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "21",
+     "descricao": "Filtro de sangue arterial e venoso para recirculação",
+     "ncm": [
+      "84212990"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "22",
+     "descricao": "Filtro para cardioplegia",
+     "ncm": [
+      "84212990"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "23",
+     "descricao": "Categutes esterilizados, materiais esterilizados semelhantes para suturas cirúrgicas (incluídos os fios absorvíveis esterilizados para cirurgia ou odontologia) e adesivos esterilizados para tecidos orgânicos, utilizados em cirurgia para fechar ferimentos; laminárias esterilizadas; hemostáticos absorvíveis esterilizados para cirurgia ou odontologia; barreiras antiaderentes esterilizadas para cirurgia ou odontologia, absorvíveis ou não",
+     "ncm": [
+      "300610"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "24",
+     "descricao": "Hemoconcentrador para circulação extracorpórea",
+     "ncm": [
+      "90189040"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "25",
+     "descricao": "Hemodialisador capilar",
+     "ncm": [
+      "84212911"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "26",
+     "descricao": "Marcapasso cardíaco câmara dupla",
+     "ncm": [
+      "90215000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "27",
+     "descricao": "Marcapasso cardíaco multiprogramável com telemetria",
+     "ncm": [
+      "90215000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "28",
+     "descricao": "Outras chapas e filmes para raios-X",
+     "ncm": [
+      "37011029"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "29",
+     "descricao": "Oxigenador de bolha com tubos para circulação extracorpórea",
+     "ncm": [
+      "90189099"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "30",
+     "descricao": "Oxigenador de membrana com tubos para circulação extracorpórea",
+     "ncm": [
+      "90189099"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "31",
+     "descricao": "Reservatório de cardiotomia",
+     "ncm": [
+      "90189099"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "32",
+     "descricao": "Reservatório para cardioplegia com tubo sem filtro",
+     "ncm": [
+      "90189099"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "33",
+     "descricao": "Rins artificiais",
+     "ncm": [
+      "90189040"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "34",
+     "descricao": "Shunt lombo-peritonal",
+     "ncm": [
+      "90219019"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "35",
+     "descricao": "Substituto temporário de pele (biológica/sintética) (por cm2)",
+     "ncm": [
+      "30059090"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "36",
+     "descricao": "Tela inorgânica",
+     "ncm": [
+      "30061090"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "37",
+     "descricao": "Válvula para hidrocefalia",
+     "ncm": [
+      "90219019",
+      "90219089"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "38",
+     "descricao": "Válvula para tratamento de ascite",
+     "ncm": [
+      "90219019"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "39",
+     "descricao": "Fonte de irídio 192",
+     "ncm": [
+      "28444390"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "40",
+     "descricao": "Stent vascular",
+     "ncm": [
+      "90219012"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "41",
+     "descricao": "Reprocessador de filtros utilizados em hemodiálise",
+     "ncm": [
+      "84798999"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "42",
+     "descricao": "Implantes osseointegráveis, na forma de parafuso, e seus componentes manufaturados, tais como tampas de proteção, montadores, conjuntos, pilares (cicatrizador, conector, de transferência ou temporário), cilindros, seus acessórios, destinados a sustentar, amparar, acoplar ou fixar próteses dentárias",
+     "ncm": [
+      "90212900",
+      "90211010",
+      "90211020"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "43",
+     "descricao": "Cardiodesfibrilador implantável",
+     "ncm": [
+      "90219011"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "44",
+     "descricao": "Espiral para embolização",
+     "ncm": [
+      "90219012"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "45",
+     "descricao": "Imunoglobulina anti-Rh",
+     "ncm": [
+      "30021221"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "46",
+     "descricao": "Outras imunoglobulinas séricas",
+     "ncm": [
+      "30021222"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "47",
+     "descricao": "Concentrado de fator VIII",
+     "ncm": [
+      "30021223"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "48",
+     "descricao": "Outras frações do sangue, exceto as preparadas como medicamentos, as imunoglobulinas séricas, o concentrado de fator VIII e a soroalbumina sob a forma de gel para preparação de reagentes de diagnóstico",
+     "ncm": [
+      "30021221",
+      "30021229"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "49",
+     "descricao": "Reagentes de diagnóstico ou de laboratório em qualquer suporte e reagentes de diagnóstico ou de laboratório preparados, mesmo em um suporte, mesmo apresentados sob a forma de estojos, exceto os da posição 30.06; materiais de referência certificados",
+     "ncm": [
+      "38221"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [
+      "3006"
+     ],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "50",
+     "descricao": "Reagentes de diagnóstico concebidos para serem administrados ao paciente, à base de somatoliberina",
+     "ncm": [
+      "30063021"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "51",
+     "descricao": "Produtos para obturação dentária, exceto cimentos",
+     "ncm": [
+      "30064012"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "52",
+     "descricao": "Preparações em gel, concebidas para uso em medicina humana ou veterinária como lubrificante para certas partes do corpo em intervenções cirúrgicas ou exames médicos ou como agente de ligação entre o corpo e os instrumentos médicos",
+     "ncm": [
+      "30067000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "53",
+     "descricao": "Bolsas para uso em colostomia, ileostomia e urostomia",
+     "ncm": [
+      "30069110"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "54",
+     "descricao": "Equipamentos identificáveis para ostomia, exceto bolsas para uso em colostomia, ileostomia e urostomia",
+     "ncm": [
+      "30069190"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "55",
+     "descricao": "Bolsas para uso em medicina (hemodiálise e usos semelhantes)",
+     "ncm": [
+      "39269030"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "56",
+     "descricao": "Artigos exclusivamente de laboratório de análises clínicas",
+     "ncm": [
+      "39269040"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "57",
+     "descricao": "Acessórios de plástico do tipo utilizado em linhas de sangue para hemodiálise, tais como: obturadores, incluídos os reguláveis (clamps), clipes e similares",
+     "ncm": [
+      "39269050"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "58",
+     "descricao": "Luvas cirúrgicas e luvas de procedimento",
+     "ncm": [
+      "40151"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "59",
+     "descricao": "Seringas, mesmo com agulhas",
+     "ncm": [
+      "901831"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "60",
+     "descricao": "Agulhas tubulares de metal e agulhas para suturas",
+     "ncm": [
+      "901832"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "61",
+     "descricao": "Agulhas, exceto as de metal e as para suturas",
+     "ncm": [
+      "90183910"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "62",
+     "descricao": "Sondas, cateteres e cânulas, individualmente ou em conjunto",
+     "ncm": [
+      "9018392"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "63",
+     "descricao": "Lancetas para vacinação e cautérios",
+     "ncm": [
+      "90183930"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "64",
+     "descricao": "Instrumentos semelhantes a seringas, a agulhas, a cateteres e a cânulas",
+     "ncm": [
+      "9018399"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "65",
+     "descricao": "Brocas para odontologia",
+     "ncm": [
+      "9018491"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "66",
+     "descricao": "Limas",
+     "ncm": [
+      "90184920"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "67",
+     "descricao": "Grampos e clipes, seus aplicadores e extratores",
+     "ncm": [
+      "90189095"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "68",
+     "descricao": "Outros instrumentos e aparelhos para medicina, cirurgia e odontologia, excluídas seringas e agulhas, das posições 9018.31 e 9018.32",
+     "ncm": [
+      "90183999",
+      "90189099"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "69",
+     "descricao": "Mesas de operação e para exames, camas hospitalares e de uso clínico",
+     "ncm": [
+      "940290"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "70",
+     "descricao": "Fotocoagulador a laser",
+     "ncm": [
+      "90182010"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "71",
+     "descricao": "Bisturi elétrico",
+     "ncm": [
+      "90189021"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "72",
+     "descricao": "Aparelho de anestesia com monitor multiparâmetros",
+     "ncm": [
+      "90189099"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "73",
+     "descricao": "Autoclave",
+     "ncm": [
+      "84198110"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "74",
+     "descricao": "Retinógrafo",
+     "ncm": [
+      "90185090"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "75",
+     "descricao": "Meios de cultura",
+     "ncm": [
+      "38210000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "76",
+     "descricao": "Termocicladores utilizados em diagnóstico e na pesquisa científica",
+     "ncm": [
+      "84198999"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "77",
+     "descricao": "Partes e peças de termocicladores",
+     "ncm": [
+      "84199040"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "78",
+     "descricao": "Pipetadores laboratoriais para diagnóstico e pesquisa científica",
+     "ncm": [
+      "84798912"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "79",
+     "descricao": "Cromatógrafo de fase líquida",
+     "ncm": [
+      "90272012"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "80",
+     "descricao": "Sequenciadores automáticos de ADN mediante eletroforese capilar",
+     "ncm": [
+      "90272021"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "81",
+     "descricao": "Aparelhos de eletroforese para diagnóstico e pesquisa científica",
+     "ncm": [
+      "90272029"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "82",
+     "descricao": "Analisadores por espectrofotometria para diagnóstico e pesquisa científica",
+     "ncm": [
+      "902730"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "83",
+     "descricao": "Analisadores por fotometria para diagnóstico e pesquisa científica",
+     "ncm": [
+      "90275020"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "84",
+     "descricao": "Citômetro de fluxo",
+     "ncm": [
+      "90275050"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "85",
+     "descricao": "Analisadores por radiações ópticas para diagnóstico e pesquisa científica",
+     "ncm": [
+      "90275090"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "86",
+     "descricao": "Outros analisadores para diagnóstico e pesquisa científica",
+     "ncm": [
+      "90278999"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "87",
+     "descricao": "Espectrômetro de massa",
+     "ncm": [
+      "90278100"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "88",
+     "descricao": "Outros analisadores para diagnóstico",
+     "ncm": [
+      "90278999"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "89",
+     "descricao": "Micrótomo",
+     "ncm": [
+      "90279010"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "90",
+     "descricao": "Partes e peças de equipamentos analisadores laboratoriais",
+     "ncm": [
+      "9027909"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "91",
+     "descricao": "Preservativo",
+     "ncm": [
+      "40141000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "92",
+     "descricao": "Dispositivo intrauterino (DIU)",
+     "ncm": [
+      "90189099"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "93",
+     "descricao": "Substância para conservação de órgãos e tecidos",
+     "ncm": [
+      "38249989"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "94",
+     "descricao": "Introdutor de punção para implante de eletrodo endocárdico",
+     "ncm": [
+      "90219091"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "95",
+     "descricao": "Enxerto tubular de politetrafluoretileno - PTFE (por cm2)",
+     "ncm": [
+      "90219099"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "96",
+     "descricao": "Enxerto arterial e venoso tubular inorgânico",
+     "ncm": [
+      "90219099"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "97",
+     "descricao": "Botão para crânio",
+     "ncm": [
+      "90219099"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "98",
+     "descricao": "Guia metálico para introdução de cateter duplo lumen",
+     "ncm": [
+      "90183929"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "99",
+     "descricao": "Dilatador para implante de cateter duplo lumen",
+     "ncm": [
+      "90183929"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "100",
+     "descricao": "Guia de troca para angioplastia",
+     "ncm": [
+      "90183929"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "101",
+     "descricao": "Introdutor para cateter com e sem válvula",
+     "ncm": [
+      "90183929"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "102",
+     "descricao": "Kit cânula",
+     "ncm": [
+      "90183999",
+      "90183991"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "103",
+     "descricao": "Dreno para sucção",
+     "ncm": [
+      "90183929"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "104",
+     "descricao": "Sistema de drenagem mediastinal",
+     "ncm": [
+      "90183929"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "105",
+     "descricao": "Conjunto descartável de balão intra-aórtico",
+     "ncm": [
+      "90189099"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    }
+   ]
+  },
+  {
+   "id": "V",
+   "titulo": "DISPOSITIVOS DE ACESSIBILIDADE PRÓPRIOS PARA PESSOAS COM DEFICIÊNCIA SUBMETIDOS À REDUÇÃO DE 60% (SESSENTA POR CENTO) DAS ALÍQUOTAS DO IBS E DA CBS",
+   "tratamento": "reducao_60",
+   "reducao_pct": 60,
+   "artigo": "Art. 132",
+   "cclasstrib": "200031",
+   "tipo": "NCM",
+   "condicao": "Somente dispositivos que atendam à norma do órgão público competente (Art. 132, §1º). Alíquota zero quando adquiridos por órgãos públicos ou entidades de saúde imunes com CEBAS (Art. 145, II).",
+   "alternativa_zero": {
+    "artigo": "Art. 145, II",
+    "cclasstrib": null,
+    "reducao_pct": 100,
+    "condicao": "Alíquota zero quando adquiridos por órgãos públicos ou por entidades de saúde imunes com CEBAS."
+   },
+   "itens": [
+    {
+     "item": "1",
+     "descricao": "ACESSÓRIOS E ADAPTAÇÕES ESPECIAIS PARA SEREM INSTALADOS EM VEÍCULOS AUTOMOTORES PERTENCENTES OU QUE FOREM DESTINADOS A PESSOAS COM DEFICIÊNCIA FÍSICA",
+     "ncm": [],
+     "nbs": [],
+     "grupo": true,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.1",
+     "descricao": "Comando de embreagem manual, suas partes e acessórios",
+     "ncm": [
+      "87089910"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.2",
+     "descricao": "Comando de freio manual, suas partes e acessórios",
+     "ncm": [
+      "87089910"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.3",
+     "descricao": "Comando de acelerador manual, suas partes e acessórios",
+     "ncm": [
+      "87089910"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.4",
+     "descricao": "Inversão do pedal do acelerador, suas partes e acessórios",
+     "ncm": [
+      "87089910"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.5",
+     "descricao": "Prolongamento de pedais, suas partes e acessórios",
+     "ncm": [
+      "87089910"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.6",
+     "descricao": "Empunhadura, suas partes e acessórios",
+     "ncm": [
+      "87082999"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.7",
+     "descricao": "Servo acionadores de volante, suas partes e acessórios",
+     "ncm": [
+      "87089910"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.8",
+     "descricao": "Deslocamento de comandos do painel, suas partes e acessórios",
+     "ncm": [
+      "87082999"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.9",
+     "descricao": "Plataforma giratória para deslocamento giratório do assento de veículo, suas partes e acessórios",
+     "ncm": [
+      "87082999"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.10",
+     "descricao": "Trilho elétrico para deslocamento do assento dianteiro para outra parte do interior do veículo, suas partes e acessórios",
+     "ncm": [
+      "87082999"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.11",
+     "descricao": "Plataforma de elevação para cadeira de rodas, manual, eletro-hidráulica ou eletromecânica",
+     "ncm": [
+      "84289090"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.12",
+     "descricao": "Rampa para cadeira de rodas, suas partes e acessórios",
+     "ncm": [
+      "87082999"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.13",
+     "descricao": "Guincho para transportar cadeira de rodas",
+     "ncm": [
+      "84253110"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2",
+     "descricao": "PRODUTOS DESTINADOS A USO DE PESSOA COM DEFICIÊNCIA VISUAL",
+     "ncm": [],
+     "nbs": [],
+     "grupo": true,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.1",
+     "descricao": "Bengala inteiriça, dobrável ou telescópica, com ponteira de náilon",
+     "ncm": [
+      "66020000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.2",
+     "descricao": "Relógio em braille, com sintetizador de voz e mostrador ampliado",
+     "ncm": [
+      "91021110",
+      "91021190",
+      "91029100"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.3",
+     "descricao": "Termômetro digital com sistema de voz",
+     "ncm": [
+      "90251990"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.4",
+     "descricao": "Calculadora digital com sistema de voz, com verbalização dos ajustes de minutos e horas, tanto no modo horário, como no modo alarme, e comunicação por voz dos dígitos de cálculo e resultados",
+     "ncm": [
+      "84701000",
+      "84702900"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.5",
+     "descricao": "Agenda eletrônica com teclado em braille, com ou sem sintetizador de voz",
+     "ncm": [
+      "85437099"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.6",
+     "descricao": "Reglete para escrita em braille",
+     "ncm": [
+      "90172000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.7",
+     "descricao": "Display braille e teclado em Braille para uso em microcomputador, com sistema interativo para introdução e leitura de dados por meio de tabelas de caracteres Braille",
+     "ncm": [
+      "84716090"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.8",
+     "descricao": "Máquina de escrever para escrita em braille, manual ou elétrica, com teclado de datilografia comum ou na formação Braille",
+     "ncm": [
+      "84729099"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.9",
+     "descricao": "Impressora de caracteres em braille para uso com microcomputadores, com sistema de folha solta ou dois lados da folha, com ou sem sistema de comando de voz ou sistema acústico",
+     "ncm": [
+      "84433222"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.10",
+     "descricao": "Equipamento sintetizador para reprodução em voz de sinais gerados por microcomputadores, permitida a leitura de dados de arquivos, de uso interno ou externo, com padrão de protocolo SSIL de interface com softwares leitores de tela",
+     "ncm": [
+      "84718000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "3",
+     "descricao": "PRODUTOS DESTINADOS AO USO DE PESSOAS COM DEFICIÊNCIA AUDITIVA",
+     "ncm": [],
+     "nbs": [],
+     "grupo": true,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "3.1",
+     "descricao": "Aparelho telefônico com teclado alfanumérico e visor luminoso, com ou sem impressora embutida, que permite converter sinais transmitidos por sistema telefônico em caracteres e símbolos",
+     "ncm": [
+      "85171"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "3.2",
+     "descricao": "Relógio despertador vibratório e/ou luminoso",
+     "ncm": [
+      "91031000",
+      "91051100"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "3.3",
+     "descricao": "Unidades de entrada de dados tipo mouse controláveis pelo movimento dos olhos para deficientes",
+     "ncm": [
+      "84716053"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    }
+   ]
+  },
+  {
+   "id": "VI",
+   "titulo": "COMPOSIÇÕES PARA NUTRIÇÃO ENTERAL OU PARENTERAL E COMPOSIÇÕES ESPECIAIS E FÓRMULAS NUTRICIONAIS DESTINADAS ÀS PESSOAS COM ERROS INATOS DO METABOLISMO SUBMETIDAS À REDUÇÃO DE 60% (SESSENTA POR CENTO) DAS ALÍQUOTAS DO IBS E DA CBS",
+   "tratamento": "reducao_60",
+   "reducao_pct": 60,
+   "artigo": "Art. 133, §1º",
+   "cclasstrib": "200033",
+   "tipo": "NCM",
+   "condicao": "Composições para nutrição enteral e parenteral e fórmulas para erros inatos do metabolismo. Alíquota zero quando adquiridas por órgãos públicos ou entidades de saúde imunes com CEBAS (Art. 146, §2º).",
+   "alternativa_zero": {
+    "artigo": "Art. 146, §2º",
+    "cclasstrib": "200011",
+    "reducao_pct": 100,
+    "condicao": "Alíquota zero quando adquiridas por órgãos públicos ou por entidades de saúde imunes com CEBAS."
+   },
+   "itens": [
+    {
+     "item": "1",
+     "descricao": "Acetato de dextroalfatocoferol",
+     "ncm": [
+      "29362812"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2",
+     "descricao": "Acetato de lisina",
+     "ncm": [
+      "29224190"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "3",
+     "descricao": "Acetato de potássio",
+     "ncm": [
+      "29152990"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "4",
+     "descricao": "Acetato de sódio",
+     "ncm": [
+      "29152910"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "5",
+     "descricao": "Acetato de zinco",
+     "ncm": [
+      "29152990"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "6",
+     "descricao": "Acetiltirosina",
+     "ncm": [
+      "29225039"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "7",
+     "descricao": "Ácido acético",
+     "ncm": [
+      "29152100"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "8",
+     "descricao": "Ácido ascórbico",
+     "ncm": [
+      "29362710"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "9",
+     "descricao": "Ácido aspártico",
+     "ncm": [
+      "29224990"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "10",
+     "descricao": "Ácido cítrico",
+     "ncm": [
+      "29181400"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "11",
+     "descricao": "Ácido fólico",
+     "ncm": [
+      "29362911"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "12",
+     "descricao": "Ácido glutâmico",
+     "ncm": [
+      "29224210"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "13",
+     "descricao": "Ácido málico",
+     "ncm": [
+      "29181990"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "14",
+     "descricao": "Ácido selenioso",
+     "ncm": [
+      "28111990"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "15",
+     "descricao": "Água para injeção",
+     "ncm": [
+      "20021000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "16",
+     "descricao": "Alanilglutamina",
+     "ncm": [
+      "29224990"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "17",
+     "descricao": "Alanina",
+     "ncm": [
+      "29224990"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "18",
+     "descricao": "Albumina humana",
+     "ncm": [
+      "30021236"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "19",
+     "descricao": "Arginina",
+     "ncm": [
+      "29252919"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "20",
+     "descricao": "Asparagina",
+     "ncm": [
+      "29224990"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "21",
+     "descricao": "Bicarbonato de sódio",
+     "ncm": [
+      "28363000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "22",
+     "descricao": "Biotina",
+     "ncm": [
+      "29362931"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "23",
+     "descricao": "Cianocobalamina",
+     "ncm": [
+      "29362610"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "24",
+     "descricao": "Cistina",
+     "ncm": [
+      "29309039"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "25",
+     "descricao": "Cloreto crômico",
+     "ncm": [
+      "28273993"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "26",
+     "descricao": "Cloreto de cálcio",
+     "ncm": [
+      "28272010",
+      "28272090"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "27",
+     "descricao": "Cloreto de magnésio",
+     "ncm": [
+      "28273110",
+      "28273190"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "28",
+     "descricao": "Cloreto de manganês",
+     "ncm": [
+      "28273995"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "29",
+     "descricao": "Cloreto de potássio",
+     "ncm": [
+      "31042010",
+      "31042090"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "30",
+     "descricao": "Cloreto de sódio",
+     "ncm": [
+      "25010090"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "31",
+     "descricao": "Cloreto de zinco",
+     "ncm": [
+      "28273998"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "32",
+     "descricao": "Cloridrato de piridoxina",
+     "ncm": [
+      "29362520"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "33",
+     "descricao": "Cloridrato de tiamina",
+     "ncm": [
+      "29362210"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "34",
+     "descricao": "Cocarboxilase",
+     "ncm": [
+      "29362290"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "35",
+     "descricao": "Colecalciferol",
+     "ncm": [
+      "29362921"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "36",
+     "descricao": "Ergocalciferol",
+     "ncm": [
+      "29362929"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "37",
+     "descricao": "Fenilalanina",
+     "ncm": [
+      "29224990"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "38",
+     "descricao": "Fitomenadiona",
+     "ncm": [
+      "29362940"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "39",
+     "descricao": "Fórmula para dieta isenta de fenilalanina",
+     "ncm": [
+      "21069090"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "40",
+     "descricao": "Fórmula para dieta isenta demetionina",
+     "ncm": [
+      "21069090"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "41",
+     "descricao": "Fórmula para dieta isenta de lisina e pobre de triptofano",
+     "ncm": [
+      "21069090"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "42",
+     "descricao": "Fórmula para dieta isenta de leucina, de isoleucina ou de valina",
+     "ncm": [
+      "21069090"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "43",
+     "descricao": "Fórmula para dieta isenta de fenilalanina e de metionina",
+     "ncm": [
+      "21069090"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "44",
+     "descricao": "Fórmula para dieta isenta de aminoácidos não essenciais",
+     "ncm": [
+      "21069090"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "45",
+     "descricao": "Fórmula para dieta isenta de metionina, de treonina, de valina e restrita de isoleucina",
+     "ncm": [
+      "21069090"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "46",
+     "descricao": "Fórmula para dieta cetogênica, na proporção de 4 g de gordura para cada 1 g de carboidratos e proteínas",
+     "ncm": [
+      "21069090"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "47",
+     "descricao": "Fórmula hiperlipídica, para suplementação de triglicerídios de cadeia média ou triheptanoína",
+     "ncm": [
+      "22029900"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "48",
+     "descricao": "Preparação líquida, de quatro partes de trioleato de glicerol de ácido para uma parte de trierucato de glicerol",
+     "ncm": [
+      "22029900"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "49",
+     "descricao": "Fosfato de potássio dibásico",
+     "ncm": [
+      "28352400"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "50",
+     "descricao": "Fosfato de potássio monobásico",
+     "ncm": [
+      "28352400"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "51",
+     "descricao": "Fosfato de sódio monobásico",
+     "ncm": [
+      "28352200"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "52",
+     "descricao": "Fosfato de tiamina",
+     "ncm": [
+      "29362290"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "53",
+     "descricao": "Fosfato sódico de riboflavina",
+     "ncm": [
+      "29362320"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "54",
+     "descricao": "Frutose",
+     "ncm": [
+      "17025000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "55",
+     "descricao": "Glicerofosfato de sódio",
+     "ncm": [
+      "29199090"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "56",
+     "descricao": "Glicina",
+     "ncm": [
+      "29224910"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "57",
+     "descricao": "Gliconato de cálcio",
+     "ncm": [
+      "29181610"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "58",
+     "descricao": "Glicose",
+     "ncm": [
+      "17023011"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "59",
+     "descricao": "Histidina",
+     "ncm": [
+      "29332992"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "60",
+     "descricao": "Icodextrina",
+     "ncm": [
+      "35051000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "61",
+     "descricao": "Iodeto de potássio",
+     "ncm": [
+      "28276012"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "62",
+     "descricao": "Isoleucina",
+     "ncm": [
+      "29224990"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "63",
+     "descricao": "Lecitina de ovo",
+     "ncm": [
+      "29232000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "64",
+     "descricao": "Leucina",
+     "ncm": [
+      "29224990"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "65",
+     "descricao": "Levovalina",
+     "ncm": [
+      "29224990"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "66",
+     "descricao": "Lisina",
+     "ncm": [
+      "29224110"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "67",
+     "descricao": "Metionina",
+     "ncm": [
+      "29304010",
+      "29304090"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "68",
+     "descricao": "Nicotinamida",
+     "ncm": [
+      "29362952"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "69",
+     "descricao": "Palmitato de retinol",
+     "ncm": [
+      "29362113"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "70",
+     "descricao": "Prolina",
+     "ncm": [
+      "29224990"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "71",
+     "descricao": "Riboflavina",
+     "ncm": [
+      "29362310"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "72",
+     "descricao": "Selenito de sódio",
+     "ncm": [
+      "28429000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "73",
+     "descricao": "Serina",
+     "ncm": [
+      "29225099"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "74",
+     "descricao": "Sorbitol",
+     "ncm": [
+      "29054400"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "75",
+     "descricao": "Sulfato de magnésio",
+     "ncm": [
+      "28332100"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "76",
+     "descricao": "Sulfato de zinco",
+     "ncm": [
+      "28332970"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "77",
+     "descricao": "Taurina",
+     "ncm": [
+      "29224990"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "78",
+     "descricao": "Tirosina",
+     "ncm": [
+      "29225039"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "79",
+     "descricao": "Tocoferol",
+     "ncm": [
+      "29362811"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "80",
+     "descricao": "Treonina",
+     "ncm": [
+      "29225099"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "81",
+     "descricao": "Triglicerídeos de cadeia média",
+     "ncm": [
+      "15131900",
+      "15132911"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    }
+   ]
+  },
+  {
+   "id": "VII",
+   "titulo": "ALIMENTOS DESTINADOS AO CONSUMO HUMANO SUBMETIDOS À REDUÇÃO DE 60% (SESSENTA POR CENTO) DAS ALÍQUOTAS DO IBS E DA CBS",
+   "tratamento": "reducao_60",
+   "reducao_pct": 60,
+   "artigo": "Art. 135",
+   "cclasstrib": "200034",
+   "tipo": "NCM",
+   "condicao": null,
+   "itens": [
+    {
+     "item": "1",
+     "descricao": "Crustáceos (exceto lagostas e lagostim) e moluscos dos seguintes códigos e subposições da NCM/SH: a) 0306.1 e 0306.3, exceto os produtos da subposição 0306.11 e dos códigos 0306.15.00, 0306.31.00, 0306.34.00, 0306.39.10; e b) 0307.31.00, 0307.32.00, 0307.42.00, 0307.43, 0307.51.00, 0307.52.00, 0307.91.00 e 0307.92.00",
+     "ncm": [
+      "03061",
+      "03063",
+      "03073100",
+      "03073200",
+      "03074200",
+      "030743",
+      "03075100",
+      "03075200",
+      "03079100",
+      "03079200"
+     ],
+     "ncm_excecoes": [
+      "030611",
+      "03061500",
+      "03063100",
+      "03063400",
+      "03063910"
+     ],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [
+      "exceto lagostas e lagostim"
+     ]
+    },
+    {
+     "item": "2",
+     "descricao": "Leite fermentado, bebidas e compostos lácteos, em conformidade com os requisitos da legislação específica, classificados nos códigos 0403.20.00, 0403.90.00 e 2202.99.00 da NCM/SH",
+     "ncm": [
+      "04032000",
+      "04039000",
+      "22029900"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "3",
+     "descricao": "Mel natural do código 0409.00.00 da NCM/SH",
+     "ncm": [
+      "04090000"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "4",
+     "descricao": "Farinha das posições 1101.00, 11.02, 11.05, 11.06 e 12.08 da NCM/SH; ressalvados os produtos relacionados no Anexo I",
+     "ncm": [
+      "110100",
+      "1102",
+      "1105",
+      "1106",
+      "1208"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [
+      "I"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "5",
+     "descricao": "Grumos e sêmolas de cereais dos códigos 1103.11.00 e 1103.19.00 da NCM/SH; ressalvados os produtos relacionados no Anexo I",
+     "ncm": [
+      "11031100",
+      "11031900"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [
+      "I"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "6",
+     "descricao": "Grãos de cereais das subposições 1104.1 e 1104.2 da NCM/SH; ressalvados os produtos relacionados no Anexo I",
+     "ncm": [
+      "11041",
+      "11042"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [
+      "I"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "7",
+     "descricao": "Amido de milho do código 1108.12.00 da NCM/SH",
+     "ncm": [
+      "11081200"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "8",
+     "descricao": "Óleos de soja, de milho, canola e demais óleos vegetais, em conformidade com os requisitos da legislação específica relativos ao consumo como alimento, classificados na subposição 1507.90 e nas posições 15.08, 15.11, 15.12, 15.13, 15.14 e 15.15 da NCM/SH",
+     "ncm": [
+      "150790",
+      "1508",
+      "1511",
+      "1512",
+      "1513",
+      "1514",
+      "1515"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "9",
+     "descricao": "Massas alimentícias dos códigos 1902.20.00 e 1902.30.00 da NCM/SH",
+     "ncm": [
+      "19022000",
+      "19023000"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "10",
+     "descricao": "Sucos naturais de fruta ou de produtos hortícolas sem adição de açúcar ou de outros edulcorantes e sem conservantes classificados na posição 20.09 da NCM/SH",
+     "ncm": [
+      "2009"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "11",
+     "descricao": "Polpas de frutas ou de produtos hortícolas sem adição de açúcar ou de outros edulcorantes e sem conservantes classificadas na posição 20.08 da NCM/SH",
+     "ncm": [
+      "2008"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "12",
+     "descricao": "Pão de Forma do código 1905.90.10 da NCM/SH",
+     "ncm": [
+      "19059010"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "13",
+     "descricao": "Extrato de tomate classificado no código 2002.90.00 da NCM/SH",
+     "ncm": [
+      "20029000"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "14",
+     "descricao": "Frutas, produtos hortícolas e demais produtos vegetais, sem adição de açúcar ou de outros edulcorantes, classificados nos capítulos 7 e 8 da NCM/SH, ressalvados as frutas de casca rija não regionais e os produtos relacionados nos Anexos I e XV e excetuadas as posições 07.11, 08.12 e 0814.00.00",
+     "ncm": [
+      "07",
+      "08"
+     ],
+     "ncm_excecoes": [
+      "0711",
+      "0812",
+      "08140000"
+     ],
+     "ressalva_anexos": [
+      "I",
+      "XV"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [
+      "Ressalvadas as frutas de casca rija não regionais (a lei não lista os códigos; o regulamento define)."
+     ]
+    },
+    {
+     "item": "15",
+     "descricao": "Cereais do capítulo 10 e sementes e frutos oleaginosos classificados no capítulo 12, ambos da NCM/SH, ressalvados os produtos relacionados no Anexo I",
+     "ncm": [
+      "10",
+      "12"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [
+      "I"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "16",
+     "descricao": "Produtos hortícolas, mesmo misturados entre si, apenas pré-cozidos ou cozidos em água ou vapor, sem adição de sal ou de quaisquer outros produtos e substâncias, classificados nas posições 20.04 e 20.05 e no código 2002.10.00 da NCM/SH",
+     "ncm": [
+      "2004",
+      "2005",
+      "20021000"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "17",
+     "descricao": "Fruta de casca rija regional, amendoins e outras sementes, mesmo misturados entre si, apenas torrados ou cozidos, sem adição de sal ou de quaisquer outros produtos e substâncias, classificados na subposição 2008.1 da NCM/SH",
+     "ncm": [
+      "20081"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    }
+   ]
+  },
+  {
+   "id": "VIII",
+   "titulo": "PRODUTOS DE HIGIENE PESSOAL E LIMPEZA MAJORITARIAMENTE CONSUMIDOS POR FAMÍLIAS DE BAIXA RENDA SUBMETIDOS À REDUÇÃO DE 60% (SESSENTA POR CENTO) DAS ALÍQUOTAS DO IBS E DA CBS",
+   "tratamento": "reducao_60",
+   "reducao_pct": 60,
+   "artigo": "Art. 136",
+   "cclasstrib": "200035",
+   "tipo": "NCM",
+   "condicao": null,
+   "itens": [
+    {
+     "item": "1",
+     "descricao": "Sabões de toucador classificados no código 3401.11.90 da NCM/SH",
+     "ncm": [
+      "34011190"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "2",
+     "descricao": "Dentifrícios do código 3306.10.00 da NCM/SH",
+     "ncm": [
+      "33061000"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "3",
+     "descricao": "Escovas de dentes do código 9603.21.00 da NCM/SH",
+     "ncm": [
+      "96032100"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "4",
+     "descricao": "Papel higiênico do código 4818.10.00 da NCM/SH",
+     "ncm": [
+      "48181000"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "5",
+     "descricao": "Água sanitária classificada no código 3808.94.19 da NCM/SH",
+     "ncm": [
+      "38089419"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "6",
+     "descricao": "Sabões em barra classificados no código 3401.19.00 da NCM/SH",
+     "ncm": [
+      "34011900"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "7",
+     "descricao": "Fraldas e artigos higiênicos semelhantes, de qualquer matéria classificadas no código 9619.00.00 da NCM/SH",
+     "ncm": [
+      "96190000"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    }
+   ]
+  },
+  {
+   "id": "IX",
+   "titulo": "INSUMOS AGROPECUÁRIOS E AQUÍCOLAS SUBMETIDOS À REDUÇÃO DE 60% (SESSENTA POR CENTO) DAS ALÍQUOTAS DO IBS E DA CBS",
+   "tratamento": "reducao_60",
+   "reducao_pct": 60,
+   "artigo": "Art. 138",
+   "cclasstrib": "200038",
+   "tipo": "NBS/NCM",
+   "condicao": "Produtos registrados como insumos agropecuários ou aquícolas no Ministério da Agricultura e Pecuária, quando exigido (Art. 138, §1º). Há diferimento nas operações do §2º.",
+   "itens": [
+    {
+     "item": "1",
+     "descricao": "Biofertilizantes, em conformidade com as definições e demais requisitos da legislação específica",
+     "ncm": [
+      "31010000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2",
+     "descricao": "Fertilizantes (adubos), em conformidade com as definições e demais requisitos da legislação específica",
+     "ncm": [
+      "31",
+      "38249977",
+      "38249979",
+      "38249989"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "3",
+     "descricao": "Corretivos de solo (inclusive condicionadores), remineralizadores e substratos para plantas; em conformidade com as definições e demais requisitos da legislação específica",
+     "ncm": [
+      "25"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "4",
+     "descricao": "Inoculantes, meios de cultura e outros microorganismos para uso agrícola; em conformidade com as definições e demais requisitos da legislação específica",
+     "ncm": [
+      "300249",
+      "30029000",
+      "38210000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "5",
+     "descricao": "Bioestimulantes e bioinsumos para controle fitossanitário, em conformidade com as definições e demais requisitos da legislação específica",
+     "ncm": [
+      "3824",
+      "38070000",
+      "1211",
+      "3808"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "6",
+     "descricao": "Inseticidas, fungicidas, formicidas, herbicidas, parasiticidas, germicidas, acaricidas, nematicidas, raticidas, desfolhantes, dessecantes, espalhantes adesivos, estimuladores e inibidores de crescimento (reguladores); todos destinados diretamente ao uso agropecuário ou destinados diretamente à fabricação de defensivo agropecuário; em conformidade com as definições e demais requisitos da legislação específica",
+     "ncm": [
+      "3808",
+      "38249989"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "7",
+     "descricao": "Calcário, casca de coco triturada, turfa; tortas, bagaços e demais resíduos e desperdícios vegetais das indústrias alimentares; cascas, serragens e demais resíduos e desperdícios de madeira; resíduos da indústria de celulose (dregs e grits), ossos, borra de carnaúba, cinzas, resíduos agroindustriais orgânicos, DL-Metionina e seus análogos, vermiculita e argilas expandidas, palhas e cascas de produtos vegetais, fibra de coco e outras fibras vegetais, silicatos de potássio ou de magnésio, resinas e oleorresinas naturais, sucos e extratos vegetais, aminoácidos e microrganismos mortos, óleos essenciais, argilas e terras, carvão vegetal e pastas mecânicas de madeira; todos destinados diretamente à fabricação de biofertilizantes, fertilizantes, corretivos de solo (inclusive condicionadores), remineralizadores, substratos para plantas, bioestimulantes ou biodefensivos para controle fitossanitário ou utilizados diretamente como biofertilizantes, fertilizantes, corretivos de solo (inclusive condicionadores), remineralizadores, substratos para plantas, bioestimulantes ou biodefensivos para controle fitossanitário; em conformidade com as definições e demais requisitos da legislação específica",
+     "ncm": [
+      "0506",
+      "12011000",
+      "12130000",
+      "13019090",
+      "1302199",
+      "14019000",
+      "14049090",
+      "21022000",
+      "2302",
+      "2303",
+      "230400",
+      "23050000",
+      "2306",
+      "23080000",
+      "27030000",
+      "28399010",
+      "28399050",
+      "29224",
+      "293040",
+      "3301",
+      "38029040",
+      "380400",
+      "38249971",
+      "44013900",
+      "44014",
+      "44029000",
+      "47010000",
+      "53050090",
+      "68062000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "8",
+     "descricao": "Ácido nítrico, ácido sulfúrico, ácido fosfórico, fosfatos de cálcio naturais, enxofre, ácido clorídrico, ácido fosforoso, ácido acético, hidróxido de sódio e carbonato dissódico; todos destinados diretamente à fabricação de fertilizantes",
+     "ncm": [
+      "25030010",
+      "25030090",
+      "25101010",
+      "25101090",
+      "25102010",
+      "25102090",
+      "28020000",
+      "28061020",
+      "28070010",
+      "28080010",
+      "28092011",
+      "28092019",
+      "28111920",
+      "28151100",
+      "28151200",
+      "28362010",
+      "28362090",
+      "29152100"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "9",
+     "descricao": "Enzimas preparadas para decomposição de matéria orgânica animal e vegetal",
+     "ncm": [
+      "3507904"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "10",
+     "descricao": "Semente genética, semente básica, semente nativa in natura, semente certificada de primeira geração (C1), semente certificada de segunda geração (C2), semente não certificada de primeira geração (S1), semente não certificada de segunda geração (S2) e sementes de cultivar local, tradicional ou crioula; em conformidade com as definições e demais requisitos da legislação específica Capítulos 7, 10 e 12",
+     "ncm": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "11",
+     "descricao": "Mudas de plantas e demais materiais propagativos de plantas e fungos, inclusive plantas e fungos nativos de espécies florestais; em conformidade com as definições e demais requisitos da legislação específica",
+     "ncm": [
+      "0601",
+      "0602"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "12",
+     "descricao": "Vacinas, soros e medicamentos, de uso veterinário, exceto de animais domésticos",
+     "ncm": [
+      "300212",
+      "300215",
+      "300242",
+      "30029000",
+      "3004"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "13",
+     "descricao": "Aves de um dia, exceto as ornamentais",
+     "ncm": [
+      "01051"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "14",
+     "descricao": "Embriões e sêmen, congelado ou resfriado",
+     "ncm": [
+      "05111000",
+      "05119"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "15",
+     "descricao": "Reprodutores de raça pura, inclusive matrizes de animais puros de origem com registro genealógico; em conformidade com as definições e demais requisitos da legislação específica",
+     "ncm": [
+      "0102",
+      "0103",
+      "0104"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "16",
+     "descricao": "Ovos fertilizados",
+     "ncm": [
+      "04071"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "17",
+     "descricao": "Girinos e alevinos",
+     "ncm": [
+      "01069000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "18",
+     "descricao": "Rações para animais, concentrados, suplementos, aditivos, premix ou núcleo, exceto para animais domésticos",
+     "ncm": [
+      "230990"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "19",
+     "descricao": "Sementes e cereais, mesmo triturados, em grãos esmagados ou trabalhados de outro modo; todos destinados diretamente à fabricação de ração para animais ou diretamente à alimentação animal, exceto de animais domésticos Capítulos 10, 11 e 12",
+     "ncm": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "20",
+     "descricao": "Farelos e tortas de produtos vegetais e demais resíduos e desperdícios das indústrias alimentares; todos destinados diretamente à fabricação de ração para animais ou diretamente à alimentação animal, exceto de animais domésticos",
+     "ncm": [
+      "2301",
+      "2302",
+      "2303",
+      "230400",
+      "23050000",
+      "2306",
+      "23080000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "21",
+     "descricao": "Alho em pó, sal mineralizado, farinhas de peixe, de ostra, de carne, de osso, de pena, de sangue e de víscera, calcário calcítico, gorduras e óleos animais, resíduos de óleo e de gordura de origem animal ou vegetal descartados por empresas do ramo alimentício, e DL-Metionina e seus análogos; todos destinados diretamente à fabricação de ração para animais ou diretamente à alimentação animal, exceto de animais domésticos",
+     "ncm": [
+      "0210",
+      "0309",
+      "07129010",
+      "15",
+      "250100",
+      "25210000",
+      "293040"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "22",
+     "descricao": "Serviços agronômicos",
+     "ncm": [],
+     "nbs": [
+      "1.1410.90.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "23",
+     "descricao": "Serviços de técnico agrícola, agropecuário ou em agroecologia",
+     "ncm": [],
+     "nbs": [
+      "1.1410.90.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "24",
+     "descricao": "Serviços veterinários para produção animal",
+     "ncm": [],
+     "nbs": [
+      "1.1405.21.00",
+      "1.1405.22.00",
+      "1.1405.90.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "25",
+     "descricao": "Serviços de zootecnistas",
+     "ncm": [],
+     "nbs": [
+      "1.1410.90.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "26",
+     "descricao": "Serviços de inseminação e fertilização de animais de criação",
+     "ncm": [],
+     "nbs": [
+      "1.1405.22.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "27",
+     "descricao": "Serviços de engenharia florestal",
+     "ncm": [],
+     "nbs": [
+      "1.1403.10.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "28",
+     "descricao": "Serviços de pulverização e controle de pragas",
+     "ncm": [],
+     "nbs": [
+      "1.1901.10.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "29",
+     "descricao": "Serviços de semeadura, adubação, inclusive mistura de adubos, reparação de solo, plantio e colheita",
+     "ncm": [],
+     "nbs": [
+      "1.1901.10.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "30",
+     "descricao": "Serviços de projetos para irrigação e fertirrigação",
+     "ncm": [],
+     "nbs": [
+      "1.1403.29.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "31",
+     "descricao": "Serviços de análise laboratorial de solos, sementes e outros materiais propagativos, fitossanitários, água de produção, bromatologia e sanidade animal",
+     "ncm": [],
+     "nbs": [
+      "1.1404.41.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "32",
+     "descricao": "Licenciamento de direitos sobre cultivares",
+     "ncm": [],
+     "nbs": [
+      "1.1105.10.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "33",
+     "descricao": "Cessão definitiva de direitos sobre cultivares",
+     "ncm": [],
+     "nbs": [
+      "1.1109.10.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "34",
+     "descricao": "Melhoramento genético de animais e plantas e biotecnologia, inclusive seus royalties",
+     "ncm": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "35",
+     "descricao": "Vinhaça",
+     "ncm": [
+      "23033000",
+      "23032000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    }
+   ]
+  },
+  {
+   "id": "X",
+   "titulo": "PRODUÇÕES NACIONAIS ARTÍSTICAS, CULTURAIS, DE EVENTOS, JORNALÍSTICAS E AUDIOVISUAIS SUBMETIDAS À REDUÇÃO DE 60% (SESSENTA POR CENTO) DAS ALÍQUOTAS DO IBS E DA CBS",
+   "tratamento": "reducao_60",
+   "reducao_pct": 60,
+   "artigo": "Art. 139",
+   "cclasstrib": "200039",
+   "tipo": "NBS/NCM",
+   "condicao": "Vale para produções nacionais: espetáculos, shows, desfiles e produções audiovisuais com maioria de obras e artistas brasileiros (Art. 139, §1º a §3º).",
+   "itens": [
+    {
+     "item": "1",
+     "descricao": "Licenciamento de direitos de autor e de direitos conexos",
+     "ncm": [],
+     "nbs": [
+      "1.1103"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2",
+     "descricao": "Licenciamento de direitos de obras literárias",
+     "ncm": [],
+     "nbs": [
+      "1.1103.10.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "3",
+     "descricao": "Licenciamento de direitos de autor de obras cinematográficas",
+     "ncm": [],
+     "nbs": [
+      "1.1103.31.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "4",
+     "descricao": "Licenciamento de direitos de autor de obras jornalísticas",
+     "ncm": [],
+     "nbs": [
+      "1.1103.32.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "5",
+     "descricao": "Licenciamento de direitos conexos de artistas intérpretes ou executantes em obras audiovisuais",
+     "ncm": [],
+     "nbs": [
+      "1.1103.34.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "6",
+     "descricao": "Licenciamento de direitos conexos de produtores de obras audiovisuais",
+     "ncm": [],
+     "nbs": [
+      "1.1103.35.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "7",
+     "descricao": "Licenciamento de direitos de obras audiovisuais destinadas à televisão",
+     "ncm": [],
+     "nbs": [
+      "1.1103.36"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "8",
+     "descricao": "Licenciamento de direitos de obras musicais e fonogramas",
+     "ncm": [],
+     "nbs": [
+      "1.1103.4"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "9",
+     "descricao": "Cessão temporária de direitos de obras literárias",
+     "ncm": [],
+     "nbs": [
+      "1.1106.10.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "10",
+     "descricao": "Cessão temporária de direitos de autor de obras cinematográficas",
+     "ncm": [],
+     "nbs": [
+      "1.1106.31.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "11",
+     "descricao": "Cessão temporária de direitos de autor de obras jornalísticas",
+     "ncm": [],
+     "nbs": [
+      "1.1106.32.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "12",
+     "descricao": "Cessão temporária de direitos conexos de artistas intérpretes ou executantes em obras audiovisuais",
+     "ncm": [],
+     "nbs": [
+      "1.1106.34.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "13",
+     "descricao": "Cessão temporária de direitos conexos de produtores de obras audiovisuais",
+     "ncm": [],
+     "nbs": [
+      "1.1106.35.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "14",
+     "descricao": "Cessão temporária de direitos de obras audiovisuais destinadas à televisão",
+     "ncm": [],
+     "nbs": [
+      "1.1106.36"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "15",
+     "descricao": "Cessão temporária de direitos de obras musicais e fonogramas",
+     "ncm": [],
+     "nbs": [
+      "1.1106.4"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "16",
+     "descricao": "Cessão definitiva de direitos de obras literárias",
+     "ncm": [],
+     "nbs": [
+      "1.1107.10.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "17",
+     "descricao": "Cessão definitiva de direitos de obras cinematográficas",
+     "ncm": [],
+     "nbs": [
+      "1.1107.31.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "18",
+     "descricao": "Cessão definitiva de direitos de obras jornalísticas",
+     "ncm": [],
+     "nbs": [
+      "1.1107.32.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "19",
+     "descricao": "Cessão definitiva de direitos de obras musicais e fonogramas",
+     "ncm": [],
+     "nbs": [
+      "1.1107.40.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "20",
+     "descricao": "Serviços de agências de notícias para jornais e periódicos",
+     "ncm": [],
+     "nbs": [
+      "1.1704.10.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "21",
+     "descricao": "Serviços de agências de notícias para mídia audiovisual",
+     "ncm": [],
+     "nbs": [
+      "1.1704.20.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "22",
+     "descricao": "Serviços de assistência e organização de convenções, feiras de negócios, exposições e outros eventos",
+     "ncm": [],
+     "nbs": [
+      "1.1806.6"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "23",
+     "descricao": "Serviços de gravação de som em estúdio destinados diretamente às produções nacionais artísticas, culturais e audiovisuais",
+     "ncm": [],
+     "nbs": [
+      "1.2501.11.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "24",
+     "descricao": "Serviços de gravação de som ao vivo destinados diretamente às produções nacionais artísticas, culturais e audiovisuais",
+     "ncm": [],
+     "nbs": [
+      "1.2501.12.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "25",
+     "descricao": "Serviços de produção de programas de televisão, videoteipes e filmes",
+     "ncm": [],
+     "nbs": [
+      "1.2501.21.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "26",
+     "descricao": "Serviços de produção de programas de rádio",
+     "ncm": [],
+     "nbs": [
+      "1.2501.22.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "27",
+     "descricao": "Serviços de edição de obras audiovisuais destinados diretamente às produções nacionais artísticas, culturais e audiovisuais",
+     "ncm": [],
+     "nbs": [
+      "1.2501.31.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "28",
+     "descricao": "Serviços de duplicação e transferência de obras audiovisuais destinados diretamente às produções nacionais artísticas, culturais e audiovisuais",
+     "ncm": [],
+     "nbs": [
+      "1.2501.32.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "29",
+     "descricao": "Serviços de correção de cor e restauração digital de obras audiovisuais destinados diretamente às produções nacionais artísticas, culturais e audiovisuais",
+     "ncm": [],
+     "nbs": [
+      "1.2501.33.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "30",
+     "descricao": "Serviços de efeitos visuais em obras audiovisuais destinados diretamente às produções nacionais artísticas, culturais e audiovisuais",
+     "ncm": [],
+     "nbs": [
+      "1.2501.34.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "31",
+     "descricao": "Serviços de animação destinados diretamente às produções nacionais artísticas, culturais e audiovisuais",
+     "ncm": [],
+     "nbs": [
+      "1.2501.35.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "32",
+     "descricao": "Serviços de legendas, títulos e dublagem em obras audiovisuais destinados diretamente às produções nacionais artísticas, culturais e audiovisuais",
+     "ncm": [],
+     "nbs": [
+      "1.2501.36.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "33",
+     "descricao": "Serviços de projeto e edição de som em obras audiovisuais destinados diretamente às produções nacionais artísticas, culturais e audiovisuais",
+     "ncm": [],
+     "nbs": [
+      "1.2501.37.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "34",
+     "descricao": "Serviços de projeção de filmes",
+     "ncm": [],
+     "nbs": [
+      "1.2501.50.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "35",
+     "descricao": "Serviços de produção audiovisual, de apoio e relacionados não classificados em subposições anteriores",
+     "ncm": [],
+     "nbs": [
+      "1.2501.90.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "36",
+     "descricao": "Serviços de organização e promoção de atuações artísticas ao vivo",
+     "ncm": [],
+     "nbs": [
+      "1.2502.10.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "37",
+     "descricao": "Serviços de produção e apresentação de atuações artísticas ao vivo, inclusive os ingressos relativos a estes serviços",
+     "ncm": [],
+     "nbs": [
+      "1.2502.20.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "38",
+     "descricao": "Serviços de atuação artística",
+     "ncm": [],
+     "nbs": [
+      "1.2503.10.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "39",
+     "descricao": "Serviços de autores, compositores, escultores, pintores e outros artistas, exceto os de atuação artística",
+     "ncm": [],
+     "nbs": [
+      "1.2503.20.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "40",
+     "descricao": "Serviços de museus, inclusive serviços relativos a mostras e coleções de arte",
+     "ncm": [],
+     "nbs": [
+      "1.2504.11.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "41",
+     "descricao": "Serviços de reservas de ingressos para eventos de produções nacionais artísticas, culturais e audiovisuais",
+     "ncm": [],
+     "nbs": [
+      "1.1805.32.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "42",
+     "descricao": "Fotografias artísticas originais",
+     "ncm": [
+      "49119100"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "43",
+     "descricao": "Quadros, pinturas e desenhos, artísticos originais",
+     "ncm": [
+      "97019100"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "44",
+     "descricao": "Gravuras, estampas e litografias, artísticas originais",
+     "ncm": [
+      "97029000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "45",
+     "descricao": "Produções originais de arte estatutária ou de escultura",
+     "ncm": [
+      "97039000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "46",
+     "descricao": "Licenciamento de direitos conexos de artistas intérpretes ou executantes",
+     "ncm": [],
+     "nbs": [
+      "1.1103.42.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "47",
+     "descricao": "Cessão temporária de direitos de autor e de direitos conexos",
+     "ncm": [],
+     "nbs": [
+      "1.1106"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "48",
+     "descricao": "Cessão temporária de direitos conexos de artistas intérpretes ou executantes",
+     "ncm": [],
+     "nbs": [
+      "1.1106.42.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "49",
+     "descricao": "Licenciamento de direitos de autor de obras teatrais",
+     "ncm": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "50",
+     "descricao": "Licenciamento de direitos conexos de produtores de obras teatrais",
+     "ncm": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "51",
+     "descricao": "Licenciamento de direitos conexos de artistas intérpretes ou executantes em obras teatrais",
+     "ncm": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "52",
+     "descricao": "Cessão temporária de direitos de autor de obras teatrais",
+     "ncm": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "53",
+     "descricao": "Cessão temporária de direitos conexos de artistas intérpretes ou executantes em obras teatrais",
+     "ncm": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "54",
+     "descricao": "Cessão temporária de direitos conexos de produtores intérpretes ou executantes em obras teatrais",
+     "ncm": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "55",
+     "descricao": "Serviços de sonorização, iluminação, figurino, videografia e cenografia para atuações artísticas ao vivo, destinados às produções de que trata o art. 139 desta Lei Complementar",
+     "ncm": [],
+     "nbs": [
+      "1.2502.30.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "56",
+     "descricao": "Serviços de locação, montagem e desmontagem de palcos, destinados às produções de que trata o art. 139 desta Lei Complementar",
+     "ncm": [],
+     "nbs": [
+      "1.0105.70.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "57",
+     "descricao": "Serviços de apresentação e promoção de atuações artísticas, inclusive gestão de espaços destinados a apresentações de exposições de artes cênicas, espetáculos e demais produções de que trata o art. 139 desta Lei Complementar",
+     "ncm": [],
+     "nbs": [
+      "1.2502.90.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    }
+   ]
+  },
+  {
+   "id": "XI",
+   "titulo": "BENS E SERVIÇOS RELACIONADOS À SOBERANIA E À SEGURANÇA NACIONAL, À SEGURANÇA DA INFORMAÇÃO E À SEGURANÇA CIBERNÉTICA SUBMETIDOS À REDUÇÃO DE 60% (SESSENTA POR CENTO) DAS ALÍQUOTAS DO IBS E DA CBS",
+   "tratamento": "reducao_60",
+   "reducao_pct": 60,
+   "artigo": "Art. 142",
+   "cclasstrib": "200043",
+   "tipo": "NBS/NCM",
+   "alternativa": {
+    "artigo": "Art. 142, II",
+    "cclasstrib": "200044",
+    "reducao_pct": 60,
+    "condicao": "Serviços de segurança da informação e cibernética prestados por sociedade com sócio brasileiro com ao menos 20% do capital."
+   },
+   "condicao": "Vale para fornecimento à administração pública direta, autarquias e fundações; serviços de segurança da informação e cibernética também quando prestados por sociedade com sócio brasileiro com ao menos 20% do capital (Art. 142).",
+   "itens": [
+    {
+     "item": "1",
+     "descricao": "SERVIÇOS RELACIONADOS À SOBERANIA E À SEGURANÇA NACIONAL, À SEGURANÇA DA INFORMAÇÃO E À SEGURANÇA CIBERNÉTICA",
+     "ncm": [],
+     "nbs": [],
+     "grupo": true,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.1",
+     "descricao": "Segurança em Tecnologia da Informação (TI)",
+     "ncm": [],
+     "nbs": [
+      "1.1501.20.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.2",
+     "descricao": "Serviços de projeto e desenvolvimento de aplicativos e programas em Tecnologia da Informação (TI) não classificados em subposições anteriores",
+     "ncm": [],
+     "nbs": [
+      "1.1502.90.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.3",
+     "descricao": "Serviços de Tecnologia da Informação (TI) não classificados em subposições anteriores",
+     "ncm": [],
+     "nbs": [
+      "1.1510.00.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.4",
+     "descricao": "(VETADO)",
+     "ncm": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": true,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.5",
+     "descricao": "(VETADO)",
+     "ncm": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": true,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.6",
+     "descricao": "Serviço de localização de dispositivo perdido ou furtado, para proteção de informações pessoais",
+     "ncm": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [
+      "NBS/NCM pendente de classificação na lei"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.7",
+     "descricao": "Serviço de bloqueio de dispositivo perdido ou furtado, para proteção de informações pessoais",
+     "ncm": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [
+      "NBS/NCM pendente de classificação na lei"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.8",
+     "descricao": "(VETADO)",
+     "ncm": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": true,
+     "observacoes": [
+      "NBS/NCM pendente de classificação na lei"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.9",
+     "descricao": "(VETADO)",
+     "ncm": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": true,
+     "observacoes": [
+      "NBS/NCM pendente de classificação na lei"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.10",
+     "descricao": "Serviço de monitoramento de uso de dados pessoais e corporativos em redes do tipo onion",
+     "ncm": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [
+      "NBS/NCM pendente de classificação na lei"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.11",
+     "descricao": "Serviço de conexão protegida e criptografada para dispositivos",
+     "ncm": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [
+      "NBS/NCM pendente de classificação na lei"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.12",
+     "descricao": "Identificação e alerta de arquivos maliciosos ou alterações indevidas em dispositivos, que permitam o acesso a informações",
+     "ncm": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [
+      "NBS/NCM pendente de classificação na lei"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.13",
+     "descricao": "Serviços de manutenção e reparação de veículos militares para uso pela segurança nacional",
+     "ncm": [],
+     "nbs": [
+      "1.2001.35.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.14",
+     "descricao": "Serviços de manutenção e reparação de equipamentos militares para uso pela segurança nacional",
+     "ncm": [],
+     "nbs": [
+      "1.2001.83.00"
+     ],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2",
+     "descricao": "BENS RELACIONADOS À SOBERANIA E À SEGURANÇA NACIONAL, À SEGURANÇA DA INFORMAÇÃO E À SEGURANÇA CIBERNÉTICA",
+     "ncm": [],
+     "nbs": [],
+     "grupo": true,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.1",
+     "descricao": "Viatura operacional militar e também suas partes e peças",
+     "ncm": [
+      "8709"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.2",
+     "descricao": "Carro blindado e carro de combate, terrestre ou anfíbio, sobre lagartas ou rodas, com ou sem armamento e também suas partes e peças",
+     "ncm": [
+      "87100000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.3",
+     "descricao": "Outros veículos de qualquer tipo, para uso pelos órgãos de Segurança Pública e das Forças Armadas, com especificação própria dos Órgãos Militares e de Segurança Pública e também suas partes e peças",
+     "ncm": [
+      "8709"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.4",
+     "descricao": "Simuladores de veículos militares",
+     "ncm": [
+      "90318099"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.5",
+     "descricao": "Tratores de baixa ou de alta velocidades, para uso pelos órgãos de Segurança Pública e das Forças Armadas, sobre lagartas ou rodas, destinados às unidades de engenharia ou de artilharia, para obras ou para rebocar equipamentos pesados e também suas partes e peças",
+     "ncm": [
+      "8701"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.6",
+     "descricao": "Radares para uso militar",
+     "ncm": [
+      "85261000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.7",
+     "descricao": "Foguetes para uso militar",
+     "ncm": [
+      "93012000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.8",
+     "descricao": "Explosivos de emprego militar",
+     "ncm": [
+      "36020000",
+      "9306"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.9",
+     "descricao": "Optrônicos",
+     "ncm": [
+      "85258929"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.10",
+     "descricao": "Rações operacionais",
+     "ncm": [
+      "21069030"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.11",
+     "descricao": "Minas marítimas",
+     "ncm": [
+      "9306"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.12",
+     "descricao": "Cartuchos de munição naval e de artilharia e seus componentes (projétil, estojo, estopilha, espoleta, traçador, pólvora e alto-explosivo), de calibre igual ou superior a 40 mm de diâmetro interno de tubo da arma",
+     "ncm": [
+      "93062"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.13",
+     "descricao": "Bombas, torpedos, minas, mísseis, foguetes e seus componentes",
+     "ncm": [
+      "9306"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.14",
+     "descricao": "Aeronaves, inclusive Veículo Aéreo Não Tripulado (VANT) para uso pela segurança nacional e também suas partes e peças 8802 e 8806",
+     "ncm": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.15",
+     "descricao": "Veículos espaciais para uso pela segurança nacional",
+     "ncm": [
+      "88026000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.16",
+     "descricao": "Paraquedas para uso pela segurança nacional",
+     "ncm": [
+      "88040000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.17",
+     "descricao": "Aparelhos e dispositivos para lançamento e aterrissagem de veículos aéreos e espaciais para uso pela segurança nacional",
+     "ncm": [
+      "88051000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.18",
+     "descricao": "Simuladores de voo e similares para uso pela segurança nacional",
+     "ncm": [
+      "88052100"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.19",
+     "descricao": "Equipamentos de apoio no solo para uso pela segurança nacional",
+     "ncm": [
+      "8805"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.20",
+     "descricao": "Equipamentos de auxílio à comunicação, navegação e controle de tráfego aéreo para uso pela segurança nacional",
+     "ncm": [
+      "901420"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.21",
+     "descricao": "Embarcações construídas no País suas peças, partes e componentes utilizados no reparo, conserto e reconstrução de embarcações",
+     "ncm": [
+      "89012000",
+      "89061000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.22",
+     "descricao": "Dispositivos destinados a prover a segurança da informação do tipo Prevenção de Intrusão (IPS)",
+     "ncm": [
+      "85176259"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.23",
+     "descricao": "Dispositivos destinados a prover a segurança da informação do tipo de Detecção de Intrusão (IDS)",
+     "ncm": [
+      "85176259"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.24",
+     "descricao": "Dispositivos de Autenticação (tokens, leitores biométricos) que garantam a segurança da informação/cibernética",
+     "ncm": [
+      "852352",
+      "84719014"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.25",
+     "descricao": "Equipamentos para criptografia para a segurança da informação/cibernética",
+     "ncm": [
+      "84715090"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.26",
+     "descricao": "Firewalls para a segurança da informação/cibernética",
+     "ncm": [
+      "85176259",
+      "84714900"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.27",
+     "descricao": "Switches e roteadores seguros para a segurança da informação/cibernética",
+     "ncm": [
+      "85176234",
+      "8517624"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.28",
+     "descricao": "Dispositivos de comunicação criptografada para a segurança da informação/cibernética",
+     "ncm": [
+      "8517627"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.29",
+     "descricao": "Unidades de armazenamento criptografadas para a segurança da informação/cibernética",
+     "ncm": [
+      "852351"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.30",
+     "descricao": "Servidores de armazenamento seguro para a segurança da informação/cibernética",
+     "ncm": [
+      "852351"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    }
+   ]
+  },
+  {
+   "id": "XII",
+   "titulo": "DISPOSITIVOS MÉDICOS SUBMETIDOS À REDUÇÃO A ZERO DAS ALÍQUOTAS DO IBS E DA CBS",
+   "tratamento": "zero",
+   "reducao_pct": 100,
+   "artigo": "Art. 144, I",
+   "cclasstrib": "200004",
+   "tipo": "NCM",
+   "condicao": "Somente dispositivos que atendam aos requisitos da Anvisa (Art. 144, §1º).",
+   "itens": [
+    {
+     "item": "1",
+     "descricao": "Aparelhos de eletrodiagnóstico (incluídos os aparelhos de exploração funcional e os de verificação de parâmetros fisiológicos)",
+     "ncm": [],
+     "nbs": [],
+     "grupo": true,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.1",
+     "descricao": "Eletrocardiógrafos",
+     "ncm": [
+      "90181100"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.2",
+     "descricao": "Eletroencefalógrafos",
+     "ncm": [
+      "90181980"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "1.3",
+     "descricao": "Aparelhos de eletrodiagnóstico, exceto os produtos classificados nos códigos 9018.11.00, 9018.12.10, 9018.12.90, 9018.13.00, 9018.14.10, 9018.14.20, 9018.14.90, 9018.19.10 e 9018.19.20",
+     "ncm": [
+      "90181980"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [
+      "90181100",
+      "90181210",
+      "90181290",
+      "90181300",
+      "90181410",
+      "90181420",
+      "90181490",
+      "90181910",
+      "90181920"
+     ],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2",
+     "descricao": "Aparelhos de raios ultravioleta ou infravermelhos",
+     "ncm": [
+      "901820"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "3",
+     "descricao": "Artigos e aparelhos ortopédicos",
+     "ncm": [
+      "90211010"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "4",
+     "descricao": "Artigos e aparelhos para fraturas",
+     "ncm": [
+      "90211020"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "5",
+     "descricao": "Artigos e aparelhos de prótese, exceto os dentários e os produtos classificados nos códigos 9021.39.91 e 9021.39.99",
+     "ncm": [
+      "90213"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [
+      "90213991",
+      "90213999"
+     ],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "6",
+     "descricao": "Tomógrafo computadorizado",
+     "ncm": [
+      "90221200"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "7",
+     "descricao": "Aparelhos de raio X, móveis, exceto os produtos classificados no código 9022.19.91",
+     "ncm": [
+      "902213",
+      "902214",
+      "902219"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [
+      "90221991"
+     ],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "8",
+     "descricao": "Aparelho de radiocobalto (bomba de cobalto)",
+     "ncm": [
+      "90222110"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "9",
+     "descricao": "Aparelho de crioterapia",
+     "ncm": [
+      "90189099"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "10",
+     "descricao": "Aparelho de gamaterapia",
+     "ncm": [
+      "90222120"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "11",
+     "descricao": "Aparelhos que utilizem radiações alfa, beta, gama ou outras radiações ionizantes, para usos médicos, cirúrgicos, odontológicos ou veterinários, incluídos os aparelhos de radiofotografia ou de radioterapia, exceto os produtos classificados nos códigos 9022.21.10 e 9022.21.20",
+     "ncm": [
+      "90222190"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [
+      "90222110",
+      "90222120"
+     ],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "12",
+     "descricao": "Densímetros, areômetros, pesa-líquidos e instrumentos flutuantes semelhantes, termômetros, pirômetros, barômetros, higrômetros e psicômetros, registradores ou não, mesmo combinados entre si",
+     "ncm": [
+      "9025"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "13",
+     "descricao": "Respirador",
+     "ncm": [
+      "90192040"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "14",
+     "descricao": "Monitor multiparâmetros",
+     "ncm": [
+      "90181980"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "15",
+     "descricao": "Bomba de infusão",
+     "ncm": [
+      "90189010"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "16",
+     "descricao": "Aparelhos de diagnóstico por visualização de ressonância magnética",
+     "ncm": [
+      "90181300"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "17",
+     "descricao": "Aparelhos de ultrassom",
+     "ncm": [
+      "901812"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    }
+   ]
+  },
+  {
+   "id": "XIII",
+   "titulo": "DISPOSITIVOS DE ACESSIBILIDADE PRÓPRIOS PARA PESSOAS COM DEFICIÊNCIA SUBMETIDOS À REDUÇÃO A ZERO DAS ALÍQUOTAS DO IBS E DA CBS",
+   "tratamento": "zero",
+   "reducao_pct": 100,
+   "artigo": "Art. 145, I",
+   "cclasstrib": "200007",
+   "tipo": "NCM",
+   "condicao": "Somente dispositivos que atendam aos requisitos de norma de órgão público competente (Art. 145, §1º).",
+   "itens": [
+    {
+     "item": "1",
+     "descricao": "Barra de apoio para pessoa com deficiência física",
+     "ncm": [
+      "83024100"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2",
+     "descricao": "CADEIRA DE RODAS E OUTROS VEÍCULOS PARA DEFICIENTES, MESMO COM MOTOR OU OUTRO MECANISMO DE PROPULSÃO",
+     "ncm": [],
+     "nbs": [],
+     "grupo": true,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.1",
+     "descricao": "Sem mecanismo de propulsão",
+     "ncm": [
+      "87131000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "2.2",
+     "descricao": "Cadeiras de rodas com motor ou outro mecanismo de propulsão e outros veículos para pessoas com incapacidade, mesmo com motor ou outro mecanismo de propulsão",
+     "ncm": [
+      "87139000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "3",
+     "descricao": "Partes e acessórios destinados exclusivamente a aplicação em cadeiras de rodas ou em outros veículos para deficientes",
+     "ncm": [
+      "87142000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "4",
+     "descricao": "Aparelhos para facilitar a audição dos surdos, exceto partes e acessórios",
+     "ncm": [
+      "90214000"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "5",
+     "descricao": "Partes e acessórios de aparelhos para facilitar a audição dos surdos",
+     "ncm": [
+      "90219092"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    },
+    {
+     "item": "6",
+     "descricao": "Implantes cocleares",
+     "ncm": [
+      "90219019"
+     ],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": [],
+     "ncm_excecoes": [],
+     "ressalva_anexos": []
+    }
+   ],
+   "notas": [
+    "(Revogado pela Lei Complementar nº 227, de 2026)"
+   ]
+  },
+  {
+   "id": "XV",
+   "titulo": "PRODUTOS HORTÍCOLAS, FRUTAS E OVOS SUBMETIDOS À REDUÇÃO DE 100% (CEM POR CENTO) DAS ALÍQUOTAS DO IBS E DA CBS",
+   "tratamento": "zero",
+   "reducao_pct": 100,
+   "artigo": "Art. 148",
+   "cclasstrib": "200014",
+   "tipo": "NCM",
+   "condicao": "Os produtos podem estar inteiros, cortados, ralados, descascados, lavados, embalados, frescos, resfriados ou congelados, mesmo misturados (Art. 148, parágrafo único).",
+   "itens": [
+    {
+     "item": "1",
+     "descricao": "Ovos da subposição 0407.2 da NCM/SH",
+     "ncm": [
+      "04072"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "2",
+     "descricao": "Produtos hortícolas das posições 07.01, 07.02.00.00, 07.03, 07.04, 07.05, 07.06, 0707.00.00, 07.08, 07.09 e 07.10, exceto os cogumelos e trufas classificados na subposição 0709.5 e no código 0710.80.00 da NCM/SH",
+     "ncm": [
+      "0701",
+      "07020000",
+      "0703",
+      "0704",
+      "0705",
+      "0706",
+      "07070000",
+      "0708",
+      "0709",
+      "0710"
+     ],
+     "ncm_excecoes": [
+      "07095",
+      "07108000"
+     ],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "3",
+     "descricao": "Frutas frescas ou refrigeradas e frutas congeladas sem adição de açúcar ou de outros edulcorantes classificadas nas posições 08.03, 08.04, 08.05, 08.06, 08.07, 08.08, 08.09, 08.10 e 08.11 da NCM/SH",
+     "ncm": [
+      "0803",
+      "0804",
+      "0805",
+      "0806",
+      "0807",
+      "0808",
+      "0809",
+      "0810",
+      "0811"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "4",
+     "descricao": "Plantas e produtos de floricultura relativos à horticultura e cultivados para fins alimentares, ornamentais ou medicinais classificados no Capítulo 6 da NCM/SH",
+     "ncm": [
+      "06"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "5",
+     "descricao": "Raízes e tubérculos da posição 07.14 da NCM/SH",
+     "ncm": [
+      "0714"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    },
+    {
+     "item": "6",
+     "descricao": "Cocos da subposição 0801.1 da NCM/SH",
+     "ncm": [
+      "08011"
+     ],
+     "ncm_excecoes": [],
+     "ressalva_anexos": [],
+     "nbs": [],
+     "grupo": false,
+     "vetado": false,
+     "observacoes": []
+    }
+   ]
+  }
+ ],
+ "regras_adicionais": [
+  {
+   "id": "ART147",
+   "titulo": "Produtos de cuidados básicos à saúde menstrual",
+   "tratamento": "zero",
+   "reducao_pct": 100,
+   "artigo": "Art. 147",
+   "cclasstrib": "200013",
+   "tipo": "NCM",
+   "ncm": [
+    "96190000"
+   ],
+   "ncm_excecoes": [],
+   "por_produto": true,
+   "descricao": "Tampões higiênicos, absorventes higiênicos internos ou externos (descartáveis ou reutilizáveis), calcinhas absorventes e coletores menstruais.",
+   "condicao": "Somente produtos que atendam aos requisitos de norma da Anvisa (Art. 147, parágrafo único). A NCM 9619.00.00 também abrange fraldas (Anexo VIII, item 7, redução de 60%): o tratamento depende do produto."
+  },
+  {
+   "id": "MEDICAMENTOS",
+   "titulo": "Medicamentos registrados na Anvisa ou de farmácias de manipulação",
+   "tratamento": "reducao_60",
+   "reducao_pct": 60,
+   "artigo": "Art. 133",
+   "cclasstrib": "200032",
+   "tipo": "NCM",
+   "ncm": [
+    "3003",
+    "3004"
+   ],
+   "ncm_excecoes": [],
+   "por_produto": true,
+   "descricao": "Medicamentos em geral: redução de 60% (Art. 133).",
+   "condicao": "Vale para produtos industrializados ou importados por empresa com compromisso de ajustamento de conduta ou que cumpra a sistemática da CMED (Art. 133, §2º).",
+   "alternativa_zero": {
+    "artigo": "Art. 146",
+    "cclasstrib": "200009",
+    "reducao_pct": 100,
+    "condicao": "Alíquota zero quando o medicamento, pelo registro sanitário, se destina a doenças raras, doenças negligenciadas, oncologia, diabetes, HIV/aids e outras IST, doenças cardiovasculares ou ao Programa Farmácia Popular, ou quando adquirido por órgãos públicos e entidades de saúde imunes com CEBAS (Art. 146, §1º). A lista é divulgada a cada 120 dias por ato conjunto (Art. 146, §3º)."
+   }
+  },
+  {
+   "id": "SOROS_VACINAS",
+   "titulo": "Soros e vacinas",
+   "tratamento": "reducao_60",
+   "reducao_pct": 60,
+   "artigo": "Art. 133",
+   "cclasstrib": "200032",
+   "tipo": "NCM",
+   "ncm": [
+    "3002"
+   ],
+   "ncm_excecoes": [],
+   "por_produto": true,
+   "descricao": "Produtos da posição 30.02 (soros, vacinas, produtos imunológicos).",
+   "condicao": "Soros e vacinas, conforme a regulamentação sanitária, têm alíquota zero (Art. 146, §1º, III).",
+   "alternativa_zero": {
+    "artigo": "Art. 146, §1º, III",
+    "cclasstrib": "200053",
+    "reducao_pct": 100,
+    "condicao": "Classificados como soros ou vacinas pela regulamentação sanitária."
+   }
+  },
+  {
+   "id": "ART9_IV",
+   "titulo": "Livros, jornais, periódicos e papel destinado à sua impressão",
+   "tratamento": "imune",
+   "reducao_pct": 100,
+   "artigo": "Art. 9º, IV",
+   "cclasstrib": "410008",
+   "tipo": "NCM",
+   "ncm": [
+    "4901",
+    "4902",
+    "4903",
+    "4801"
+   ],
+   "ncm_excecoes": [],
+   "por_produto": false,
+   "descricao": "Livros (4901), jornais e periódicos (4902), álbuns ou livros de ilustrações infantis (4903) e papel de imprensa (4801).",
+   "condicao": "A imunidade depende de o bem ser livro, jornal, periódico ou o papel destinado à sua impressão; confira o produto concreto. Outras posições do capítulo 49 (propaganda, calendários, cartões) não são imunes."
+  },
+  {
+   "id": "ART137",
+   "titulo": "Produtos agropecuários, aquícolas, pesqueiros, florestais e extrativistas vegetais in natura",
+   "tratamento": "reducao_60",
+   "reducao_pct": 60,
+   "artigo": "Art. 137",
+   "cclasstrib": "200036",
+   "tipo": "NCM",
+   "ncm": [
+    "01",
+    "0301",
+    "0302",
+    "0303",
+    "0304",
+    "4401",
+    "4403",
+    "5201"
+   ],
+   "ncm_excecoes": [],
+   "por_produto": true,
+   "fallback": true,
+   "descricao": "Animais vivos, peixes in natura, lenha, madeira em bruto e algodão não cardado.",
+   "condicao": "Vale só para o produto in natura, sem industrialização nem embalagem de apresentação (Art. 137, §1º). A lei não traz lista de NCM para este benefício: o enquadramento depende do estado do produto."
+  }
+ ],
+ "imposto_seletivo": {
+  "anexo": "XVII",
+  "titulo": "Bens e serviços sujeitos ao Imposto Seletivo",
+  "grupos": [
+   {
+    "grupo": "Veículos",
+    "categoria": "IS_VEICULO",
+    "texto_original": "87.03; 8704.21 (exceto os caminhões); 8704.31 (exceto os caminhões); 8704.41.00 (exceto os caminhões); 8704.51.00 (exceto os caminhões); 8704.60.00 (exceto os caminhões); 8704.90.00 (exceto os caminhões); ressalvados os veículos com características técnicas específicas para uso operacional das Forças Armadas ou dos órgãos de Segurança Pública",
+    "ncm": [
+     "8703",
+     "870421",
+     "870431",
+     "87044100",
+     "87045100",
+     "87046000",
+     "87049000"
+    ],
+    "ncm_excecoes": [],
+    "condicionais": [
+     "Exceto caminhões (8704.21 ()",
+     "Exceto caminhões (8704.31 ()",
+     "Exceto caminhões (8704.41.00 ()",
+     "Exceto caminhões (8704.51.00 ()",
+     "Exceto caminhões (8704.60.00 ()",
+     "Exceto caminhões (8704.90.00 ()",
+     "ressalvados os veículos com características técnicas específicas para uso operacional das Forças Armadas ou dos órgãos de Segurança Pública"
+    ]
+   },
+   {
+    "grupo": "Aeronaves e Embarcações",
+    "categoria": "IS_AERONAVE",
+    "texto_original": "8802, exceto o código 8802.60.00; e embarcações com motor classificadas na posição 8903; ressalvadas as aeronaves e embarcações com características técnicas específicas para uso operacional das Forças Armadas ou dos órgãos de Segurança Pública",
+    "ncm": [
+     "8802",
+     "8903"
+    ],
+    "ncm_excecoes": [
+     "88026000"
+    ],
+    "condicionais": [
+     "ressalvadas as aeronaves e embarcações com características técnicas específicas para uso operacional das Forças Armadas ou dos órgãos de Segurança Pública"
+    ]
+   },
+   {
+    "grupo": "Produtos fumígenos",
+    "categoria": "IS_TABACO",
+    "texto_original": "2401; 2402; 2403; 2404",
+    "ncm": [
+     "2401",
+     "2402",
+     "2403",
+     "2404"
+    ],
+    "ncm_excecoes": [],
+    "condicionais": []
+   },
+   {
+    "grupo": "Bebidas alcóolicas",
+    "categoria": "IS_ALCOOL",
+    "texto_original": "2203; 2204; 2205; 2206; 2208",
+    "ncm": [
+     "2203",
+     "2204",
+     "2205",
+     "2206",
+     "2208"
+    ],
+    "ncm_excecoes": [],
+    "condicionais": []
+   },
+   {
+    "grupo": "Bebidas açucaradas",
+    "categoria": "IS_ACUCARADA",
+    "texto_original": "2202.10.00",
+    "ncm": [
+     "22021000"
+    ],
+    "ncm_excecoes": [],
+    "condicionais": []
+   },
+   {
+    "grupo": "Bens minerais",
+    "categoria": "IS_MINERAL",
+    "texto_original": "2601; 2709.00.10; 2711.11.00; 2711.21.00",
+    "ncm": [
+     "2601",
+     "27090010",
+     "27111100",
+     "27112100"
+    ],
+    "ncm_excecoes": [],
+    "condicionais": []
+   },
+   {
+    "grupo": "Concursos de prognósticos e Fantasy sport",
+    "categoria": null,
+    "texto_original": "",
+    "ncm": [],
+    "ncm_excecoes": [],
+    "condicionais": []
+   }
+  ]
+ }
+}

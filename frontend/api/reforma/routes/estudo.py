@@ -6,7 +6,7 @@ from pydantic import BaseModel
 from typing import Optional
 from ..models.schemas import SimulacaoInput, RegimeTributario
 from ..engine.calculadora import simular
-from ..engine.regras import get_setor, validar_mei
+from ..engine.regras import get_setor, validar_mei, validar_simples
 from ..engine.gerador_estudo import gerar_html_estudo
 
 router = APIRouter(prefix="/api/py", tags=["estudo"])
@@ -26,7 +26,6 @@ def gerar_estudo(req: GerarEstudoRequest):
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
-    _LIMITE_SIMPLES = 4_800_000.0
     _LIMITE_LP      = 78_000_000.0
     fat = req.input_data.faturamento_anual or 0.0
     try:
@@ -39,7 +38,7 @@ def gerar_estudo(req: GerarEstudoRequest):
     for r in regimes:
         if r == req.input_data.regime:
             continue
-        if r == "simples_nacional" and fat > _LIMITE_SIMPLES:
+        if r == "simples_nacional" and not validar_simples(setor_obj, fat)[0]:
             continue
         if r == "lucro_presumido" and fat > _LIMITE_LP:
             continue

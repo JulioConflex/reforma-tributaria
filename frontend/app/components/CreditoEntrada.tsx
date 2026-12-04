@@ -76,6 +76,18 @@ const CATEGORIAS: Categoria[] = [
     dica: "Joias, obras de arte, bebidas alcoólicas, tabaco, armas, recreação, estética e bens fornecidos a sócios e empregados (há exceções no §3º).",
     base: "Art. 57",
   },
+  {
+    id: "restaurante", efeito: "nao_gera",
+    titulo: "Refeições compradas em bares e restaurantes",
+    dica: "O adquirente não toma crédito sobre alimentação e bebidas fornecidas por bares e restaurantes.",
+    base: "Art. 276",
+  },
+  {
+    id: "zero", efeito: "nao_gera",
+    titulo: "Compras com alíquota zero, isenção ou imunidade",
+    dica: "Cesta básica, hortícolas, medicamentos com alíquota zero e fornecedores imunes não geram crédito ao adquirente.",
+    base: "Art. 49",
+  },
 ];
 
 const GRUPOS: { efeito: Efeito; titulo: string; chip: string; barra: string }[] = [
@@ -153,7 +165,6 @@ export default function CreditoEntrada({ modo, onModo, valor, onValor, faturamen
 
   const semFaturamento = faturamentoAnual <= 0;
   const aliquotaZero = calc.reducao >= 1;
-  const creditoVedado = Boolean(setor?.credito_vedado);
   const formula = calc.reducao > 0
     ? `${brl(calc.por.gera)} ÷ (${brl(calc.fatMensal)} × ${fmtPct((1 - calc.reducao) * 100)})`
     : `${brl(calc.por.gera)} ÷ ${brl(calc.fatMensal)}`;
@@ -233,11 +244,6 @@ export default function CreditoEntrada({ modo, onModo, valor, onValor, faturamen
           <p className="text-[11.5px] text-ink-400 mt-2 leading-snug">
             Vale igual para Lucro Presumido e Lucro Real, que são regime regular de CBS/IBS e têm o mesmo direito a crédito. Simples e MEI ficam sem crédito.
           </p>
-          {creditoVedado && (
-            <p className="text-[11.5px] text-amber-700 mt-1.5 leading-snug">
-              Neste setor o sistema considera o crédito sobre insumos vedado (regime específico), então o valor não altera o CBS/IBS.
-            </p>
-          )}
         </div>
       )}
 
@@ -281,12 +287,6 @@ export default function CreditoEntrada({ modo, onModo, valor, onValor, faturamen
                   O setor selecionado tem alíquota zero na venda, então não há CBS/IBS a compensar e o crédito não altera o resultado.
                 </div>
               )}
-              {creditoVedado && (
-                <div className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 text-[12.5px] text-amber-800">
-                  Neste setor o sistema considera o crédito sobre insumos vedado (regime específico), então o valor não altera o CBS/IBS.
-                </div>
-              )}
-
               {GRUPOS.map((g) => (
                 <div key={g.efeito}>
                   <div className="flex items-center gap-2 mb-2">

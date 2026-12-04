@@ -25,6 +25,11 @@ interface SimItem {
   cst: string;
   cclasstrib?: string;
   gera_credito: boolean;
+  anexo?: string | null;
+  artigo?: string | null;
+  base_legal?: string | null;
+  condicao?: string | null;
+  ambiguo?: boolean;
 }
 
 interface SimResult {
@@ -438,6 +443,12 @@ export default function NfeTab() {
                         <div className="text-ink-800 font-medium truncate">{item.descricao}</div>
                         <div className="text-[11px] text-ink-400 font-mono">{item.ncm}</div>
                         <div className="text-[11px] text-ink-400">{item.categoria}</div>
+                        {item.base_legal && <div className="text-[11px] text-ink-400">{item.base_legal}</div>}
+                        {item.ambiguo && (
+                          <div className="text-[11px] text-amber-700 font-medium">
+                            Depende do produto, confira o enquadramento
+                          </div>
+                        )}
                       </td>
                       <td className="py-2.5 pr-4">
                         <span className="font-mono font-bold text-brand-700 bg-brand-50 px-2 py-0.5 rounded">

@@ -1,15 +1,20 @@
 """
-Modulo Simples Nacional, LC 214/2025
-Analise comparativa Normal vs Hibrido (regime por fora), Fator R,
-break-even B2B e linha do tempo de decisao.
+Módulo Simples Nacional na LC 214/2025: DAS comum x opção pelo regime regular de IBS e CBS (Simples
+Híbrido), Fator R, ponto de equilíbrio B2B e calendário de decisão.
 
-Calculos baseados em:
-  - LC 123/2006 com alteracoes da LC 214/2025 (Arts. 350-357)
-  - Calculadora RTC Simples Nacional (RFB) como referencia conceitual: github.com/ReceitaFederal/calculadora-rtc-simples-nacional
-  - CGSN Res. 190/2026
-  - Regras: impostoSeletivoCompoeReceita = 0 (IS NAO entra na receita bruta do Simples)
-  - Credito para comprador B2B: ZERO no regime normal (Art. 47 §9 LC 214/2025, crédito limitado ao devido no Simples; exige recolhimento
-    pelo regime geral); INTEGRAL no regime hibrido (CBS + IBS calculados por fora)
+Base legal (conferida no texto vigente da lei):
+  - LC 123/2006, Art. 13, §§ 9º a 11, e Art. 23, §§ 1º-A e 2º (redação da LC 214/2025, Art. 517, e da LC 227/2026)
+  - LC 214/2025: Art. 41, § 3º (opção pelo regime regular), Art. 47, § 9º (crédito do adquirente),
+    Art. 348, III, c (2026: sem IBS/CBS de teste para optantes) e Anexos XVIII a XXII (tabelas e partilha
+    do DAS com CBS e IBS), transcritos em dados/simples_lc123.json
+  - Calculadora RTC Simples Nacional (RFB), apenas como referência conceitual:
+    github.com/ReceitaFederal/calculadora-rtc-simples-nacional
+
+Modelo:
+  - DAS comum: a parcela de CBS e IBS fica dentro do DAS e o adquirente do regime regular se credita em
+    montante equivalente a ela (Art. 47, § 9º, II).
+  - Híbrido: sai do DAS a parcela de CBS e IBS (LC 123, Art. 13, § 9º) e o contribuinte apura CBS e IBS
+    pelo regime regular, com crédito de entrada; o adquirente se credita do que foi destacado.
 """
 
 from __future__ import annotations
@@ -17,9 +22,9 @@ from typing import Optional
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 from ..engine.regras import (
-    get_setor, get_cronograma, get_aliquota_simples,
-    calcular_fator_r, FATOR_R_THRESHOLD,
-    _ANEXO_III, _ANEXO_V, _aliq_efetiva,
+    get_setor, get_cronograma, get_aliquota_simples, get_aliquota_simples_por_anexo,
+    get_simples_composicao, calcular_simples_hibrido, validar_simples,
+    calcular_fator_r, FATOR_R_THRESHOLD, SUBLIMITE_SIMPLES,
 )
 
 router = APIRouter(prefix="/api/py", tags=["simples"])
@@ -95,6 +100,14 @@ class SimplesAnaliseOutput(BaseModel):
     cbs_ref_pct: float
     ibs_ref_pct: float
 
+    # Composição oficial do DAS (partilha da LC 214/2025); zeros em 2026
+    faixa: int = 1
+    das_cbs_pct: float = 0.0           # CBS dentro do DAS, em % da receita
+    das_ibs_pct: float = 0.0           # IBS dentro do DAS, em % da receita
+    das_cbs_ibs_valor: float = 0.0     # CBS + IBS dentro do DAS, em R$ por R$1.000 de venda
+    fora_do_das: list[str] = []        # tributos recolhidos fora do DAS (acima do sublimite)
+    avisos: list[str] = []
+
 
 # ─── Engine ───────────────────────────────────────────────────────────────────
 
@@ -107,25 +120,19 @@ def _calcular_analise(inp: SimplesAnaliseInput) -> SimplesAnaliseOutput:
 
     fat = max(inp.faturamento_anual, 1.0)
     fat_mensal = fat / 12.0
-    reducao = setor.get("reducao_aliquota", 0.0)
-    fator_reducao = 1.0 - reducao
     anexo_id = setor.get("anexo_simples", "III")
     eh_fator_r = (anexo_id == "FATOR_R")
 
-    # ── Aliquota DAS ──────────────────────────────────────────────────────────
-    aliq_das, base_legal, aviso_fator_r = get_aliquota_simples(
-        setor, fat, inp.folha_pagamento_mensal
-    )
+    permitido, motivo = validar_simples(setor, fat)
+    if not permitido:
+        raise ValueError(motivo)
 
-    # Qual Anexo esta sendo usado?
-    if eh_fator_r:
-        if inp.folha_pagamento_mensal is not None:
-            fr = calcular_fator_r(inp.folha_pagamento_mensal * 12, fat)
-            anexo_nome = "III" if fr >= FATOR_R_THRESHOLD else "V"
-        else:
-            anexo_nome = "V"  # conservador
-    else:
-        anexo_nome = anexo_id
+    # ── Aliquota DAS e composição oficial ─────────────────────────────────────
+    aliq_das, base_legal, aviso_fator_r = get_aliquota_simples(
+        setor, fat, inp.folha_pagamento_mensal, inp.ano
+    )
+    comp = get_simples_composicao(setor, fat, inp.folha_pagamento_mensal, inp.ano)
+    anexo_nome = comp["anexo"]
 
     # ── Fator R (apenas se aplicavel) ─────────────────────────────────────────
     fator_r_detalhe: Optional[FatorRDetalhe] = None
@@ -133,8 +140,8 @@ def _calcular_analise(inp: SimplesAnaliseInput) -> SimplesAnaliseOutput:
         folha_12m = (inp.folha_pagamento_mensal or 0.0) * 12
         fr_val = calcular_fator_r(folha_12m, fat)
         folha_min_iii = fat * FATOR_R_THRESHOLD / 12  # folha mensal para atingir 28%
-        aliq_iii, _ = _aliq_efetiva(fat, _ANEXO_III)
-        aliq_v, _   = _aliq_efetiva(fat, _ANEXO_V)
+        aliq_iii, _ = get_aliquota_simples_por_anexo(fat, "III", inp.ano)
+        aliq_v, _ = get_aliquota_simples_por_anexo(fat, "V", inp.ano)
         fator_r_detalhe = FatorRDetalhe(
             valor=round(fr_val * 100, 2),
             threshold=FATOR_R_THRESHOLD * 100,
@@ -146,195 +153,189 @@ def _calcular_analise(inp: SimplesAnaliseInput) -> SimplesAnaliseOutput:
             economia_mensal_iii=round(fat_mensal * (aliq_v - aliq_iii), 2),
         )
 
-    # ── CBS / IBS na fase atual ───────────────────────────────────────────────
     cbs_ref = cron.get("cbs_percentual", 0.0)
     ibs_ref = cron.get("ibs_percentual", 0.0)
-    ibs_fator = cron.get("ibs_fator", 0.0)
     ano_dispensado = (inp.ano == 2026)
 
-    # Aliquotas efetivas com reducao setorial
-    cbs_bruto = cbs_ref * fator_reducao
-    ibs_bruto = ibs_ref * fator_reducao
-
-    # Com credito de entrada
-    cbs_liq = cbs_bruto * (1.0 - inp.percentual_credito_entrada)
-    ibs_liq = ibs_bruto * (1.0 - inp.percentual_credito_entrada)
-
-    # Valores sobre R$1.000
     B = _BASE_VENDA
-    das_val = round(B * aliq_das, 2)
-    cbs_val = round(B * cbs_liq, 2)
-    ibs_val = round(B * ibs_liq, 2)
-    cbs_bruto_val = round(B * cbs_bruto, 2)
-    ibs_bruto_val = round(B * ibs_bruto, 2)
+    h = calcular_simples_hibrido(
+        B, setor, cron, inp.ano, fat, inp.folha_pagamento_mensal, inp.percentual_credito_entrada
+    )
+    das_val = round(h["das"], 2)
+    cbs_ibs_das = round(h["cbs_ibs_no_das"], 2)
+    total_normal = round(h["total_normal"], 2)
+    total_hibrido = round(h["total_hibrido"], 2)
+    credito_normal = round(h["credito_normal"], 2)
+    credito_hibrido = round(h["credito_hibrido"], 2)
 
-    # ── Opcao Normal ─────────────────────────────────────────────────────────
-    # Referencia RFB: no regime Normal o CBS/IBS esta dentro do DAS com aliquota
-    # muito reduzida; o comprador nao consegue tomar credito (Art. 47 §9 LC 214/2025).
-    # credito_comprador ≈ 0 (valor simbolico do CBS/IBS dentro do DAS).
-    # Estimativa do CBS/IBS embutido no DAS: proporcao CBS/(CBS+IBS) × DAS
-    das_mensal = round(fat_mensal * aliq_das, 2)
-    cbs_ibs_total_ref = cbs_ref + ibs_ref
-    if cbs_ibs_total_ref > 0 and not ano_dispensado:
-        # CBS dentro do DAS proporcional ao peso no total das aliquotas de referencia
-        cbs_peso = cbs_ref / cbs_ibs_total_ref
-        cbs_no_das_estimado = round(das_val * aliq_das * cbs_peso, 2) if aliq_das > 0 else 0.0
-        ibs_no_das_estimado = round(das_val * aliq_das * (1 - cbs_peso), 2) if aliq_das > 0 else 0.0
-        # Na pratica o credito e quase nulo; usamos zero como aproximação (Art. 47 §9)
-        credito_normal = 0.0
-    else:
-        credito_normal = 0.0
-
+    # ── Opcao Normal (DAS comum) ──────────────────────────────────────────────
+    comp_normal = [
+        {"nome": f"DAS, alíquota efetiva do Anexo {anexo_nome}", "aliq_pct": round(aliq_das * 100, 4), "valor": das_val},
+    ]
+    if h["ibs_fora_do_das"] > 0:
+        comp_normal.append({
+            "nome": "IBS recolhido fora do DAS (acima do sublimite)",
+            "aliq_pct": round(ibs_ref * 100, 4), "valor": round(h["ibs_fora_do_das"], 2),
+        })
     normal = SimplesOpcao(
         nome="DAS Normal (regime simplificado)",
-        custo_por_operacao=das_val,
-        aliq_efetiva_pct=round(aliq_das * 100, 4),
-        componentes=[
-            {"nome": "DAS (aliquota efetiva, CBS/IBS embutidos com aliq. reduzida)",
-             "aliq_pct": round(aliq_das * 100, 4), "valor": das_val},
-        ],
+        custo_por_operacao=total_normal,
+        aliq_efetiva_pct=round(total_normal / B * 100, 4),
+        componentes=comp_normal,
         credito_comprador_b2b=credito_normal,
-        custo_efetivo_comprador_b2b=round(B + das_val - credito_normal, 2),
+        custo_efetivo_comprador_b2b=round(B + total_normal - credito_normal, 2),
     )
 
-    # ── Opcao Hibrido (por fora) ───────────────────────────────────────────────
-    # Referencia RFB calculadora-rtc-simples-nacional:
-    # - DAS e mantido integral (estimativa conservadora: coeficiente de reducao
-    #   do CG-IBS ainda nao publicado, CGSN Res. 190/2026 Art. 3)
-    # - CBS e IBS calculados pela aliquota de referencia plena (regime geral)
-    # - IS NAO compoe receita bruta do Simples (impostoSeletivoCompoeReceita = 0)
-    # - O comprador B2B tem credito integral de CBS + IBS (Art. 156-A CF/88)
+    # ── Opcao Hibrido (IBS e CBS pelo regime regular) ─────────────────────────
     if ano_dispensado:
-        hibrido_total = das_val
         componentes_hibrido = [
-            {"nome": "DAS (dispensado de CBS/IBS em 2026)",
-             "aliq_pct": round(aliq_das * 100, 4), "valor": das_val},
+            {"nome": "DAS (dispensado de CBS/IBS em 2026)", "aliq_pct": round(aliq_das * 100, 4), "valor": das_val},
         ]
-        credito_hibrido = 0.0
     else:
-        hibrido_total = round(das_val + cbs_val + ibs_val, 2)
+        das_h_val = round(h["das_hibrido"], 2)
         componentes_hibrido = [
-            {"nome": "DAS integral (limite superior: parcelas de PIS/COFINS e ICMS/ISS substituídas não deduzidas)",
-             "aliq_pct": round(aliq_das * 100, 4), "valor": das_val},
+            {
+                "nome": "DAS sem a parcela de CBS e IBS (LC 123, Art. 13, § 9º)",
+                "aliq_pct": round(das_h_val / B * 100, 4), "valor": das_h_val,
+            },
         ]
-        if cbs_val > 0:
-            cred_txt = f" (liquido {int(inp.percentual_credito_entrada*100)}% credito)"
+        cred_txt = f" (líquido de {int(inp.percentual_credito_entrada * 100)}% de crédito)"
+        fator_reducao = 1.0 - setor.get("reducao_aliquota", 0.0)
+        if h["cbs_regular"] > 0:
             componentes_hibrido.append({
-                "nome": f"CBS, {cbs_ref*100:.1f}% × {fator_reducao*100:.0f}% reducao{cred_txt}",
-                "aliq_pct": round(cbs_liq * 100, 4), "valor": cbs_val,
+                "nome": f"CBS, {cbs_ref * 100:.1f}% × {fator_reducao * 100:.0f}% de redução setorial{cred_txt}",
+                "aliq_pct": round(h["cbs_regular"] / B * 100, 4), "valor": round(h["cbs_regular"], 2),
             })
-        if ibs_val > 0:
-            cred_txt = f" (liquido {int(inp.percentual_credito_entrada*100)}% credito)"
-            if ibs_fator > 0 and ibs_fator < 1:
-                ibs_ref_full = ibs_ref / ibs_fator if ibs_fator > 0 else ibs_ref
-                componentes_hibrido.append({
-                    "nome": f"IBS, {ibs_ref_full*100:.1f}% × {int(ibs_fator*100)}% fase-in × {fator_reducao*100:.0f}% reducao{cred_txt}",
-                    "aliq_pct": round(ibs_liq * 100, 4), "valor": ibs_val,
-                })
-            else:
-                componentes_hibrido.append({
-                    "nome": f"IBS, {ibs_ref*100:.1f}% × {fator_reducao*100:.0f}% reducao{cred_txt}",
-                    "aliq_pct": round(ibs_liq * 100, 4), "valor": ibs_val,
-                })
-        credito_hibrido = round(cbs_bruto_val + ibs_bruto_val, 2)
+        if h["ibs_regular"] > 0:
+            componentes_hibrido.append({
+                "nome": f"IBS, {ibs_ref * 100:.2f}% × {fator_reducao * 100:.0f}% de redução setorial{cred_txt}",
+                "aliq_pct": round(h["ibs_regular"] / B * 100, 4), "valor": round(h["ibs_regular"], 2),
+            })
 
     hibrido = SimplesOpcao(
-        nome="Simples Hibrido (CBS/IBS por fora, regime geral)",
-        custo_por_operacao=hibrido_total,
-        aliq_efetiva_pct=round(hibrido_total / B * 100, 4),
+        nome="Simples Híbrido (IBS e CBS pelo regime regular)",
+        custo_por_operacao=total_hibrido,
+        aliq_efetiva_pct=round(total_hibrido / B * 100, 4),
         componentes=componentes_hibrido,
         credito_comprador_b2b=credito_hibrido,
-        custo_efetivo_comprador_b2b=round(B + hibrido_total - credito_hibrido, 2),
+        custo_efetivo_comprador_b2b=round(B + total_hibrido - credito_hibrido, 2),
     )
 
-    # ── Break-even B2B ────────────────────────────────────────────────────────
-    # O hibrido vale quando o custo adicional (hibrido - normal) e menor que
-    # o beneficio competitivo gerado pelo credito do comprador B2B.
-    # Modelo proprio de decisao (a calculadora oficial da RFB nao traz break-even)
-    #   beneficio_b2b = percentual_b2b × credito_comprador_hibrido
-    #   vale_hibrido = (custo_hibrido - custo_normal) < beneficio_b2b
-    diferenca = round(hibrido_total - das_val, 2)
+    # ── Ponto de equilibrio B2B ───────────────────────────────────────────────
+    # O Hibrido vale quando o custo adicional (hibrido - normal) e menor que o beneficio
+    # competitivo gerado pelo credito adicional que o comprador B2B passa a ter:
+    #   beneficio = percentual_b2b x (credito_hibrido - credito_normal)
+    diferenca = round(total_hibrido - total_normal, 2)
+    ganho_credito = round(credito_hibrido - credito_normal, 2)
     break_even: Optional[float] = None
-    if credito_hibrido > 0 and not ano_dispensado:
-        be = diferenca / credito_hibrido
-        break_even = round(be * 100, 1)  # em percentual
+    if ganho_credito > 0 and diferenca > 0 and not ano_dispensado:
+        break_even = round(diferenca / ganho_credito * 100, 1)  # em percentual
 
     # ── Recomendacao ──────────────────────────────────────────────────────────
+    b2b_pct = inp.percentual_b2b * 100
     if ano_dispensado:
         rec_tipo = "dispensado"
         rec_text = (
-            "Em 2026 o Simples Nacional esta dispensado de CBS e IBS. "
-            "Nao ha diferenca entre Normal e Hibrido neste ano. "
-            "Use 2026 para planejar: calcule seu Fator R, mapeie sua base de clientes B2B "
-            "e defina ate junho/2027 se vai optar pelo regime hibrido."
+            "Em 2026 o Simples Nacional não recolhe CBS nem IBS (LC 214/2025, Art. 348, III, c). "
+            "Não há diferença entre o DAS comum e o Híbrido neste ano. Use 2026 para planejar: calcule o "
+            "Fator R, mapeie sua base de clientes B2B e lembre que a opção pelo regime regular é feita por "
+            "semestre, em setembro (para o semestre iniciado em janeiro) e em março (para o iniciado em julho)."
         )
     elif diferenca <= 0:
         rec_tipo = "hibrido"
         rec_text = (
-            "O regime Hibrido e vantajoso independente do perfil de clientes: "
-            "o custo total e menor ou igual ao DAS normal, e seus clientes B2B "
-            "ainda ganham credito integral de CBS/IBS."
+            "O custo total do Híbrido é menor ou igual ao do DAS comum e seus clientes B2B "
+            "ainda recuperam mais crédito de CBS/IBS."
         )
-    elif break_even is not None and inp.percentual_b2b * 100 >= break_even:
-        rec_tipo = "hibrido"
-        rec_text = (
-            f"Com {inp.percentual_b2b*100:.0f}% de clientes B2B, o regime Hibrido e vantajoso. "
-            f"O custo adicional de R$ {diferenca:.2f} por R$1.000 de venda e compensado pelo "
-            f"credito de R$ {credito_hibrido:.2f} que seus clientes B2B recuperam, "
-            f"tornando voce mais competitivo frente a concorrentes do regime regular. "
-            f"O break-even e {break_even:.0f}% B2B, voce esta acima."
-        )
-    elif break_even is not None:
+    elif break_even is None:
         rec_tipo = "normal"
         rec_text = (
-            f"Com {inp.percentual_b2b*100:.0f}% de clientes B2B, o DAS Normal e mais vantajoso. "
-            f"O custo adicional do Hibrido seria R$ {diferenca:.2f} por R$1.000 de venda, "
-            f"maior que o beneficio competitivo atual. "
-            f"O break-even e {break_even:.0f}% B2B, voce precisaria passar desse percentual "
-            f"para o Hibrido compensar."
+            "O Híbrido custa mais e não aumenta o crédito dos seus clientes neste cenário. "
+            "O DAS comum é mais vantajoso."
+        )
+    elif b2b_pct >= break_even:
+        rec_tipo = "hibrido"
+        rec_text = (
+            f"Com {b2b_pct:.0f}% de clientes B2B, o regime Híbrido é vantajoso. "
+            f"O custo adicional de R$ {diferenca:.2f} por R$1.000 de venda é compensado pelo "
+            f"crédito extra de R$ {ganho_credito:.2f} que seus clientes B2B passam a recuperar "
+            f"(R$ {credito_hibrido:.2f} no Híbrido contra R$ {credito_normal:.2f} no DAS comum), "
+            f"tornando você mais competitivo frente a concorrentes do regime regular. "
+            f"O ponto de equilíbrio é {break_even:.0f}% de clientes B2B, e você está acima."
+        )
+    elif break_even > 100:
+        rec_tipo = "normal"
+        rec_text = (
+            f"O custo adicional do Híbrido (R$ {diferenca:.2f} por R$1.000 de venda) supera o crédito extra "
+            f"que seus clientes B2B ganhariam (R$ {ganho_credito:.2f}), mesmo com 100% de clientes empresa. "
+            "O DAS comum é mais vantajoso."
         )
     else:
         rec_tipo = "normal"
         rec_text = (
-            "CBS/IBS ainda nao entraram em vigor neste periodo. "
-            "O DAS Normal e suficiente."
+            f"Com {b2b_pct:.0f}% de clientes B2B, o DAS comum é mais vantajoso. "
+            f"O custo adicional do Híbrido seria R$ {diferenca:.2f} por R$1.000 de venda, "
+            f"maior que o benefício competitivo atual. "
+            f"O ponto de equilíbrio é {break_even:.0f}% de clientes B2B, você precisaria passar "
+            f"desse percentual para o Híbrido compensar."
         )
 
-    # ── Linha do Tempo ────────────────────────────────────────────────────────
+    # ── Avisos ────────────────────────────────────────────────────────────────
+    avisos: list[str] = []
+    if comp["acima_do_sublimite"] and not ano_dispensado:
+        avisos.append(
+            f"Receita acima de R$ {SUBLIMITE_SIMPLES:,.0f}: ICMS, ISS e IBS são recolhidos fora do DAS "
+            "(LC 123, Art. 13-A). Os valores abaixo incluem o IBS pelo regime regular, mas não somam ICMS e ISS."
+        )
+    if comp["teto_iss_aplicado"]:
+        avisos.append(
+            "Teto de ISS aplicado: nesta faixa o ISS fica limitado a 5% da receita em 2027 e 2028, e cai a "
+            "4,5%, 4%, 3,5% e 3% de 2029 a 2032, com o excedente repartido entre os demais tributos "
+            "(LC 123, Art. 18, § 1º-B, e notas dos Anexos III e IV)."
+        )
+    if anexo_id == "II" and anexo_nome == "I":
+        avisos.append(
+            "A partir de 2027 a indústria optante usa o Anexo I; só a venda de mercadorias com IPI mantido "
+            "(ZFM) segue no Anexo II (LC 123, Art. 18, §§ 4º e 5º)."
+        )
+    if anexo_nome == "IV":
+        avisos.append("Anexo IV: o CPP não está no DAS e é recolhido à parte, 20% sobre a folha.")
+
+    # ── Calendario de decisoes (LC 123, Art. 13, §§ 9º a 11) ───────────────────
     marcos = [
         MarcoTimeline(
             ano=2026, mes=None,
-            evento="Dispensado de CBS/IBS. Use o ano para mapear clientes B2B e calcular Fator R.",
+            evento="Optantes do Simples não recolhem CBS nem IBS de teste (LC 214/2025, Art. 348, III, c). Use o ano para calcular o Fator R e mapear clientes B2B.",
             tipo="oportunidade", destaque=True,
         ),
         MarcoTimeline(
-            ano=2027, mes="jan-jun",
-            evento="JANELA DE OPCAO: primeiro semestre para optar pelo regime Hibrido (irretratavel no semestre).",
+            ano=2026, mes="set",
+            evento="Janela de opção pelo regime regular de IBS e CBS para o semestre que começa em janeiro de 2027 (irretratável no semestre).",
             tipo="decisao", destaque=True,
         ),
         MarcoTimeline(
-            ano=2027, mes="fev",
-            evento="CBS entra em vigor (8,8% de referencia). IS comeca em 02/02/2027.",
+            ano=2027, mes="jan",
+            evento="A CBS substitui PIS e Cofins no DAS e entram as novas tabelas e partilhas (Anexos XVIII a XXII). A indústria passa ao Anexo I.",
             tipo="vigencia", destaque=True,
         ),
         MarcoTimeline(
-            ano=2027, mes="jul-dez",
-            evento="Segunda janela semestral, pode mudar de opcao para o 2o semestre de 2027.",
+            ano=2027, mes="mar",
+            evento="Janela de opção pelo regime regular para o semestre iniciado em julho de 2027. O mesmo vale em setembro e março de cada ano.",
             tipo="decisao", destaque=False,
         ),
         MarcoTimeline(
             ano=2028, mes=None,
-            evento="Split Payment obrigatorio para B2B: o banco separa CBS/IBS antes de depositar.",
-            tipo="obrigacao", destaque=True,
+            evento="Último ano com IBS de teste (0,05% estadual e 0,05% municipal, Art. 344). Parcela de IBS no DAS ainda pequena.",
+            tipo="vigencia", destaque=False,
         ),
         MarcoTimeline(
             ano=2029, mes=None,
-            evento="IBS entra em vigor (19,2% de referencia). Sistema dual CBS + IBS pleno.",
+            evento="O IBS começa a substituir ICMS e ISS no DAS: de 2029 a 2032 a partilha troca 10% da parcela de ICMS/ISS por IBS a cada ano e o teto de ISS cai.",
             tipo="vigencia", destaque=True,
         ),
         MarcoTimeline(
             ano=2033, mes=None,
-            evento="Sistema pleno: aliquotas definitivas fixadas pelo Senado Federal.",
+            evento="ICMS e ISS deixam de existir (Art. 543). O DAS passa a ter apenas CBS e IBS como tributos sobre o consumo.",
             tipo="vigencia", destaque=False,
         ),
     ]
@@ -343,14 +344,14 @@ def _calcular_analise(inp: SimplesAnaliseInput) -> SimplesAnaliseOutput:
         fator_r=fator_r_detalhe,
         eh_fator_r=eh_fator_r,
         das_aliquota_pct=round(aliq_das * 100, 4),
-        das_mensal=das_mensal,
+        das_mensal=round(fat_mensal * aliq_das, 2),
         anexo_nome=anexo_nome,
         aviso_fator_r=aviso_fator_r,
         normal=normal,
         hibrido=hibrido,
         diferenca_custo=diferenca,
         break_even_b2b_pct=break_even,
-        percentual_b2b_atual=round(inp.percentual_b2b * 100, 1),
+        percentual_b2b_atual=round(b2b_pct, 1),
         recomendacao_tipo=rec_tipo,
         recomendacao=rec_text,
         marcos=marcos,
@@ -358,6 +359,12 @@ def _calcular_analise(inp: SimplesAnaliseInput) -> SimplesAnaliseOutput:
         ano=inp.ano,
         cbs_ref_pct=round(cbs_ref * 100, 2),
         ibs_ref_pct=round(ibs_ref * 100, 2),
+        faixa=comp["faixa"],
+        das_cbs_pct=round(comp["cbs"] * 100, 4),
+        das_ibs_pct=round(comp["ibs"] * 100, 4),
+        das_cbs_ibs_valor=cbs_ibs_das,
+        fora_do_das=comp["fora_do_das"],
+        avisos=avisos,
     )
 
 

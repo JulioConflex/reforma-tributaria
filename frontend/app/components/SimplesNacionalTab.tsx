@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { Setor } from "./types";
 import { API } from "./types";
 import { brl, FieldLabel, SelectField, CurrencyField, parseBRL, mensagemErro } from "./ui";
+import AvisoSetor from "./AvisoSetor";
 
 // ─── Tipos ───────────────────────────────────────────────────────────────────
 
@@ -54,6 +55,12 @@ interface SimplesAnaliseOutput {
   ano: number;
   cbs_ref_pct: number;
   ibs_ref_pct: number;
+  faixa?: number;
+  das_cbs_pct?: number;
+  das_ibs_pct?: number;
+  das_cbs_ibs_valor?: number;
+  fora_do_das?: string[];
+  avisos?: string[];
 }
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -121,7 +128,7 @@ function CreditoEntradaSelector({ valor, onChange }: { valor: number; onChange: 
 // ─── Componente principal ────────────────────────────────────────────────────
 
 export default function SimplesNacionalTab({ setores }: { setores: Setor[] }) {
-  const setoresSimples = setores.filter((s) => s.anexo_simples);
+  const setoresSimples = setores.filter((s) => s.anexo_simples && !s.simples_vedado);
 
   const [setorId, setSetorId]       = useState("comercio_geral");
   const [faturamento, setFaturamento] = useState("360.000,00");
@@ -201,6 +208,7 @@ export default function SimplesNacionalTab({ setores }: { setores: Setor[] }) {
           <SelectField value={setorId} onChange={setSetorId}>
             {setorOpts.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
           </SelectField>
+          <AvisoSetor setor={setoresSimples.find((s) => s.id === setorId)} />
         </div>
 
         <div>
@@ -250,7 +258,7 @@ export default function SimplesNacionalTab({ setores }: { setores: Setor[] }) {
         </div>
 
         <p className="text-[11px] text-ink-400 border-t border-ink-100 pt-3 leading-relaxed">
-          Base: LC 214/2025 Arts. 350-357 · Calculadora RTC Simples Nacional (Receita Federal)
+          Base: LC 123 (Art. 13, §§ 9º a 11, e Art. 23) e LC 214/2025 (Arts. 41 §3º e 47 §9º, Anexos XVIII a XXIII) · Calculadora RTC Simples Nacional (Receita Federal)
         </p>
       </aside>
 
@@ -270,6 +278,14 @@ export default function SimplesNacionalTab({ setores }: { setores: Setor[] }) {
           <>
             {/* 1. Recomendação, topo, destaque */}
             <RecomendacaoCard tipo={resultado.recomendacao_tipo} texto={resultado.recomendacao} />
+
+            {(resultado.avisos?.length ?? 0) > 0 && (
+              <div className="rounded-2xl bg-amber-50 border border-amber-200 px-5 py-4 space-y-1.5">
+                {resultado.avisos!.map((a, i) => (
+                  <p key={i} className="text-[12.5px] text-amber-900 leading-relaxed">{a}</p>
+                ))}
+              </div>
+            )}
 
             {/* 2. Comparativo simplificado */}
             <ComparativoCard r={resultado} />
@@ -297,7 +313,7 @@ export default function SimplesNacionalTab({ setores }: { setores: Setor[] }) {
                   <path d="M6 9l6 6 6-6" />
                 </svg>
               </button>
-              {memoriaAberta && <MemoriaCalculo r={resultado} creditoPct={creditoPct} />}
+              {memoriaAberta && <MemoriaCalculo r={resultado} creditoPct={creditoPct} faturamentoAnual={parseBRL(faturamento) || 360000} />}
             </div>
 
             {/* 5. Linha do tempo, compacta */}
@@ -332,7 +348,7 @@ function RecomendacaoCard({ tipo, texto }: { tipo: string; texto: string }) {
         </div>
       </div>
       <div className="mt-3 ml-13 text-[11.5px] text-ink-500 bg-white/60 border border-white rounded-lg px-3.5 py-2.5 leading-relaxed">
-        Estimativa conservadora: o coeficiente de redução do DAS no Híbrido ainda não foi publicado pelo CGSN (Res. 190/2026). O Híbrido tende a ser ainda mais vantajoso após a regulamentação.
+        No Híbrido, a parcela de CBS e IBS sai do DAS (LC 123, Art. 13, § 9º) e esses tributos passam ao regime regular. Usamos a partilha oficial da LC 214/2025 (Anexos XVIII a XXII). A opção vale por semestre e é irretratável no período.
       </div>
     </div>
   );
@@ -355,10 +371,15 @@ function ComparativoCard({ r }: { r: SimplesAnaliseOutput }) {
           <div className="text-[11px] font-semibold text-ink-500 uppercase tracking-wide mb-2">DAS Normal</div>
           <div className="tab-num text-[26px] font-bold text-ink-900 leading-none">{brlOp(r.normal.custo_por_operacao)}</div>
           <div className="text-[11px] text-ink-400 mt-0.5">custo por R$1.000</div>
+          {(r.das_cbs_ibs_valor ?? 0) > 0 && (
+            <div className="text-[10.5px] text-ink-400 mt-0.5">inclui CBS e IBS de {brlOp(r.das_cbs_ibs_valor ?? 0)} dentro do DAS</div>
+          )}
           <div className="mt-3 pt-3 border-t border-ink-100">
             <div className="text-[11px] text-ink-500 mb-0.5">Crédito para o comprador B2B</div>
-            <div className="tab-num text-[15px] font-bold text-ink-400">{brlOp(r.normal.credito_comprador_b2b)}</div>
-            <div className="text-[10.5px] text-ink-400">praticamente nulo (Art. 47 §9 LC 214)</div>
+            <div className={`tab-num text-[15px] font-bold ${r.normal.credito_comprador_b2b > 0 ? "text-ink-700" : "text-ink-400"}`}>{brlOp(r.normal.credito_comprador_b2b)}</div>
+            <div className="text-[10.5px] text-ink-400">
+              {dispensado ? "sem CBS/IBS em 2026" : "equivale ao CBS e IBS do DAS (Art. 47, §9º, II)"}
+            </div>
           </div>
         </div>
 
@@ -373,7 +394,7 @@ function ComparativoCard({ r }: { r: SimplesAnaliseOutput }) {
               {brlOp(r.hibrido.credito_comprador_b2b)}
             </div>
             {r.hibrido.credito_comprador_b2b > 0 && (
-              <div className="text-[10.5px] text-emerald-700">CBS + IBS integrais (Art. 156-A CF)</div>
+              <div className="text-[10.5px] text-emerald-700">CBS e IBS destacados no regime regular (Art. 41, §3º)</div>
             )}
           </div>
         </div>
@@ -391,7 +412,7 @@ function ComparativoCard({ r }: { r: SimplesAnaliseOutput }) {
 
 function ValePenaCard({ r }: { r: SimplesAnaliseOutput }) {
   const extra     = r.hibrido.custo_por_operacao - r.normal.custo_por_operacao;
-  const credito   = r.hibrido.credito_comprador_b2b;
+  const credito   = r.hibrido.credito_comprador_b2b - r.normal.credito_comprador_b2b;
   const b2bAtual  = r.percentual_b2b_atual;
   const minEmp    = r.break_even_b2b_pct!;
   const compensa  = b2bAtual >= minEmp;
@@ -418,7 +439,7 @@ function ValePenaCard({ r }: { r: SimplesAnaliseOutput }) {
           <span className="text-emerald-600 text-[10px] font-bold">✓</span>
         </div>
         <p className="text-[12.5px] text-ink-700 leading-snug">
-          Em troca, cada cliente empresa recupera <strong className="text-ink-900">{brlOp(credito)}</strong> de imposto por R$1.000 que comprar de você, e pode preferir comprar de quem oferece isso.
+          Em troca, cada cliente empresa recupera <strong className="text-ink-900">{brlOp(credito)} a mais</strong> de imposto por R$1.000 que comprar de você ({brlOp(r.hibrido.credito_comprador_b2b)} contra {brlOp(r.normal.credito_comprador_b2b)} no DAS comum), e pode preferir comprar de quem oferece isso.
         </p>
       </div>
 
@@ -426,7 +447,9 @@ function ValePenaCard({ r }: { r: SimplesAnaliseOutput }) {
       <div className={`rounded-lg px-3.5 py-3 text-[12.5px] font-medium leading-snug ${compensa ? "bg-emerald-100 text-emerald-900" : "bg-amber-100 text-amber-900"}`}>
         {compensa
           ? <>Com <strong>{b2bAtual.toFixed(0)}%</strong> de clientes empresa, o benefício que você oferece compensa o custo extra. <strong>O Híbrido vale a pena.</strong></>
-          : <>Com <strong>{b2bAtual.toFixed(0)}%</strong> de clientes empresa, o custo extra ainda supera o benefício. O Híbrido valeria se você tivesse pelo menos <strong>{minEmp.toFixed(0)}%</strong> de clientes empresa.</>
+          : minEmp > 100
+            ? <>O custo extra supera o benefício mesmo com <strong>100%</strong> de clientes empresa. <strong>O DAS comum é mais vantajoso.</strong></>
+            : <>Com <strong>{b2bAtual.toFixed(0)}%</strong> de clientes empresa, o custo extra ainda supera o benefício. O Híbrido valeria se você tivesse pelo menos <strong>{minEmp.toFixed(0)}%</strong> de clientes empresa.</>
         }
       </div>
 
@@ -434,7 +457,7 @@ function ValePenaCard({ r }: { r: SimplesAnaliseOutput }) {
       <div className="mt-3">
         <div className="flex justify-between text-[10.5px] text-ink-500 mb-1">
           <span>Seus clientes empresa: <strong className="text-ink-800">{b2bAtual.toFixed(0)}%</strong></span>
-          <span>Mínimo para compensar: <strong className="text-ink-800">{minEmp.toFixed(0)}%</strong></span>
+          <span>Mínimo para compensar: <strong className="text-ink-800">{minEmp > 100 ? "acima de 100%" : `${minEmp.toFixed(0)}%`}</strong></span>
         </div>
         <div className="relative h-2.5 rounded-full bg-ink-200">
           <div
@@ -496,7 +519,7 @@ function FatorRCard({ dados }: { dados: FatorRDetalhe }) {
 
 // ─── Memória de cálculo ───────────────────────────────────────────────────────
 
-function MemoriaCalculo({ r, creditoPct }: { r: SimplesAnaliseOutput; creditoPct: number }) {
+function MemoriaCalculo({ r, creditoPct, faturamentoAnual }: { r: SimplesAnaliseOutput; creditoPct: number; faturamentoAnual: number }) {
   const BASE = 1000;
   const dispensado = r.ano === 2026;
 
@@ -506,8 +529,8 @@ function MemoriaCalculo({ r, creditoPct }: { r: SimplesAnaliseOutput; creditoPct
   passos.push({
     titulo: "1. Alíquota DAS (sua situação atual)",
     linhas: [
-      { label: "Faturamento anual informado (RBT12)", valor: brl(parseBRL("") || 360000) },
-      { label: `Tabela Simples, Anexo ${r.anexo_nome}`, valor: "" },
+      { label: "Faturamento anual informado (RBT12)", valor: brl(faturamentoAnual) },
+      { label: `Tabela Simples, Anexo ${r.anexo_nome}${r.faixa ? `, ${r.faixa}ª faixa` : ""}`, valor: "" },
       { label: "Alíquota DAS efetiva", valor: pct2(r.das_aliquota_pct), destaque: true },
       { label: "DAS mensal estimado", valor: brl(r.das_mensal) },
     ],
@@ -530,12 +553,14 @@ function MemoriaCalculo({ r, creditoPct }: { r: SimplesAnaliseOutput; creditoPct
     passos.push({
       titulo: "3. Regime Normal, sobre R$1.000 de venda",
       linhas: [
-        { label: `DAS: R$ 1.000 × ${pct2(r.das_aliquota_pct)}`, valor: brlOp(r.normal.custo_por_operacao) },
-        { label: "CBS/IBS embutidos no DAS (alíquota reduzida)", valor: "incluso" },
+        { label: `DAS: R$ 1.000 × ${pct2(r.das_aliquota_pct)}`, valor: brlOp(r.normal.componentes[0]?.valor ?? r.normal.custo_por_operacao) },
+        { label: `Do DAS, CBS (${pct2(r.das_cbs_pct ?? 0)} da receita)`, valor: brlOp(BASE * (r.das_cbs_pct ?? 0) / 100) },
+        { label: `Do DAS, IBS (${pct2(r.das_ibs_pct ?? 0)} da receita)`, valor: brlOp(BASE * (r.das_ibs_pct ?? 0) / 100) },
+        ...((r.fora_do_das?.length ?? 0) > 0 ? [{ label: `Recolhido fora do DAS (acima do sublimite): ${r.fora_do_das!.join(", ")}`, valor: "fora" }] : []),
         { label: "Custo total para você", valor: brlOp(r.normal.custo_por_operacao), destaque: true },
-        { label: "Crédito disponível para o comprador B2B", valor: brlOp(r.normal.credito_comprador_b2b) },
+        { label: "Crédito disponível para o comprador B2B (CBS e IBS do DAS)", valor: brlOp(r.normal.credito_comprador_b2b) },
       ],
-      nota: "No DAS Normal, CBS e IBS ficam embutidos com alíquota muito reduzida. O comprador B2B não consegue tomar crédito (Art. 47 §9 LC 214/2025).",
+      nota: "No DAS comum, a parcela de CBS e IBS segue a partilha dos Anexos da LC 214/2025. O adquirente do regime regular se credita em montante equivalente a ela (Art. 47, §9º, II, e LC 123, Art. 23, §§ 1º-A e 2º).",
     });
 
     // Passo 4: Regime Híbrido
@@ -544,23 +569,23 @@ function MemoriaCalculo({ r, creditoPct }: { r: SimplesAnaliseOutput; creditoPct
       valor: brlOp(c.valor),
     }));
     linhasHibrido.push({ label: "Custo total para você", valor: brlOp(r.hibrido.custo_por_operacao), destaque: true } as { label: string; valor: string; destaque?: boolean });
-    linhasHibrido.push({ label: `Crédito disponível para o comprador B2B (CBS ${pct2(r.cbs_ref_pct)} + IBS ${pct2(r.ibs_ref_pct)} integrais)`, valor: brlOp(r.hibrido.credito_comprador_b2b) });
+    linhasHibrido.push({ label: "Crédito disponível para o comprador B2B (CBS e IBS destacados no regime regular)", valor: brlOp(r.hibrido.credito_comprador_b2b) });
     passos.push({
       titulo: "4. Regime Híbrido, sobre R$1.000 de venda",
       linhas: linhasHibrido,
-      nota: `Crédito de entrada de ${creditoPct}% descontado do CBS e IBS (insumos que você compra). IS não entra na base do Simples Nacional.`,
+      nota: `A parcela de CBS e IBS sai do DAS (LC 123, Art. 13, §9º). Crédito de entrada de ${creditoPct}% descontado do CBS e IBS (insumos que você compra). A calculadora da Receita trata o Imposto Seletivo como fora da receita bruta do Simples.`,
     });
 
     // Passo 5: Break-even
     if (r.break_even_b2b_pct !== null) {
       const extra = r.hibrido.custo_por_operacao - r.normal.custo_por_operacao;
-      const credB2b = r.hibrido.credito_comprador_b2b;
+      const credB2b = r.hibrido.credito_comprador_b2b - r.normal.credito_comprador_b2b;
       passos.push({
         titulo: "5. Break-even B2B, a partir de quando o Híbrido vale",
         linhas: [
           { label: `Custo extra do Híbrido: R$1.000 × Híbrido − R$1.000 × Normal`, valor: brlOp(extra) },
-          { label: `Crédito gerado por venda B2B no Híbrido`, valor: brlOp(credB2b) },
-          { label: `Break-even = custo extra ÷ crédito B2B = ${brlOp(extra)} ÷ ${brlOp(credB2b)}`, valor: `${r.break_even_b2b_pct.toFixed(1)}% de clientes B2B`, destaque: true },
+          { label: `Crédito extra gerado por venda B2B no Híbrido (Híbrido menos DAS comum)`, valor: brlOp(credB2b) },
+          { label: `Break-even = custo extra ÷ crédito extra B2B = ${brlOp(extra)} ÷ ${brlOp(credB2b)}`, valor: `${r.break_even_b2b_pct.toFixed(1)}% de clientes B2B`, destaque: true },
           { label: "Seu perfil informado", valor: `${r.percentual_b2b_atual.toFixed(0)}% de clientes B2B` },
           { label: "Resultado", valor: r.percentual_b2b_atual >= r.break_even_b2b_pct ? "Híbrido vantajoso" : "DAS Normal vantajoso", destaque: true },
         ],
@@ -602,7 +627,7 @@ function MemoriaCalculo({ r, creditoPct }: { r: SimplesAnaliseOutput; creditoPct
         </div>
       ))}
       <p className="text-[11px] text-ink-400 pt-2 border-t border-ink-100">
-        Base legal: LC 214/2025 (Arts. 350-357, 156-A CF/88, Art. 47 §9) · CGSN Res. 190/2026 · NT 2026.005 Receita Federal
+        Base legal: LC 123 (Art. 13, §§ 9º a 11, e Art. 23) e LC 214/2025 (Arts. 41 §3º, 47 §9º e 348, Anexos XVIII a XXIII) · Calculadora RTC Simples Nacional (Receita Federal)
       </p>
     </div>
   );

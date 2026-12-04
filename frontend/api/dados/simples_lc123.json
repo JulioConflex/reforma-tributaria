@@ -1,0 +1,2576 @@
+{
+ "fonte": "LC 214/2025: Arts. 516 a 520 e Anexos XVIII a XXIII (nova redação dos Anexos I a V e novo Anexo VII da LC 123/2006), texto vigente com as alterações da LC 227/2026. Transcrição automática do texto da lei com validação (cada partilha soma 100%).",
+ "unidades": "aliquota_nominal, partilha e coeficientes em fração (0.04 = 4,00%); limites e valor_deduzir em reais; MEI em reais por mês",
+ "limites": {
+  "receita_bruta_anual": 4800000.0,
+  "sublimite_icms_iss_ibs": 3600000.0,
+  "mei_receita_anual": 81000.0,
+  "fator_r": 0.28,
+  "fonte_sublimite": "LC 123, Art. 13-A (redação da LC 214/2025, Art. 517): R$ 3.600.000,00 para recolhimento de ICMS, ISS e IBS no Simples Nacional; acima disso esses tributos são recolhidos fora do DAS e a CBS permanece no DAS."
+ },
+ "regras": {
+  "opcao_regime_regular": "LC 123, Art. 13, §§ 9º a 11 (LC 214/2025, Art. 517, e LC 227/2026): o optante pode apurar IBS e CBS pelo regime regular, caso em que as parcelas desses tributos não são cobradas no DAS. Opção por semestre (iniciados em janeiro e julho), irretratável no período, exercida em setembro e março anteriores ao semestre.",
+  "credito_adquirente": "LC 214/2025, Art. 47, § 9º, e LC 123, Art. 23, §§ 1º-A e 2º: o adquirente do regime regular se credita de IBS e CBS em montante equivalente ao devido no regime único, isto é, alíquota efetiva x partilha de CBS e IBS da faixa. Optante que não aderir ao regime regular não toma crédito.",
+  "industria": "LC 123, Art. 18, §§ 4º e 5º (LC 214/2025, Art. 517, efeitos a partir de 1º/1/2027): a indústria passa ao Anexo I, exceto a venda de mercadorias com IPI mantido (ZFM), que segue no Anexo II.",
+  "2026": "LC 214/2025, Art. 348, III, c: em 2026 as alíquotas-teste de IBS e CBS não se aplicam aos optantes do Simples Nacional.",
+  "2033": "A partir de 2033 o ICMS e o ISS deixam de existir (LC 214/2025, Art. 543) e a partilha passa a ter apenas IBS e CBS como tributos sobre o consumo."
+ },
+ "anexos": {
+  "I": {
+   "nome": "Comércio",
+   "tabelas": [
+    {
+     "inicio": 2027,
+     "fim": 2028,
+     "faixas": [
+      {
+       "faixa": 1,
+       "limite_inferior": 0.0,
+       "limite_superior": 180000.0,
+       "aliquota_nominal": 0.04,
+       "valor_deduzir": 0.0
+      },
+      {
+       "faixa": 2,
+       "limite_inferior": 180000.01,
+       "limite_superior": 360000.0,
+       "aliquota_nominal": 0.073,
+       "valor_deduzir": 5940.0
+      },
+      {
+       "faixa": 3,
+       "limite_inferior": 360000.01,
+       "limite_superior": 720000.0,
+       "aliquota_nominal": 0.095,
+       "valor_deduzir": 13860.0
+      },
+      {
+       "faixa": 4,
+       "limite_inferior": 720000.01,
+       "limite_superior": 1800000.0,
+       "aliquota_nominal": 0.107,
+       "valor_deduzir": 22500.0
+      },
+      {
+       "faixa": 5,
+       "limite_inferior": 1800000.01,
+       "limite_superior": 3600000.0,
+       "aliquota_nominal": 0.143,
+       "valor_deduzir": 87300.0
+      },
+      {
+       "faixa": 6,
+       "limite_inferior": 3600000.01,
+       "limite_superior": 4800000.0,
+       "aliquota_nominal": 0.189,
+       "valor_deduzir": 378000.0
+      }
+     ]
+    },
+    {
+     "inicio": 2029,
+     "fim": null,
+     "faixas": [
+      {
+       "faixa": 1,
+       "limite_inferior": 0.0,
+       "limite_superior": 180000.0,
+       "aliquota_nominal": 0.04,
+       "valor_deduzir": 0.0
+      },
+      {
+       "faixa": 2,
+       "limite_inferior": 180000.01,
+       "limite_superior": 360000.0,
+       "aliquota_nominal": 0.073,
+       "valor_deduzir": 5940.0
+      },
+      {
+       "faixa": 3,
+       "limite_inferior": 360000.01,
+       "limite_superior": 720000.0,
+       "aliquota_nominal": 0.095,
+       "valor_deduzir": 13860.0
+      },
+      {
+       "faixa": 4,
+       "limite_inferior": 720000.01,
+       "limite_superior": 1800000.0,
+       "aliquota_nominal": 0.107,
+       "valor_deduzir": 22500.0
+      },
+      {
+       "faixa": 5,
+       "limite_inferior": 1800000.01,
+       "limite_superior": 3600000.0,
+       "aliquota_nominal": 0.143,
+       "valor_deduzir": 87300.0
+      },
+      {
+       "faixa": 6,
+       "limite_inferior": 3600000.01,
+       "limite_superior": 4800000.0,
+       "aliquota_nominal": 0.19,
+       "valor_deduzir": 378000.0
+      }
+     ]
+    }
+   ],
+   "partilhas": [
+    {
+     "inicio": 2027,
+     "fim": 2028,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "CPP",
+      "ICMS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.1533,
+       "CPP": 0.415,
+       "ICMS": 0.34,
+       "IBS": 0.0017
+      },
+      "2": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.1533,
+       "CPP": 0.415,
+       "ICMS": 0.34,
+       "IBS": 0.0017
+      },
+      "3": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.1533,
+       "CPP": 0.42,
+       "ICMS": 0.335,
+       "IBS": 0.0017
+      },
+      "4": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.1533,
+       "CPP": 0.42,
+       "ICMS": 0.335,
+       "IBS": 0.0017
+      },
+      "5": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.1533,
+       "CPP": 0.42,
+       "ICMS": 0.335,
+       "IBS": 0.0017
+      },
+      "6": {
+       "IRPJ": 0.1358,
+       "CSLL": 0.1006,
+       "CBS": 0.3402,
+       "CPP": 0.4234,
+       "ICMS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2029,
+     "fim": 2029,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "CPP",
+      "ICMS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.415,
+       "ICMS": 0.306,
+       "IBS": 0.034
+      },
+      "2": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.415,
+       "ICMS": 0.306,
+       "IBS": 0.034
+      },
+      "3": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.42,
+       "ICMS": 0.3015,
+       "IBS": 0.0335
+      },
+      "4": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.42,
+       "ICMS": 0.3015,
+       "IBS": 0.0335
+      },
+      "5": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.42,
+       "ICMS": 0.3015,
+       "IBS": 0.0335
+      },
+      "6": {
+       "IRPJ": 0.135,
+       "CSLL": 0.1,
+       "CBS": 0.344,
+       "CPP": 0.421,
+       "ICMS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2030,
+     "fim": 2030,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "CPP",
+      "ICMS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.415,
+       "ICMS": 0.272,
+       "IBS": 0.068
+      },
+      "2": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.415,
+       "ICMS": 0.272,
+       "IBS": 0.068
+      },
+      "3": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.42,
+       "ICMS": 0.268,
+       "IBS": 0.067
+      },
+      "4": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.42,
+       "ICMS": 0.268,
+       "IBS": 0.067
+      },
+      "5": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.42,
+       "ICMS": 0.268,
+       "IBS": 0.067
+      },
+      "6": {
+       "IRPJ": 0.135,
+       "CSLL": 0.1,
+       "CBS": 0.344,
+       "CPP": 0.421,
+       "ICMS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2031,
+     "fim": 2031,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "CPP",
+      "ICMS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.415,
+       "ICMS": 0.238,
+       "IBS": 0.102
+      },
+      "2": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.415,
+       "ICMS": 0.238,
+       "IBS": 0.102
+      },
+      "3": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.42,
+       "ICMS": 0.2345,
+       "IBS": 0.1005
+      },
+      "4": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.42,
+       "ICMS": 0.2345,
+       "IBS": 0.1005
+      },
+      "5": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.42,
+       "ICMS": 0.2345,
+       "IBS": 0.1005
+      },
+      "6": {
+       "IRPJ": 0.135,
+       "CSLL": 0.1,
+       "CBS": 0.344,
+       "CPP": 0.421,
+       "ICMS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2032,
+     "fim": 2032,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "CPP",
+      "ICMS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.415,
+       "ICMS": 0.204,
+       "IBS": 0.136
+      },
+      "2": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.415,
+       "ICMS": 0.204,
+       "IBS": 0.136
+      },
+      "3": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.42,
+       "ICMS": 0.201,
+       "IBS": 0.134
+      },
+      "4": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.42,
+       "ICMS": 0.201,
+       "IBS": 0.134
+      },
+      "5": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.42,
+       "ICMS": 0.201,
+       "IBS": 0.134
+      },
+      "6": {
+       "IRPJ": 0.135,
+       "CSLL": 0.1,
+       "CBS": 0.344,
+       "CPP": 0.421,
+       "ICMS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2033,
+     "fim": null,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "CPP",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.415,
+       "IBS": 0.34
+      },
+      "2": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.415,
+       "IBS": 0.34
+      },
+      "3": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.42,
+       "IBS": 0.335
+      },
+      "4": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.42,
+       "IBS": 0.335
+      },
+      "5": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.155,
+       "CPP": 0.42,
+       "IBS": 0.335
+      },
+      "6": {
+       "IRPJ": 0.135,
+       "CSLL": 0.1,
+       "CBS": 0.344,
+       "CPP": 0.421,
+       "IBS": 0.0
+      }
+     }
+    }
+   ],
+   "teto_iss": []
+  },
+  "II": {
+   "nome": "Indústria",
+   "tabelas": [
+    {
+     "inicio": 2027,
+     "fim": 2028,
+     "faixas": [
+      {
+       "faixa": 1,
+       "limite_inferior": 0.0,
+       "limite_superior": 180000.0,
+       "aliquota_nominal": 0.045,
+       "valor_deduzir": 0.0
+      },
+      {
+       "faixa": 2,
+       "limite_inferior": 180000.01,
+       "limite_superior": 360000.0,
+       "aliquota_nominal": 0.078,
+       "valor_deduzir": 5940.0
+      },
+      {
+       "faixa": 3,
+       "limite_inferior": 360000.01,
+       "limite_superior": 720000.0,
+       "aliquota_nominal": 0.1,
+       "valor_deduzir": 13860.0
+      },
+      {
+       "faixa": 4,
+       "limite_inferior": 720000.01,
+       "limite_superior": 1800000.0,
+       "aliquota_nominal": 0.112,
+       "valor_deduzir": 22500.0
+      },
+      {
+       "faixa": 5,
+       "limite_inferior": 1800000.01,
+       "limite_superior": 3600000.0,
+       "aliquota_nominal": 0.147,
+       "valor_deduzir": 85500.0
+      },
+      {
+       "faixa": 6,
+       "limite_inferior": 3600000.01,
+       "limite_superior": 4800000.0,
+       "aliquota_nominal": 0.299,
+       "valor_deduzir": 720000.0
+      }
+     ]
+    },
+    {
+     "inicio": 2029,
+     "fim": null,
+     "faixas": [
+      {
+       "faixa": 1,
+       "limite_inferior": 0.0,
+       "limite_superior": 180000.0,
+       "aliquota_nominal": 0.045,
+       "valor_deduzir": 0.0
+      },
+      {
+       "faixa": 2,
+       "limite_inferior": 180000.01,
+       "limite_superior": 360000.0,
+       "aliquota_nominal": 0.078,
+       "valor_deduzir": 5940.0
+      },
+      {
+       "faixa": 3,
+       "limite_inferior": 360000.01,
+       "limite_superior": 720000.0,
+       "aliquota_nominal": 0.1,
+       "valor_deduzir": 13860.0
+      },
+      {
+       "faixa": 4,
+       "limite_inferior": 720000.01,
+       "limite_superior": 1800000.0,
+       "aliquota_nominal": 0.112,
+       "valor_deduzir": 22500.0
+      },
+      {
+       "faixa": 5,
+       "limite_inferior": 1800000.01,
+       "limite_superior": 3600000.0,
+       "aliquota_nominal": 0.147,
+       "valor_deduzir": 85500.0
+      },
+      {
+       "faixa": 6,
+       "limite_inferior": 3600000.01,
+       "limite_superior": 4800000.0,
+       "aliquota_nominal": 0.3,
+       "valor_deduzir": 720000.0
+      }
+     ]
+    }
+   ],
+   "partilhas": [
+    {
+     "inicio": 2027,
+     "fim": 2028,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "CPP",
+      "IPI",
+      "ICMS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.1385,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.32,
+       "IBS": 0.0015
+      },
+      "2": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.1385,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.32,
+       "IBS": 0.0015
+      },
+      "3": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.1385,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.32,
+       "IBS": 0.0015
+      },
+      "4": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.1385,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.32,
+       "IBS": 0.0015
+      },
+      "5": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.1385,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.32,
+       "IBS": 0.0015
+      },
+      "6": {
+       "IRPJ": 0.0853,
+       "CSLL": 0.0753,
+       "CBS": 0.2522,
+       "CPP": 0.2359,
+       "IPI": 0.3513,
+       "ICMS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2029,
+     "fim": 2029,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "CPP",
+      "IPI",
+      "ICMS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.288,
+       "IBS": 0.032
+      },
+      "2": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.288,
+       "IBS": 0.032
+      },
+      "3": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.288,
+       "IBS": 0.032
+      },
+      "4": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.288,
+       "IBS": 0.032
+      },
+      "5": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.288,
+       "IBS": 0.032
+      },
+      "6": {
+       "IRPJ": 0.085,
+       "CSLL": 0.075,
+       "CBS": 0.255,
+       "CPP": 0.235,
+       "IPI": 0.35,
+       "ICMS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2030,
+     "fim": 2030,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "CPP",
+      "IPI",
+      "ICMS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.256,
+       "IBS": 0.064
+      },
+      "2": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.256,
+       "IBS": 0.064
+      },
+      "3": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.256,
+       "IBS": 0.064
+      },
+      "4": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.256,
+       "IBS": 0.064
+      },
+      "5": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.256,
+       "IBS": 0.064
+      },
+      "6": {
+       "IRPJ": 0.085,
+       "CSLL": 0.075,
+       "CBS": 0.255,
+       "CPP": 0.235,
+       "IPI": 0.35,
+       "ICMS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2031,
+     "fim": 2031,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "CPP",
+      "IPI",
+      "ICMS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.224,
+       "IBS": 0.096
+      },
+      "2": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.224,
+       "IBS": 0.096
+      },
+      "3": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.224,
+       "IBS": 0.096
+      },
+      "4": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.224,
+       "IBS": 0.096
+      },
+      "5": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.224,
+       "IBS": 0.096
+      },
+      "6": {
+       "IRPJ": 0.085,
+       "CSLL": 0.075,
+       "CBS": 0.255,
+       "CPP": 0.235,
+       "IPI": 0.35,
+       "ICMS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2032,
+     "fim": 2032,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "CPP",
+      "IPI",
+      "ICMS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.192,
+       "IBS": 0.128
+      },
+      "2": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.192,
+       "IBS": 0.128
+      },
+      "3": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.192,
+       "IBS": 0.128
+      },
+      "4": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.192,
+       "IBS": 0.128
+      },
+      "5": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "ICMS": 0.192,
+       "IBS": 0.128
+      },
+      "6": {
+       "IRPJ": 0.085,
+       "CSLL": 0.075,
+       "CBS": 0.255,
+       "CPP": 0.235,
+       "IPI": 0.35,
+       "ICMS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2033,
+     "fim": null,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "CPP",
+      "IPI",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "IBS": 0.32
+      },
+      "2": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "IBS": 0.32
+      },
+      "3": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "IBS": 0.32
+      },
+      "4": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "IBS": 0.32
+      },
+      "5": {
+       "IRPJ": 0.055,
+       "CSLL": 0.035,
+       "CBS": 0.14,
+       "CPP": 0.375,
+       "IPI": 0.075,
+       "IBS": 0.32
+      },
+      "6": {
+       "IRPJ": 0.085,
+       "CSLL": 0.075,
+       "CBS": 0.255,
+       "CPP": 0.235,
+       "IPI": 0.35,
+       "IBS": 0.0
+      }
+     }
+    }
+   ],
+   "teto_iss": []
+  },
+  "III": {
+   "nome": "Locação de bens móveis e serviços não relacionados no § 5º-C do art. 18",
+   "tabelas": [
+    {
+     "inicio": 2027,
+     "fim": 2028,
+     "faixas": [
+      {
+       "faixa": 1,
+       "limite_inferior": 0.0,
+       "limite_superior": 180000.0,
+       "aliquota_nominal": 0.06,
+       "valor_deduzir": 0.0
+      },
+      {
+       "faixa": 2,
+       "limite_inferior": 180000.01,
+       "limite_superior": 360000.0,
+       "aliquota_nominal": 0.112,
+       "valor_deduzir": 9360.0
+      },
+      {
+       "faixa": 3,
+       "limite_inferior": 360000.01,
+       "limite_superior": 720000.0,
+       "aliquota_nominal": 0.135,
+       "valor_deduzir": 17640.0
+      },
+      {
+       "faixa": 4,
+       "limite_inferior": 720000.01,
+       "limite_superior": 1800000.0,
+       "aliquota_nominal": 0.16,
+       "valor_deduzir": 35640.0
+      },
+      {
+       "faixa": 5,
+       "limite_inferior": 1800000.01,
+       "limite_superior": 3600000.0,
+       "aliquota_nominal": 0.21,
+       "valor_deduzir": 125640.0
+      },
+      {
+       "faixa": 6,
+       "limite_inferior": 3600000.01,
+       "limite_superior": 4800000.0,
+       "aliquota_nominal": 0.329,
+       "valor_deduzir": 648000.0
+      }
+     ]
+    },
+    {
+     "inicio": 2029,
+     "fim": null,
+     "faixas": [
+      {
+       "faixa": 1,
+       "limite_inferior": 0.0,
+       "limite_superior": 180000.0,
+       "aliquota_nominal": 0.06,
+       "valor_deduzir": 0.0
+      },
+      {
+       "faixa": 2,
+       "limite_inferior": 180000.01,
+       "limite_superior": 360000.0,
+       "aliquota_nominal": 0.112,
+       "valor_deduzir": 9360.0
+      },
+      {
+       "faixa": 3,
+       "limite_inferior": 360000.01,
+       "limite_superior": 720000.0,
+       "aliquota_nominal": 0.135,
+       "valor_deduzir": 17640.0
+      },
+      {
+       "faixa": 4,
+       "limite_inferior": 720000.01,
+       "limite_superior": 1800000.0,
+       "aliquota_nominal": 0.16,
+       "valor_deduzir": 35640.0
+      },
+      {
+       "faixa": 5,
+       "limite_inferior": 1800000.01,
+       "limite_superior": 3600000.0,
+       "aliquota_nominal": 0.21,
+       "valor_deduzir": 125640.0
+      },
+      {
+       "faixa": 6,
+       "limite_inferior": 3600000.01,
+       "limite_superior": 4800000.0,
+       "aliquota_nominal": 0.33,
+       "valor_deduzir": 648000.0
+      }
+     ]
+    }
+   ],
+   "partilhas": [
+    {
+     "inicio": 2027,
+     "fim": 2028,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "CPP",
+      "ISS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.1543,
+       "CPP": 0.434,
+       "ISS": 0.335,
+       "IBS": 0.0017
+      },
+      "2": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.1691,
+       "CPP": 0.434,
+       "ISS": 0.32,
+       "IBS": 0.0019
+      },
+      "3": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.1641,
+       "CPP": 0.434,
+       "ISS": 0.325,
+       "IBS": 0.0019
+      },
+      "4": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.1641,
+       "CPP": 0.434,
+       "ISS": 0.325,
+       "IBS": 0.0019
+      },
+      "5": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.1543,
+       "CPP": 0.434,
+       "ISS": 0.335,
+       "IBS": 0.0017
+      },
+      "6": {
+       "IRPJ": 0.3509,
+       "CSLL": 0.1504,
+       "CBS": 0.1929,
+       "CPP": 0.3058,
+       "ISS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2029,
+     "fim": 2029,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "CPP",
+      "ISS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.156,
+       "CPP": 0.434,
+       "ISS": 0.3015,
+       "IBS": 0.0335
+      },
+      "2": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.171,
+       "CPP": 0.434,
+       "ISS": 0.288,
+       "IBS": 0.032
+      },
+      "3": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.166,
+       "CPP": 0.434,
+       "ISS": 0.2925,
+       "IBS": 0.0325
+      },
+      "4": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.166,
+       "CPP": 0.434,
+       "ISS": 0.2925,
+       "IBS": 0.0325
+      },
+      "5": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.156,
+       "CPP": 0.434,
+       "ISS": 0.3015,
+       "IBS": 0.0335
+      },
+      "6": {
+       "IRPJ": 0.35,
+       "CSLL": 0.15,
+       "CBS": 0.195,
+       "CPP": 0.305,
+       "ISS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2030,
+     "fim": 2030,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "CPP",
+      "ISS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.156,
+       "CPP": 0.434,
+       "ISS": 0.268,
+       "IBS": 0.067
+      },
+      "2": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.171,
+       "CPP": 0.434,
+       "ISS": 0.256,
+       "IBS": 0.064
+      },
+      "3": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.166,
+       "CPP": 0.434,
+       "ISS": 0.26,
+       "IBS": 0.065
+      },
+      "4": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.166,
+       "CPP": 0.434,
+       "ISS": 0.26,
+       "IBS": 0.065
+      },
+      "5": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.156,
+       "CPP": 0.434,
+       "ISS": 0.268,
+       "IBS": 0.067
+      },
+      "6": {
+       "IRPJ": 0.35,
+       "CSLL": 0.15,
+       "CBS": 0.195,
+       "CPP": 0.305,
+       "ISS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2031,
+     "fim": 2031,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "CPP",
+      "ISS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.156,
+       "CPP": 0.434,
+       "ISS": 0.2345,
+       "IBS": 0.1005
+      },
+      "2": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.171,
+       "CPP": 0.434,
+       "ISS": 0.224,
+       "IBS": 0.096
+      },
+      "3": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.166,
+       "CPP": 0.434,
+       "ISS": 0.2275,
+       "IBS": 0.0975
+      },
+      "4": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.166,
+       "CPP": 0.434,
+       "ISS": 0.2275,
+       "IBS": 0.0975
+      },
+      "5": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.156,
+       "CPP": 0.434,
+       "ISS": 0.2345,
+       "IBS": 0.1005
+      },
+      "6": {
+       "IRPJ": 0.35,
+       "CSLL": 0.15,
+       "CBS": 0.195,
+       "CPP": 0.305,
+       "ISS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2032,
+     "fim": 2032,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "CPP",
+      "ISS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.156,
+       "CPP": 0.434,
+       "ISS": 0.201,
+       "IBS": 0.134
+      },
+      "2": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.171,
+       "CPP": 0.434,
+       "ISS": 0.192,
+       "IBS": 0.128
+      },
+      "3": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.166,
+       "CPP": 0.434,
+       "ISS": 0.195,
+       "IBS": 0.13
+      },
+      "4": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.166,
+       "CPP": 0.434,
+       "ISS": 0.195,
+       "IBS": 0.13
+      },
+      "5": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.156,
+       "CPP": 0.434,
+       "ISS": 0.201,
+       "IBS": 0.134
+      },
+      "6": {
+       "IRPJ": 0.35,
+       "CSLL": 0.15,
+       "CBS": 0.195,
+       "CPP": 0.305,
+       "ISS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2033,
+     "fim": null,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "CPP",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.156,
+       "CPP": 0.434,
+       "IBS": 0.335
+      },
+      "2": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.171,
+       "CPP": 0.434,
+       "IBS": 0.32
+      },
+      "3": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.166,
+       "CPP": 0.434,
+       "IBS": 0.325
+      },
+      "4": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.166,
+       "CPP": 0.434,
+       "IBS": 0.325
+      },
+      "5": {
+       "IRPJ": 0.04,
+       "CSLL": 0.035,
+       "CBS": 0.156,
+       "CPP": 0.434,
+       "IBS": 0.335
+      },
+      "6": {
+       "IRPJ": 0.35,
+       "CSLL": 0.15,
+       "CBS": 0.195,
+       "CPP": 0.305,
+       "IBS": 0.0
+      }
+     }
+    }
+   ],
+   "teto_iss": [
+    {
+     "inicio": 2027,
+     "fim": 2028,
+     "teto_iss": 0.05,
+     "faixa": 5,
+     "aliquota_efetiva_acima_de": 0.1492537,
+     "regra": "Acima desse limiar de alíquota efetiva na 5ª faixa, o ISS fica fixo no teto e o excedente da alíquota efetiva sobre o teto é repartido entre os demais tributos pelos coeficientes abaixo.",
+     "coeficientes": {
+      "IRPJ": 0.0602,
+      "CSLL": 0.0526,
+      "CBS": 0.232,
+      "CPP": 0.6526,
+      "ISS": "FIXO",
+      "IBS": 0.0026
+     }
+    },
+    {
+     "inicio": 2029,
+     "fim": 2029,
+     "teto_iss": 0.045,
+     "faixa": 5,
+     "aliquota_efetiva_acima_de": 0.1492537,
+     "regra": "Acima desse limiar de alíquota efetiva na 5ª faixa, o ISS fica fixo no teto e o excedente da alíquota efetiva sobre o teto é repartido entre os demais tributos pelos coeficientes abaixo.",
+     "coeficientes": {
+      "IRPJ": 0.0573,
+      "CSLL": 0.0501,
+      "CBS": 0.2233,
+      "CPP": 0.6213,
+      "ISS": "FIXO",
+      "IBS": 0.048
+     }
+    },
+    {
+     "inicio": 2030,
+     "fim": 2030,
+     "teto_iss": 0.04,
+     "faixa": 5,
+     "aliquota_efetiva_acima_de": 0.1492537,
+     "regra": "Acima desse limiar de alíquota efetiva na 5ª faixa, o ISS fica fixo no teto e o excedente da alíquota efetiva sobre o teto é repartido entre os demais tributos pelos coeficientes abaixo.",
+     "coeficientes": {
+      "IRPJ": 0.0546,
+      "CSLL": 0.0478,
+      "CBS": 0.2131,
+      "CPP": 0.5929,
+      "ISS": "FIXO",
+      "IBS": 0.0915
+     }
+    },
+    {
+     "inicio": 2031,
+     "fim": 2031,
+     "teto_iss": 0.035,
+     "faixa": 5,
+     "aliquota_efetiva_acima_de": 0.1492537,
+     "regra": "Acima desse limiar de alíquota efetiva na 5ª faixa, o ISS fica fixo no teto e o excedente da alíquota efetiva sobre o teto é repartido entre os demais tributos pelos coeficientes abaixo.",
+     "coeficientes": {
+      "IRPJ": 0.0523,
+      "CSLL": 0.0457,
+      "CBS": 0.2038,
+      "CPP": 0.5669,
+      "ISS": "FIXO",
+      "IBS": 0.1313
+     }
+    },
+    {
+     "inicio": 2032,
+     "fim": 2032,
+     "teto_iss": 0.03,
+     "faixa": 5,
+     "aliquota_efetiva_acima_de": 0.1492537,
+     "regra": "Acima desse limiar de alíquota efetiva na 5ª faixa, o ISS fica fixo no teto e o excedente da alíquota efetiva sobre o teto é repartido entre os demais tributos pelos coeficientes abaixo.",
+     "coeficientes": {
+      "IRPJ": 0.0501,
+      "CSLL": 0.0438,
+      "CBS": 0.1952,
+      "CPP": 0.5432,
+      "ISS": "FIXO",
+      "IBS": 0.1677
+     }
+    }
+   ]
+  },
+  "IV": {
+   "nome": "Serviços relacionados no § 5º-C do art. 18",
+   "tabelas": [
+    {
+     "inicio": 2027,
+     "fim": 2028,
+     "faixas": [
+      {
+       "faixa": 1,
+       "limite_inferior": 0.0,
+       "limite_superior": 180000.0,
+       "aliquota_nominal": 0.045,
+       "valor_deduzir": 0.0
+      },
+      {
+       "faixa": 2,
+       "limite_inferior": 180000.01,
+       "limite_superior": 360000.0,
+       "aliquota_nominal": 0.09,
+       "valor_deduzir": 8100.0
+      },
+      {
+       "faixa": 3,
+       "limite_inferior": 360000.01,
+       "limite_superior": 720000.0,
+       "aliquota_nominal": 0.102,
+       "valor_deduzir": 12420.0
+      },
+      {
+       "faixa": 4,
+       "limite_inferior": 720000.01,
+       "limite_superior": 1800000.0,
+       "aliquota_nominal": 0.14,
+       "valor_deduzir": 39780.0
+      },
+      {
+       "faixa": 5,
+       "limite_inferior": 1800000.01,
+       "limite_superior": 3600000.0,
+       "aliquota_nominal": 0.22,
+       "valor_deduzir": 183780.0
+      },
+      {
+       "faixa": 6,
+       "limite_inferior": 3600000.01,
+       "limite_superior": 4800000.0,
+       "aliquota_nominal": 0.329,
+       "valor_deduzir": 828000.0
+      }
+     ]
+    },
+    {
+     "inicio": 2029,
+     "fim": null,
+     "faixas": [
+      {
+       "faixa": 1,
+       "limite_inferior": 0.0,
+       "limite_superior": 180000.0,
+       "aliquota_nominal": 0.045,
+       "valor_deduzir": 0.0
+      },
+      {
+       "faixa": 2,
+       "limite_inferior": 180000.01,
+       "limite_superior": 360000.0,
+       "aliquota_nominal": 0.09,
+       "valor_deduzir": 8100.0
+      },
+      {
+       "faixa": 3,
+       "limite_inferior": 360000.01,
+       "limite_superior": 720000.0,
+       "aliquota_nominal": 0.102,
+       "valor_deduzir": 12420.0
+      },
+      {
+       "faixa": 4,
+       "limite_inferior": 720000.01,
+       "limite_superior": 1800000.0,
+       "aliquota_nominal": 0.14,
+       "valor_deduzir": 39780.0
+      },
+      {
+       "faixa": 5,
+       "limite_inferior": 1800000.01,
+       "limite_superior": 3600000.0,
+       "aliquota_nominal": 0.22,
+       "valor_deduzir": 183780.0
+      },
+      {
+       "faixa": 6,
+       "limite_inferior": 3600000.01,
+       "limite_superior": 4800000.0,
+       "aliquota_nominal": 0.33,
+       "valor_deduzir": 828000.0
+      }
+     ]
+    }
+   ],
+   "partilhas": [
+    {
+     "inicio": 2027,
+     "fim": 2028,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "ISS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.188,
+       "CSLL": 0.152,
+       "CBS": 0.2126,
+       "ISS": 0.445,
+       "IBS": 0.0024
+      },
+      "2": {
+       "IRPJ": 0.198,
+       "CSLL": 0.152,
+       "CBS": 0.2473,
+       "ISS": 0.4,
+       "IBS": 0.0027
+      },
+      "3": {
+       "IRPJ": 0.208,
+       "CSLL": 0.152,
+       "CBS": 0.2374,
+       "ISS": 0.4,
+       "IBS": 0.0026
+      },
+      "4": {
+       "IRPJ": 0.178,
+       "CSLL": 0.192,
+       "CBS": 0.2275,
+       "ISS": 0.4,
+       "IBS": 0.0025
+      },
+      "5": {
+       "IRPJ": 0.188,
+       "CSLL": 0.192,
+       "CBS": 0.2176,
+       "ISS": 0.4,
+       "IBS": 0.0024
+      },
+      "6": {
+       "IRPJ": 0.5371,
+       "CSLL": 0.2159,
+       "CBS": 0.247,
+       "ISS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2029,
+     "fim": 2029,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "ISS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.188,
+       "CSLL": 0.152,
+       "CBS": 0.215,
+       "ISS": 0.4005,
+       "IBS": 0.0445
+      },
+      "2": {
+       "IRPJ": 0.198,
+       "CSLL": 0.152,
+       "CBS": 0.25,
+       "ISS": 0.36,
+       "IBS": 0.04
+      },
+      "3": {
+       "IRPJ": 0.208,
+       "CSLL": 0.152,
+       "CBS": 0.24,
+       "ISS": 0.36,
+       "IBS": 0.04
+      },
+      "4": {
+       "IRPJ": 0.178,
+       "CSLL": 0.192,
+       "CBS": 0.23,
+       "ISS": 0.36,
+       "IBS": 0.04
+      },
+      "5": {
+       "IRPJ": 0.188,
+       "CSLL": 0.192,
+       "CBS": 0.22,
+       "ISS": 0.36,
+       "IBS": 0.04
+      },
+      "6": {
+       "IRPJ": 0.535,
+       "CSLL": 0.215,
+       "CBS": 0.25,
+       "ISS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2030,
+     "fim": 2030,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "ISS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.188,
+       "CSLL": 0.152,
+       "CBS": 0.215,
+       "ISS": 0.356,
+       "IBS": 0.089
+      },
+      "2": {
+       "IRPJ": 0.198,
+       "CSLL": 0.152,
+       "CBS": 0.25,
+       "ISS": 0.32,
+       "IBS": 0.08
+      },
+      "3": {
+       "IRPJ": 0.208,
+       "CSLL": 0.152,
+       "CBS": 0.24,
+       "ISS": 0.32,
+       "IBS": 0.08
+      },
+      "4": {
+       "IRPJ": 0.178,
+       "CSLL": 0.192,
+       "CBS": 0.23,
+       "ISS": 0.32,
+       "IBS": 0.08
+      },
+      "5": {
+       "IRPJ": 0.188,
+       "CSLL": 0.192,
+       "CBS": 0.22,
+       "ISS": 0.32,
+       "IBS": 0.08
+      },
+      "6": {
+       "IRPJ": 0.535,
+       "CSLL": 0.215,
+       "CBS": 0.25,
+       "ISS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2031,
+     "fim": 2031,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "ISS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.188,
+       "CSLL": 0.152,
+       "CBS": 0.215,
+       "ISS": 0.3115,
+       "IBS": 0.1335
+      },
+      "2": {
+       "IRPJ": 0.198,
+       "CSLL": 0.152,
+       "CBS": 0.25,
+       "ISS": 0.28,
+       "IBS": 0.12
+      },
+      "3": {
+       "IRPJ": 0.208,
+       "CSLL": 0.152,
+       "CBS": 0.24,
+       "ISS": 0.28,
+       "IBS": 0.12
+      },
+      "4": {
+       "IRPJ": 0.178,
+       "CSLL": 0.192,
+       "CBS": 0.23,
+       "ISS": 0.28,
+       "IBS": 0.12
+      },
+      "5": {
+       "IRPJ": 0.188,
+       "CSLL": 0.192,
+       "CBS": 0.22,
+       "ISS": 0.28,
+       "IBS": 0.12
+      },
+      "6": {
+       "IRPJ": 0.535,
+       "CSLL": 0.215,
+       "CBS": 0.25,
+       "ISS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2032,
+     "fim": 2032,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "ISS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.188,
+       "CSLL": 0.152,
+       "CBS": 0.215,
+       "ISS": 0.267,
+       "IBS": 0.178
+      },
+      "2": {
+       "IRPJ": 0.198,
+       "CSLL": 0.152,
+       "CBS": 0.25,
+       "ISS": 0.24,
+       "IBS": 0.16
+      },
+      "3": {
+       "IRPJ": 0.208,
+       "CSLL": 0.152,
+       "CBS": 0.24,
+       "ISS": 0.24,
+       "IBS": 0.16
+      },
+      "4": {
+       "IRPJ": 0.178,
+       "CSLL": 0.192,
+       "CBS": 0.23,
+       "ISS": 0.24,
+       "IBS": 0.16
+      },
+      "5": {
+       "IRPJ": 0.188,
+       "CSLL": 0.192,
+       "CBS": 0.22,
+       "ISS": 0.24,
+       "IBS": 0.16
+      },
+      "6": {
+       "IRPJ": 0.535,
+       "CSLL": 0.215,
+       "CBS": 0.25,
+       "ISS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2033,
+     "fim": null,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.188,
+       "CSLL": 0.152,
+       "CBS": 0.215,
+       "IBS": 0.445
+      },
+      "2": {
+       "IRPJ": 0.198,
+       "CSLL": 0.152,
+       "CBS": 0.25,
+       "IBS": 0.4
+      },
+      "3": {
+       "IRPJ": 0.208,
+       "CSLL": 0.152,
+       "CBS": 0.24,
+       "IBS": 0.4
+      },
+      "4": {
+       "IRPJ": 0.178,
+       "CSLL": 0.192,
+       "CBS": 0.23,
+       "IBS": 0.4
+      },
+      "5": {
+       "IRPJ": 0.188,
+       "CSLL": 0.192,
+       "CBS": 0.22,
+       "IBS": 0.4
+      },
+      "6": {
+       "IRPJ": 0.535,
+       "CSLL": 0.215,
+       "CBS": 0.25,
+       "IBS": 0.0
+      }
+     }
+    }
+   ],
+   "teto_iss": [
+    {
+     "inicio": 2027,
+     "fim": 2028,
+     "teto_iss": 0.05,
+     "faixa": 5,
+     "aliquota_efetiva_acima_de": 0.125,
+     "regra": "Acima desse limiar de alíquota efetiva na 5ª faixa, o ISS fica fixo no teto e o excedente da alíquota efetiva sobre o teto é repartido entre os demais tributos pelos coeficientes abaixo.",
+     "coeficientes": {
+      "IRPJ": 0.3133,
+      "CSLL": 0.32,
+      "CBS": 0.3627,
+      "ISS": "FIXO",
+      "IBS": 0.004
+     }
+    },
+    {
+     "inicio": 2029,
+     "fim": 2029,
+     "teto_iss": 0.045,
+     "faixa": 5,
+     "aliquota_efetiva_acima_de": 0.125,
+     "regra": "Acima desse limiar de alíquota efetiva na 5ª faixa, o ISS fica fixo no teto e o excedente da alíquota efetiva sobre o teto é repartido entre os demais tributos pelos coeficientes abaixo.",
+     "coeficientes": {
+      "IRPJ": 0.2938,
+      "CSLL": 0.3,
+      "CBS": 0.3438,
+      "ISS": "FIXO",
+      "IBS": 0.0625
+     }
+    },
+    {
+     "inicio": 2030,
+     "fim": 2030,
+     "teto_iss": 0.04,
+     "faixa": 5,
+     "aliquota_efetiva_acima_de": 0.125,
+     "regra": "Acima desse limiar de alíquota efetiva na 5ª faixa, o ISS fica fixo no teto e o excedente da alíquota efetiva sobre o teto é repartido entre os demais tributos pelos coeficientes abaixo.",
+     "coeficientes": {
+      "IRPJ": 0.2765,
+      "CSLL": 0.2824,
+      "CBS": 0.3235,
+      "ISS": "FIXO",
+      "IBS": 0.1176
+     }
+    },
+    {
+     "inicio": 2031,
+     "fim": 2031,
+     "teto_iss": 0.035,
+     "faixa": 5,
+     "aliquota_efetiva_acima_de": 0.125,
+     "regra": "Acima desse limiar de alíquota efetiva na 5ª faixa, o ISS fica fixo no teto e o excedente da alíquota efetiva sobre o teto é repartido entre os demais tributos pelos coeficientes abaixo.",
+     "coeficientes": {
+      "IRPJ": 0.2611,
+      "CSLL": 0.2667,
+      "CBS": 0.3056,
+      "ISS": "FIXO",
+      "IBS": 0.1667
+     }
+    },
+    {
+     "inicio": 2032,
+     "fim": 2032,
+     "teto_iss": 0.03,
+     "faixa": 5,
+     "aliquota_efetiva_acima_de": 0.125,
+     "regra": "Acima desse limiar de alíquota efetiva na 5ª faixa, o ISS fica fixo no teto e o excedente da alíquota efetiva sobre o teto é repartido entre os demais tributos pelos coeficientes abaixo.",
+     "coeficientes": {
+      "IRPJ": 0.2474,
+      "CSLL": 0.2526,
+      "CBS": 0.2895,
+      "ISS": "FIXO",
+      "IBS": 0.2105
+     }
+    }
+   ]
+  },
+  "V": {
+   "nome": "Serviços relacionados no § 5º-I do art. 18",
+   "tabelas": [
+    {
+     "inicio": 2027,
+     "fim": 2028,
+     "faixas": [
+      {
+       "faixa": 1,
+       "limite_inferior": 0.0,
+       "limite_superior": 180000.0,
+       "aliquota_nominal": 0.155,
+       "valor_deduzir": 0.0
+      },
+      {
+       "faixa": 2,
+       "limite_inferior": 180000.01,
+       "limite_superior": 360000.0,
+       "aliquota_nominal": 0.18,
+       "valor_deduzir": 4500.0
+      },
+      {
+       "faixa": 3,
+       "limite_inferior": 360000.01,
+       "limite_superior": 720000.0,
+       "aliquota_nominal": 0.195,
+       "valor_deduzir": 9900.0
+      },
+      {
+       "faixa": 4,
+       "limite_inferior": 720000.01,
+       "limite_superior": 1800000.0,
+       "aliquota_nominal": 0.205,
+       "valor_deduzir": 17100.0
+      },
+      {
+       "faixa": 5,
+       "limite_inferior": 1800000.01,
+       "limite_superior": 3600000.0,
+       "aliquota_nominal": 0.23,
+       "valor_deduzir": 62100.0
+      },
+      {
+       "faixa": 6,
+       "limite_inferior": 3600000.01,
+       "limite_superior": 4800000.0,
+       "aliquota_nominal": 0.304,
+       "valor_deduzir": 540000.0
+      }
+     ]
+    },
+    {
+     "inicio": 2029,
+     "fim": null,
+     "faixas": [
+      {
+       "faixa": 1,
+       "limite_inferior": 0.0,
+       "limite_superior": 180000.0,
+       "aliquota_nominal": 0.155,
+       "valor_deduzir": 0.0
+      },
+      {
+       "faixa": 2,
+       "limite_inferior": 180000.01,
+       "limite_superior": 360000.0,
+       "aliquota_nominal": 0.18,
+       "valor_deduzir": 4500.0
+      },
+      {
+       "faixa": 3,
+       "limite_inferior": 360000.01,
+       "limite_superior": 720000.0,
+       "aliquota_nominal": 0.195,
+       "valor_deduzir": 9900.0
+      },
+      {
+       "faixa": 4,
+       "limite_inferior": 720000.01,
+       "limite_superior": 1800000.0,
+       "aliquota_nominal": 0.205,
+       "valor_deduzir": 17100.0
+      },
+      {
+       "faixa": 5,
+       "limite_inferior": 1800000.01,
+       "limite_superior": 3600000.0,
+       "aliquota_nominal": 0.23,
+       "valor_deduzir": 62100.0
+      },
+      {
+       "faixa": 6,
+       "limite_inferior": 3600000.01,
+       "limite_superior": 4800000.0,
+       "aliquota_nominal": 0.305,
+       "valor_deduzir": 540000.0
+      }
+     ]
+    }
+   ],
+   "partilhas": [
+    {
+     "inicio": 2027,
+     "fim": 2028,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "CPP",
+      "ISS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.25,
+       "CSLL": 0.15,
+       "CBS": 0.1696,
+       "CPP": 0.2885,
+       "ISS": 0.14,
+       "IBS": 0.0019
+      },
+      "2": {
+       "IRPJ": 0.23,
+       "CSLL": 0.15,
+       "CBS": 0.1696,
+       "CPP": 0.2785,
+       "ISS": 0.17,
+       "IBS": 0.0019
+      },
+      "3": {
+       "IRPJ": 0.24,
+       "CSLL": 0.15,
+       "CBS": 0.1795,
+       "CPP": 0.2385,
+       "ISS": 0.19,
+       "IBS": 0.002
+      },
+      "4": {
+       "IRPJ": 0.21,
+       "CSLL": 0.15,
+       "CBS": 0.1894,
+       "CPP": 0.2385,
+       "ISS": 0.21,
+       "IBS": 0.0021
+      },
+      "5": {
+       "IRPJ": 0.23,
+       "CSLL": 0.125,
+       "CBS": 0.1696,
+       "CPP": 0.2385,
+       "ISS": 0.235,
+       "IBS": 0.0019
+      },
+      "6": {
+       "IRPJ": 0.351,
+       "CSLL": 0.1554,
+       "CBS": 0.1978,
+       "CPP": 0.2958,
+       "ISS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2029,
+     "fim": 2029,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "CPP",
+      "ISS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.25,
+       "CSLL": 0.15,
+       "CBS": 0.1715,
+       "CPP": 0.2885,
+       "ISS": 0.126,
+       "IBS": 0.014
+      },
+      "2": {
+       "IRPJ": 0.23,
+       "CSLL": 0.15,
+       "CBS": 0.1715,
+       "CPP": 0.2785,
+       "ISS": 0.153,
+       "IBS": 0.017
+      },
+      "3": {
+       "IRPJ": 0.24,
+       "CSLL": 0.15,
+       "CBS": 0.1815,
+       "CPP": 0.2385,
+       "ISS": 0.171,
+       "IBS": 0.019
+      },
+      "4": {
+       "IRPJ": 0.21,
+       "CSLL": 0.15,
+       "CBS": 0.1915,
+       "CPP": 0.2385,
+       "ISS": 0.189,
+       "IBS": 0.021
+      },
+      "5": {
+       "IRPJ": 0.23,
+       "CSLL": 0.125,
+       "CBS": 0.1715,
+       "CPP": 0.2385,
+       "ISS": 0.2115,
+       "IBS": 0.0235
+      },
+      "6": {
+       "IRPJ": 0.35,
+       "CSLL": 0.155,
+       "CBS": 0.2,
+       "CPP": 0.295,
+       "ISS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2030,
+     "fim": 2030,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "CPP",
+      "ISS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.25,
+       "CSLL": 0.15,
+       "CBS": 0.1715,
+       "CPP": 0.2885,
+       "ISS": 0.112,
+       "IBS": 0.028
+      },
+      "2": {
+       "IRPJ": 0.23,
+       "CSLL": 0.15,
+       "CBS": 0.1715,
+       "CPP": 0.2785,
+       "ISS": 0.136,
+       "IBS": 0.034
+      },
+      "3": {
+       "IRPJ": 0.24,
+       "CSLL": 0.15,
+       "CBS": 0.1815,
+       "CPP": 0.2385,
+       "ISS": 0.152,
+       "IBS": 0.038
+      },
+      "4": {
+       "IRPJ": 0.21,
+       "CSLL": 0.15,
+       "CBS": 0.1915,
+       "CPP": 0.2385,
+       "ISS": 0.168,
+       "IBS": 0.042
+      },
+      "5": {
+       "IRPJ": 0.23,
+       "CSLL": 0.125,
+       "CBS": 0.1715,
+       "CPP": 0.2385,
+       "ISS": 0.188,
+       "IBS": 0.047
+      },
+      "6": {
+       "IRPJ": 0.35,
+       "CSLL": 0.155,
+       "CBS": 0.2,
+       "CPP": 0.295,
+       "ISS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2031,
+     "fim": 2031,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "CPP",
+      "ISS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.25,
+       "CSLL": 0.15,
+       "CBS": 0.1715,
+       "CPP": 0.2885,
+       "ISS": 0.098,
+       "IBS": 0.042
+      },
+      "2": {
+       "IRPJ": 0.23,
+       "CSLL": 0.15,
+       "CBS": 0.1715,
+       "CPP": 0.2785,
+       "ISS": 0.119,
+       "IBS": 0.051
+      },
+      "3": {
+       "IRPJ": 0.24,
+       "CSLL": 0.15,
+       "CBS": 0.1815,
+       "CPP": 0.2385,
+       "ISS": 0.133,
+       "IBS": 0.057
+      },
+      "4": {
+       "IRPJ": 0.21,
+       "CSLL": 0.15,
+       "CBS": 0.1915,
+       "CPP": 0.2385,
+       "ISS": 0.147,
+       "IBS": 0.063
+      },
+      "5": {
+       "IRPJ": 0.23,
+       "CSLL": 0.125,
+       "CBS": 0.1715,
+       "CPP": 0.2385,
+       "ISS": 0.1645,
+       "IBS": 0.0705
+      },
+      "6": {
+       "IRPJ": 0.35,
+       "CSLL": 0.155,
+       "CBS": 0.2,
+       "CPP": 0.295,
+       "ISS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2032,
+     "fim": 2032,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "CPP",
+      "ISS",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.25,
+       "CSLL": 0.15,
+       "CBS": 0.1715,
+       "CPP": 0.2885,
+       "ISS": 0.084,
+       "IBS": 0.056
+      },
+      "2": {
+       "IRPJ": 0.23,
+       "CSLL": 0.15,
+       "CBS": 0.1715,
+       "CPP": 0.2785,
+       "ISS": 0.102,
+       "IBS": 0.068
+      },
+      "3": {
+       "IRPJ": 0.24,
+       "CSLL": 0.15,
+       "CBS": 0.1815,
+       "CPP": 0.2385,
+       "ISS": 0.114,
+       "IBS": 0.076
+      },
+      "4": {
+       "IRPJ": 0.21,
+       "CSLL": 0.15,
+       "CBS": 0.1915,
+       "CPP": 0.2385,
+       "ISS": 0.126,
+       "IBS": 0.084
+      },
+      "5": {
+       "IRPJ": 0.23,
+       "CSLL": 0.125,
+       "CBS": 0.1715,
+       "CPP": 0.2385,
+       "ISS": 0.141,
+       "IBS": 0.094
+      },
+      "6": {
+       "IRPJ": 0.35,
+       "CSLL": 0.155,
+       "CBS": 0.2,
+       "CPP": 0.295,
+       "ISS": 0.0,
+       "IBS": 0.0
+      }
+     }
+    },
+    {
+     "inicio": 2033,
+     "fim": null,
+     "colunas": [
+      "IRPJ",
+      "CSLL",
+      "CBS",
+      "CPP",
+      "IBS"
+     ],
+     "faixas": {
+      "1": {
+       "IRPJ": 0.25,
+       "CSLL": 0.15,
+       "CBS": 0.1715,
+       "CPP": 0.2885,
+       "IBS": 0.14
+      },
+      "2": {
+       "IRPJ": 0.23,
+       "CSLL": 0.15,
+       "CBS": 0.1715,
+       "CPP": 0.2785,
+       "IBS": 0.17
+      },
+      "3": {
+       "IRPJ": 0.24,
+       "CSLL": 0.15,
+       "CBS": 0.1815,
+       "CPP": 0.2385,
+       "IBS": 0.19
+      },
+      "4": {
+       "IRPJ": 0.21,
+       "CSLL": 0.15,
+       "CBS": 0.1915,
+       "CPP": 0.2385,
+       "IBS": 0.21
+      },
+      "5": {
+       "IRPJ": 0.23,
+       "CSLL": 0.125,
+       "CBS": 0.1715,
+       "CPP": 0.2385,
+       "IBS": 0.235
+      },
+      "6": {
+       "IRPJ": 0.35,
+       "CSLL": 0.155,
+       "CBS": 0.2,
+       "CPP": 0.295,
+       "IBS": 0.0
+      }
+     }
+    }
+   ],
+   "teto_iss": []
+  }
+ },
+ "mei": [
+  {
+   "inicio": 2027,
+   "fim": 2028,
+   "ICMS": 1.0,
+   "ISS": 5.0,
+   "CBS": 0.994,
+   "IBS": 0.006,
+   "TOTAL": 7.0
+  },
+  {
+   "inicio": 2029,
+   "fim": 2029,
+   "ICMS": 0.9,
+   "ISS": 4.5,
+   "CBS": 1.0,
+   "IBS": 0.2,
+   "TOTAL": 6.6
+  },
+  {
+   "inicio": 2030,
+   "fim": 2030,
+   "ICMS": 0.8,
+   "ISS": 4.0,
+   "CBS": 1.0,
+   "IBS": 0.4,
+   "TOTAL": 6.2
+  },
+  {
+   "inicio": 2031,
+   "fim": 2031,
+   "ICMS": 0.7,
+   "ISS": 3.5,
+   "CBS": 1.0,
+   "IBS": 0.6,
+   "TOTAL": 5.8
+  },
+  {
+   "inicio": 2032,
+   "fim": 2032,
+   "ICMS": 0.6,
+   "ISS": 3.0,
+   "CBS": 1.0,
+   "IBS": 0.8,
+   "TOTAL": 5.4
+  },
+  {
+   "inicio": 2033,
+   "fim": null,
+   "CBS": 1.0,
+   "IBS": 2.0,
+   "TOTAL": 3.0
+  }
+ ]
+}

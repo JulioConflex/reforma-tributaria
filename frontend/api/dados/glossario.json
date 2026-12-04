@@ -5,8 +5,8 @@
       "nome_completo": "Operadoras de Planos de Saúde, Crédito de IBS/CBS",
       "resumo": "Operadoras reguladas pela ANS têm crédito AMPLO sobre compras operacionais, mas VEDADO sobre sinistros e despesas assistenciais.",
       "analogia": "Pense assim: a base de cálculo do IBS/CBS das operadoras já desconta os sinistros que elas pagam aos hospitais e médicos. Se elas também tomassem crédito sobre esses sinistros, estariam se beneficiando duas vezes do mesmo valor. Por isso a lei veda o crédito especificamente sobre despesas assistenciais.",
-      "impacto": "O crédito de entrada que você informa no simulador deve considerar apenas as compras operacionais (equipamentos, TI, aluguel, serviços administrativos), excluindo sinistros e despesas assistenciais. Para quem CONTRATA plano de saúde para funcionários: o crédito também é vedado, exceto se o plano for obrigatório por ACT/CCT (acordo ou convenção coletiva).",
-      "vigencia": "Arts. 234-238 e 235 da LC 214/2025. Regime específico vigente a partir de 2027.",
+      "impacto": "O crédito de entrada que você informa no simulador deve considerar apenas as compras operacionais (equipamentos, TI, aluguel, serviços administrativos), excluindo sinistros e despesas assistenciais. Para quem CONTRATA plano de saúde para funcionários: o crédito também é vedado, exceto se o plano for de empregados por ACT/CCT (acordo ou convenção coletiva), caso em que o crédito é proporcional ao imposto pago pela operadora (Art. 238, parágrafo único).",
+      "vigencia": "Arts. 234 a 243 e 302 a 303 da LC 214/2025 (redução de 60% no Art. 237). Regime específico a partir de 2027.",
       "aviso": "A base de cálculo das operadoras no novo regime é a MARGEM (prêmios recebidos menos sinistros e despesas assistenciais), e não o faturamento bruto. O simulador usa o valor bruto como simplificação, os resultados são orientativos. Consulte seu contador para o cálculo exato."
     },
     "cbs": {
@@ -14,34 +14,62 @@
       "nome_completo": "Contribuição sobre Bens e Serviços",
       "resumo": "Novo imposto federal que substitui o PIS e o COFINS a partir de 2027.",
       "analogia": "Pense como o PIS+COFINS que você paga hoje, porém unificado e com alíquota diferente. A grande diferença é que agora você pode descontar os impostos que seus fornecedores já pagaram nas compras que você fez.",
-      "impacto": "Empresas no Lucro Presumido pagam hoje 3,65% (PIS+COFINS). Com a CBS, a alíquota de referência é ~8,8%, mas descontando os créditos das compras, o impacto real pode ser menor ou maior dependendo do seu negócio.",
-      "vigencia": "Em 2026 é simbólica (0,9%). A partir de 2027 vige em alíquota plena.",
-      "aviso": "A alíquota de referência de ~8,8% é provisória, sujeita à aprovação pelo Senado Federal por Resolução específica. O valor final pode ser diferente."
+      "impacto": "Empresas no Lucro Presumido pagam hoje 3,65% (PIS+COFINS). A alíquota de referência da CBS ainda não foi fixada: o simulador usa uma projeção de ~8,8%, mas o TCU calculou 11,3% para 2027. Descontando os créditos das compras, o impacto real pode ser menor ou maior dependendo do seu negócio.",
+      "vigencia": "Em 2026 é de teste (0,9%): compensada com PIS/COFINS e dispensada de recolhimento para quem cumprir as obrigações acessórias (Art. 348). A partir de 2027 vige pela alíquota de referência, menos 0,1 ponto percentual em 2027 e 2028 (Art. 347).",
+      "aviso": "A lei não fixa o valor da alíquota de referência: o Senado a fixa por resolução, com cálculo do TCU (Arts. 18 e 349 da LC 214/2025). O valor usado no simulador é provisório e o final pode ser diferente (o TCU calculou 11,3% para 2027, em 28/10/2026)."
     },
     "ibs": {
       "sigla": "IBS",
       "nome_completo": "Imposto sobre Bens e Serviços",
       "resumo": "Novo imposto criado para substituir o ICMS (estadual) e o ISS (municipal) gradualmente entre 2029 e 2033.",
       "analogia": "É a fusão do imposto que você paga para o estado (ICMS) e para o município (ISS) em um único imposto. Funciona de forma parecida, mas simplificada e com regras uniformes em todo o Brasil.",
-      "impacto": "A transição é gradual: só começa em 2029. Até lá, você ainda paga ICMS e ISS normalmente. A alíquota de referência final é ~17,7%.",
-      "vigencia": "Começa em 2029, atinge 100% apenas em 2033.",
-      "aviso": "A alíquota de referência de ~17,7% é provisória, sujeita à aprovação pelo Senado Federal por Resolução específica. O valor final pode ser diferente."
+      "impacto": "A transição é gradual: o IBS pesa de verdade só a partir de 2029. Em 2026 há apenas a alíquota de teste de 0,1% (compensada) e em 2027 e 2028 o IBS é cobrado a 0,1% (0,05% estadual e 0,05% municipal), com a CBS reduzida na mesma medida. Cada Estado e Município fixa a sua alíquota (Art. 14), e a referência do IBS ainda não foi definida.",
+      "vigencia": "Teste de 0,1% de 2026 a 2028. Em 2029 entra com 10% da alíquota plena, em 2030 com 20%, em 2031 com 30%, em 2032 com 40% e atinge 100% apenas em 2033.",
+      "aviso": "A lei não fixa a alíquota de referência do IBS: o Senado a fixa por resolução para 2029 a 2033, com cálculo do TCU (Arts. 18, 349 e 361 a 365). Cada ente pode fixar alíquota própria, com piso de 81% da referência de 2029 a 2032 (Art. 371 e Anexo XVI). O valor usado no simulador é provisório."
     },
     "is": {
       "sigla": "IS",
       "nome_completo": "Imposto Seletivo",
-      "resumo": "Imposto extra criado para desestimular o consumo de produtos prejudiciais à saúde e ao meio ambiente.",
-      "analogia": "Parecido com os impostos elevados que já existem sobre cigarros. Agora vai incidir também sobre bebidas alcoólicas, combustíveis fósseis e carros muito poluentes.",
-      "impacto": "Se sua empresa vende ou usa esses produtos, há um imposto adicional que incide sobre o preço de venda. As alíquotas mostradas neste simulador são ESTIMATIVAS de mercado, ainda não foram fixadas em lei.",
-      "vigencia": "Vigência a partir de 2027, com alíquotas a serem definidas por decreto regulamentador.",
-      "aviso": "⚠️ ATENÇÃO: as alíquotas do IS (ex: tabaco 150%, bebidas 28%) são estimativas do mercado financeiro e de estudos técnicos. A LC 214/2025 prevê o imposto mas NÃO fixou alíquotas, isso será feito por decreto regulamentador ainda não publicado. Os valores reais podem ser muito diferentes."
+      "resumo": "Imposto extra, cobrado uma única vez, sobre bens e serviços prejudiciais à saúde ou ao meio ambiente: veículos, embarcações e aeronaves, cigarros e outros fumígenos, bebidas alcoólicas, bebidas açucaradas, bens minerais extraídos e concursos de prognósticos.",
+      "analogia": "Parecido com os impostos elevados que já existem sobre cigarros e bebidas. Combustíveis como gasolina e diesel não pagam IS (o IS alcança bens minerais como minério de ferro, petróleo bruto e gás natural só na extração, com teto de 0,25%); eles têm um regime próprio de IBS e CBS.",
+      "impacto": "Se sua empresa fabrica, importa ou vende esses produtos, há um imposto adicional sobre a operação, sem direito a crédito, que ainda entra na base de cálculo de CBS e IBS. As alíquotas mostradas neste simulador são as da MP 1.399/2026 para 2027; para os anos seguintes são premissas.",
+      "vigencia": "A MP 1.399/2026 (de 04/11/2026) fixa as alíquotas só para 2027, com efeitos desde 02/02/2027. O Poder Executivo deve enviar ao Congresso, até 31/05/2027, o projeto de lei com as alíquotas a partir de 2028 (MP, Art. 15).",
+      "aviso": "⚠️ ATENÇÃO: a LC 214/2025 institui o IS (Arts. 409 a 438) e lista os bens no Anexo XVII, mas deixa as alíquotas para lei ordinária; só o teto de 0,25% para bens minerais extraídos está na própria LC (Art. 422, §2º). Em 2027 valem, por exemplo, 66,7% mais R$ 3,50 por vintena para cigarros, 4,2% para cerveja de malte, 2,6% para refrigerantes e alíquota-base de 6,3% para automóveis, ajustada por critérios ambientais (MP 1.399/2026). A MP ainda precisa ser convertida em lei pelo Congresso e os valores podem mudar.",
+      "base_legal": "LC 214/2025, Arts. 409 a 438 e Anexo XVII; MP 1.399/2026."
+    },
+    "saneamento": {
+      "sigla": null,
+      "nome_completo": "Saneamento básico (água, esgoto e resíduos)",
+      "resumo": "A LC 214/2025 não dá redução de alíquota própria ao saneamento: o fornecimento de água, o esgotamento sanitário e a limpeza urbana pagam a alíquota padrão de IBS e CBS. A emenda do Senado que equiparava o setor à saúde (redução de 60%) foi retirada antes da sanção.",
+      "analogia": "O benefício que existe é para o consumidor, não para a empresa: o cashback devolve 100% da CBS e 20% do IBS da conta de água e esgoto às famílias de baixa renda inscritas no CadÚnico (Arts. 112 a 124).",
+      "impacto": "A única menção a saneamento com redução está nos serviços de projetos aprovados de reabilitação urbana (60%, Arts. 158 e 162, IV). Para obras de infraestrutura, o Reidi (Art. 106) suspende IBS e CBS na compra de bens e serviços e converte a suspensão em alíquota zero, mas exige habilitação. A compra de resíduos sólidos de coletores gera crédito presumido (Art. 170).",
+      "vigencia": "Alíquota padrão a partir de 2027 (CBS) e de 2029 a 2033 (IBS).",
+      "base_legal": "LC 214/2025, Arts. 106, 112 a 124, 158, 162 e 170."
+    },
+    "zfm": {
+      "sigla": "ZFM",
+      "nome_completo": "Zona Franca de Manaus e Áreas de Livre Comércio",
+      "resumo": "Regime favorecido que mantém incentivos para a indústria instalada na Zona Franca de Manaus e para as Áreas de Livre Comércio (Tabatinga, Guajará-Mirim, Boa Vista e Bonfim, Macapá e Santana, Brasiléia, Epitaciolândia e Cruzeiro do Sul).",
+      "analogia": "Os incentivos passam a ser alíquota zero em certas vendas e créditos presumidos de IBS e CBS. A indústria incentivada na ZFM recebe crédito presumido sobre o que vende ao restante do país: IBS de 55% a 100% do saldo devedor, conforme o tipo de bem, e CBS de 2% ou 6% do valor da operação.",
+      "impacto": "Se sua empresa vende para a ZFM ou produz nela, as regras são diferentes do regime geral e este simulador NÃO as calcula. Armas, fumo, bebidas alcoólicas, automóveis de passageiros, petróleo e combustíveis e perfumaria ficam fora do regime favorecido. O IPI segue regras próprias para os produtos da ZFM.",
+      "vigencia": "Os benefícios da ZFM (Art. 439) e das Áreas de Livre Comércio (Art. 458) valem até a data fixada no art. 92-A do ADCT, que é 2073.",
+      "base_legal": "LC 214/2025, Arts. 439 a 470."
+    },
+    "compras_governamentais": {
+      "sigla": null,
+      "nome_completo": "Compras Governamentais (redutor de alíquota)",
+      "resumo": "Nas compras de bens e serviços por órgãos e entidades públicas de direito público, as alíquotas de IBS e CBS são reduzidas de modo uniforme por um redutor, e todo o imposto fica com o ente que comprou.",
+      "analogia": "Se uma prefeitura compra material de uma empresa, o IBS e a CBS dessa venda ficam menores do que numa venda para um cliente comum, e o imposto vai inteiro para a própria prefeitura, em vez de ser repartido entre União, Estado e Município.",
+      "impacto": "Se sua empresa vende para a administração pública, a carga de IBS e CBS da operação é menor que a alíquota cheia, mas o simulador NÃO aplica esse redutor. Ele não vale para compra presencial dispensada de licitação, para regimes de alíquota nacionalmente uniforme (como combustíveis, serviços financeiros e planos de saúde) nem para fornecedores do Simples Nacional e do MEI.",
+      "vigencia": "Redutor fixado de 2027 a 2033 conforme o Art. 370 da LC 214/2025; a partir de 2034 vale o nível de 2033.",
+      "base_legal": "LC 214/2025, Arts. 472 e 473."
     },
     "iva_dual": {
       "sigla": "IVA Dual",
       "nome_completo": "Imposto sobre Valor Agregado Dual",
       "resumo": "O novo sistema tributário brasileiro, formado pela soma do CBS (federal) + IBS (estadual/municipal).",
       "analogia": "A maioria dos países europeus tem um IVA único. O Brasil criou dois (daí o nome 'Dual'): um federal (CBS) e um para estados e municípios (IBS). Juntos, formam o novo sistema.",
-      "impacto": "Alíquota total estimada: ~28% (CBS ~9,3% + IBS ~18,7%), mas com créditos de compras e exceções por setor. Para muitas empresas, o impacto real é menor que esse número bruto.",
+      "impacto": "Não há alíquota total fixada em lei. O simulador usa uma projeção de ~28% (CBS 8,8% + IBS 19,2%), mas o TCU já calculou a CBS de 2027 em 11,3% e o IBS ainda não tem referência. Com créditos de compras e exceções por setor, o impacto real costuma ser menor que o número bruto.",
       "vigencia": "Sistema pleno apenas em 2033."
     },
     "pis": {
@@ -50,7 +78,7 @@
       "resumo": "Contribuição federal que as empresas pagam hoje sobre seu faturamento. Será extinto em 2027, substituído pela CBS.",
       "analogia": "É um imposto que vai para o governo federal, calculado sobre tudo que sua empresa vende. Hoje é de 0,65% (Lucro Presumido) ou 1,65% (Lucro Real).",
       "impacto": "Será completamente substituído pela CBS em 2027.",
-      "vigencia": "Vigente até 2026. Extinto em 2027."
+      "vigencia": "Vigente até 2026. Extinto a partir de 1º/1/2027 (Art. 542 da LC 214/2025)."
     },
     "cofins": {
       "sigla": "COFINS",
@@ -58,14 +86,14 @@
       "resumo": "Contribuição federal calculada sobre o faturamento, junto com o PIS. Também será extinta em 2027.",
       "analogia": "Funciona junto com o PIS: são dois impostos federais cobrados sobre sua receita. A COFINS é maior (3% no Lucro Presumido, 7,6% no Lucro Real).",
       "impacto": "Assim como o PIS, será substituída pela CBS em 2027.",
-      "vigencia": "Vigente até 2026. Extinto em 2027."
+      "vigencia": "Vigente até 2026. Extinta a partir de 1º/1/2027 (Art. 542 da LC 214/2025)."
     },
     "icms": {
       "sigla": "ICMS",
       "nome_completo": "Imposto sobre Circulação de Mercadorias e Serviços",
       "resumo": "Imposto estadual cobrado sobre a venda de produtos e alguns serviços. Será substituído gradualmente pelo IBS entre 2029 e 2033.",
       "analogia": "É o imposto do estado. Quando você compra uma mercadoria, parte do preço vai para o estado como ICMS. A alíquota varia por estado (SP: 18%, RJ: 20%, por exemplo).",
-      "impacto": "Ainda vigente até 2033. Vai sendo reduzido proporcionalmente conforme o IBS aumenta. Em 2029: redução de 10%. Em 2033: extinto.",
+      "impacto": "Ainda vigente até 2032. As alíquotas caem 10% em 2029, 20% em 2030, 30% em 2031 e 40% em 2032, em relação às vigentes em 31/12/2028 (LC 87, Art. 31-A, incluído pelo Art. 501 da LC 214/2025). Em 2033: extinto.",
       "vigencia": "Ainda vigente. Extinção gradual de 2029 a 2033."
     },
     "iss": {
@@ -73,16 +101,70 @@
       "nome_completo": "Imposto sobre Serviços",
       "resumo": "Imposto municipal cobrado sobre a prestação de serviços. Também será substituído gradualmente pelo IBS.",
       "analogia": "É o imposto da prefeitura, cobrado quando você presta serviços. Um advogado, médico ou contador paga ISS para a cidade onde trabalha. A alíquota varia de 2% a 5%.",
-      "impacto": "Segue o mesmo cronograma do ICMS: extinção gradual de 2029 a 2033.",
+      "impacto": "Segue o mesmo cronograma do ICMS: alíquotas reduzidas em 10% (2029), 20% (2030), 30% (2031) e 40% (2032) sobre as vigentes em 31/12/2028 (LC 116, Art. 8-B, incluído pelo Art. 508 da LC 214/2025) e extinção em 2033.",
       "vigencia": "Ainda vigente. Extinção gradual de 2029 a 2033."
+    },
+    "base_de_calculo": {
+      "sigla": null,
+      "nome_completo": "Base de Cálculo do IBS e da CBS",
+      "resumo": "É o valor sobre o qual a alíquota incide: o valor da operação, ou seja, o que o fornecedor cobra, com juros, multas, frete, seguros, taxas e descontos condicionais.",
+      "analogia": "O IBS e a CBS são cobrados por fora: a nota mostra o preço e, somados a ele, os dois impostos. Por isso o próprio IBS e a CBS não entram na base de cálculo.",
+      "impacto": "Não entram na base: o próprio IBS e CBS, o IPI, os descontos incondicionais, os valores pagos em nome de terceiros com nota em nome do terceiro e, de 2026 a 2032, o ICMS, o ISS e o PIS/COFINS incidentes na operação. O Imposto Seletivo não está entre as exclusões e, por isso, integra a base.",
+      "vigencia": "A exclusão do ICMS, do ISS, do PIS e da COFINS vale de 1º de janeiro de 2026 a 31 de dezembro de 2032.",
+      "base_legal": "LC 214/2025, Art. 12"
+    },
+    "uso_consumo_pessoal": {
+      "sigla": null,
+      "nome_completo": "Uso e Consumo Pessoal (sem crédito)",
+      "resumo": "Compras que não geram crédito de IBS e CBS porque não são da atividade da empresa, mas de consumo pessoal.",
+      "analogia": "Se a empresa paga a joia, a bebida alcoólica ou o lazer de um sócio, o imposto dessa compra não pode ser abatido.",
+      "impacto": "São de uso e consumo pessoal: joias, pedras e metais preciosos; obras de arte e antiguidades; bebidas alcoólicas; derivados do tabaco; armas e munições; bens e serviços recreativos, esportivos e estéticos; e bens e serviços fornecidos de graça ou abaixo do mercado a sócios, administradores, empregados e parentes (por exemplo, imóvel residencial e veículo). Há exceções: itens comercializados ou usados na produção, uniformes, EPI, alimentação e saúde no estabelecimento, creche, planos de saúde por convenção coletiva, vale-transporte, vale-refeição e vale-alimentação.",
+      "vigencia": "Vale para o regime regular do IBS e da CBS.",
+      "base_legal": "LC 214/2025, Art. 57"
+    },
+    "ressarcimento": {
+      "sigla": null,
+      "nome_completo": "Ressarcimento de Créditos",
+      "resumo": "Quando seus créditos de compras superam o imposto que você deve no mês, o saldo a seu favor pode ser compensado nos meses seguintes ou devolvido em dinheiro.",
+      "analogia": "É como um troco: se você tem mais crédito do que débito, a diferença não se perde, fica na sua conta corrente com o fisco e pode ser sacada.",
+      "impacto": "Empresas com alíquota zero ou reduzida nas vendas, exportadoras e quem faz grandes investimentos tendem a acumular crédito. O pedido é analisado em até 30 dias para quem está em programa de conformidade, 60 dias nos casos do Art. 40 (como créditos de ativo imobilizado) e 180 dias nos demais. Sem resposta no prazo, o crédito é pago em 15 dias.",
+      "vigencia": "Os créditos têm validade de 5 anos e não podem ser transferidos a terceiros, salvo em fusão, cisão ou incorporação.",
+      "base_legal": "LC 214/2025, Arts. 39, 40, 54 e 55"
+    },
+    "nanoempreendedor": {
+      "sigla": null,
+      "nome_completo": "Nanoempreendedor",
+      "resumo": "Pessoa física com receita bruta anual abaixo de 50% do limite do MEI (hoje R$ 81 mil, ou seja, R$ 40,5 mil) que não aderiu ao MEI e, por isso, não é contribuinte do IBS e da CBS.",
+      "analogia": "É o pequeno prestador autônomo que vende pouco e não tem o CNPJ de MEI: ele não precisa recolher IBS e CBS.",
+      "impacto": "Quem presta serviço de transporte privado individual de passageiros ou entrega de bens, inclusive por plataformas, conta só 25% do valor bruto mensal recebido como receita para esse limite. O nanoempreendedor pode optar pelo regime regular.",
+      "vigencia": "Aplicável a partir da vigência do IBS e da CBS.",
+      "base_legal": "LC 214/2025, Art. 26, IV, §1º, II e §10"
+    },
+    "regime_regular": {
+      "sigla": null,
+      "nome_completo": "Regime Regular do IBS e da CBS",
+      "resumo": "É o regime geral de apuração do IBS e da CBS, com débitos, créditos e apuração mensal, aplicável a todo contribuinte que não opta pelo Simples Nacional ou pelo MEI.",
+      "analogia": "Lucro Presumido e Lucro Real ficam, os dois, no regime regular: a diferença entre eles está no imposto de renda, não no IBS e na CBS.",
+      "impacto": "No regime regular a empresa destaca IBS e CBS na nota, apropria créditos das compras e apura o saldo todo mês. O optante do Simples pode escolher apurar IBS e CBS pelo regime regular (Simples Híbrido), mas não pode voltar atrás se tiver recebido ressarcimento de créditos no ano corrente ou no anterior.",
+      "vigencia": "A apuração é mensal e consolida todos os estabelecimentos da empresa.",
+      "base_legal": "LC 214/2025, Arts. 41 a 46"
+    },
+    "cashback": {
+      "sigla": null,
+      "nome_completo": "Cashback (Devolução Personalizada)",
+      "resumo": "Devolução de parte do IBS e da CBS pagos no consumo por famílias de baixa renda inscritas no CadÚnico.",
+      "analogia": "É como um desconto que a família recebe depois, na forma de devolução do imposto embutido nas compras do dia a dia.",
+      "impacto": "A devolução é de 100% da CBS e 20% do IBS no botijão de gás de até 13 kg, na energia elétrica, na água, no esgoto, no gás canalizado e nas telecomunicações, e de 20% da CBS e do IBS nos demais consumos. A CBS é devolvida pela União e o IBS por Estados, DF e Municípios. Não é um benefício da empresa: não muda a alíquota que ela paga.",
+      "vigencia": "Considera o consumo a partir de janeiro de 2027 para a CBS e de janeiro de 2029 para o IBS.",
+      "base_legal": "LC 214/2025, Arts. 112 a 124"
     },
     "split_payment": {
       "sigla": null,
       "nome_completo": "Split Payment (Pagamento Dividido)",
       "resumo": "Sistema onde o banco separa automaticamente o valor do imposto no momento em que o cliente paga sua empresa.",
-      "analogia": "Imagine que um cliente te paga R$ 10.000 por uma venda. Antes de o dinheiro entrar na sua conta, o banco já separa R$ 880 automaticamente para o governo (referente à CBS de 8,8%). Você recebe R$ 9.120. Você não precisa fazer nada, o banco faz por você.",
-      "impacto": "Seu fluxo de caixa muda: você sempre recebe menos do que o valor da nota. Precisa planejar seu capital de giro levando isso em conta, especialmente se costuma usar o dinheiro das vendas para pagar fornecedores.",
-      "vigencia": "Previsto para entrar em vigor junto com o IBS/CBS plenos.",
+      "analogia": "Imagine uma venda de R$ 10.000 em que a nota destaca R$ 880 de CBS por fora do preço. O cliente paga R$ 10.880 e, antes de o dinheiro entrar na sua conta, o banco separa os R$ 880 para o governo e deposita os R$ 10.000 do preço. Você não precisa fazer nada, o banco faz por você.",
+      "impacto": "Seu fluxo de caixa muda: você recebe o preço, mas o imposto deixa de passar pelo seu caixa até o vencimento, então você perde essa folga de capital de giro, especialmente se costuma usar o dinheiro das vendas para pagar fornecedores. No procedimento padrão o banco separa o IBS/CBS destacado na nota; no simplificado, um percentual preestabelecido por setor ou contribuinte (Art. 33), e o comprador não toma crédito sobre o valor retido. Seus créditos de compras são usados na apuração mensal e o saldo a seu favor é compensado ou ressarcido (Arts. 39 e 45).",
+      "vigencia": "Implantação gradual, em datas definidas por ato conjunto do Comitê Gestor do IBS e da RFB (Art. 35, §2º).",
       "base_legal": "LC 214/2025, Arts. 31 a 35, regulamentam o mecanismo de Split Payment para o novo sistema tributário."
     },
     "credito_entrada": {
@@ -90,7 +172,7 @@
       "nome_completo": "Crédito de Entrada (Não-cumulatividade)",
       "resumo": "Direito de abater do imposto que você deve os impostos que você já pagou nas suas compras de insumos e mercadorias.",
       "analogia": "Quando você compra produtos de um fornecedor, ele cobra IBS/CBS no preço. O governo permite que você desconte esses impostos que já foram pagos pelo seu fornecedor. Assim, você não paga imposto duas vezes sobre o mesmo produto.",
-      "impacto": "Lucro Presumido e Lucro Real têm o mesmo direito a crédito de CBS/IBS (ambos são regime regular): o que muda é o perfil de compras. Se o equivalente a 40% do seu faturamento vem de compras com nota e imposto destacado, você reduz seu IBS/CBS em até 40%. Não geram crédito: folha, compras sem nota e uso e consumo pessoal (Art. 57). Fornecedor do Simples comum dá crédito limitado ao que ele devia no Simples (Art. 47, §9); o do Simples Híbrido dá crédito integral. O optante do Simples não toma crédito.",
+      "impacto": "Lucro Presumido e Lucro Real têm o mesmo direito a crédito de CBS/IBS (ambos são regime regular): o que muda é o perfil de compras. Se o equivalente a 40% do seu faturamento vem de compras com nota e imposto destacado, você reduz seu IBS/CBS em até 40%. Não geram crédito: folha, compras sem nota e uso e consumo pessoal (Art. 57). Fornecedor do Simples comum dá crédito limitado ao que ele devia no Simples (Art. 47, §9); o do Simples Híbrido dá crédito integral. O optante do Simples não toma crédito. Compras com alíquota zero, isenção ou imunidade do fornecedor não geram crédito (Art. 49), e quem compra refeições de bares e restaurantes não toma crédito (Art. 276). O crédito de IBS e o de CBS são apropriados separadamente (Art. 47, §1º, I).",
       "vigencia": "Aplicável ao CBS e IBS a partir de suas vigências."
     },
     "aliquota": {
@@ -186,8 +268,8 @@
       "sigla": null,
       "nome_completo": "Redução de Alíquota (Benefício Setorial)",
       "resumo": "Desconto no percentual do imposto concedido a setores específicos pela Lei Complementar 214/2025.",
-      "analogia": "É como um cupom de desconto permanente no imposto para determinados setores. Saúde, educação, farmácias e agronegócio têm desconto de 60%. Profissões como contador, advogado e engenheiro têm 30% de desconto.",
-      "impacto": "Se seu setor tem redução de 60%, em vez de pagar 28%, você paga 11,2% de IVA Dual. Isso pode ser muito mais vantajoso que o sistema atual.",
+      "analogia": "É como um cupom de desconto permanente no imposto para determinados setores. Saúde, educação, farmácias e agronegócio têm desconto de 60%. Profissões como contador, advogado e engenheiro têm 30% de desconto. Imóveis e construção civil têm 50% (locação de imóveis, 70%), e bares, restaurantes, hotelaria, parques, agências de turismo e transporte coletivo intermunicipal têm 40%.",
+      "impacto": "Se seu setor tem redução de 60%, em vez de pagar 28%, você paga 11,2% de IVA Dual. Isso pode ser muito mais vantajoso que o sistema atual. A redução incide sobre a alíquota de cada ente (Art. 16, parágrafo único) e, havendo mais de uma possível, elas não se somam, salvo previsão expressa: prevalece a maior (Art. 7º-A).",
       "vigencia": "Vigente a partir das datas de entrada do CBS e IBS."
     },
     "irpj": {
@@ -197,6 +279,78 @@
       "analogia": "Os novos impostos (IBS e CBS) são cobrados nas vendas, como o ICMS hoje. O IRPJ é diferente: ele só aparece quando sua empresa tem lucro, quanto maior o lucro, mais você paga.",
       "impacto": "No Lucro Presumido, a base de cálculo é estimada: 32% da receita para serviços ou 8% para comércio, sobre a qual incide 15% (+ adicional de 10% se lucro > R$ 20.000/mês). No Simples Nacional e MEI, já está incluído no DAS. O Comparador de Regimes e o Estudo estimam o IRPJ (inclusive o acréscimo de 10% a 20% na presunção para faturamento acima de R$ 5 milhões, LC 224/2025 e LCP 239/2026). Consulte seu contador para a carga completa.",
       "vigencia": "Sempre existiu e continua após a Reforma Tributária."
+    },
+    "regime_especifico": {
+      "sigla": null,
+      "nome_completo": "Regimes Específicos de IBS e CBS",
+      "resumo": "Atividades que não seguem a regra geral de cálculo do IBS e da CBS porque a Lei Complementar 214/2025 criou regras próprias de base de cálculo, alíquota ou crédito.",
+      "analogia": "É como uma tabela à parte para quem não se encaixa no cardápio comum: combustíveis, serviços financeiros, planos de saúde, apostas, imóveis, cooperativas, bares, hotelaria, transporte coletivo, agências de turismo e a SAF têm, cada um, a sua regra.",
+      "impacto": "Nesses setores o imposto nem sempre incide sobre o faturamento bruto: em planos de saúde, apostas e agências de turismo a base é a margem; em combustíveis a alíquota é por litro; em imóveis há redutores sobre a base. O simulador calcula só parte dessas regras e avisa quando o regime não é modelado.",
+      "vigencia": "A partir de 2027 para a CBS, com o IBS em transição de 2029 a 2033.",
+      "base_legal": "LC 214/2025, Título V (Arts. 172 a 307)."
+    },
+    "incidencia_unica": {
+      "sigla": null,
+      "nome_completo": "Incidência Única (Tributação Monofásica de Combustíveis)",
+      "resumo": "O IBS e a CBS são cobrados uma única vez na cadeia dos combustíveis, na produção ou na importação, por um valor fixo por litro, quilo ou metro cúbico.",
+      "analogia": "É como um pedágio pago uma só vez na saída da refinaria: depois disso, distribuidor e posto não pagam de novo nem tomam crédito sobre o combustível que revendem.",
+      "impacto": "Para o posto de combustível, a venda do combustível não gera novo IBS e CBS e a compra para revenda não dá crédito (Art. 180). Combustível comprado para uso na própria atividade, e não para revenda, pode gerar crédito. O simulador calcula percentual sobre o preço e não representa este regime.",
+      "vigencia": "CBS a partir de 2027; IBS limitado a 10% da carga extinta em 2029, subindo a 40% em 2032 e integral em 2033.",
+      "base_legal": "LC 214/2025, Arts. 172 a 180."
+    },
+    "servicos_financeiros": {
+      "sigla": null,
+      "nome_completo": "Serviços Financeiros (regime específico)",
+      "resumo": "Bancos, seguradoras, corretoras, factoring, consórcios, previdência, capitalização e arranjos de pagamento pagam IBS e CBS por uma alíquota própria, sobre a receita com deduções.",
+      "analogia": "Em vez de aplicar a alíquota geral sobre tudo o que entra, a lei desconta antes o que a instituição gasta para captar dinheiro e as perdas, e aplica uma alíquota menor sobre o que sobra.",
+      "impacto": "A soma de IBS e CBS é de 10,85% em 2027 e 2028, 11,00% em 2029, 11,15% em 2030, 11,30% em 2031, 11,50% em 2032 e 12,50% em 2033, sobre a base com deduções. O crédito do adquirente só existe nos casos expressos em lei. O simulador não calcula este regime.",
+      "vigencia": "De 2027 a 2033 pelas alíquotas da lei; a de 2033 se mantém de 2034 em diante.",
+      "base_legal": "LC 214/2025, Arts. 181 a 233."
+    },
+    "redutor_social": {
+      "sigla": null,
+      "nome_completo": "Redutor Social (imóveis)",
+      "resumo": "Valor que se desconta da base de cálculo do IBS e da CBS em operações com imóveis residenciais.",
+      "analogia": "É uma faixa isenta, parecida com a faixa de isenção de um imposto de renda: o primeiro pedaço do valor do imóvel não paga imposto.",
+      "impacto": "Na venda de imóvel residencial novo por contribuinte do regime regular, desconta R$ 100.000,00 (ou R$ 30.000,00 no lote residencial), uma única vez por imóvel e depois do redutor de ajuste. Na locação residencial, desconta R$ 600,00 por mês e por imóvel. Os valores são atualizados pelo IPCA. O simulador não aplica o redutor.",
+      "vigencia": "Acompanha o regime de bens imóveis, a partir de 2027.",
+      "base_legal": "LC 214/2025, Arts. 259 e 260."
+    },
+    "redutor_ajuste": {
+      "sigla": null,
+      "nome_completo": "Redutor de Ajuste (imóveis)",
+      "resumo": "Valor ligado a cada imóvel de contribuinte do regime regular, que reduz a base de cálculo do IBS e da CBS na venda desse imóvel.",
+      "analogia": "Funciona como o custo de aquisição na apuração de um ganho: o imposto incide sobre o que se vende acima do que o imóvel já custou, e não sobre o valor cheio.",
+      "impacto": "Para imóvel que a empresa já tinha em 31/12/2026, o valor inicial é o de aquisição atualizado pelo IPCA (ou, por opção, o valor de referência da administração tributária), com ITBI, laudêmio e contrapartidas urbanísticas. É mantido se o comprador também for do regime regular e extinto nos demais casos. O simulador não aplica o redutor.",
+      "vigencia": "Vinculado a cada imóvel a partir de 1º de janeiro de 2027.",
+      "base_legal": "LC 214/2025, Arts. 257 e 258."
+    },
+    "tef_saf": {
+      "sigla": "TEF",
+      "nome_completo": "Tributação Específica do Futebol (TEF)",
+      "resumo": "Regime em que a Sociedade Anônima do Futebol paga, todo mês, um valor unificado de tributos federais, CBS e IBS sobre as receitas que recebeu.",
+      "analogia": "É como um carnê único mensal que reúne vários tributos em um só pagamento.",
+      "impacto": "O valor incide sobre todas as receitas recebidas no mês, inclusive sócio-torcedor, venda de atletas e direitos de imagem: 4% de tributos federais, 1% de CBS e 1% de IBS, com redução e escalonamento durante a transição. O simulador não calcula este regime.",
+      "vigencia": "De 2027 em diante, com transição até 2033.",
+      "base_legal": "LC 214/2025, Arts. 292 a 296."
+    },
+    "concurso_prognosticos": {
+      "sigla": null,
+      "nome_completo": "Concursos de Prognósticos (apostas e loterias)",
+      "resumo": "Loterias, apostas de quota fixa, turfe e fantasy sport pagam IBS e CBS sobre a receita da casa, depois de descontados os prêmios.",
+      "analogia": "O imposto incide sobre o que a casa de apostas realmente fica (arrecadação menos prêmios), e não sobre tudo o que os apostadores colocam.",
+      "impacto": "A alíquota é a soma das alíquotas de referência, sem redução, e quem aposta não toma crédito. No simulador, informe a receita líquida (arrecadação menos prêmios e destinações legais) como valor da operação.",
+      "vigencia": "A partir de 2027 para a CBS, com o IBS em transição até 2033.",
+      "base_legal": "LC 214/2025, Arts. 244 a 250."
+    },
+    "cooperativa_regime_especifico": {
+      "sigla": null,
+      "nome_completo": "Cooperativas: regime específico opcional",
+      "resumo": "A cooperativa pode optar por um regime em que as operações entre ela e seus associados têm alíquota zero de IBS e CBS.",
+      "analogia": "É como tratar a cooperativa e os associados como uma só casa: o que passa de um para o outro dentro dela não paga imposto, e o imposto fica para quando o produto sai para o mercado.",
+      "impacto": "A alíquota zero vale para o associado que fornece à cooperativa e para a cooperativa que fornece a associado no regime regular. O resultado depende de cada operação e o simulador não calcula este regime.",
+      "vigencia": "A opção é exercida no ano anterior ao início dos efeitos ou no início das operações.",
+      "base_legal": "LC 214/2025, Arts. 271 e 272."
     },
     "csll": {
       "sigla": "CSLL",

@@ -5,6 +5,7 @@ import type { Setor, ComparadorResult, ComparativoRegime } from "./types";
 import { UFS, API } from "./types";
 import { useConfigOverrides } from "./ConfigOverridesContext";
 import { FieldLabel, SelectField, brl, CurrencyField, parseBRL, mensagemErro } from "./ui";
+import AvisoSetor from "./AvisoSetor";
 import TransitionTimeline from "./Timeline";
 import CreditoEntrada, { type ModoCredito } from "./CreditoEntrada";
 
@@ -225,6 +226,7 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
             <SelectField value={setorId} onChange={setSetorId}>
               {setores.map((s) => <option key={s.id} value={s.id}>{s.nome}</option>)}
             </SelectField>
+            <AvisoSetor setor={setor} />
           </div>
           <div>
             <FieldLabel>UF</FieldLabel>
@@ -298,7 +300,14 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
       <section className="space-y-6 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto lg:pr-1 lg:pb-6">
         {erro && <div className="rounded-2xl bg-red-50 border border-red-200 px-5 py-4 text-sm text-red-700">{erro}</div>}
 
-        {result && (
+        {setor?.regime_especifico?.bloquear_simulacao && (
+          <div className="rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-[13px] text-red-800 leading-relaxed">
+            <strong>{setor.regime_especifico.nome}</strong>: o comparador não calcula este regime, então não exibe resultado.
+            Consulte o aviso ao lado e a LC 214/2025 ({setor.regime_especifico.artigos}).
+          </div>
+        )}
+
+        {result && !setor?.regime_especifico?.bloquear_simulacao && (
           <>
             <TransitionTimeline ano={ano} setAno={setAno} />
 
@@ -310,10 +319,13 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
                     Resultados baseados em projeções, sujeitos a alteração
                   </p>
                   <p className="text-[12.5px] text-amber-800 leading-relaxed">
-                    As alíquotas de referência do IBS (~18,7%) e CBS (~9,3%) ainda não foram confirmadas pelo Senado Federal.
-                    Para <strong>Simples Nacional e MEI</strong>, o modelo exato de cobrança de IBS/CBS a partir de 2027
-                    (integração ao DAS ou recolhimento separado) ainda não foi regulamentado pelo Comitê Gestor do IBS (CG-IBS).
-                    Os valores exibidos são estimativas, os resultados reais poderão ser diferentes.
+                    A lei não fixa as alíquotas de referência: cabem ao Senado, por resolução, com cálculo do TCU
+                    (LC 214/2025, Arts. 18 e 349). O TCU já calculou a CBS de 2027 em 11,3%, valor que passa a valer em
+                    1º/1/2027 se o Senado não fixar outro no prazo, e o IBS ainda não tem referência definida. As alíquotas
+                    usadas neste comparador são projeções do simulador e podem diferir desses valores.
+                    Para <strong>Simples Nacional e MEI</strong>, a LC 214/2025 traz as tabelas do DAS com CBS e IBS
+                    (Anexos XVIII a XXIII) e permite optar pelo regime regular de IBS/CBS (Art. 41, §3º); os valores
+                    exibidos são estimativas. Os resultados reais poderão ser diferentes.
                   </p>
                 </div>
               </div>

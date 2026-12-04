@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { Setor, SimulacaoResult } from "./types";
 import { REGIMES, UFS, API } from "./types";
 import { FieldLabel, SelectField, CurrencyField, parseBRL, mensagemErro } from "./ui";
+import AvisoSetor from "./AvisoSetor";
 import TooltipGlossario from "./TooltipGlossario";
 import Header, { type Aba } from "./Header";
 import { useAuth } from "./AuthProvider";
@@ -449,6 +450,7 @@ function FormPanel(p: FormPanelProps) {
           <SelectField value={p.setorId} onChange={p.setSetorId}>
             {p.setores.map((s) => <option key={s.id} value={s.id}>{s.nome}</option>)}
           </SelectField>
+          <AvisoSetor setor={p.setor} />
           {(p.setor?.reducao_aliquota ?? 0) > 0 && (
             <div className="mt-1.5 inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-brand-600">
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-brand-400" />

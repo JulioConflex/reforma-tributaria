@@ -21,7 +21,44 @@ _SUGESTOES = [
     "Qual a alíquota do novo sistema?",
     "Meu setor tem redução?",
     "O que é Split Payment?",
+    "O que diz o art. 261?",
 ]
+
+_GENERICAS = {"reducao", "aliquota", "credito", "regime", "imposto", "sistema", "setor", "beneficio", "tributo", "tributaria"}
+_RE_ARTIGO = re.compile(r"\bart(?:igo)?s?\.?\s*(\d{1,3})(?:\s*-\s*([A-Za-z])\b)?", re.IGNORECASE)
+_LIMITE_TEXTO_ARTIGO = 2400
+
+
+@lru_cache(maxsize=1)
+def _artigos() -> dict[str, dict]:
+    with open(_BASE / "lc214_artigos.json", encoding="utf-8") as f:
+        return {a["art"].upper(): a for a in json.load(f)}
+
+
+def _responder_artigo(pergunta: str) -> dict | None:
+    m = _RE_ARTIGO.search(pergunta)
+    if not m:
+        return None
+    numero = m.group(1) + (f"-{m.group(2).upper()}" if m.group(2) else "")
+    artigo = _artigos().get(numero)
+    if artigo is None:
+        return {
+            "resposta": f"Não encontrei o Art. {numero} na LC 214/2025 (os artigos vão de 1 a 544, com os incluídos pela LC 227/2026).",
+            "fontes": ["LC 214/2025"],
+            "sugestoes": _SUGESTOES,
+        }
+    texto = artigo["texto"]
+    if len(texto) > _LIMITE_TEXTO_ARTIGO:
+        texto = texto[:_LIMITE_TEXTO_ARTIGO].rsplit(" ", 1)[0] + " (...)\n\nTexto completo: https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214compilado.htm"
+    return {
+        "resposta": (
+            f"**Art. {numero} da LC 214/2025**\n_{artigo['local'].replace(' > ', ', ')}_\n\n{texto}\n\n"
+            "_Texto vigente (compilado do Planalto, com as alterações da LC 227/2026)._"
+        ),
+        "fontes": [f"LC 214/2025, Art. {numero}"],
+        "sugestoes": _SUGESTOES,
+    }
+
 
 _STOP = {
     "o", "a", "os", "as", "de", "do", "da", "e", "em", "um", "uma", "que", "qual",
@@ -50,6 +87,10 @@ def _tokens(s: str) -> list[str]:
 
 # ── Intents curados (ancorados na lei) ────────────────────────────────────────
 def _intents() -> list[dict]:
+    cron_33 = _load("cronograma")["anos"]["2033"]
+    cbs_ref = f"{cron_33['cbs_percentual'] * 100:.1f}".replace(".", ",")
+    ibs_ref = f"{cron_33['ibs_percentual'] * 100:.1f}".replace(".", ",")
+    soma_ref = f"{(cron_33['cbs_percentual'] + cron_33['ibs_percentual']) * 100:.1f}".replace(".", ",")
     return [
         {
             "titulo": "Cronograma / vigência",
@@ -67,12 +108,14 @@ def _intents() -> list[dict]:
             "titulo": "Alíquota de referência",
             "kw": _tokens("aliquota aliquotas referencia total percentual carga quanto paga imposto porcentagem"),
             "resposta": (
-                "A alíquota de referência combinada do IVA Dual é estimada em **~28%** "
-                "(**CBS ~9,3%** + **IBS ~18,7%**). É **provisória**, depende de Resolução do Senado. "
-                "Com os créditos das compras e as reduções por setor, a carga efetiva costuma ser menor. "
-                "Use o **Simulador** para ver o valor no seu caso."
+                "A lei **não fixa** as alíquotas de referência: o Senado as define por resolução, com base em "
+                "cálculo do TCU (Art. 349). O TCU calculou a **CBS de 2027 em 11,3%** (28/10/2026). "
+                f"O simulador usa uma **projeção** de CBS {cbs_ref}% + IBS {ibs_ref}% = **{soma_ref}%** "
+                "(valores provisórios). Se a estimativa de 2033 passar de 26,5%, o Executivo deve propor medidas "
+                "para reduzi-la (Art. 475, §11). Com os créditos das compras e as reduções por setor, a carga efetiva "
+                "costuma ser menor. Use o **Simulador** para ver o valor no seu caso."
             ),
-            "fontes": ["LC 214/2025; estimativa do mercado (teto de 28%)"],
+            "fontes": ["LC 214/2025, Arts. 349 e 475, §11; cálculo do TCU de 28/10/2026"],
         },
         {
             "titulo": "Reduções por setor",
@@ -115,8 +158,10 @@ def _intents() -> list[dict]:
             "kw": _tokens("restaurante restaurantes bar bares lanchonete alimentacao comida"),
             "resposta": (
                 "Bares, restaurantes e lanchonetes têm **regime específico**: **redução de 40%** nas "
-                "alíquotas de IBS/CBS, em regime **cumulativo** (sem crédito sobre insumos). A base de "
-                "cálculo é o fornecimento de alimentação e bebidas (exclui gorjeta, entrega e app)."
+                "alíquotas de IBS/CBS (Art. 275). O restaurante **apropria créditos** das suas compras "
+                "normalmente; quem compra refeições dele é que **não toma crédito** (Art. 276). A base de "
+                "cálculo é o fornecimento de alimentação e bebidas (exclui a gorjeta repassada e os valores "
+                "não repassados ao restaurante por plataformas de entrega, Art. 274)."
             ),
             "fontes": ["LC 214/2025, Arts. 273-276"],
         },
@@ -172,7 +217,8 @@ def _base_conhecimento() -> list[dict]:
         fontes = ["Glossário do sistema"]
         if t.get("base_legal"):
             fontes.append(t["base_legal"])
-        entradas.append({"kw": kw, "sigla": sigla, "resposta": resposta, "fontes": fontes})
+        kw_chave = {w for w in _tokens(chave.replace("_", " ")) if len(w) >= 6 and w not in _GENERICAS}
+        entradas.append({"kw": kw, "sigla": sigla, "resposta": resposta, "fontes": fontes, "kw_chave": kw_chave})
 
     # 3) Setores (redução por atividade)
     for s in _load("setores").get("setores", []):
@@ -193,6 +239,10 @@ def _base_conhecimento() -> list[dict]:
 
 
 def responder(pergunta: str) -> dict:
+    resposta_artigo = _responder_artigo(pergunta)
+    if resposta_artigo is not None:
+        return resposta_artigo
+
     q = _tokens(pergunta)
     qset = set(q)
 
@@ -210,7 +260,7 @@ def responder(pergunta: str) -> dict:
     melhor = None
     melhor_score = 0
     for e in _base_conhecimento():
-        score = len(qset & e["kw"])
+        score = len(qset & e["kw"]) + 2 * len(qset & e.get("kw_chave", set()))
         if e.get("sigla") and e["sigla"] in qset:
             score += 3  # acerto de sigla (IBS, CBS, IS...) pesa mais
         if score > melhor_score:
