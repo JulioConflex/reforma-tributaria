@@ -46,6 +46,24 @@
       "vigencia": "Alíquota padrão a partir de 2027 (CBS) e de 2029 a 2033 (IBS).",
       "base_legal": "LC 214/2025, Arts. 106, 112 a 124, 158, 162 e 170."
     },
+    "cgibs": {
+      "sigla": "CGIBS",
+      "nome_completo": "Comitê Gestor do Imposto sobre Bens e Serviços",
+      "resumo": "Entidade pública de caráter técnico e operacional criada pela LC 227/2026 (Art. 1º) para exercer, de forma integrada, as competências administrativas do IBS dos Estados, do Distrito Federal e dos Municípios (Art. 2º): regulamento único, arrecadação, fiscalização, cobrança, contencioso e distribuição da receita.",
+      "analogia": "É para o IBS o que a Receita Federal é para a CBS: o contribuinte se relaciona com o CGIBS em vez de com 27 Estados e milhares de Municípios.",
+      "impacto": "O processo administrativo do IBS é eletrônico, com prazos contados em dias úteis (Arts. 57 e 62) e julgamento em Câmaras virtuais de primeira instância, de segunda instância e na Câmara Superior do IBS (Arts. 88 a 96).",
+      "vigencia": "Lei em vigor desde 13/01/2026; o IBS começa a ser cobrado em alíquota própria em 2029.",
+      "base_legal": "LC 227/2026, Arts. 1º a 102."
+    },
+    "saldo_credor_icms": {
+      "sigla": null,
+      "nome_completo": "Saldo credor de ICMS em 31/12/2032 e estoque de substituição tributária",
+      "resumo": "Quem tiver saldo credor de ICMS ao fim de 2032 poderá pedir a homologação ao Estado (em até 5 anos a contar de 01/01/2033; o Estado tem 24 meses para responder) e usar o valor corrigido pelo IPCA para compensar IBS em 240 parcelas mensais iguais (os créditos de ativo permanente seguem o prazo remanescente da LC 87), transferi-lo a empresas do grupo ou a terceiros ou, na impossibilidade de compensação, ser ressarcido em espécie pelo CGIBS em 240 parcelas (Arts. 132 a 141).",
+      "analogia": "O crédito de ICMS que ficaria preso com o fim do imposto vira um crédito contra o IBS, pago aos poucos.",
+      "impacto": "Quem tiver estoque de mercadoria sujeita à substituição tributária em 31/12/2032 pode se creditar do ICMS retido, compensado em 12 parcelas mensais com o IBS (Arts. 142 a 144). O optante do Simples Nacional não usa essa compensação e pede restituição ao Estado (Art. 145). O simulador não calcula esses saldos, pois dependem da escrituração de cada contribuinte.",
+      "vigencia": "Saldos apurados em 31/12/2032; pedidos a partir de 01/01/2033.",
+      "base_legal": "LC 227/2026, Arts. 132 a 145."
+    },
     "zfm": {
       "sigla": "ZFM",
       "nome_completo": "Zona Franca de Manaus e Áreas de Livre Comércio",

@@ -29,9 +29,20 @@ _RE_ARTIGO = re.compile(r"\bart(?:igo)?s?\.?\s*(\d{1,3})(?:\s*-\s*([A-Za-z])\b)?
 _LIMITE_TEXTO_ARTIGO = 2400
 
 
-@lru_cache(maxsize=1)
-def _artigos() -> dict[str, dict]:
-    with open(_BASE / "lc214_artigos.json", encoding="utf-8") as f:
+_RE_LEI_227 = re.compile(r"\b(?:lc|lei\s+complementar)\s*(?:n[ºo°.]*\s*)?227\b|\b227\s*/\s*2026\b", re.IGNORECASE)
+_LEIS = {
+    "214": {"arquivo": "lc214_artigos.json", "nome": "LC 214/2025", "ultimo": 544,
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214compilado.htm",
+            "nota": "Texto vigente (compilado do Planalto, com as alterações da LC 227/2026)."},
+    "227": {"arquivo": "lc227_artigos.json", "nome": "LC 227/2026", "ultimo": 182,
+            "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm",
+            "nota": "Texto da LC 227/2026 (publicação do Planalto). As alterações que ela fez na LC 214 já estão no texto vigente da LC 214."},
+}
+
+
+@lru_cache(maxsize=2)
+def _artigos(lei: str = "214") -> dict[str, dict]:
+    with open(_BASE / _LEIS[lei]["arquivo"], encoding="utf-8") as f:
         return {a["art"].upper(): a for a in json.load(f)}
 
 
@@ -39,23 +50,24 @@ def _responder_artigo(pergunta: str) -> dict | None:
     m = _RE_ARTIGO.search(pergunta)
     if not m:
         return None
+    lei = "227" if _RE_LEI_227.search(pergunta) else "214"
+    info = _LEIS[lei]
     numero = m.group(1) + (f"-{m.group(2).upper()}" if m.group(2) else "")
-    artigo = _artigos().get(numero)
+    artigo = _artigos(lei).get(numero)
     if artigo is None:
         return {
-            "resposta": f"Não encontrei o Art. {numero} na LC 214/2025 (os artigos vão de 1 a 544, com os incluídos pela LC 227/2026).",
-            "fontes": ["LC 214/2025"],
+            "resposta": f"Não encontrei o Art. {numero} na {info['nome']} (os artigos vão de 1 a {info['ultimo']}).",
+            "fontes": [info["nome"]],
             "sugestoes": _SUGESTOES,
         }
     texto = artigo["texto"]
     if len(texto) > _LIMITE_TEXTO_ARTIGO:
-        texto = texto[:_LIMITE_TEXTO_ARTIGO].rsplit(" ", 1)[0] + " (...)\n\nTexto completo: https://www.planalto.gov.br/ccivil_03/leis/lcp/Lcp214compilado.htm"
+        texto = texto[:_LIMITE_TEXTO_ARTIGO].rsplit(" ", 1)[0] + f" (...)\n\nTexto completo: {info['url']}"
     return {
         "resposta": (
-            f"**Art. {numero} da LC 214/2025**\n_{artigo['local'].replace(' > ', ', ')}_\n\n{texto}\n\n"
-            "_Texto vigente (compilado do Planalto, com as alterações da LC 227/2026)._"
+            f"**Art. {numero} da {info['nome']}**\n_{artigo['local'].replace(' > ', ', ')}_\n\n{texto}\n\n_{info['nota']}_"
         ),
-        "fontes": [f"LC 214/2025, Art. {numero}"],
+        "fontes": [f"{info['nome']}, Art. {numero}"],
         "sugestoes": _SUGESTOES,
     }
 
