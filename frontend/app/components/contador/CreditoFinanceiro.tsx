@@ -40,15 +40,6 @@ export default function CreditoFinanceiro() {
 
   const { dados, erro, carregando } = usePost<ResultadoCreditoFinanceiro>("/contador/credito-financeiro", corpo);
 
-  const carregarExemplo = () => {
-    setAno(2027); setOrigem("lei");
-    setParcelas([
-      { rotulo: "11/09/2023", valor: "2.635.021,58", principal: "1.666.666,67", selic: "674.049,99" },
-      { rotulo: "11/09/2024", valor: "2.201.784,58", principal: "1.666.666,67", selic: "374.052,20" },
-      { rotulo: "11/09/2025", valor: "1.978.494,63", principal: "1.666.666,67", selic: "217.235,07" },
-    ]);
-  };
-
   return (
     <div className="grid lg:grid-cols-[400px_1fr] gap-6 mt-6">
       <aside className="rounded-2xl bg-white hairline-strong p-6 lg:p-7 self-start">
@@ -80,9 +71,6 @@ export default function CreditoFinanceiro() {
         </Campo>
 
         <div className="mt-5 pt-4 border-t border-ink-100 flex items-center justify-between gap-3 flex-wrap">
-          <button type="button" onClick={carregarExemplo} className="text-[12.5px] font-semibold text-brand-600 hover:text-brand-700 transition">
-            Carregar exemplo do estudo (slide 35)
-          </button>
           <span className="flex items-center gap-2 text-[12px] text-ink-400">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75" />

@@ -24,31 +24,6 @@ const ROTULO_VALOR: Record<string, string> = {
   adiantamento: "Valor total da operação (sem IBS e CBS)",
 };
 
-interface Exemplo {
-  fonte: string;
-  modo?: "aliquotas" | "valores";
-  valor?: string; total?: string;
-  aliq?: [string, string, string];
-  vals?: [string, string, string];
-  original?: string; meses?: string; pct?: string;
-}
-
-/* Números dos slides do treinamento da Dickel, para conferir o resultado com o material. */
-const EXEMPLOS: Record<string, Exemplo> = {
-  venda: { fonte: "slide 13", valor: "10.000,00", aliq: ["0,04", "0,04", "4,48"] },
-  compra: { fonte: "slide 18", valor: "10.000,00", aliq: ["0,07", "0,07", "7,84"] },
-  imobilizado: { fonte: "slide 31", modo: "valores", total: "10.000,00", vals: ["3,77", "3,77", "655,70"] },
-  devolucao_compra: { fonte: "slide 18", valor: "10.000,00", aliq: ["0,07", "0,07", "7,84"] },
-  adiantamento: { fonte: "slide 38", valor: "10.000,00", pct: "30", aliq: ["0,1", "0,1", "11,2"] },
-  multa_juros_pagos: { fonte: "slides 24 e 28", original: "10.798,00", meses: "3", aliq: ["0,07", "0,07", "7,84"] },
-  multa_juros_recebidos: { fonte: "slides 24 e 28", original: "10.798,00", meses: "3", aliq: ["0,07", "0,07", "7,84"] },
-  apropriacao_credito: { fonte: "ilustrativo", vals: ["14,00", "", "784,00"] },
-  compensacao: { fonte: "ilustrativo", vals: ["14,00", "", "784,00"] },
-  recolhimento: { fonte: "ilustrativo", vals: ["14,00", "", "784,00"] },
-  pedido_ressarcimento: { fonte: "ilustrativo", vals: ["14,00", "", "784,00"] },
-  recebimento_ressarcimento: { fonte: "ilustrativo", vals: ["14,00", "", "784,00"] },
-};
-
 export default function Lancamentos({ setores }: { setores: Setor[] }) {
   const configOverrides = useConfigOverrides();
   const { cat, erro: erroCat } = useCatalogo();
@@ -99,18 +74,6 @@ export default function Lancamentos({ setores }: { setores: Setor[] }) {
     setFase(f);
     if (f === "teste_2026") setAno(2026);
     else if (ano === 2026) setAno(2027);
-  };
-
-  const carregarExemplo = () => {
-    const ex = EXEMPLOS[op];
-    if (!ex) return;
-    setFase("regular");
-    setModo(ex.modo ?? "aliquotas");
-    setValor(ex.valor ?? ""); setTotalDoc(ex.total ?? "");
-    if (ex.aliq) { setAIbsUf(ex.aliq[0]); setAIbsMun(ex.aliq[1]); setACbs(ex.aliq[2]); }
-    if (ex.vals) { setVIbsUf(ex.vals[0]); setVIbsMun(ex.vals[1]); setVCbs(ex.vals[2]); }
-    if (ex.original) { setValorOriginal(ex.original); setFormaAtraso("meses"); setMeses(ex.meses ?? ""); setMultaPct("2"); setJurosPct("1"); }
-    if (ex.pct) setPctAntecipado(ex.pct);
   };
 
   const preencherAliquotas = async () => {
@@ -194,7 +157,6 @@ export default function Lancamentos({ setores }: { setores: Setor[] }) {
     else grupos.push({ nome: o.grupo, itens: [o] });
   }
   const operacaoAtual = cat.operacoes.find((o) => o.id === op);
-  const exemplo = EXEMPLOS[op];
 
   return (
     <div className="grid lg:grid-cols-[400px_1fr] gap-6 mt-6">
@@ -391,9 +353,6 @@ export default function Lancamentos({ setores }: { setores: Setor[] }) {
         )}
 
         <div className="mt-5 pt-4 border-t border-ink-100 flex items-center justify-between gap-3 flex-wrap">
-          {exemplo ? (
-            <Botao variante="fantasma" onClick={carregarExemplo}>Carregar exemplo do estudo ({exemplo.fonte})</Botao>
-          ) : <span />}
           <span className="flex items-center gap-2 text-[12px] text-ink-400">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75" />

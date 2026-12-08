@@ -66,12 +66,6 @@ export default function SaudeANS() {
 
   const { dados, erro, carregando } = usePost<ResultadoSaude>("/contador/saude/apuracao", corpo);
 
-  const carregarExemplo = () => {
-    setAno(2027); setOrigemAliq("manual"); setCbs("4,48"); setIbs("0,04"); setExtrair(true); setBaseNeg("");
-    setMeses([{ ...vazia("Slide 10"), rec: "5.000,00", evp: "2.090,40" }]);
-    setMesVisivel(0);
-  };
-
   const mesAtual = dados ? dados.meses[Math.min(mesVisivel, dados.meses.length - 1)] : null;
   const temCompetencia = !!dados && dados.meses.some((m) => m.competencia);
   const todosLancamentos = dados ? dados.meses.flatMap((m) => m.lancamentos) : [];
@@ -138,9 +132,6 @@ export default function SaudeANS() {
         </label>
 
         <div className="mt-5 pt-4 border-t border-ink-100 flex items-center justify-between gap-3 flex-wrap">
-          <button type="button" onClick={carregarExemplo} className="text-[12.5px] font-semibold text-brand-600 hover:text-brand-700 transition">
-            Carregar exemplo do estudo (slide 10)
-          </button>
           <span className="flex items-center gap-2 text-[12px] text-ink-400">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75" />

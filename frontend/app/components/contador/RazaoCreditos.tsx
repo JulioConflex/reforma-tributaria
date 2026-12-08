@@ -88,21 +88,12 @@ export default function RazaoCreditos() {
   const corpo = algumValor ? { periodo, ibs: paraApi(ibs), cbs: paraApi(cbs) } : null;
   const { dados, erro, carregando } = usePost<ResultadoRazao>("/contador/creditos/razao", corpo);
 
-  const carregarExemplo = () => {
-    setPeriodo("Jan/2027");
-    setIbs({ ...vazio(), a_apropriar_inicial: "100,00", entradas: "50,00", apropriado_no_periodo: "120,00", apropriado_inicial: "10,00", utilizado_compensacao: "80,00", debitos_periodo: "200,00", resultado_apuracao_assistida: "120,00" });
-    setCbs({ ...vazio(), a_apropriar_inicial: "1.000,00", entradas: "500,00", apropriado_no_periodo: "1.200,00", apropriado_inicial: "100,00", utilizado_compensacao: "800,00", debitos_periodo: "2.000,00", resultado_apuracao_assistida: "1.500,00" });
-  };
-
   const inconsistencias = dados ? [...dados.ibs.inconsistencias, ...dados.cbs.inconsistencias] : [];
   const grupos = dados ? [...dados.ibs.grupos, ...dados.cbs.grupos] : [];
 
   return (
     <div className="mt-6 space-y-5">
-      <Cartao
-        eyebrow="Razão auxiliar de créditos" titulo="Movimento do período"
-        direita={<button type="button" onClick={carregarExemplo} className="text-[12.5px] font-semibold text-brand-600 hover:text-brand-700 transition">Carregar exemplo ilustrativo</button>}
-      >
+      <Cartao eyebrow="Razão auxiliar de créditos" titulo="Movimento do período">
         <p className="text-[12.5px] text-ink-500 leading-snug mb-4 max-w-3xl">
           O crédito de IBS e CBS passa por estágios: nasce <strong>a apropriar</strong> na entrada da nota, vira <strong>apropriado</strong> quando o débito da etapa
           anterior é extinto (Art. 27) e só então pode ser <strong>utilizado</strong> na compensação ou pedido em ressarcimento. Preencha o movimento do mês para
