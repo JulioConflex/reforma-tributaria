@@ -154,6 +154,7 @@ export interface MemoriaCalculo {
   pis_cofins_ativo: boolean;
   passos_irpj_csll: PassoMemoria[];
   observacoes: string[];
+  cenario_reducao?: string | null;  // rótulo do cenário de enquadramento, quando difere do padrão do setor
 }
 
 export interface SimplesNacionalComparativo {

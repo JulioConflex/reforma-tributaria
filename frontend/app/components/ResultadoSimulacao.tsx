@@ -414,6 +414,7 @@ function MemoriaCalculoCard({ m, r }: { m: MemoriaCalculo; r: SimulacaoResult })
             <MemoRow k="Valor da operação" v={brl(m.valor_operacao)} />
             <MemoRow k="Regime" v={m.regime.replace(/_/g, " ")} />
             <MemoRow k="Setor" v={m.setor_nome} />
+            {m.cenario_reducao && <MemoRow k="Cenário de enquadramento" v={m.cenario_reducao} />}
             <MemoRow k="Estado · Ano" v={`${m.uf} · ${m.ano}`} />
             <MemoRow k="Crédito de entrada" v={pctBR(m.percentual_credito_entrada)} />
             {m.faturamento_mensal != null && <MemoRow k="Faturamento mensal" v={brl(m.faturamento_mensal)} />}
@@ -742,6 +743,11 @@ function NarrativeCard({ r }: { r: SimulacaoResult }) {
           <Chip label="Regime" value={r.regime.replace(/_/g, " ")} />
           <Chip label="UF" value={r.uf} />
           <Chip label="Ano" value={r.ano} />
+          {r.memoria_calculo?.cenario_reducao && (
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 font-medium">
+              Cenário: {r.memoria_calculo.cenario_reducao}
+            </span>
+          )}
           {r.reducao_setor_aplicada > 0 && (
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-400/20 border border-brand-400/30 text-brand-200 font-medium">
               Redução {r.reducao_setor_aplicada.toFixed(0)}% · LC 214/2025
