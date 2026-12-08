@@ -190,7 +190,7 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
       {/* ── Form ── */}
       <aside className="rounded-2xl bg-white hairline-strong p-6 lg:p-7 lg:sticky lg:top-6 self-start lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto">
         <div className="mb-5">
-          <div className="text-[11px] uppercase tracking-[0.10em] text-brand-500 font-semibold">Comparador</div>
+          <div className="text-[11px] uppercase tracking-[0.10em] text-brand-500 font-semibold">Regime ideal</div>
           <h2 className="font-display text-[20px] font-bold text-ink-900 mt-0.5 leading-tight">4 regimes lado a lado</h2>
           <p className="text-[12.5px] text-ink-500 mt-1.5 leading-snug">
             Descubra qual regime paga menos imposto para o seu negócio.
@@ -311,7 +311,7 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
 
         {setor?.regime_especifico?.bloquear_simulacao && (
           <div className="rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-[13px] text-red-800 leading-relaxed">
-            <strong>{setor.regime_especifico.nome}</strong>: o comparador não calcula este regime, então não exibe resultado.
+            <strong>{setor.regime_especifico.nome}</strong>: a aba Regime ideal não calcula este regime, então não exibe resultado.
             Consulte o aviso ao lado e a LC 214/2025 ({setor.regime_especifico.artigos}).
           </div>
         )}
@@ -331,7 +331,7 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
                     A lei não fixa as alíquotas de referência: cabem ao Senado, por resolução, com cálculo do TCU
                     (LC 214/2025, Arts. 18 e 349). O TCU já calculou a CBS de 2027 em 11,3%, valor que passa a valer em
                     1º/1/2027 se o Senado não fixar outro no prazo, e o IBS ainda não tem referência definida. As alíquotas
-                    usadas neste comparador são projeções do simulador e podem diferir desses valores.
+                    usadas nesta aba são projeções do simulador e podem diferir desses valores.
                     Para <strong>Simples Nacional e MEI</strong>, a LC 214/2025 traz as tabelas do DAS com CBS e IBS
                     (Anexos XVIII a XXIII) e permite optar pelo regime regular de IBS/CBS (Art. 41, §3º); os valores
                     exibidos são estimativas. Os resultados reais poderão ser diferentes.
@@ -451,7 +451,7 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
                   </p>
                 ) : (
                   <div className="mt-1.5 space-y-1">
-                    <p className="text-[12px] text-amber-700 font-medium">Preencha o comparador antes de gerar o PDF:</p>
+                    <p className="text-[12px] text-amber-700 font-medium">Preencha os campos da aba Regime ideal antes de gerar o PDF:</p>
                     <ul className="text-[11.5px] text-amber-700 space-y-0.5">
                       {parseBRL(valor) <= 0 && <li className="flex items-center gap-1.5"><span className="w-1 h-1 rounded-full bg-amber-500 shrink-0" />Valor da operação típica</li>}
                       {parseBRL(faturamento) <= 0 && <li className="flex items-center gap-1.5"><span className="w-1 h-1 rounded-full bg-amber-500 shrink-0" />Faturamento anual</li>}
@@ -691,7 +691,7 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
               {/* Modal footer */}
               <div className="px-6 py-4 border-t border-ink-100 flex items-center justify-between gap-3 bg-ink-50/50">
                 <p className="text-[11px] text-ink-400 leading-tight max-w-xs">
-                  Os dados do comparador já estão incluídos. Apenas a Razão Social é obrigatória.
+                  Os dados da aba Regime ideal já estão incluídos. Apenas a Razão Social é obrigatória.
                 </p>
                 <div className="flex items-center gap-2 shrink-0">
                   <button

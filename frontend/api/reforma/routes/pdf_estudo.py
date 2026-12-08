@@ -3183,7 +3183,7 @@ def _build_pdf(inp: EstudoInput) -> bytes:
     else:
         story.append(Paragraph(
             "Projeção ano a ano indisponível, setor não informado. "
-            "Preencha todos os campos do comparador e gere novamente.",
+            "Preencha todos os campos da aba Regime ideal e gere novamente.",
             ST["body"]))
     sec += 1
 
@@ -3230,7 +3230,7 @@ def _build_pdf(inp: EstudoInput) -> bytes:
     else:
         story.append(Paragraph(
             "Memoria de cálculo detalhada indisponível, setor não informado no momento da geração do PDF. "
-            "Preencha todos os campos do comparador e gere novamente para obter o detalhamento completo.",
+            "Preencha todos os campos da aba Regime ideal e gere novamente para obter o detalhamento completo.",
             ST["body"]))
     sec += 1
 
