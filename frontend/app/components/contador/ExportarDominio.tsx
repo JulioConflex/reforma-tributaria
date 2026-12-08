@@ -33,7 +33,6 @@ export default function ExportarDominio({
   const [datas, setDatas] = useState<Record<number, string>>({});
   const [codHistorico, setCodHistorico] = useState("");
   const [textoHistorico, setTextoHistorico] = useState("");
-  const [agruparLote, setAgruparLote] = useState(false);
   const [baixadoTexto, setBaixadoTexto] = useState<string | null>(null);
 
   useEffect(() => {
@@ -55,8 +54,8 @@ export default function ExportarDominio({
 
   const matrizFilial = empresa?.codigo_matriz_filial ?? "";
   const resultado = useMemo(
-    () => montarDominio(grupos, mapa, { dataPadrao, datas: datasPreenchidas, matrizFilial, codHistorico, textoHistorico, agruparLote }),
-    [grupos, mapa, dataPadrao, datasPreenchidas, matrizFilial, codHistorico, textoHistorico, agruparLote],
+    () => montarDominio(grupos, mapa, { dataPadrao, datas: datasPreenchidas, matrizFilial, codHistorico, textoHistorico }),
+    [grupos, mapa, dataPadrao, datasPreenchidas, matrizFilial, codHistorico, textoHistorico],
   );
   const texto = useMemo(() => textoDominio(resultado.linhas), [resultado.linhas]);
 
@@ -173,18 +172,6 @@ export default function ExportarDominio({
                     </div>
                   </details>
                 )}
-
-                <label className="sm:col-span-2 flex items-start gap-2.5 text-[12.5px] text-ink-700 leading-snug cursor-pointer">
-                  <input
-                    type="checkbox" checked={agruparLote} onChange={(e) => setAgruparLote(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-brand-500"
-                  />
-                  <span>
-                    <span className="font-semibold">Marcar o início do lote só na primeira linha de cada lançamento.</span>{" "}
-                    Desmarcado, todas as linhas saem com Inicia Lote igual a 1, como no seu arquivo de exemplo. Use esta opção só se a sua Domínio
-                    importar assim os lançamentos com várias contas; na dúvida, teste primeiro com um arquivo pequeno.
-                  </span>
-                </label>
               </section>
 
               {empresa && resultado.usadas.length > 0 && (
@@ -250,7 +237,7 @@ export default function ExportarDominio({
                       </thead>
                       <tbody className="divide-y divide-ink-100/70">
                         {previa.map((c, i) => (
-                          <tr key={i} className="tab-num">
+                          <tr key={i} className={`tab-num ${c[6] === "1" && i > 0 ? "border-t-2 border-t-ink-200" : ""}`}>
                             <td className="px-3 py-1.5 whitespace-nowrap">{c[0]}</td>
                             <td className="px-3 py-1.5 font-mono">{c[1]}</td>
                             <td className="px-3 py-1.5 font-mono">{c[2]}</td>
@@ -266,8 +253,9 @@ export default function ExportarDominio({
                   </div>
                   <p className="text-[11.5px] text-ink-400 mt-1.5 leading-snug">
                     {resultado.linhas.length > LINHAS_NA_PREVIA && `Mostrando ${LINHAS_NA_PREVIA} de ${resultado.linhas.length} linhas. `}
-                    Cada linha do arquivo liga uma conta de débito a uma de crédito: os lançamentos com várias contas de um lado
-                    são abertos em pares, e a soma por conta continua igual à dos lançamentos do módulo.
+                    Um débito e um crédito saem em uma linha só. Com mais de uma conta de um lado, o lançamento sai aberto, como no
+                    exemplo da Domínio: uma linha por conta (débitos primeiro), com Inicia Lote igual a 1 e o Código Matriz/Filial só
+                    na primeira linha.
                   </p>
                 </section>
               )}
@@ -293,6 +281,7 @@ export default function ExportarDominio({
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-t border-ink-100 bg-ink-50/60">
           <span className="text-[12px] text-ink-500 tab-num">
             {resultado.linhas.length > 0 ? `${resultado.linhas.length} ${resultado.linhas.length === 1 ? "linha" : "linhas"} no arquivo` : ""}
+            {resultado.abertos > 0 && ` (${resultado.abertos} ${resultado.abertos === 1 ? "lançamento aberto" : "lançamentos abertos"})`}
           </span>
           <div className="flex gap-2">
             <Botao onClick={onFechar}>Fechar</Botao>
