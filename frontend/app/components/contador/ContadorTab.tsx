@@ -4,17 +4,15 @@ import { useState } from "react";
 import type { Setor } from "../types";
 import { EmpresasProvider, type RepoEmpresas } from "./cadastro";
 import Empresas, { SeletorEmpresa } from "./Empresas";
-import Fechamento2026 from "./Fechamento2026";
 import Lancamentos from "./Lancamentos";
 import PlanoContas from "./PlanoContas";
 import SaudeANS from "./SaudeANS";
 import CreditoFinanceiro from "./CreditoFinanceiro";
 import RazaoCreditos from "./RazaoCreditos";
 
-type Secao = "fechamento" | "lancamentos" | "saude" | "juros" | "razao" | "empresas" | "plano";
+type Secao = "lancamentos" | "saude" | "juros" | "razao" | "empresas" | "plano";
 
 const SECOES: { id: Secao; rotulo: string; dica: string }[] = [
-  { id: "fechamento", rotulo: "Fechamento 2026", dica: "Política, memorando e nota explicativa" },
   { id: "lancamentos", rotulo: "Lançamentos", dica: "Partidas dobradas por operação" },
   { id: "saude", rotulo: "Saúde (ANS)", dica: "Base de caixa das operadoras" },
   { id: "juros", rotulo: "Crédito sobre juros", dica: "Empréstimos, Art. 194" },
@@ -25,7 +23,7 @@ const SECOES: { id: Secao; rotulo: string; dica: string }[] = [
 
 /* O parâmetro repo só existe para testes: o padrão é o Supabase. */
 export default function ContadorTab({ setores, repo }: { setores: Setor[]; repo?: RepoEmpresas }) {
-  const [secao, setSecao] = useState<Secao>("fechamento");
+  const [secao, setSecao] = useState<Secao>("lancamentos");
 
   return (
     <EmpresasProvider repo={repo} aoNavegar={setSecao}>
@@ -35,7 +33,7 @@ export default function ContadorTab({ setores, repo }: { setores: Setor[]; repo?
             <div className="text-[11px] uppercase tracking-[0.10em] text-brand-500 font-semibold">Módulo Contador</div>
             <h1 className="font-display text-[26px] font-bold text-ink-900 leading-tight mt-0.5">Contabilização do IBS e da CBS</h1>
             <p className="text-[13px] text-ink-500 mt-1.5 leading-snug">
-              Lançamentos e papéis de trabalho baseados no treinamento da Dickel Consultores (10/11/2026) e na Orientação Técnica CFC nº 1/2026.
+              Lançamentos, apurações e conciliações baseados no treinamento da Dickel Consultores (10/11/2026) e na Orientação Técnica CFC nº 1/2026.
               São modelos sugeridos, a homologar pelo contador responsável: não substituem o julgamento profissional nem o plano de contas da entidade.
             </p>
           </div>
@@ -58,7 +56,6 @@ export default function ContadorTab({ setores, repo }: { setores: Setor[]; repo?
         </nav>
       </div>
 
-      {secao === "fechamento" && <Fechamento2026 />}
       {secao === "lancamentos" && <Lancamentos setores={setores} />}
       {secao === "saude" && <SaudeANS />}
       {secao === "juros" && <CreditoFinanceiro />}

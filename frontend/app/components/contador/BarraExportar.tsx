@@ -8,11 +8,9 @@ import type { GrupoLancamento } from "./tipos";
 
 /*
  * Botões de exportação dos lançamentos: copiar para o Excel (tabulado), baixar CSV e gerar o
- * arquivo de importação da Domínio. dataSugerida é a data que já vem preenchida no arquivo da Domínio.
+ * arquivo de importação da Domínio.
  */
-export default function BarraExportar({
-  grupos, nomeArquivo, dataSugerida,
-}: { grupos: GrupoLancamento[]; nomeArquivo: string; dataSugerida?: string }) {
+export default function BarraExportar({ grupos, nomeArquivo }: { grupos: GrupoLancamento[]; nomeArquivo: string }) {
   const { mapa } = usePlano();
   const [copiado, setCopiado] = useState(false);
   const [dominio, setDominio] = useState(false);
@@ -30,7 +28,7 @@ export default function BarraExportar({
       <Botao onClick={() => baixarArquivo(`${nomeArquivo}.csv`, csvLancamentos(grupos, mapa))}>Baixar CSV</Botao>
       <Botao onClick={() => setDominio(true)} disabled={grupos.length === 0}>Exportar para a Domínio</Botao>
       {dominio && (
-        <ExportarDominio grupos={grupos} nomeArquivo={nomeArquivo} dataSugerida={dataSugerida} onFechar={() => setDominio(false)} />
+        <ExportarDominio grupos={grupos} nomeArquivo={nomeArquivo} onFechar={() => setDominio(false)} />
       )}
     </>
   );

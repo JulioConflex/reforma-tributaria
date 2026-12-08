@@ -92,31 +92,6 @@ async def lancamentos(req: LancamentoRequest):
     return _executar(contabil.gerar_lancamentos, req)
 
 
-# ── Fechamento de 2026 ───────────────────────────────────────────────────────
-
-class FechamentoRequest(BaseModel):
-    perfil: Literal["geral", "ans"] = "geral"
-    regime: Literal["regular", "simples"] = "regular"
-    razao_social: str = Field("", max_length=200)
-    cnpj: str = Field("", max_length=30)
-    responsavel: str = Field("", max_length=200)
-    data_fechamento: str = Field("31/12/2026", max_length=20)
-    cumpre_acessorias: Literal["sim", "parcial", "nao"] = "sim"
-    risco_descumprimento: Literal["baixo", "medio", "alto"] = "baixo"
-    politica: Optional[Literal["reconhecer", "nao_reconhecer"]] = None
-    debitos_ibs: float = Field(0, ge=0)
-    debitos_cbs: float = Field(0, ge=0)
-    creditos_ibs_a_apropriar: float = Field(0, ge=0)
-    creditos_ibs_apropriado: float = Field(0, ge=0)
-    creditos_cbs_a_apropriar: float = Field(0, ge=0)
-    creditos_cbs_apropriado: float = Field(0, ge=0)
-
-
-@router.post("/fechamento-2026")
-async def fechamento_2026(req: FechamentoRequest):
-    return _executar(contabil.montar_fechamento, req)
-
-
 # ── Planos de saúde (regime de caixa) ────────────────────────────────────────
 
 class MesSaude(BaseModel):

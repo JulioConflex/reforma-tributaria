@@ -13,7 +13,7 @@ import { usePlano } from "./cadastro";
 import { Botao, Campo, baixarArquivo } from "./comum";
 import { montarDominio, reduzidoValido, textoDominio } from "./dominio";
 import { AvisoEstadoEmpresas } from "./Empresas";
-import { dataValida, mascararData, slug, somenteDigitos, ultimoDiaMesAnterior } from "./formatos";
+import { mascararData, slug, somenteDigitos, ultimoDiaMesAnterior } from "./formatos";
 import type { GrupoLancamento } from "./tipos";
 
 const CELULA = "w-full rounded-lg bg-white text-ink-900 text-[13px] font-medium py-1.5 px-2.5 hairline-strong focus:outline-none focus:ring-2 focus:ring-brand-400/40 transition";
@@ -22,14 +22,14 @@ const LINHAS_NA_PREVIA = 8;
 const temValor = (g: GrupoLancamento) => g.linhas.some((l) => l.debito > 0 || l.credito > 0);
 
 export default function ExportarDominio({
-  grupos, nomeArquivo, dataSugerida, onFechar,
-}: { grupos: GrupoLancamento[]; nomeArquivo: string; dataSugerida?: string; onFechar: () => void }) {
+  grupos, nomeArquivo, onFechar,
+}: { grupos: GrupoLancamento[]; nomeArquivo: string; onFechar: () => void }) {
   const {
     estado, empresas, empresa, selecionar, navegar, mapa, definir, planoCarregando, planoErro, tentarDeNovo,
     gravacao, erroGravacao, salvarAgora,
   } = usePlano();
 
-  const [dataPadrao, setDataPadrao] = useState(() => (dataSugerida && dataValida(dataSugerida) ? dataSugerida : ultimoDiaMesAnterior()));
+  const [dataPadrao, setDataPadrao] = useState(() => ultimoDiaMesAnterior());
   const [datas, setDatas] = useState<Record<number, string>>({});
   const [codHistorico, setCodHistorico] = useState("");
   const [textoHistorico, setTextoHistorico] = useState("");

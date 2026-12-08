@@ -384,23 +384,6 @@ export function ListaResumo({ itens }: { itens: ItemResumo[] }) {
   );
 }
 
-/* Botões para um texto longo (memorando, nota explicativa): copiar e baixar .txt. */
-export function BarraTexto({ texto, nomeArquivo }: { texto: string; nomeArquivo: string }) {
-  const [copiado, setCopiado] = useState(false);
-  const copiar = async () => {
-    if (await copiarTexto(texto)) {
-      setCopiado(true);
-      setTimeout(() => setCopiado(false), 1800);
-    }
-  };
-  return (
-    <>
-      <Botao onClick={copiar}>{copiado ? "Copiado" : "Copiar texto"}</Botao>
-      <Botao onClick={() => baixarArquivo(`${nomeArquivo}.txt`, texto, "text/plain;charset=utf-8")}>Baixar .txt</Botao>
-    </>
-  );
-}
-
 /* Lançamentos em partidas dobradas, com o código reduzido e a classificação da conta no plano da empresa ativa, quando houver. */
 export function TabelaLancamentos({ grupos }: { grupos: GrupoLancamento[] }) {
   const { mapa } = usePlano();

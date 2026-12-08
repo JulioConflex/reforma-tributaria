@@ -42,12 +42,6 @@ export interface OperacaoCatalogo {
   descricao: string;
 }
 
-export interface ItemChecklist {
-  id: string;
-  a_confirmar: boolean;
-  texto: string;
-}
-
 export interface AlertaDere {
   texto: string;
   fonte: string;
@@ -66,9 +60,6 @@ export interface Catalogo {
   ans_codigos: Record<string, Record<string, string>>;
   plano_ans_referencia: ContaReferenciaAns[];
   operacoes: OperacaoCatalogo[];
-  argumentos_2026: { reconhecer: string[]; nao_reconhecer: string[] };
-  etapas_2026: { n: number; titulo: string; texto: string }[];
-  checklist_2026: ItemChecklist[];
   alertas_dere: AlertaDere[];
   aliquota_financeira: Record<string, number>;
   aviso_modelo: string;
@@ -104,24 +95,6 @@ export interface ResultadoLancamento {
   fontes: string[];
   extras: { base_depreciacao?: number; evento_imobilizacao?: EventoImobilizacao };
   equilibrado: boolean;
-}
-
-export type PoliticaFechamento = "reconhecer" | "nao_reconhecer" | "nada_a_registrar";
-
-export interface ResultadoFechamento {
-  sugestao: { politica: PoliticaFechamento; titulo: string; motivos: string[] };
-  politica_adotada: PoliticaFechamento;
-  argumentos: { reconhecer: string[]; nao_reconhecer: string[] };
-  etapas: { n: number; titulo: string; texto: string }[];
-  checklist: ItemChecklist[];
-  totais: {
-    debitos_ibs: number; debitos_cbs: number; creditos_ibs: number; creditos_cbs: number;
-    resultado_ibs: number; resultado_cbs: number;
-  };
-  lancamentos: { registro: GrupoLancamento[]; encerramento: GrupoLancamento[] };
-  memorando: string;
-  nota_explicativa: string;
-  avisos: string[];
 }
 
 export interface MesSaudeResultado {
