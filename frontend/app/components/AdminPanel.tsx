@@ -30,7 +30,7 @@ type EstadoRow   = { uf: string; default_value: number; override_value?: number 
 const MODULOS = [
   { id: "tributos",         label: "Tributos" },
   { id: "markup",           label: "Markup" },
-  { id: "comparador",       label: "Comparador" },
+  { id: "comparador",       label: "Regime ideal" },
   { id: "split_payment",    label: "Split Payment" },
   { id: "simples_nacional", label: "Simples Nacional" },
   { id: "contador",         label: "Contador" },

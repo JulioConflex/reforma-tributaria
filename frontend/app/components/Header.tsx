@@ -330,7 +330,7 @@ export default function Header({ aba, setAba, onAbrirOnboarding }: Props) {
                 {([
                   { id: "simulador",  label: "Tributos",   modulo: "tributos"   },
                   { id: "markup",     label: "Markup",     modulo: "markup"     },
-                  { id: "comparador", label: "Comparador", modulo: "comparador" },
+                  { id: "comparador", label: "Regime ideal", modulo: "comparador" },
                 ] as { id: Aba; label: string; modulo: string }[]).map((a) => {
                   const bloqueada = !modulos.includes(a.modulo);
                   return (

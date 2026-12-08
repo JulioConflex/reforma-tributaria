@@ -262,7 +262,7 @@ function SlideSimulador() {
         <div className="text-[11.5px] uppercase tracking-[0.08em] text-ink-500 font-semibold">Use as abas para ir além:</div>
         {[
           { icon: "📊", label: "Simulador", desc: "Detalha cada tributo da operação e projeta de 2026 a 2033" },
-          { icon: "⚖️", label: "Comparador", desc: "Simples, Presumido, Real e MEI lado a lado" },
+          { icon: "⚖️", label: "Regime ideal", desc: "Simples, Presumido, Real e MEI lado a lado" },
           { icon: "🏷️", label: "Markup",    desc: "Calcula como ajustar o preço para manter a margem" },
         ].map((item) => (
           <div key={item.label} className="flex items-center gap-3 rounded-lg border border-ink-100 px-3.5 py-2.5 text-[13px]">
@@ -296,7 +296,7 @@ function SlideInterpretar() {
           {
             icon: "🔴",
             titulo: "Acréscimo",
-            desc: "Com a reforma, você vai pagar mais nessa operação. Vale analisar no Comparador se outro regime compensa.",
+            desc: "Com a reforma, você vai pagar mais nessa operação. Vale analisar na aba Regime ideal se outro regime compensa.",
           },
           {
             icon: "💳",

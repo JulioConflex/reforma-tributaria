@@ -306,7 +306,7 @@
       "nome_completo": "Imposto de Renda Pessoa Jurídica",
       "resumo": "Imposto federal cobrado sobre o lucro da empresa. A Reforma Tributária NÃO o extingue, ele continua existindo normalmente.",
       "analogia": "Os novos impostos (IBS e CBS) são cobrados nas vendas, como o ICMS hoje. O IRPJ é diferente: ele só aparece quando sua empresa tem lucro, quanto maior o lucro, mais você paga.",
-      "impacto": "No Lucro Presumido, a base de cálculo é estimada: 32% da receita para serviços ou 8% para comércio, sobre a qual incide 15% (+ adicional de 10% se lucro > R$ 20.000/mês). No Simples Nacional e MEI, já está incluído no DAS. O Comparador de Regimes e o Estudo estimam o IRPJ (inclusive o acréscimo de 10% a 20% na presunção para faturamento acima de R$ 5 milhões, LC 224/2025 e LCP 239/2026). Consulte seu contador para a carga completa.",
+      "impacto": "No Lucro Presumido, a base de cálculo é estimada: 32% da receita para serviços ou 8% para comércio, sobre a qual incide 15% (+ adicional de 10% se lucro > R$ 20.000/mês). No Simples Nacional e MEI, já está incluído no DAS. A aba Regime ideal e o Estudo estimam o IRPJ (inclusive o acréscimo de 10% a 20% na presunção para faturamento acima de R$ 5 milhões, LC 224/2025 e LCP 239/2026). Consulte seu contador para a carga completa.",
       "vigencia": "Sempre existiu e continua após a Reforma Tributária."
     },
     "regime_especifico": {
@@ -386,7 +386,7 @@
       "nome_completo": "Contribuição Social sobre o Lucro Líquido",
       "resumo": "Contribuição federal calculada sobre o lucro da empresa, semelhante ao IRPJ. Alíquota de 9% para a maioria das empresas.",
       "analogia": "Pense na CSLL como um 'imposto irmão' do IRPJ, ambos incidem sobre o lucro, ambos são apurados juntos, ambos continuam existindo após a Reforma Tributária.",
-      "impacto": "No Lucro Presumido: 9% sobre base presumida (32% da receita para serviços, 12% para comércio). No Simples Nacional e MEI, já está incluído no DAS. O Comparador de Regimes e o Estudo estimam a CSLL, com o mesmo acréscimo de presunção para faturamento acima de R$ 5 milhões.",
+      "impacto": "No Lucro Presumido: 9% sobre base presumida (32% da receita para serviços, 12% para comércio). No Simples Nacional e MEI, já está incluído no DAS. A aba Regime ideal e o Estudo estimam a CSLL, com o mesmo acréscimo de presunção para faturamento acima de R$ 5 milhões.",
       "vigencia": "Sempre existiu e continua após a Reforma Tributária."
     }
   }

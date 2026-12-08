@@ -279,7 +279,7 @@ export default function CreditoEntrada({ modo, onModo, valor, onValor, faturamen
             <div className="overflow-y-auto px-4 sm:px-6 py-5 space-y-5 flex-1">
               {semFaturamento && (
                 <div className="rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 text-[12.5px] text-amber-800">
-                  Informe o faturamento anual no formulário do comparador para calcular o percentual.
+                  Informe o faturamento anual no formulário da aba Regime ideal para calcular o percentual.
                 </div>
               )}
               {aliquotaZero && !semFaturamento && (

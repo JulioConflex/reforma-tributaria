@@ -149,14 +149,14 @@ def _intents() -> list[dict]:
         },
         {
             "titulo": "Melhor regime tributário",
-            "kw": _tokens("melhor regime mudar trocar vale pena escolher comparar simples lucro real presumido devo"),
+            "kw": _tokens("melhor ideal regime mudar trocar vale pena escolher comparar comparador simples lucro real presumido devo"),
             "resposta": (
-                "Depende do faturamento, do setor e das despesas. Use a aba **Comparador**: ela mostra "
+                "Depende do faturamento, do setor e das despesas. Use a aba **Regime ideal**: ela mostra "
                 "os 4 regimes lado a lado já com a **carga total** (incluindo IRPJ/CSLL). "
                 "Em geral, o Simples tende a ser melhor para faturamentos menores; o Lucro Real, quando há "
                 "muitas despesas dedutíveis e insumos que geram crédito."
             ),
-            "fontes": ["Use o Comparador do sistema"],
+            "fontes": ["Use a aba Regime ideal do sistema"],
         },
         {
             "titulo": "IRPJ e CSLL",
@@ -307,7 +307,7 @@ def responder(pergunta: str) -> dict:
         "resposta": (
             "Não encontrei isso na minha base. Tente reformular ou pergunte sobre: **IBS**, **CBS**, "
             "**Imposto Seletivo**, **cronograma** da transição, **redução** do seu setor, **Simples/MEI**, "
-            "**Split Payment** ou **cesta básica**. Para números, use o **Simulador** e o **Comparador**.\n\n"
+            "**Split Payment** ou **cesta básica**. Para números, use o **Simulador** e a aba **Regime ideal**.\n\n"
             + _DISCLAIMER
         ),
         "fontes": [],
