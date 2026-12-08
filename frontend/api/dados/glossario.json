@@ -7,7 +7,7 @@
       "analogia": "Pense assim: a base de cálculo do IBS/CBS das operadoras já desconta os sinistros que elas pagam aos hospitais e médicos. Se elas também tomassem crédito sobre esses sinistros, estariam se beneficiando duas vezes do mesmo valor. Por isso a lei veda o crédito especificamente sobre despesas assistenciais.",
       "impacto": "O crédito de entrada que você informa no simulador deve considerar apenas as compras operacionais (equipamentos, TI, aluguel, serviços administrativos), excluindo sinistros e despesas assistenciais. Para quem CONTRATA plano de saúde para funcionários: o crédito também é vedado, exceto se o plano for de empregados por ACT/CCT (acordo ou convenção coletiva), caso em que o crédito é proporcional ao imposto pago pela operadora (Art. 238, parágrafo único).",
       "vigencia": "Arts. 234 a 243 e 302 a 303 da LC 214/2025 (redução de 60% no Art. 237). Regime específico a partir de 2027.",
-      "aviso": "A base de cálculo das operadoras no novo regime é a MARGEM (prêmios recebidos menos sinistros e despesas assistenciais), e não o faturamento bruto. O simulador usa o valor bruto como simplificação, os resultados são orientativos. Consulte seu contador para o cálculo exato."
+      "aviso": "A base de cálculo das operadoras no novo regime é a MARGEM (prêmios recebidos menos sinistros e despesas assistenciais), e não o faturamento bruto. O simulador usa o valor bruto como simplificação, os resultados são orientativos. Consulte seu contador para o cálculo exato. A aba Contador (Saúde) calcula a base de caixa, a base negativa e a comparação com a competência."
     },
     "cbs": {
       "sigla": "CBS",
@@ -388,6 +388,106 @@
       "analogia": "Pense na CSLL como um 'imposto irmão' do IRPJ, ambos incidem sobre o lucro, ambos são apurados juntos, ambos continuam existindo após a Reforma Tributária.",
       "impacto": "No Lucro Presumido: 9% sobre base presumida (32% da receita para serviços, 12% para comércio). No Simples Nacional e MEI, já está incluído no DAS. A aba Regime ideal e o Estudo estimam a CSLL, com o mesmo acréscimo de presunção para faturamento acima de R$ 5 milhões.",
       "vigencia": "Sempre existiu e continua após a Reforma Tributária."
+    },
+    "contabilizacao_periodo_teste": {
+      "sigla": null,
+      "nome_completo": "Contabilização do IBS e da CBS em 2026 (período de teste)",
+      "resumo": "Em 2026 a nota destaca IBS (0,1%) e CBS (0,9%) de teste, e o recolhimento é dispensado para quem cumpre as obrigações acessórias. A Orientação Técnica CFC nº 1/2026 deixa ao contador a decisão de reconhecer ou não o passivo desse período.",
+      "analogia": "É como um ensaio geral: o valor aparece na nota, mas só vira dívida de verdade se a empresa deixar de cumprir as obrigações acessórias. O contador decide como mostrar esse ensaio nas demonstrações e deixa o julgamento documentado.",
+      "impacto": "Há duas posições defensáveis. Reconhecer: registrar os débitos e créditos destacados em contas patrimoniais, com contas redutoras de período de teste que são baixadas em 31/12/2026. Não reconhecer: nada no balanço, com nota explicativa e controle interno dos valores apurados. Nos dois casos vale documentar o julgamento em quatro etapas: avaliar a entidade, documentar, divulgar em nota explicativa e manter o controle. A aba Contador (Fechamento 2026) sugere a política, monta o memorando, a nota explicativa e os lançamentos. Optantes do Simples Nacional não têm IBS e CBS de teste em 2026.",
+      "vigencia": "Exercício de 2026.",
+      "aviso": "A OT CFC nº 1/2026 não é vinculante e não adota posição sobre o reconhecimento em 2026. Os lançamentos do sistema são modelos a homologar pelo contador responsável.",
+      "base_legal": "LC 214/2025, Art. 348; Orientação Técnica CFC nº 1/2026 (itens 28 a 30).",
+      "palavras_chave": "contabilizar contabilizacao contabil contabilidade periodo teste 2026 passivo reconhecer fechamento balanco memorando"
+    },
+    "ot_cfc_1_2026": {
+      "sigla": null,
+      "nome_completo": "Orientação Técnica CFC nº 1/2026",
+      "resumo": "Orientação do Conselho Federal de Contabilidade, de 20/07/2026, sobre o reconhecimento contábil do IBS e da CBS. É orientativa e não define se o passivo de 2026 deve ser reconhecido.",
+      "analogia": "É um guia de boas práticas, não uma ordem: mostra o caminho e os argumentos de cada posição, mas a escolha final e a responsabilidade por ela continuam com o contador.",
+      "impacto": "O tributo cobrado por fora do preço não é receita: vai direto ao passivo tributário. O crédito de IBS e CBS reduz a despesa ou o custo da compra. Para o período de teste de 2026, a orientação apresenta os argumentos para reconhecer (item 28) e para não reconhecer (item 29) o passivo e pede a documentação do julgamento e a divulgação em nota explicativa (item 30). A aba Contador usa essas linhas para montar memorando, nota explicativa e lançamentos.",
+      "aviso": "Os números dos itens citados vêm do treinamento da Dickel Consultores (10/11/2026): confira com o texto da orientação antes de assinar o memorando.",
+      "base_legal": "Orientação Técnica CFC nº 1/2026; LC 214/2025, Art. 348.",
+      "palavras_chave": "ot cfc orientacao tecnica conselho federal contabilidade"
+    },
+    "credito_a_apropriar_apropriado": {
+      "sigla": null,
+      "nome_completo": "IBS e CBS a apropriar e apropriado (ciclo do crédito)",
+      "resumo": "O crédito de IBS e CBS passa por estágios: nasce a apropriar na entrada da nota, vira apropriado quando o débito da etapa anterior é extinto e só então pode ser utilizado em compensação ou pedido em ressarcimento.",
+      "analogia": "É como um cheque pré-datado: você recebe o crédito na nota de compra, mas só pode usá-lo quando o fornecedor efetivamente quita o imposto dele.",
+      "impacto": "Contabilmente, o crédito fica em contas de ativo separadas por estágio (a apropriar, apropriado e, se houver pedido, ressarcimento), e a compra reduz a despesa pelo valor do crédito. A passagem de a apropriar para apropriado depende da informação de que o débito do fornecedor foi extinto, que em regra vem da apuração assistida ou da DeRE. A aba Contador (Razão de créditos) mostra os saldos de cada estágio e concilia o resultado com o portal.",
+      "base_legal": "LC 214/2025, Arts. 27 e 47; treinamento da Dickel Consultores (10/11/2026).",
+      "palavras_chave": "apropriar apropriado apropriacao utilizado estagio ciclo razao contabil"
+    },
+    "dere": {
+      "sigla": "DeRE",
+      "nome_completo": "DeRE, Declaração de Regimes Específicos",
+      "resumo": "Declaração mensal, em XML, que aparece no treinamento da Dickel como o canal dos regimes específicos, entre eles planos de saúde e serviços financeiros.",
+      "analogia": "É o extrato que a operadora ou a instituição financeira entrega ao governo: nele ficam as receitas e as deduções permitidas, e dele sai a informação que o outro lado da operação usa para confirmar seus créditos.",
+      "impacto": "Para quem toma crédito de serviços financeiros, tarifas, comissões e seguros, a confirmação do crédito vem da DeRE da instituição fornecedora, enviada depois do fechamento mensal. Para operadoras de planos de saúde, o treinamento cita limitações práticas: por exemplo, o evento D-1121 não aceita a nota fiscal de devolução de custo assistencial.",
+      "aviso": "Confira leiaute, prazos e obrigatoriedade nos manuais oficiais da Receita Federal e do Comitê Gestor do IBS: fontes secundárias citam início a partir da competência 10/2026, ponto ainda a confirmar.",
+      "base_legal": "LC 214/2025, Título V (regimes específicos); treinamento da Dickel Consultores (10/11/2026).",
+      "palavras_chave": "dere declaracao regimes especificos xml evento d-1121 pgcc"
+    },
+    "apuracao_assistida": {
+      "sigla": null,
+      "nome_completo": "Apuração assistida do IBS e da CBS",
+      "resumo": "Apuração mensal que a administração tributária calcula a partir dos documentos fiscais e disponibiliza no portal, com débitos, créditos e saldo do contribuinte.",
+      "analogia": "É como a declaração pré-preenchida do Imposto de Renda: o fisco já mostra o que ele enxerga, e você confere com o que tem na sua contabilidade.",
+      "impacto": "Serve de base para conciliar a contabilidade com o fisco: se o resultado do portal difere do seu, a diferença costuma vir de nota não escriturada, crédito ainda a apropriar ou ajuste feito só de um lado. Em 2026 guarde o extrato mensal, porque ele comprova a apuração do período de teste. A aba Contador (Razão de créditos) concilia os dois resultados e sugere onde procurar a diferença.",
+      "aviso": "O portal da CBS e o piloto do IBS estão em evolução: confirme as funcionalidades disponíveis nos canais oficiais.",
+      "base_legal": "Treinamento da Dickel Consultores (10/11/2026).",
+      "palavras_chave": "apuracao assistida portal extrato conciliacao piloto conciliar"
+    },
+    "nota_debito_multa_juros": {
+      "sigla": null,
+      "nome_completo": "Nota fiscal de débito de multa e juros (tipo 04)",
+      "resumo": "Multa e juros cobrados por pagamento em atraso entram na base do IBS e da CBS e exigem uma nota fiscal de débito do tipo 04, emitida pelo fornecedor quando recebe o acréscimo.",
+      "analogia": "A multa é como um aditivo da venda original: carrega o mesmo tributo da operação, calculado sobre o valor do acréscimo.",
+      "impacto": "O valor cobrado já traz o tributo dentro: a base da nota é o total de multa e juros dividido por 1 mais as alíquotas. No exemplo do treinamento, R$ 522,80 de multa e juros, com IBS de 0,04% por ente e CBS de 4,48%, resultam em base de R$ 500,00, IBS de R$ 0,20 por ente e CBS de R$ 22,40. Para o comprador que é contribuinte do regime regular, o tributo da nota gera crédito. Se o fornecedor não emitir a nota, o comprador pode suprir com a nota de crédito do tipo 01 (Multa e Juros). A aba Contador (Lançamentos) gera os lançamentos dos dois lados.",
+      "aviso": "Multa e juros de custo assistencial: o treinamento lança crédito, mas isso parece conflitar com o Art. 303, que veda crédito sobre valores deduzidos da base. Ponto em aberto: confirme antes de adotar.",
+      "base_legal": "LC 214/2025, Art. 12, § 1º, II; treinamento da Dickel Consultores (10/11/2026).",
+      "palavras_chave": "multa juros atraso acrescimos moratorios nota debito tipo 04"
+    },
+    "evento_imobilizacao": {
+      "sigla": null,
+      "nome_completo": "Evento de imobilização de item na NF-e",
+      "resumo": "Ao comprar um bem para o ativo imobilizado, o adquirente registra na NF-e o evento de imobilização (código 211130), informando o item, o IBS e a CBS.",
+      "analogia": "É um carimbo que avisa ao fisco que aquele item da nota virou patrimônio da empresa e não material de consumo, o que define o prazo do ressarcimento do crédito.",
+      "impacto": "O crédito de IBS e CBS sobre bens do ativo imobilizado é integral e imediato, sem CIAP e sem fracionamento em 48 meses. Contabilmente, o imobilizado entra pelo valor sem o IBS e a CBS recuperáveis, que é também a base de depreciação, e o crédito vai para IBS e CBS a apropriar. A aba Contador (Lançamentos, aquisição de bem do ativo imobilizado) monta o lançamento e mostra os campos do evento.",
+      "base_legal": "LC 214/2025, Art. 40, I; treinamento da Dickel Consultores (10/11/2026).",
+      "palavras_chave": "imobilizado imobilizacao ativo evento 211130 nfe ciap depreciacao"
+    },
+    "credito_juros_art_194": {
+      "sigla": null,
+      "nome_completo": "Crédito de IBS e CBS sobre juros de empréstimo (Art. 194)",
+      "resumo": "Quem toma crédito de uma instituição financeira apropria IBS e CBS sobre os juros efetivamente pagos, pelo regime de caixa, depois de descontar da parcela o principal e a Selic aplicada sobre o principal.",
+      "analogia": "Dos juros de cada parcela paga, só a parte que é realmente custo do dinheiro gera crédito: o principal devolvido e a correção pela Selic ficam de fora.",
+      "impacto": "A base do crédito é o valor da parcela, menos o principal contido nela, menos a Selic sobre o principal. Sobre essa base aplica-se a alíquota dos serviços financeiros (Art. 233, soma de IBS e CBS): 10,85% em 2027 e 2028, 11,00% em 2029, 11,15% em 2030, 11,30% em 2031, 11,50% em 2032 e 12,50% em 2033. A despesa financeira segue a competência na contabilidade, mas o crédito é de caixa. A aba Contador (Crédito sobre juros) faz o cálculo parcela a parcela e os lançamentos.",
+      "aviso": "A confirmação do crédito depende da DeRE da instituição financeira, enviada depois do fechamento mensal.",
+      "base_legal": "LC 214/2025, Arts. 194 e 233.",
+      "palavras_chave": "emprestimo financiamento juros selic parcela principal instituicao financeira art 194"
+    },
+    "planos_saude_base_caixa": {
+      "sigla": null,
+      "nome_completo": "Planos de saúde: base de caixa e base negativa",
+      "resumo": "As operadoras de planos de saúde pagam IBS e CBS sobre o que receberam no mês menos o custo assistencial efetivamente pago, e o saldo negativo pode abater as bases dos 5 anos seguintes.",
+      "analogia": "É como um extrato de conta corrente: só conta o dinheiro que entrou e o que saiu no mês. Se saiu mais do que entrou, o buraco vira um saldo que abate o imposto dos meses seguintes.",
+      "impacto": "Apuração mensal (Art. 300) sobre as contraprestações efetivamente recebidas e as receitas financeiras liquidadas dos ativos garantidores, deduzidos eventos pagos, cancelamentos e restituições, intermediação e taxa de administração (Art. 235). Alíquota de referência reduzida em 60% (Art. 237). Base negativa: pagamentos acima dos recebimentos geram saldo dedutível das bases positivas dos 5 anos seguintes, sem atualização (Art. 301). O adquirente do plano não toma crédito (Art. 238); a operadora toma crédito nas suas compras (Art. 302), mas nunca sobre valores deduzidos da base (Art. 303). Como a contabilidade segue a competência e o tributo segue o caixa, o balanço mostra diferenças entre os meses: a aba Contador (Saúde) calcula a base, a compensação e compara competência e caixa.",
+      "vigencia": "A partir de 2027 para a CBS, com o IBS em transição de 2029 a 2033.",
+      "aviso": "O Simulador ainda não modela a base de caixa dos planos de saúde: o cálculo está na aba Contador. O treinamento da Dickel extrai o imposto do valor recebido, dividindo a base por 1 mais as alíquotas, ponto a confirmar na DeRE.",
+      "base_legal": "LC 214/2025, Arts. 234 a 243 e 300 a 303.",
+      "palavras_chave": "caixa negativa sinistros eventos pagos contraprestacoes recebidas operadora competencia"
+    },
+    "modulo_contador": {
+      "sigla": null,
+      "nome_completo": "Aba Contador: contabilização do IBS e da CBS",
+      "resumo": "Módulo do sistema que ajuda o contador a registrar a reforma tributária: fechamento de 2026, lançamentos em partidas dobradas por operação, base de caixa das operadoras de planos de saúde, crédito sobre juros de empréstimo, razão dos créditos e mapeamento do plano de contas.",
+      "analogia": "É a bancada do contador dentro do sistema: o Simulador responde quanto se paga, e a aba Contador mostra como registrar isso na contabilidade e o que conferir antes de fechar o balanço.",
+      "impacto": "Tem seis seções. Fechamento 2026: política de reconhecimento, memorando, nota explicativa e checklist. Lançamentos: partidas dobradas para venda, compra, ativo imobilizado, devolução, adiantamento, multa e juros pagos e recebidos e o ciclo do crédito (apropriação, compensação, recolhimento e ressarcimento). Saúde (ANS): base de caixa, base negativa e comparação com a competência. Crédito sobre juros: cálculo parcela a parcela do Art. 194. Razão de créditos: saldos a apropriar, apropriado e utilizado, com conciliação contra a apuração assistida. Plano de contas: seus códigos nos lançamentos, guardados no navegador. Os lançamentos podem ser copiados para o Excel ou baixados em CSV, e cada tela traz exemplos numéricos do treinamento da Dickel Consultores.",
+      "aviso": "São modelos sugeridos, a homologar pelo contador responsável: não substituem o julgamento profissional nem o plano de contas da entidade. Pontos que dependem de confirmação aparecem na própria tela como Confirmar.",
+      "base_legal": "LC 214/2025; Orientação Técnica CFC nº 1/2026; treinamento da Dickel Consultores (10/11/2026).",
+      "palavras_chave": "aba modulo contador contabilizar contabilizacao contabilizo lancamentos partidas dobradas razao plano contas fechamento"
     }
   }
 }
