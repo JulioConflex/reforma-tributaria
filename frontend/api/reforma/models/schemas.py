@@ -78,6 +78,10 @@ class SimulacaoInput(BaseModel):
         )
     )
     config_overrides: Optional[ConfigOverrides] = None
+    cenario_reducao: Optional[str] = Field(
+        default=None,
+        description="ID do cenário de enquadramento do setor (ver cenarios_reducao em /setores). Vazio: cenário padrão.",
+    )
 
 
 class DetalheTributo(BaseModel):
@@ -207,6 +211,7 @@ class MemoriaCalculo(BaseModel):
     # Passos de IRPJ/CSLL (quando estimável, Lucro Real com despesas)
     passos_irpj_csll: list[PassoMemoria] = []
     observacoes: list[str] = []
+    cenario_reducao: Optional[str] = None   # rótulo do cenário de enquadramento, quando não é o padrão
 
 
 class SimulacaoComProjecaoOutput(SimulacaoOutput):
@@ -242,6 +247,10 @@ class MarkupInput(BaseModel):
         description="Folha de pagamento média mensal em R$, necessária para o Fator R em setores de serviços intelectuais.",
     )
     config_overrides: Optional[ConfigOverrides] = None
+    cenario_reducao: Optional[str] = Field(
+        default=None,
+        description="ID do cenário de enquadramento do setor (ver cenarios_reducao em /setores). Vazio: cenário padrão.",
+    )
 
 
 class MarkupOutput(BaseModel):

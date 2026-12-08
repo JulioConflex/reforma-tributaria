@@ -29,7 +29,7 @@ def gerar_estudo(req: GerarEstudoRequest):
     _LIMITE_LP      = 78_000_000.0
     fat = req.input_data.faturamento_anual or 0.0
     try:
-        setor_obj = get_setor(req.input_data.setor_id)
+        setor_obj = get_setor(req.input_data.setor_id, None, req.input_data.cenario_reducao)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 

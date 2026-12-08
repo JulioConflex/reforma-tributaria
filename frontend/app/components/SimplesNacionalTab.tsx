@@ -5,6 +5,7 @@ import type { Setor } from "./types";
 import { API } from "./types";
 import { brl, FieldLabel, SelectField, CurrencyField, parseBRL, mensagemErro } from "./ui";
 import AvisoSetor from "./AvisoSetor";
+import SeletorCenario, { campoCenario } from "./CenarioReducao";
 
 // ─── Tipos ───────────────────────────────────────────────────────────────────
 
@@ -131,6 +132,9 @@ export default function SimplesNacionalTab({ setores }: { setores: Setor[] }) {
   const setoresSimples = setores.filter((s) => s.anexo_simples && !s.simples_vedado);
 
   const [setorId, setSetorId]       = useState("comercio_geral");
+  // Enquadramento do setor (ex.: construção civil com ou sem a redução de 50%). Vazio = padrão; zera ao trocar de setor.
+  const [cenario, setCenario]       = useState("");
+  const trocarSetor = (id: string) => { setSetorId(id); setCenario(""); };
   const [faturamento, setFaturamento] = useState("360.000,00");
   const [folha, setFolha]           = useState("");
   const [b2bPct, setB2bPct]         = useState(50);
@@ -156,7 +160,7 @@ export default function SimplesNacionalTab({ setores }: { setores: Setor[] }) {
     const t = setTimeout(calcular, 300);
     return () => clearTimeout(t);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [setorId, faturamento, folha, b2bPct, creditoPct, ano]);
+  }, [setorId, cenario, faturamento, folha, b2bPct, creditoPct, ano]);
 
   async function calcular() {
     setCarregando(true);
@@ -164,6 +168,7 @@ export default function SimplesNacionalTab({ setores }: { setores: Setor[] }) {
     try {
       const body: Record<string, unknown> = {
         setor_id: setorId,
+        ...campoCenario(setor, cenario),
         faturamento_anual: parseBRL(faturamento) || 360000,
         percentual_b2b: b2bPct / 100,
         percentual_credito_entrada: creditoPct / 100,
@@ -205,11 +210,13 @@ export default function SimplesNacionalTab({ setores }: { setores: Setor[] }) {
 
         <div>
           <FieldLabel>Setor de atividade</FieldLabel>
-          <SelectField value={setorId} onChange={setSetorId}>
+          <SelectField value={setorId} onChange={trocarSetor}>
             {setorOpts.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
           </SelectField>
           <AvisoSetor setor={setoresSimples.find((s) => s.id === setorId)} />
         </div>
+
+        <SeletorCenario setor={setor} value={cenario} onChange={setCenario} className="" />
 
         <div>
           <FieldLabel>Faturamento anual (RBT12)</FieldLabel>

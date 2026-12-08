@@ -1,3 +1,13 @@
+/* Enquadramento alternativo de um setor cuja redução depende de interpretação (hoje, a construção civil).
+   O cenário `padrao` mantém a redução do setor; os demais a substituem na simulação. */
+export interface CenarioReducao {
+  id: string;
+  rotulo: string;
+  descricao: string;
+  reducao: number;                  // fração de 0 a 1 (0,5 = redução de 50%)
+  padrao?: boolean;
+}
+
 export interface Setor {
   id: string;
   nome: string;
@@ -15,6 +25,7 @@ export interface Setor {
     aviso?: string;
     bloquear_simulacao?: boolean;  // o resultado numérico não representa a carga real
   };
+  cenarios_reducao?: CenarioReducao[];  // setor com mais de um enquadramento possível: o usuário escolhe qual simular
   obs: string;
   // MEI + Simples Nacional metadata
   anexo_simples?: string;           // "I" | "II" | "III" | "IV" | "V" | "FATOR_R"

@@ -6,6 +6,7 @@ import { REGIMES, UFS, API } from "./types";
 import { useConfigOverrides } from "./ConfigOverridesContext";
 import { FieldLabel, TextField, SelectField, NumberTicker, brl, CurrencyField, parseBRL } from "./ui";
 import AvisoSetor from "./AvisoSetor";
+import SeletorCenario, { campoCenario } from "./CenarioReducao";
 import TooltipGlossario from "./TooltipGlossario";
 import TransitionTimeline from "./Timeline";
 import { AlertaOperadoraANS } from "./Simulador";
@@ -19,17 +20,21 @@ interface Props {
   ano: number;
   setAno: (n: number) => void;
   sharedSetorId: string;
+  sharedCenario: string;
   sharedUf: string;
   sharedRegime: string;
 }
 
-export default function MarkupTab({ setores, ano, setAno, sharedSetorId, sharedUf, sharedRegime }: Props) {
+export default function MarkupTab({ setores, ano, setAno, sharedSetorId, sharedCenario, sharedUf, sharedRegime }: Props) {
   const configOverrides = useConfigOverrides();
   const [custo, setCusto] = useState("");
   const [margem, setMargem] = useState("30");
   const [despesas, setDespesas] = useState("10");
   const [regime, setRegime] = useState(sharedRegime || "lucro_presumido");
   const [setorId, setSetorId] = useState(sharedSetorId || "comercio_geral");
+  // Enquadramento do setor (ex.: construção civil com ou sem a redução de 50%). Vazio = padrão; zera ao trocar de setor.
+  const [cenario, setCenario] = useState(sharedCenario || "");
+  const trocarSetor = (id: string) => { setSetorId(id); setCenario(""); };
   const [uf, setUf] = useState(sharedUf || "SP");
   const [creditoAvancado, setCreditoAvancado] = useState(false);
   const [credito, setCredito] = useState(0);
@@ -56,7 +61,7 @@ export default function MarkupTab({ setores, ano, setAno, sharedSetorId, sharedU
     const t = setTimeout(() => calcular(), 280);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [custo, margem, despesas, regime, setorId, uf, ano, credito, pisCofinsRegime, issManual, faturamento, folhaPagamento, setores.length]);
+  }, [custo, margem, despesas, regime, setorId, cenario, uf, ano, credito, pisCofinsRegime, issManual, faturamento, folhaPagamento, setores.length]);
 
   const calcular = async () => {
     setCarregando(true);
@@ -71,6 +76,7 @@ export default function MarkupTab({ setores, ano, setAno, sharedSetorId, sharedU
           despesas_fixas_percentual: parseFloat(despesas) / 100,
           regime,
           setor_id: setorId,
+          ...campoCenario(setor, cenario),
           uf,
           ano,
           percentual_credito_entrada: credito / 100,
@@ -217,7 +223,7 @@ export default function MarkupTab({ setores, ano, setAno, sharedSetorId, sharedU
         <div className="grid grid-cols-3 gap-3 mb-4">
           <div className="col-span-2">
             <FieldLabel>Setor</FieldLabel>
-            <SelectField value={setorId} onChange={setSetorId}>
+            <SelectField value={setorId} onChange={trocarSetor}>
               {setores.map((s) => <option key={s.id} value={s.id}>{s.nome}</option>)}
             </SelectField>
             <AvisoSetor setor={setor} />
@@ -230,6 +236,8 @@ export default function MarkupTab({ setores, ano, setAno, sharedSetorId, sharedU
             </SelectField>
           </div>
         </div>
+
+        <SeletorCenario setor={setor} value={cenario} onChange={setCenario} />
 
         {mostrarISS && (
           <div className="mb-4 anim-in">

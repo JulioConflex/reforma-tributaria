@@ -5,6 +5,7 @@ import type { Setor, SimulacaoResult } from "./types";
 import { REGIMES, UFS, API } from "./types";
 import { FieldLabel, SelectField, CurrencyField, parseBRL, mensagemErro } from "./ui";
 import AvisoSetor from "./AvisoSetor";
+import SeletorCenario, { campoCenario, reducaoEfetiva } from "./CenarioReducao";
 import TooltipGlossario from "./TooltipGlossario";
 import Header, { type Aba } from "./Header";
 import { useAuth } from "./AuthProvider";
@@ -48,6 +49,10 @@ export default function Simulador() {
   const [valor, setValor] = useState("");
   const [regime, setRegime] = useState("lucro_presumido");
   const [setorId, setSetorId] = useState("comercio_geral");
+  // Enquadramento do setor quando há mais de um (ex.: construção civil com ou sem a redução de 50%).
+  // Vazio é o cenário padrão; ao trocar de setor volta a ser vazio.
+  const [cenario, setCenario] = useState("");
+  const trocarSetor = (id: string) => { setSetorId(id); setCenario(""); };
   const [uf, setUf] = useState("SP");
   const [ano, setAno] = useState(2029);
   const [creditoAvancado, setCreditoAvancado] = useState(false);
@@ -129,7 +134,7 @@ export default function Simulador() {
     }, 280);
     return () => clearTimeout(handler);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [valor, regime, setorId, uf, ano, credito, pisCofinsRegime, faturamento, folhaPagamento, faturamentoMensal, despesasMensais, issManual, setores, aba]);
+  }, [valor, regime, setorId, cenario, uf, ano, credito, pisCofinsRegime, faturamento, folhaPagamento, faturamentoMensal, despesasMensais, issManual, setores, aba]);
 
   const simular = async () => {
     if (meiBloqueado) return;
@@ -161,6 +166,7 @@ export default function Simulador() {
           body.aliquota_iss = issVal / 100;
         }
       }
+      Object.assign(body, campoCenario(setor, cenario));
       body.config_overrides = configOverrides;
       const res = await fetch(`${API}/simular`, {
         method: "POST",
@@ -189,7 +195,8 @@ export default function Simulador() {
             <FormPanel
               valor={valor} setValor={setValor}
               regime={regime} setRegime={setRegime}
-              setorId={setorId} setSetorId={setSetorId}
+              setorId={setorId} setSetorId={trocarSetor}
+              cenario={cenario} setCenario={setCenario}
               uf={uf} setUf={setUf}
               creditoAvancado={creditoAvancado} setCreditoAvancado={setCreditoAvancado}
               credito={credito} setCredito={setCredito}
@@ -246,11 +253,11 @@ export default function Simulador() {
         )}
 
         {aba === "markup" && (
-          <MarkupTab setores={setores} ano={ano} setAno={setAno} sharedSetorId={setorId} sharedUf={uf} sharedRegime={regime} />
+          <MarkupTab setores={setores} ano={ano} setAno={setAno} sharedSetorId={setorId} sharedCenario={cenario} sharedUf={uf} sharedRegime={regime} />
         )}
 
         {aba === "comparador" && (
-          <ComparadorRegimes setores={setores} ano={ano} setAno={setAno} sharedSetorId={setorId} sharedUf={uf} />
+          <ComparadorRegimes setores={setores} ano={ano} setAno={setAno} sharedSetorId={setorId} sharedCenario={cenario} sharedUf={uf} />
         )}
 
         {aba === "base_legal" && (
@@ -304,7 +311,7 @@ export default function Simulador() {
         <Onboarding
           onComplete={(cfg) => {
             if (cfg.regime) setRegime(cfg.regime);
-            if (cfg.setorId) setSetorId(cfg.setorId);
+            if (cfg.setorId) trocarSetor(cfg.setorId);
             if (cfg.aba) setAba(cfg.aba);
             try { localStorage.setItem("onboarding_feito", "1"); } catch {}
             setOnboardingAberto(false);
@@ -326,6 +333,7 @@ interface FormPanelProps {
   valor: string; setValor: (v: string) => void;
   regime: string; setRegime: (v: string) => void;
   setorId: string; setSetorId: (v: string) => void;
+  cenario: string; setCenario: (v: string) => void;
   uf: string; setUf: (v: string) => void;
   creditoAvancado: boolean; setCreditoAvancado: (v: boolean) => void;
   credito: number; setCredito: (v: number) => void;
@@ -451,10 +459,10 @@ function FormPanel(p: FormPanelProps) {
             {p.setores.map((s) => <option key={s.id} value={s.id}>{s.nome}</option>)}
           </SelectField>
           <AvisoSetor setor={p.setor} />
-          {(p.setor?.reducao_aliquota ?? 0) > 0 && (
+          {reducaoEfetiva(p.setor, p.cenario) > 0 && (
             <div className="mt-1.5 inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-brand-600">
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-brand-400" />
-              Redução setorial de {((p.setor!.reducao_aliquota) * 100).toFixed(0)}%
+              Redução setorial de {(reducaoEfetiva(p.setor, p.cenario) * 100).toFixed(0)}%
             </div>
           )}
           {p.setorId === "operadoras_planos_saude_odontologicos" && <AlertaOperadoraANS />}
@@ -466,6 +474,8 @@ function FormPanel(p: FormPanelProps) {
           </SelectField>
         </div>
       </div>
+
+      <SeletorCenario setor={p.setor} value={p.cenario} onChange={p.setCenario} className="mb-5" />
 
       {showSimples && (
         <div className="mb-5 anim-in">

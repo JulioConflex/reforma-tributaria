@@ -19,6 +19,12 @@ _C_SRC = f"data:image/png;base64,{_C_B64}"
 
 # ─── Formatters ────────────────────────────────────────────────────────────
 
+def _sufixo_cenario(mc) -> str:
+    """Indica no estudo o cenário de enquadramento simulado, quando difere do padrão do setor."""
+    rotulo = getattr(mc, "cenario_reducao", None)
+    return f" (cenário: {_esc(rotulo)})" if rotulo else ""
+
+
 def _br(x: float) -> str:
     s = f"{x:,.2f}".replace(",", "§").replace(".", ",").replace("§", ".")
     return f"R$ {s}"
@@ -309,7 +315,7 @@ def _p3_metricas(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict)
             f'<div style="font-size:10px;color:#6B5700;line-height:1.7">'
             f'<strong>Crédito de entrada:</strong> {_pct(mc.percentual_credito_entrada * 100)} (percentual de CBS/IBS aproveitado sobre compras de insumos) · '
             f'<strong>CBS:</strong> {_pct(mc.cbs_percentual * 100)} · <strong>IBS:</strong> {_pct(mc.ibs_percentual * 100)} (alíquotas provisórias) · '
-            f'<strong>Redução setorial:</strong> {_pct(mc.reducao_setor * 100)} · <strong>UF:</strong> {_esc(r.uf)} · <strong>Setor:</strong> {_esc(r.setor_nome)}'
+            f'<strong>Redução setorial:</strong> {_pct(mc.reducao_setor * 100)}{_sufixo_cenario(mc)} · <strong>UF:</strong> {_esc(r.uf)} · <strong>Setor:</strong> {_esc(r.setor_nome)}'
             f'</div></div>'
         )
 
@@ -610,7 +616,7 @@ def _p6_base_legal(empresa: str, r: SimulacaoComProjecaoOutput) -> str:
         if mc.despesas_mensais:
             profile_items.append(("Despesas mensais", _br(mc.despesas_mensais)))
         profile_items.append(("Crédito de entrada", _pct(mc.percentual_credito_entrada * 100)))
-        profile_items.append(("Redução setorial", _pct(mc.reducao_setor * 100)))
+        profile_items.append(("Redução setorial", _pct(mc.reducao_setor * 100) + _sufixo_cenario(mc)))
 
     profile_rows = "".join(
         f'<tr><td style="color:#9BA8C2">{lbl}</td><td style="font-weight:600;color:#0A2540">{val}</td></tr>'

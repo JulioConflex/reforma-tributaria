@@ -56,6 +56,10 @@ class ComparadorInput(BaseModel):
         description="Alíquota municipal do ISS (0 a 5%). Quando informada, substitui o padrão do setor.",
     )
     config_overrides: Optional[ConfigOverrides] = None
+    cenario_reducao: Optional[str] = Field(
+        default=None,
+        description="ID do cenário de enquadramento do setor (ver cenarios_reducao em /setores). Vazio: padrão.",
+    )
 
 
 @router.post("/comparar-regimes")
@@ -67,7 +71,7 @@ def comparar_regimes(inp: ComparadorInput):
     icms_uf_resolved = get_icms_uf(inp.uf, ov_est or None)
 
     try:
-        setor = get_setor(inp.setor_id, ov_set or None)
+        setor = get_setor(inp.setor_id, ov_set or None, inp.cenario_reducao)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 

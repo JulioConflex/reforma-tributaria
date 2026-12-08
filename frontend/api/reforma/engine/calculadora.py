@@ -1111,13 +1111,26 @@ def _calcular_simples_por_fora(
     )
 
 
+def _cenario_nao_padrao(setor: dict) -> dict | None:
+    """Cenário de enquadramento escolhido pelo usuário quando ele difere do padrão do setor."""
+    c = setor.get("cenario_reducao")
+    return c if c and not c.get("padrao") else None
+
+
+def _obs_cenario(setor: dict) -> list[str]:
+    c = _cenario_nao_padrao(setor)
+    if not c:
+        return []
+    return [f"Cenário de enquadramento simulado: {c['rotulo']}. {c.get('descricao', '')}".strip()]
+
+
 def simular(inp: SimulacaoInput) -> SimulacaoComProjecaoOutput:
     _ov = inp.config_overrides
     ov_cron: dict = _ov.cronograma if _ov else {}
     ov_set: dict  = _ov.setores  if _ov else {}
     ov_est: dict  = _ov.estados  if _ov else {}
     icms_uf_resolved = get_icms_uf(inp.uf, ov_est or None)
-    setor = get_setor(inp.setor_id, ov_set or None)
+    setor = get_setor(inp.setor_id, ov_set or None, inp.cenario_reducao)
     cron = get_cronograma(inp.ano, ov_cron or None)
 
     # ── Validação MEI ─────────────────────────────────────────────────────────
@@ -1311,6 +1324,7 @@ def simular(inp: SimulacaoInput) -> SimulacaoComProjecaoOutput:
         faturamento_mensal=inp.faturamento_mensal,
         despesas_mensais=inp.despesas_mensais,
         reducao_setor=setor.get("reducao_aliquota", 0.0),
+        cenario_reducao=(_cenario_nao_padrao(setor) or {}).get("rotulo"),
         aliquota_icms_uf=icms_uf_resolved,
         iss_setor=iss_setor_aliq,
         cbs_percentual=cron["cbs_percentual"],
@@ -1319,7 +1333,7 @@ def simular(inp: SimulacaoInput) -> SimulacaoComProjecaoOutput:
         iss_fator=cron["iss_fator"],
         pis_cofins_ativo=cron.get("pis_cofins_ativo", False),
         passos_irpj_csll=passos_irpj,
-        observacoes=[
+        observacoes=_obs_cenario(setor) + [
             "IBS e CBS são calculados “por fora” (Art. 12, §2º, I): somados ao preço, sobre uma base que exclui ICMS, ISS, PIS e COFINS de 2026 a 2032 (Art. 12, §2º, V). No sistema atual, esses tributos são “por dentro” (embutidos no preço).",
             "Crédito (Arts. 47 a 57): compras e serviços usados na atividade geram crédito de IBS/CBS quando o débito do fornecedor é extinto e há documento fiscal eletrônico. Uso e consumo pessoal não gera (Art. 57); operações com alíquota zero, isenção ou imunidade não geram crédito ao adquirente (Art. 49); fornecedor do Simples gera crédito limitado ao que ele devia no Simples (Art. 47, §9º); quem compra refeições de bares e restaurantes não toma crédito (Art. 276).",
             "Em 2026 (Arts. 343 e 346), CBS de 0,9% e IBS de 0,1% são simbólicos: o recolhimento é dispensado a quem cumprir as obrigações acessórias (Art. 348, §1º) e, quando devido, é compensado com PIS/COFINS (Art. 348, I). Não aumentam a carga real.",
@@ -1365,7 +1379,7 @@ def calcular_markup(inp: MarkupInput) -> MarkupOutput:
     ov_set: dict  = _ov.setores  if _ov else {}
     ov_est: dict  = _ov.estados  if _ov else {}
     icms_uf_resolved = get_icms_uf(inp.uf, ov_est or None)
-    setor = get_setor(inp.setor_id, ov_set or None)
+    setor = get_setor(inp.setor_id, ov_set or None, inp.cenario_reducao)
     cron_markup = get_cronograma(inp.ano, ov_cron or None)
 
     # Os tributos são arredondados a centavos; sobre R$ 1,00 isso distorceria a carga em até 0,5 ponto

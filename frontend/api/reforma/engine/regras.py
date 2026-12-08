@@ -11,13 +11,32 @@ def _load(nome: str) -> dict:
         return json.load(f)
 
 
-def get_setor(setor_id: str, overrides: dict | None = None) -> dict:
+def get_setor(setor_id: str, overrides: dict | None = None, cenario: str | None = None) -> dict:
+    """Setor com os ajustes do painel de administração e, se pedido, o cenário de enquadramento.
+
+    Alguns setores têm enquadramento que depende de interpretação (ex.: obras de infraestrutura e
+    saneamento dentro de "construção civil", Art. 252, V) e trazem `cenarios_reducao` em setores.json.
+    O cenário marcado como `padrao` mantém a redução do setor (inclusive ajuste do administrador);
+    os demais substituem `reducao_aliquota`.
+    """
     setores = {s["id"]: s for s in _load("setores")["setores"]}
     if setor_id not in setores:
         raise ValueError(f"Setor '{setor_id}' não encontrado.")
     setor = dict(setores[setor_id])
     if overrides and setor_id in overrides:
         setor.update({k: v for k, v in overrides[setor_id].items() if v is not None})
+    if cenario:
+        escolhido = next((c for c in (setor.get("cenarios_reducao") or []) if c["id"] == cenario), None)
+        if escolhido is None:
+            raise ValueError(f"Cenário '{cenario}' não existe para o setor '{setor_id}'.")
+        if not escolhido.get("padrao"):
+            setor["reducao_aliquota"] = escolhido["reducao"]
+        setor["cenario_reducao"] = {
+            "id": escolhido["id"],
+            "rotulo": escolhido["rotulo"],
+            "descricao": escolhido.get("descricao", ""),
+            "padrao": bool(escolhido.get("padrao")),
+        }
     return setor
 
 

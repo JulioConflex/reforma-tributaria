@@ -183,6 +183,7 @@ class EstudoInput(BaseModel):
     faturamento_anual: float = Field(..., ge=0)
     despesas_mensais: Optional[float] = None
     setor_id: str = ""
+    cenario_reducao: str = ""
     credito_entrada: float = Field(default=0.0, ge=0.0, le=1.0)
     folha_pagamento_mensal: Optional[float] = None
     regime_atual: str = ""
@@ -2348,7 +2349,7 @@ def _build_pdf(inp: EstudoInput) -> bytes:
     icms_uf: float = 0.18
     if inp.setor_id:
         try:
-            setor_obj = get_setor(inp.setor_id)
+            setor_obj = get_setor(inp.setor_id, None, inp.cenario_reducao or None)
             cron_obj = get_cronograma(comp.ano)
             icms_uf = get_icms_uf(comp.uf)
         except Exception:

@@ -39,6 +39,7 @@ class SimplesAnaliseInput(BaseModel):
     percentual_b2b: float = Field(default=0.5, ge=0, le=1)
     percentual_credito_entrada: float = Field(default=0.3, ge=0, le=1)
     ano: int = Field(default=2027, ge=2026, le=2033)
+    cenario_reducao: Optional[str] = None   # cenário de enquadramento do setor (ver /setores)
 
 
 class FatorRDetalhe(BaseModel):
@@ -115,7 +116,7 @@ _BASE_VENDA = 1_000.0  # base de calculo para o comparativo
 
 
 def _calcular_analise(inp: SimplesAnaliseInput) -> SimplesAnaliseOutput:
-    setor = get_setor(inp.setor_id)
+    setor = get_setor(inp.setor_id, None, inp.cenario_reducao)
     cron = get_cronograma(inp.ano)
 
     fat = max(inp.faturamento_anual, 1.0)

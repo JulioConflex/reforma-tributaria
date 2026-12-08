@@ -6,6 +6,7 @@ import { REGIMES, UFS, API } from "./types";
 import { useConfigOverrides } from "./ConfigOverridesContext";
 import { FieldLabel, SelectField, CurrencyField, parseBRL, brl, NumberTicker } from "./ui";
 import AvisoSetor from "./AvisoSetor";
+import SeletorCenario, { campoCenario } from "./CenarioReducao";
 import { AlertaOperadoraANS } from "./Simulador";
 
 const CREDITO_AUTO: Record<string, number> = {
@@ -23,6 +24,9 @@ export default function SplitPaymentTab({ setores }: Props) {
   const [valor, setValor] = useState("");
   const [regime, setRegime] = useState("lucro_presumido");
   const [setorId, setSetorId] = useState("comercio_geral");
+  // Enquadramento do setor (ex.: construção civil com ou sem a redução de 50%). Vazio = padrão; zera ao trocar de setor.
+  const [cenario, setCenario] = useState("");
+  const trocarSetor = (id: string) => { setSetorId(id); setCenario(""); };
   const [uf, setUf] = useState("SP");
   const [ano, setAno] = useState(2029);
   const [credito, setCredito] = useState(0);
@@ -45,7 +49,9 @@ export default function SplitPaymentTab({ setores }: Props) {
     const t = setTimeout(() => calcular(), 300);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [valor, regime, setorId, uf, ano, credito, pisCofinsRegime, setores.length]);
+  }, [valor, regime, setorId, cenario, uf, ano, credito, pisCofinsRegime, setores.length]);
+
+  const setor = setores.find((s) => s.id === setorId);
 
   const calcular = async () => {
     const v = parseBRL(valor);
@@ -60,6 +66,7 @@ export default function SplitPaymentTab({ setores }: Props) {
           valor: v,
           regime,
           setor_id: setorId,
+          ...campoCenario(setor, cenario),
           uf,
           ano,
           percentual_credito_entrada: credito / 100,
@@ -149,10 +156,10 @@ export default function SplitPaymentTab({ setores }: Props) {
         <div className="grid grid-cols-3 gap-3 mb-4">
           <div className="col-span-2">
             <FieldLabel>Setor</FieldLabel>
-            <SelectField value={setorId} onChange={setSetorId}>
+            <SelectField value={setorId} onChange={trocarSetor}>
               {setores.map((s) => <option key={s.id} value={s.id}>{s.nome}</option>)}
             </SelectField>
-            <AvisoSetor setor={setores.find((s) => s.id === setorId)} />
+            <AvisoSetor setor={setor} />
             {setorId === "operadoras_planos_saude_odontologicos" && <AlertaOperadoraANS />}
           </div>
           <div>
@@ -162,6 +169,8 @@ export default function SplitPaymentTab({ setores }: Props) {
             </SelectField>
           </div>
         </div>
+
+        <SeletorCenario setor={setor} value={cenario} onChange={setCenario} />
 
         <div className="mb-4">
           <FieldLabel>Ano</FieldLabel>
