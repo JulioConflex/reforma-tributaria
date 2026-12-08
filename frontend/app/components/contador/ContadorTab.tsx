@@ -6,12 +6,18 @@ import { PlanoProvider } from "./comum";
 import Fechamento2026 from "./Fechamento2026";
 import Lancamentos from "./Lancamentos";
 import PlanoContas from "./PlanoContas";
+import SaudeANS from "./SaudeANS";
+import CreditoFinanceiro from "./CreditoFinanceiro";
+import RazaoCreditos from "./RazaoCreditos";
 
-type Secao = "fechamento" | "lancamentos" | "plano";
+type Secao = "fechamento" | "lancamentos" | "saude" | "juros" | "razao" | "plano";
 
 const SECOES: { id: Secao; rotulo: string; dica: string }[] = [
   { id: "fechamento", rotulo: "Fechamento 2026", dica: "Política, memorando e nota explicativa" },
   { id: "lancamentos", rotulo: "Lançamentos", dica: "Partidas dobradas por operação" },
+  { id: "saude", rotulo: "Saúde (ANS)", dica: "Base de caixa das operadoras" },
+  { id: "juros", rotulo: "Crédito sobre juros", dica: "Empréstimos, Art. 194" },
+  { id: "razao", rotulo: "Razão de créditos", dica: "Saldos e conciliação com o portal" },
   { id: "plano", rotulo: "Plano de contas", dica: "Seus códigos nos lançamentos" },
 ];
 
@@ -46,6 +52,9 @@ export default function ContadorTab({ setores }: { setores: Setor[] }) {
 
       {secao === "fechamento" && <Fechamento2026 />}
       {secao === "lancamentos" && <Lancamentos setores={setores} />}
+      {secao === "saude" && <SaudeANS />}
+      {secao === "juros" && <CreditoFinanceiro />}
+      {secao === "razao" && <RazaoCreditos />}
       {secao === "plano" && <PlanoContas />}
     </PlanoProvider>
   );

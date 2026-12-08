@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { API } from "../types";
-import { FieldLabel, TextField, mensagemErro } from "../ui";
+import { FieldLabel, TextField, mensagemErro, parseBRL } from "../ui";
 import type { Catalogo, GrupoLancamento, ItemResumo } from "./tipos";
 
 /* ── Formatação ─────────────────────────────────────────────────── */
@@ -127,6 +127,135 @@ export function PlanoProvider({ children }: { children: ReactNode }) {
 
 export function usePlano() {
   return useContext(Ctx);
+}
+
+/* ── Campos numéricos compactos e grade editável (aceita colar do Excel) ── */
+const CELULA = "w-full rounded-lg bg-white text-ink-900 text-[13px] font-medium py-1.5 px-2 hairline-strong focus:outline-none focus:ring-2 focus:ring-brand-400/40 transition";
+
+/* Texto digitado para o formato 10.000,00 (mesma regra do CurrencyField). */
+export function formatarDigitacao(raw: string): string {
+  let s = raw.replace(/[^\d,]/g, "");
+  const i = s.indexOf(",");
+  if (i >= 0) s = s.slice(0, i + 1) + s.slice(i + 1).replace(/,/g, "").slice(0, 2);
+  const [intRaw, decRaw] = s.split(",");
+  const intClean = (intRaw || "").replace(/^0+(?=\d)/, "");
+  const intFmt = intClean ? Number(intClean).toLocaleString("pt-BR") : (s.startsWith(",") ? "0" : "");
+  return decRaw !== undefined ? `${intFmt || "0"},${decRaw}` : intFmt;
+}
+
+function moedaTexto(n: number): string {
+  return n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+/* Número vindo do Excel ("1.234,56", "1234,56", "R$ 1.234,56" ou "1234.56") para o texto do campo. */
+function numeroColado(v: string): string {
+  let s = v.replace(/R\$|\s/g, "");
+  if (!s) return "";
+  if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+  const n = parseFloat(s);
+  return isNaN(n) ? "" : moedaTexto(Math.abs(n));
+}
+
+export function CelulaMoeda({
+  value, onChange, rotulo, linha, coluna, negativo = false,
+}: { value: string; onChange: (v: string) => void; rotulo: string; linha?: number; coluna?: number; negativo?: boolean }) {
+  const aoDigitar = (raw: string) => {
+    const f = formatarDigitacao(raw);
+    onChange(negativo && raw.trim().startsWith("-") ? "-" + f : f);
+  };
+  return (
+    <input
+      type="text" inputMode={negativo ? "text" : "decimal"} value={value} placeholder="0,00" aria-label={rotulo}
+      data-linha={linha} data-coluna={coluna}
+      onChange={(e) => aoDigitar(e.target.value)}
+      onBlur={() => { if (value) onChange(moedaTexto(parseBRL(value))); }}
+      className={`${CELULA} text-right tab-num`}
+    />
+  );
+}
+
+export type Linha = Record<string, string>;
+export interface ColunaGrade { chave: string; rotulo: string; tipo: "texto" | "moeda"; largura?: number }
+
+export function GradeEditavel({
+  colunas, linhas, onChange, novaLinha, rotuloAdicionar = "Adicionar linha", max = 36,
+}: {
+  colunas: ColunaGrade[]; linhas: Linha[]; onChange: (l: Linha[]) => void;
+  novaLinha: () => Linha; rotuloAdicionar?: string; max?: number;
+}) {
+  const alterar = (i: number, chave: string, v: string) =>
+    onChange(linhas.map((l, k) => (k === i ? { ...l, [chave]: v } : l)));
+
+  /* Colar várias células do Excel: distribui por linhas e colunas a partir da célula em foco. */
+  const aoColar = (e: React.ClipboardEvent) => {
+    const alvo = e.target as HTMLElement;
+    const r = Number(alvo.dataset.linha);
+    const c = Number(alvo.dataset.coluna);
+    if (Number.isNaN(r) || Number.isNaN(c) || alvo.dataset.linha === undefined) return;
+    const texto = e.clipboardData.getData("text").replace(/\r/g, "").replace(/\n+$/, "");
+    if (!/[\t\n]/.test(texto)) return; // uma célula só: o campo trata sozinho
+    e.preventDefault();
+    const novas = linhas.map((l) => ({ ...l }));
+    texto.split("\n").forEach((linhaTxt, i) => {
+      const idx = r + i;
+      if (idx >= max) return;
+      while (novas.length <= idx) novas.push(novaLinha());
+      linhaTxt.split("\t").forEach((v, j) => {
+        const col = colunas[c + j];
+        if (col) novas[idx][col.chave] = col.tipo === "moeda" ? numeroColado(v) : v.trim();
+      });
+    });
+    onChange(novas);
+  };
+
+  return (
+    <div>
+      <div className="overflow-x-auto -mx-1" onPaste={aoColar}>
+        <table className="w-full text-[12.5px]" style={{ minWidth: colunas.reduce((s, c) => s + (c.largura ?? 120), 40) }}>
+          <thead>
+            <tr className="text-[10.5px] uppercase tracking-[0.06em] text-ink-400 align-bottom">
+              {colunas.map((c) => (
+                <th key={c.chave} className={`font-semibold px-1 pb-1.5 leading-tight ${c.tipo === "moeda" ? "text-right" : "text-left"}`} style={{ width: c.largura }}>
+                  {c.rotulo}
+                </th>
+              ))}
+              <th className="w-8" />
+            </tr>
+          </thead>
+          <tbody>
+            {linhas.map((l, i) => (
+              <tr key={i}>
+                {colunas.map((c, j) => (
+                  <td key={c.chave} className="px-1 py-1">
+                    {c.tipo === "texto" ? (
+                      <input
+                        value={l[c.chave] ?? ""} onChange={(e) => alterar(i, c.chave, e.target.value)}
+                        data-linha={i} data-coluna={j} aria-label={c.rotulo} className={CELULA}
+                      />
+                    ) : (
+                      <CelulaMoeda value={l[c.chave] ?? ""} onChange={(v) => alterar(i, c.chave, v)} rotulo={c.rotulo} linha={i} coluna={j} />
+                    )}
+                  </td>
+                ))}
+                <td className="px-1 py-1 text-center">
+                  <button
+                    type="button" onClick={() => onChange(linhas.filter((_, k) => k !== i))} disabled={linhas.length === 1}
+                    aria-label="Remover linha" className="p-1 rounded-lg text-ink-300 hover:text-red-500 disabled:opacity-20 transition"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M18 6L6 18M6 6l12 12" /></svg>
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="mt-2 flex items-center gap-3 flex-wrap">
+        <Botao variante="fantasma" onClick={() => onChange([...linhas, novaLinha()])} disabled={linhas.length >= max}>+ {rotuloAdicionar}</Botao>
+        <span className="text-[11px] text-ink-400">Dica: copie as células no Excel e cole na primeira célula da grade; linhas e colunas se distribuem sozinhas.</span>
+      </div>
+    </div>
+  );
 }
 
 /* ── Arquivos e área de transferência ───────────────────────────── */
