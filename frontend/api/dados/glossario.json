@@ -39,12 +39,23 @@
     },
     "saneamento": {
       "sigla": null,
-      "nome_completo": "Saneamento básico (água, esgoto e resíduos)",
-      "resumo": "A LC 214/2025 não dá redução de alíquota própria ao saneamento: o fornecimento de água, o esgotamento sanitário e a limpeza urbana pagam a alíquota padrão de IBS e CBS. A emenda do Senado que equiparava o setor à saúde (redução de 60%) foi retirada antes da sanção.",
-      "analogia": "O benefício que existe é para o consumidor, não para a empresa: o cashback devolve 100% da CBS e 20% do IBS da conta de água e esgoto às famílias de baixa renda inscritas no CadÚnico (Arts. 112 a 124).",
-      "impacto": "A única menção a saneamento com redução está nos serviços de projetos aprovados de reabilitação urbana (60%, Arts. 158 e 162, IV). Para obras de infraestrutura, o Reidi (Art. 106) suspende IBS e CBS na compra de bens e serviços e converte a suspensão em alíquota zero, mas exige habilitação. A compra de resíduos sólidos de coletores gera crédito presumido (Art. 170).",
-      "vigencia": "Alíquota padrão a partir de 2027 (CBS) e de 2029 a 2033 (IBS).",
-      "base_legal": "LC 214/2025, Arts. 106, 112 a 124, 158, 162 e 170."
+      "nome_completo": "Saneamento básico (obras, água, esgoto e resíduos)",
+      "palavras_chave": "lixo coleta aterro",
+      "resumo": "Depende do que é contratado. As obras de saneamento (redes de água e esgoto, estações de tratamento e purificação de água, adutoras, barragens, canalização de cursos de água, irrigação) são serviços de construção civil e entram no regime específico de bens imóveis, com redução de 50% nas alíquotas de IBS e CBS (Arts. 252, V, e 261). A operação do serviço (fornecimento de água, esgotamento sanitário, coleta e tratamento de resíduos) paga a alíquota padrão. A emenda do Senado que equiparava o setor à saúde (redução de 60%) foi retirada antes da sanção.",
+      "analogia": "A redução vale para quem constrói a rede, não para quem cobra a tarifa. Para o consumidor, o benefício é o cashback: devolve 100% da CBS e 20% do IBS da conta de água e esgoto às famílias de baixa renda inscritas no CadÚnico (Arts. 112 a 124).",
+      "impacto": "Na tabela oficial da Receita que liga cada NBS ao cClassTrib, a construção de sistemas de esgoto, de estações de elevação, tratamento e purificação de água, de adutoras, de barragens, de rodovias, de ferrovias e de sistemas de irrigação, a perfuração de poços de água e a instalação de tubulações de água usam o cClassTrib 200046 (operações com bens imóveis, alíquota reduzida em 50%). Coleta e tratamento de resíduos e remediação ficam em tributação integral (000001), e projetos de engenharia podem ter 30% como profissão intelectual (200052). A redução vale para quem apura IBS e CBS no regime regular (Art. 251); no Simples Nacional a tributação segue o DAS, salvo opção pelo regime regular. Quando a obra integra projeto aprovado de reabilitação urbana, a redução é de 60% (Arts. 158 e 162, IV). O Reidi (Art. 106) é outra via para infraestrutura: suspende IBS e CBS na compra de bens e serviços e converte a suspensão em alíquota zero, mas exige habilitação. Na prestação a não contribuinte, o crédito dos materiais é limitado (Art. 255, §5º). A compra de resíduos sólidos de coletores gera crédito presumido (Art. 170).",
+      "vigencia": "A redução de 50% das obras acompanha a transição: CBS a partir de 2027 e IBS de 2029 a 2033.",
+      "base_legal": "LC 214/2025, Arts. 106, 112 a 124, 158, 162, 170, 251, 252, 255 e 261."
+    },
+    "obras_infraestrutura": {
+      "sigla": null,
+      "nome_completo": "Obras de infraestrutura (pavimentação, rodovias, ferrovias, pontes, barragens e portos)",
+      "palavras_chave": "pavimentacao asfalto rodovia rodovias ferrovia ferrovias barragem barragens adutora adutoras canalizacao infraestrutura viaduto viadutos",
+      "resumo": "Têm redução de 50% nas alíquotas de IBS e CBS. São serviços de construção civil, que integram o regime específico de bens imóveis (Arts. 252, V, e 261). Na tabela oficial da Receita que liga cada NBS ao cClassTrib, rodovias, ruas e estradas, ferrovias, pistas de aeroportos, pontes e túneis, obras portuárias, barragens, adutoras, irrigação, dutos, linhas de transmissão e usinas de energia usam o cClassTrib 200046 (operações com bens imóveis, alíquota reduzida em 50%).",
+      "analogia": "Quem executa a obra, por empreitada, subempreitada ou administração, paga metade das alíquotas de IBS e CBS sobre o serviço.",
+      "impacto": "A redução vale para quem apura IBS e CBS no regime regular (Art. 251); no Simples Nacional a tributação segue o DAS, salvo opção pelo regime regular. Projetos de engenharia não entram aqui: podem ter 30% como serviço de profissão intelectual regulamentada (200052, Art. 127). A apuração é feita por obra, com CNPJ ou CPF específico (Art. 270), e na prestação a não contribuinte o crédito dos materiais é limitado (Art. 255, §5º). Em projeto aprovado de reabilitação urbana a redução é de 60% (Arts. 158 e 162, IV). Na mesma tabela da Receita, ficam em tributação integral apenas serviços específicos, como andaimes, instalação de alarmes, de antenas e de equipamentos de aquecimento, carpintaria e serralharia e cercas e grades. Em obra de infraestrutura habilitada no Reidi, a compra de bens e serviços pode ter IBS e CBS suspensos (Art. 106).",
+      "vigencia": "CBS a partir de 2027 e IBS de 2029 a 2033, acompanhando a transição.",
+      "base_legal": "LC 214/2025, Arts. 106, 127, 158, 162, 251, 252, 255, 261 e 270."
     },
     "cgibs": {
       "sigla": "CGIBS",

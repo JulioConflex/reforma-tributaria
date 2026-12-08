@@ -139,10 +139,13 @@ def _intents() -> list[dict]:
                 "**30%**, profissões regulamentadas do Art. 127 (advogados, contadores, engenheiros, "
                 "administradores, economistas, veterinários, etc.).\n"
                 "**40%**, bares e restaurantes (Arts. 273-276).\n"
+                "**50%**, construção civil (inclusive obras de infraestrutura e saneamento) e administração "
+                "e intermediação de imóveis (Arts. 252 e 261).\n"
+                "**70%**, locação, cessão onerosa e arrendamento de imóveis (Art. 261, parágrafo único).\n"
                 "**Alíquota zero**, cesta básica e medicamentos essenciais (Art. 146).\n"
                 "Selecione seu setor no **Simulador** para ver o efeito."
             ),
-            "fontes": ["LC 214/2025, Arts. 127, 128-138, 146, 273-276"],
+            "fontes": ["LC 214/2025, Arts. 127, 128-138, 146, 252, 261, 273-276"],
         },
         {
             "titulo": "Melhor regime tributário",
@@ -218,6 +221,8 @@ def _base_conhecimento() -> list[dict]:
         if sigla:
             kw.add(sigla)
         kw |= set(_tokens(t.get("nome_completo", "")))
+        extras = _tokens(t.get("palavras_chave", ""))  # gatilhos específicos do termo (pesam como a chave)
+        kw |= set(extras)
         partes = [t.get("resumo", "")]
         if t.get("impacto"):
             partes.append(t["impacto"])
@@ -229,7 +234,7 @@ def _base_conhecimento() -> list[dict]:
         fontes = ["Glossário do sistema"]
         if t.get("base_legal"):
             fontes.append(t["base_legal"])
-        kw_chave = {w for w in _tokens(chave.replace("_", " ")) if len(w) >= 6 and w not in _GENERICAS}
+        kw_chave = {w for w in _tokens(chave.replace("_", " ")) + extras if len(w) >= 6 and w not in _GENERICAS}
         entradas.append({"kw": kw, "sigla": sigla, "resposta": resposta, "fontes": fontes, "kw_chave": kw_chave})
 
     # 3) Setores (redução por atividade)
