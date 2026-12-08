@@ -208,7 +208,7 @@ export function EmpresasProvider({
         if (!vivo) return;
         let salva: string | null = null;
         try { salva = localStorage.getItem(CHAVE_ATIVA); } catch { /* sem armazenamento */ }
-        setEmpresas(lista);
+        setEmpresas([...lista].sort(porNome));
         setAtivaId(salva && lista.some((e) => e.id === salva) ? salva : lista.length === 1 ? lista[0].id : null);
         setEstado("ok");
       })

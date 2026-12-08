@@ -63,13 +63,14 @@ export default function ExportarDominio({
   const problemas: string[] = [];
   if (!empresa) problemas.push("Escolha a empresa: o plano de contas dela e o Código Matriz/Filial do cadastro vão no arquivo.");
   else if (!matrizFilial) problemas.push(`A empresa "${empresa.nome}" não tem Código Matriz/Filial. Edite o cadastro na seção Empresas.`);
-  if (empresa && planoCarregando) problemas.push("Aguarde o carregamento do plano de contas da empresa.");
-  if (empresa && !planoCarregando && !planoErro && resultado.semCodigo.length) {
+  if (empresa && planoErro) problemas.push("O plano de contas da empresa não foi carregado: sem ele o arquivo sairia sem os códigos das contas.");
+  else if (empresa && planoCarregando) problemas.push("Aguarde o carregamento do plano de contas da empresa.");
+  else if (empresa && resultado.semCodigo.length) {
     problemas.push(`Falta o código reduzido de ${resultado.semCodigo.length} ${resultado.semCodigo.length === 1 ? "conta" : "contas"} (campos em destaque na lista abaixo).`);
   }
   problemas.push(...resultado.erros);
 
-  const podeBaixar = problemas.length === 0 && !!empresa && !planoCarregando;
+  const podeBaixar = !!empresa && !planoCarregando && !planoErro && resultado.semCodigo.length === 0 && problemas.length === 0;
   const jaBaixado = texto !== "" && baixadoTexto === texto;
 
   const baixar = () => {
