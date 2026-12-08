@@ -2,12 +2,16 @@
 
 export const somenteDigitos = (s: string): string => (s ?? "").replace(/\D/g, "");
 
-/* CNPJ com os dígitos verificadores corretos (14 dígitos, sem todos iguais). */
+/* Letras maiúsculas e dígitos, sem pontuação: o CNPJ alfanumérico (desde 07/2026) usa letras nas 12 primeiras posições. */
+const alfanumerico = (s: string): string => (s ?? "").toUpperCase().replace(/[^0-9A-Z]/g, "");
+export const limparCnpj = (s: string): string => alfanumerico(s).slice(0, 14);
+
+/* CNPJ (numérico ou alfanumérico) com os dígitos verificadores corretos. Cada caractere vale o seu código ASCII menos 48. */
 export function cnpjValido(valor: string): boolean {
-  const d = somenteDigitos(valor);
-  if (d.length !== 14 || /^(\d)\1{13}$/.test(d)) return false;
+  const d = alfanumerico(valor);
+  if (!/^[0-9A-Z]{12}[0-9]{2}$/.test(d) || /^(.)\1{13}$/.test(d)) return false;
   const digito = (base: string, pesos: number[]) => {
-    const soma = base.split("").reduce((acc, ch, i) => acc + Number(ch) * pesos[i], 0);
+    const soma = base.split("").reduce((acc, ch, i) => acc + (ch.charCodeAt(0) - 48) * pesos[i], 0);
     const resto = soma % 11;
     return resto < 2 ? 0 : 11 - resto;
   };
@@ -18,9 +22,9 @@ export function cnpjValido(valor: string): boolean {
   return d1 === Number(d[12]) && d2 === Number(d[13]);
 }
 
-/* 12345678000195 -> 12.345.678/0001-95 (aceita digitação parcial). */
+/* 12345678000195 -> 12.345.678/0001-95 (aceita digitação parcial e o CNPJ alfanumérico). */
 export function formatarCnpj(valor: string): string {
-  const d = somenteDigitos(valor).slice(0, 14);
+  const d = limparCnpj(valor);
   let s = d.slice(0, 2);
   if (d.length > 2) s += "." + d.slice(2, 5);
   if (d.length > 5) s += "." + d.slice(5, 8);

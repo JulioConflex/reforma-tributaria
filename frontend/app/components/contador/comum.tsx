@@ -1,8 +1,9 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { API } from "../types";
 import { FieldLabel, TextField, mensagemErro, parseBRL } from "../ui";
+import { usePlano, type MapaContas } from "./cadastro";
 import type { Catalogo, GrupoLancamento, ItemResumo } from "./tipos";
 
 /* ── Formatação ─────────────────────────────────────────────────── */
@@ -84,49 +85,6 @@ export function usePost<T>(caminho: string, corpo: unknown | null, atraso = 350)
     erro: chave === null ? null : erro,
     carregando: chave === null ? false : carregando,
   };
-}
-
-/* ── Plano de contas do usuário (guardado só neste navegador) ──── */
-export type MapaContas = Record<string, { codigo: string; nome: string }>;
-const CHAVE_PLANO = "contador_plano_contas_v1";
-
-function lerPlano(): MapaContas {
-  if (typeof window === "undefined") return {};
-  try {
-    const v = JSON.parse(localStorage.getItem(CHAVE_PLANO) || "{}");
-    return v && typeof v === "object" ? (v as MapaContas) : {};
-  } catch {
-    return {};
-  }
-}
-
-interface PlanoCtx {
-  mapa: MapaContas;
-  definir: (chave: string, campo: "codigo" | "nome", valor: string) => void;
-  substituir: (novo: MapaContas) => void;
-  limpar: () => void;
-}
-const Ctx = createContext<PlanoCtx>({ mapa: {}, definir: () => {}, substituir: () => {}, limpar: () => {} });
-
-export function PlanoProvider({ children }: { children: ReactNode }) {
-  const [mapa, setMapa] = useState<MapaContas>(lerPlano);
-  const gravar = (m: MapaContas) => {
-    setMapa(m);
-    try { localStorage.setItem(CHAVE_PLANO, JSON.stringify(m)); } catch { /* sem armazenamento: segue só em memória */ }
-  };
-  const definir = (chave: string, campo: "codigo" | "nome", valor: string) => {
-    const atual = mapa[chave] ?? { codigo: "", nome: "" };
-    const novo = { ...atual, [campo]: valor };
-    const copia = { ...mapa };
-    if (!novo.codigo && !novo.nome) delete copia[chave];
-    else copia[chave] = novo;
-    gravar(copia);
-  };
-  return <Ctx.Provider value={{ mapa, definir, substituir: gravar, limpar: () => gravar({}) }}>{children}</Ctx.Provider>;
-}
-
-export function usePlano() {
-  return useContext(Ctx);
 }
 
 /* ── Campos numéricos compactos e grade editável (aceita colar do Excel) ── */
@@ -269,7 +227,7 @@ export async function copiarTexto(t: string): Promise<boolean> {
 }
 
 export function baixarArquivo(nome: string, conteudo: string, tipo = "text/csv;charset=utf-8") {
-  const blob = new Blob(["﻿" + conteudo], { type: tipo });
+  const blob = new Blob(["\uFEFF" + conteudo], { type: tipo });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -279,12 +237,14 @@ export function baixarArquivo(nome: string, conteudo: string, tipo = "text/csv;c
 }
 
 function linhasExportacao(grupos: GrupoLancamento[], mapa: MapaContas) {
-  const out: { grupo: string; codigo: string; conta: string; debito: number; credito: number; historico: string }[] = [];
+  const out: {
+    grupo: string; reduzido: string; classificacao: string; conta: string; debito: number; credito: number; historico: string;
+  }[] = [];
   for (const g of grupos) {
     for (const l of g.linhas) {
       const m = mapa[l.conta];
       out.push({
-        grupo: g.titulo, codigo: m?.codigo ?? "", conta: m?.nome || l.conta_nome,
+        grupo: g.titulo, reduzido: m?.reduzido ?? "", classificacao: m?.codigo ?? "", conta: m?.nome || l.conta_nome,
         debito: l.debito, credito: l.credito, historico: l.historico,
       });
     }
@@ -292,19 +252,25 @@ function linhasExportacao(grupos: GrupoLancamento[], mapa: MapaContas) {
   return out;
 }
 
+const CABECALHO_LANCAMENTOS = ["Grupo", "Código reduzido", "Classificação", "Conta", "Débito", "Crédito", "Histórico"];
+
 export function csvLancamentos(grupos: GrupoLancamento[], mapa: MapaContas): string {
   const aspas = (s: string) => `"${s.replace(/"/g, '""')}"`;
-  const cab = ["Grupo", "Código", "Conta", "Débito", "Crédito", "Histórico"].join(";");
   const corpo = linhasExportacao(grupos, mapa).map((l) =>
-    [aspas(l.grupo), aspas(l.codigo), aspas(l.conta), l.debito ? csvNum(l.debito) : "", l.credito ? csvNum(l.credito) : "", aspas(l.historico)].join(";"));
-  return [cab, ...corpo].join("\r\n");
+    [
+      aspas(l.grupo), aspas(l.reduzido), aspas(l.classificacao), aspas(l.conta),
+      l.debito ? csvNum(l.debito) : "", l.credito ? csvNum(l.credito) : "", aspas(l.historico),
+    ].join(";"));
+  return [CABECALHO_LANCAMENTOS.join(";"), ...corpo].join("\r\n");
 }
 
 export function tsvLancamentos(grupos: GrupoLancamento[], mapa: MapaContas): string {
-  const cab = ["Grupo", "Código", "Conta", "Débito", "Crédito", "Histórico"].join("\t");
   const corpo = linhasExportacao(grupos, mapa).map((l) =>
-    [l.grupo, l.codigo, l.conta, l.debito ? csvNum(l.debito) : "", l.credito ? csvNum(l.credito) : "", l.historico].join("\t"));
-  return [cab, ...corpo].join("\n");
+    [
+      l.grupo, l.reduzido, l.classificacao, l.conta,
+      l.debito ? csvNum(l.debito) : "", l.credito ? csvNum(l.credito) : "", l.historico,
+    ].join("\t"));
+  return [CABECALHO_LANCAMENTOS.join("\t"), ...corpo].join("\n");
 }
 
 /* ── Peças visuais ──────────────────────────────────────────────── */
@@ -418,24 +384,6 @@ export function ListaResumo({ itens }: { itens: ItemResumo[] }) {
   );
 }
 
-/* Botões de exportação dos lançamentos: copiar para o Excel (tabulado) e baixar CSV. */
-export function BarraExportar({ grupos, nomeArquivo }: { grupos: GrupoLancamento[]; nomeArquivo: string }) {
-  const { mapa } = usePlano();
-  const [copiado, setCopiado] = useState(false);
-  const copiar = async () => {
-    if (await copiarTexto(tsvLancamentos(grupos, mapa))) {
-      setCopiado(true);
-      setTimeout(() => setCopiado(false), 1800);
-    }
-  };
-  return (
-    <>
-      <Botao onClick={copiar}>{copiado ? "Copiado" : "Copiar para o Excel"}</Botao>
-      <Botao onClick={() => baixarArquivo(`${nomeArquivo}.csv`, csvLancamentos(grupos, mapa))}>Baixar CSV</Botao>
-    </>
-  );
-}
-
 /* Botões para um texto longo (memorando, nota explicativa): copiar e baixar .txt. */
 export function BarraTexto({ texto, nomeArquivo }: { texto: string; nomeArquivo: string }) {
   const [copiado, setCopiado] = useState(false);
@@ -453,7 +401,7 @@ export function BarraTexto({ texto, nomeArquivo }: { texto: string; nomeArquivo:
   );
 }
 
-/* Lançamentos em partidas dobradas, com o código da conta do plano do usuário quando houver. */
+/* Lançamentos em partidas dobradas, com o código reduzido e a classificação da conta no plano da empresa ativa, quando houver. */
 export function TabelaLancamentos({ grupos }: { grupos: GrupoLancamento[] }) {
   const { mapa } = usePlano();
   return (
@@ -482,7 +430,10 @@ export function TabelaLancamentos({ grupos }: { grupos: GrupoLancamento[] }) {
                     <tr key={i}>
                       <td className={`py-2 pr-3 ${credora ? "pl-9" : "pl-4"} text-ink-800`}>
                         {credora && <span className="text-ink-400 mr-1">a</span>}
-                        {m?.codigo && <span className="font-mono text-[11px] text-ink-400 mr-2">{m.codigo}</span>}
+                        {m?.reduzido && (
+                          <span title="Código reduzido" className="font-mono text-[11px] font-semibold text-brand-700 bg-brand-50 rounded px-1 py-0.5 mr-2">{m.reduzido}</span>
+                        )}
+                        {m?.codigo && <span title="Classificação" className="font-mono text-[11px] text-ink-400 mr-2">{m.codigo}</span>}
                         {m?.nome || l.conta_nome}
                       </td>
                       <td className="px-3 py-2 text-right tab-num text-ink-900">{l.debito ? n2(l.debito) : ""}</td>

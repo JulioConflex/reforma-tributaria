@@ -1,28 +1,61 @@
 "use client";
 
 import { useState } from "react";
-import { Avisos, Botao, Cartao, ErroBox, baixarArquivo, useCatalogo, usePlano } from "./comum";
+import { usePlano, type MapaContas } from "./cadastro";
+import { Avisos, Botao, Cartao, ErroBox, baixarArquivo, useCatalogo } from "./comum";
+import { AvisoEstadoEmpresas } from "./Empresas";
+import { slug, somenteDigitos } from "./formatos";
 import type { Catalogo, ContaCatalogo } from "./tipos";
 
 const CAMPO = "w-full rounded-lg bg-white text-ink-900 text-[13px] font-medium py-1.5 px-2.5 hairline-strong focus:outline-none focus:ring-2 focus:ring-brand-400/40 transition";
 
-function csvPlano(cat: Catalogo, mapa: Record<string, { codigo: string; nome: string }>): string {
+function csvPlano(cat: Catalogo, mapa: MapaContas): string {
   const aspas = (s: string) => `"${s.replace(/"/g, '""')}"`;
-  const cab = ["Conta padrão", "Natureza", "Grupo", "Código no seu plano", "Nome no seu plano"].join(";");
+  const cab = ["Conta padrão", "Natureza", "Grupo", "Código reduzido", "Classificação no seu plano", "Nome no seu plano"].join(";");
   const corpo = cat.contas.map((c) =>
-    [aspas(c.nome), c.natureza, aspas(c.grupo), aspas(mapa[c.chave]?.codigo ?? ""), aspas(mapa[c.chave]?.nome ?? "")].join(";"));
+    [
+      aspas(c.nome), c.natureza, aspas(c.grupo),
+      aspas(mapa[c.chave]?.reduzido ?? ""), aspas(mapa[c.chave]?.codigo ?? ""), aspas(mapa[c.chave]?.nome ?? ""),
+    ].join(";"));
   return [cab, ...corpo].join("\r\n");
 }
 
 export default function PlanoContas() {
   const { cat, erro } = useCatalogo();
-  const { mapa, definir, substituir, limpar } = usePlano();
+  const {
+    estado, empresa, navegar, mapa, definir, substituir, limpar, planoCarregando, planoErro, tentarDeNovo,
+    gravacao, erroGravacao, salvarAgora,
+  } = usePlano();
   const [verAns, setVerAns] = useState(false);
 
+  if (estado !== "ok") return <div className="mt-6"><AvisoEstadoEmpresas /></div>;
   if (erro) return <div className="mt-6"><ErroBox msg={erro} /></div>;
   if (!cat) return <div className="mt-6 text-[13px] text-ink-500">Carregando o catálogo de contas…</div>;
 
-  const mapeadas = cat.contas.filter((c) => mapa[c.chave]?.codigo).length;
+  if (!empresa) {
+    return (
+      <div className="mt-6 rounded-2xl bg-white hairline-strong p-8 lg:p-10 text-center">
+        <div className="text-[11px] uppercase tracking-[0.10em] text-brand-500 font-semibold">Mapeamento</div>
+        <h2 className="font-display text-[20px] font-bold text-ink-900 mt-0.5 leading-tight">Plano de contas</h2>
+        <p className="text-[13px] text-ink-500 mt-2 leading-snug max-w-lg mx-auto">
+          Cada empresa tem o seu próprio plano de contas. Escolha a empresa ativa no alto da página, ou cadastre uma, para montar o plano dela.
+        </p>
+        <div className="mt-5"><Botao variante="primario" onClick={() => navegar("empresas")}>Ir para o cadastro de empresas</Botao></div>
+      </div>
+    );
+  }
+
+  if (planoErro) {
+    return (
+      <div className="mt-6 space-y-3">
+        <ErroBox msg={planoErro} />
+        <Botao onClick={tentarDeNovo}>Tentar de novo</Botao>
+      </div>
+    );
+  }
+  if (planoCarregando) return <div className="mt-6 text-[13px] text-ink-500">Carregando o plano de contas de {empresa.nome}…</div>;
+
+  const comReduzido = cat.contas.filter((c) => mapa[c.chave]?.reduzido).length;
   const grupos: { titulo: string; contas: ContaCatalogo[] }[] = [];
   for (const c of cat.contas) {
     const g = grupos.find((x) => x.titulo === c.grupo);
@@ -31,9 +64,9 @@ export default function PlanoContas() {
   }
 
   const aplicarAns = (carteira: "medico_hospitalar" | "odontologica") => {
-    const novo = { ...mapa };
+    const novo: MapaContas = { ...mapa };
     for (const [chave, codigo] of Object.entries(cat.ans_codigos[carteira] ?? {})) {
-      novo[chave] = { codigo, nome: novo[chave]?.nome ?? "" };
+      novo[chave] = { reduzido: novo[chave]?.reduzido ?? "", codigo, nome: novo[chave]?.nome ?? "" };
     }
     substituir(novo);
   };
@@ -43,45 +76,57 @@ export default function PlanoContas() {
       <div className="rounded-2xl bg-white hairline-strong p-6 lg:p-7">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl">
-            <div className="text-[11px] uppercase tracking-[0.10em] text-brand-500 font-semibold">Mapeamento</div>
-            <h2 className="font-display text-[20px] font-bold text-ink-900 mt-0.5 leading-tight">Plano de contas</h2>
+            <div className="text-[11px] uppercase tracking-[0.10em] text-brand-500 font-semibold">Mapeamento da empresa</div>
+            <h2 className="font-display text-[20px] font-bold text-ink-900 mt-0.5 leading-tight">Plano de contas de {empresa.nome}</h2>
             <p className="text-[12.5px] text-ink-500 mt-1.5 leading-snug">
-              Os lançamentos do módulo usam contas padrão. Informe aqui o código (e, se quiser, o nome) que cada uma tem no
-              plano de contas da entidade: os lançamentos passam a sair com o seu código, prontos para copiar para o Excel
-              ou para o sistema contábil. O mapeamento fica salvo neste navegador.
+              Os lançamentos do módulo usam contas padrão. Informe, para cada uma, o <b>código reduzido</b> que ela tem no plano de contas
+              desta empresa na Domínio: é ele que vai no arquivo de importação. A classificação e o nome no plano são opcionais e servem
+              para conferência. O plano fica salvo no sistema, separado por empresa.
             </p>
           </div>
           <div className="text-right">
-            <div className="font-display text-[28px] font-bold text-ink-900 tab-num leading-none">{mapeadas}<span className="text-ink-400 text-[18px]"> / {cat.contas.length}</span></div>
-            <div className="text-[11px] uppercase tracking-[0.08em] text-ink-500 font-semibold mt-1">contas com código</div>
+            <div className="font-display text-[28px] font-bold text-ink-900 tab-num leading-none">{comReduzido}<span className="text-ink-400 text-[18px]"> / {cat.contas.length}</span></div>
+            <div className="text-[11px] uppercase tracking-[0.08em] text-ink-500 font-semibold mt-1">contas com código reduzido</div>
           </div>
         </div>
         <div className="mt-5 flex flex-wrap gap-2">
-          <Botao onClick={() => aplicarAns("medico_hospitalar")}>Aplicar códigos da ANS (médico-hospitalar)</Botao>
-          <Botao onClick={() => aplicarAns("odontologica")}>Aplicar códigos da ANS (odontológica)</Botao>
-          <Botao onClick={() => baixarArquivo("plano-de-contas-ibs-cbs.csv", csvPlano(cat, mapa))}>Baixar CSV</Botao>
+          <Botao onClick={() => aplicarAns("medico_hospitalar")}>Aplicar classificação da ANS (médico-hospitalar)</Botao>
+          <Botao onClick={() => aplicarAns("odontologica")}>Aplicar classificação da ANS (odontológica)</Botao>
+          <Botao onClick={() => baixarArquivo(`plano-de-contas-${slug(empresa.nome) || "empresa"}.csv`, csvPlano(cat, mapa))}>Baixar CSV</Botao>
           <Botao
             variante="fantasma" disabled={Object.keys(mapa).length === 0}
-            onClick={() => { if (window.confirm("Apagar todo o mapeamento de contas deste navegador?")) limpar(); }}
+            onClick={() => { if (window.confirm(`Apagar todo o plano de contas de ${empresa.nome}? Esta ação não pode ser desfeita.`)) limpar(); }}
           >
-            Limpar mapeamento
+            Limpar o plano desta empresa
           </Botao>
         </div>
-        <p className="text-[11.5px] text-ink-400 mt-3 leading-snug">
-          Os códigos da ANS preenchem só as contas que o plano da agência já tem de forma parecida (deduções da receita por tributo
-          federal, estadual e municipal, e receitas por recebimentos em atraso). As demais não existem no plano da ANS e ficam por sua conta.
+        <div className="mt-3 text-[12px] min-h-[18px]" aria-live="polite">
+          {gravacao === "salvando" && <span className="text-ink-500">Salvando…</span>}
+          {gravacao === "salvo" && <span className="text-emerald-700">Salvo no sistema.</span>}
+          {gravacao === "erro" && (
+            <span className="text-red-700">
+              Não foi possível salvar: {erroGravacao}{" "}
+              <button type="button" onClick={salvarAgora} className="underline font-semibold">Tentar de novo</button>
+            </span>
+          )}
+        </div>
+        <p className="text-[11.5px] text-ink-400 mt-1 leading-snug">
+          As classificações da ANS preenchem só as contas que o plano da agência já tem de forma parecida (deduções da receita por tributo
+          federal, estadual e municipal, e receitas por recebimentos em atraso) e vão na coluna Classificação. O código reduzido é sempre
+          o da Domínio desta empresa e não vem pronto. As demais contas não existem no plano da ANS e ficam por sua conta.
         </p>
       </div>
 
       {grupos.map((g) => (
         <Cartao key={g.titulo} titulo={g.titulo}>
           <div className="overflow-x-auto -mx-1">
-            <table className="w-full text-[13px] min-w-[680px]">
+            <table className="w-full text-[13px] min-w-[800px]">
               <thead>
                 <tr className="text-[10.5px] uppercase tracking-[0.08em] text-ink-400">
                   <th className="text-left font-semibold px-1 pb-2">Conta padrão</th>
-                  <th className="text-left font-semibold px-1 pb-2 w-[190px]">Código no seu plano</th>
-                  <th className="text-left font-semibold px-1 pb-2 w-[230px]">Nome no seu plano (opcional)</th>
+                  <th className="text-left font-semibold px-1 pb-2 w-[140px]">Código reduzido</th>
+                  <th className="text-left font-semibold px-1 pb-2 w-[190px]">Classificação (opcional)</th>
+                  <th className="text-left font-semibold px-1 pb-2 w-[220px]">Nome no plano (opcional)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-ink-100/70">
@@ -100,14 +145,21 @@ export default function PlanoContas() {
                     </td>
                     <td className="px-1 py-2.5">
                       <input
+                        value={mapa[c.chave]?.reduzido ?? ""} inputMode="numeric" maxLength={10}
+                        onChange={(e) => definir(c.chave, "reduzido", somenteDigitos(e.target.value).slice(0, 10))}
+                        placeholder="ex.: 73" aria-label={`Código reduzido de ${c.nome}`} className={`${CAMPO} font-mono`}
+                      />
+                    </td>
+                    <td className="px-1 py-2.5">
+                      <input
                         value={mapa[c.chave]?.codigo ?? ""} onChange={(e) => definir(c.chave, "codigo", e.target.value)}
-                        placeholder="ex.: 1.2.6.1.1.9.0.9.1" aria-label={`Código de ${c.nome}`} className={`${CAMPO} font-mono`}
+                        placeholder="ex.: 1.2.6.1.1.9.0.9.1" maxLength={60} aria-label={`Classificação de ${c.nome}`} className={`${CAMPO} font-mono`}
                       />
                     </td>
                     <td className="px-1 py-2.5">
                       <input
                         value={mapa[c.chave]?.nome ?? ""} onChange={(e) => definir(c.chave, "nome", e.target.value)}
-                        placeholder={c.nome} aria-label={`Nome de ${c.nome} no seu plano`} className={CAMPO}
+                        placeholder={c.nome} maxLength={200} aria-label={`Nome de ${c.nome} no seu plano`} className={CAMPO}
                       />
                     </td>
                   </tr>

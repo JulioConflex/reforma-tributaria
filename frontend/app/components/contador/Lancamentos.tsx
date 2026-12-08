@@ -5,8 +5,9 @@ import type { Setor } from "../types";
 import { API } from "../types";
 import { CurrencyField, SelectField, TextField, mensagemErro, parseBRL } from "../ui";
 import { useConfigOverrides } from "../ConfigOverridesContext";
+import BarraExportar from "./BarraExportar";
 import {
-  Avisos, BarraExportar, Botao, Campo, Cartao, ErroBox, ListaResumo, PctField, Segmentado, TabelaLancamentos, Vazio,
+  Avisos, Botao, Campo, Cartao, ErroBox, ListaResumo, PctField, Segmentado, TabelaLancamentos, Vazio,
   n2, pctNum, pctTexto, useCatalogo, usePost,
 } from "./comum";
 import type { AliquotasMotor, ResultadoLancamento } from "./tipos";
@@ -166,7 +167,7 @@ export default function Lancamentos({ setores }: { setores: Setor[] }) {
           <div className="text-[11px] uppercase tracking-[0.10em] text-brand-500 font-semibold">Partidas dobradas</div>
           <h2 className="font-display text-[20px] font-bold text-ink-900 mt-0.5 leading-tight">Gerador de lançamentos</h2>
           <p className="text-[12.5px] text-ink-500 mt-1.5 leading-snug">
-            Escolha a operação e os valores: o sistema monta os lançamentos de IBS e CBS no modelo do treinamento da Dickel, com o código das contas do seu plano.
+            Escolha a operação e os valores: o sistema monta os lançamentos de IBS e CBS no modelo do treinamento da Dickel, com o código reduzido das contas da empresa ativa.
           </p>
         </div>
 

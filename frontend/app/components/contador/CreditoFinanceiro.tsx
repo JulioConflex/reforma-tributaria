@@ -3,8 +3,9 @@
 import { useState } from "react";
 import { SelectField, parseBRL } from "../ui";
 import { useConfigOverrides } from "../ConfigOverridesContext";
+import BarraExportar from "./BarraExportar";
 import {
-  Avisos, BarraExportar, Campo, Cartao, ErroBox, GradeEditavel, PctField, Segmentado, TabelaLancamentos, Vazio,
+  Avisos, Campo, Cartao, ErroBox, GradeEditavel, PctField, Segmentado, TabelaLancamentos, Vazio,
   n2, pctNum, usePost, type ColunaGrade, type Linha,
 } from "./comum";
 import type { ResultadoCreditoFinanceiro } from "./tipos";

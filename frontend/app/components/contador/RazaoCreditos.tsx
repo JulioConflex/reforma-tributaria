@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { TextField, parseBRL } from "../ui";
+import BarraExportar from "./BarraExportar";
 import {
-  Avisos, BarraExportar, Cartao, CelulaMoeda, ErroBox, TabelaLancamentos, Vazio, n2, usePost,
+  Avisos, Cartao, CelulaMoeda, ErroBox, TabelaLancamentos, Vazio, n2, usePost,
 } from "./comum";
 import type { RazaoTributoResultado, ResultadoRazao } from "./tipos";
 

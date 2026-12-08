@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { CurrencyField, SelectField, TextField, parseBRL } from "../ui";
+import BarraExportar from "./BarraExportar";
 import {
-  Avisos, BarraExportar, BarraTexto, Campo, Cartao, ErroBox, Segmentado, TabelaLancamentos, n2, usePost,
+  Avisos, BarraTexto, Campo, Cartao, ErroBox, Segmentado, TabelaLancamentos, n2, usePost,
 } from "./comum";
 import type { PoliticaFechamento, ResultadoFechamento } from "./tipos";
 
@@ -237,13 +238,13 @@ export default function Fechamento2026() {
               <>
                 <Cartao
                   eyebrow="Modelo sugerido, a homologar" titulo="Lançamentos durante 2026"
-                  direita={<BarraExportar grupos={dados.lancamentos.registro} nomeArquivo={`fechamento-2026-registro-${nomeArquivo}`} />}
+                  direita={<BarraExportar grupos={dados.lancamentos.registro} nomeArquivo={`fechamento-2026-registro-${nomeArquivo}`} dataSugerida={dataBase} />}
                 >
                   <TabelaLancamentos grupos={dados.lancamentos.registro} />
                 </Cartao>
                 <Cartao
                   eyebrow="Modelo sugerido, a homologar" titulo="Baixa em 31/12/2026"
-                  direita={<BarraExportar grupos={dados.lancamentos.encerramento} nomeArquivo={`fechamento-2026-baixa-${nomeArquivo}`} />}
+                  direita={<BarraExportar grupos={dados.lancamentos.encerramento} nomeArquivo={`fechamento-2026-baixa-${nomeArquivo}`} dataSugerida={dataBase} />}
                 >
                   <TabelaLancamentos grupos={dados.lancamentos.encerramento} />
                 </Cartao>

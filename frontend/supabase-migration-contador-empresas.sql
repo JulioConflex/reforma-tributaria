@@ -38,11 +38,13 @@ grant execute on function public.pode_contador() to authenticated;
 
 -- 2) Empresas atendidas. O codigo_matriz_filial é o número da empresa (matriz
 --    ou filial) no sistema Domínio e sai, igual, na última coluna do arquivo
---    de lançamentos ("Código Matriz/Filial").
+--    de lançamentos ("Código Matriz/Filial"). O cnpj é guardado sem pontuação;
+--    aceita o CNPJ alfanumérico (letras e números nas 12 primeiras posições e
+--    dois dígitos verificadores numéricos), que existe desde julho de 2026.
 create table if not exists public.contador_empresas (
   id                    uuid primary key default gen_random_uuid(),
   nome                  text not null check (char_length(btrim(nome)) between 1 and 200),
-  cnpj                  text check (cnpj is null or cnpj ~ '^[0-9]{14}$'),
+  cnpj                  text check (cnpj is null or cnpj ~ '^[0-9A-Z]{12}[0-9]{2}$'),
   codigo_matriz_filial  text check (codigo_matriz_filial is null or codigo_matriz_filial ~ '^[0-9]{1,10}$'),
   criado_em             timestamptz not null default now(),
   criado_por            uuid references auth.users default auth.uid(),

@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import type { Setor } from "../types";
-import { PlanoProvider } from "./comum";
+import { EmpresasProvider, type RepoEmpresas } from "./cadastro";
+import Empresas, { SeletorEmpresa } from "./Empresas";
 import Fechamento2026 from "./Fechamento2026";
 import Lancamentos from "./Lancamentos";
 import PlanoContas from "./PlanoContas";
@@ -10,7 +11,7 @@ import SaudeANS from "./SaudeANS";
 import CreditoFinanceiro from "./CreditoFinanceiro";
 import RazaoCreditos from "./RazaoCreditos";
 
-type Secao = "fechamento" | "lancamentos" | "saude" | "juros" | "razao" | "plano";
+type Secao = "fechamento" | "lancamentos" | "saude" | "juros" | "razao" | "empresas" | "plano";
 
 const SECOES: { id: Secao; rotulo: string; dica: string }[] = [
   { id: "fechamento", rotulo: "Fechamento 2026", dica: "Política, memorando e nota explicativa" },
@@ -18,21 +19,28 @@ const SECOES: { id: Secao; rotulo: string; dica: string }[] = [
   { id: "saude", rotulo: "Saúde (ANS)", dica: "Base de caixa das operadoras" },
   { id: "juros", rotulo: "Crédito sobre juros", dica: "Empréstimos, Art. 194" },
   { id: "razao", rotulo: "Razão de créditos", dica: "Saldos e conciliação com o portal" },
-  { id: "plano", rotulo: "Plano de contas", dica: "Seus códigos nos lançamentos" },
+  { id: "empresas", rotulo: "Empresas", dica: "Cadastro e Código Matriz/Filial" },
+  { id: "plano", rotulo: "Plano de contas", dica: "Código reduzido por empresa" },
 ];
 
-export default function ContadorTab({ setores }: { setores: Setor[] }) {
+/* O parâmetro repo só existe para testes: o padrão é o Supabase. */
+export default function ContadorTab({ setores, repo }: { setores: Setor[]; repo?: RepoEmpresas }) {
   const [secao, setSecao] = useState<Secao>("fechamento");
 
   return (
-    <PlanoProvider>
+    <EmpresasProvider repo={repo} aoNavegar={setSecao}>
       <div className="mt-7">
-        <div className="text-[11px] uppercase tracking-[0.10em] text-brand-500 font-semibold">Módulo Contador</div>
-        <h1 className="font-display text-[26px] font-bold text-ink-900 leading-tight mt-0.5">Contabilização do IBS e da CBS</h1>
-        <p className="text-[13px] text-ink-500 mt-1.5 leading-snug max-w-3xl">
-          Lançamentos e papéis de trabalho baseados no treinamento da Dickel Consultores (10/11/2026) e na Orientação Técnica CFC nº 1/2026.
-          São modelos sugeridos, a homologar pelo contador responsável: não substituem o julgamento profissional nem o plano de contas da entidade.
-        </p>
+        <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
+          <div className="max-w-3xl">
+            <div className="text-[11px] uppercase tracking-[0.10em] text-brand-500 font-semibold">Módulo Contador</div>
+            <h1 className="font-display text-[26px] font-bold text-ink-900 leading-tight mt-0.5">Contabilização do IBS e da CBS</h1>
+            <p className="text-[13px] text-ink-500 mt-1.5 leading-snug">
+              Lançamentos e papéis de trabalho baseados no treinamento da Dickel Consultores (10/11/2026) e na Orientação Técnica CFC nº 1/2026.
+              São modelos sugeridos, a homologar pelo contador responsável: não substituem o julgamento profissional nem o plano de contas da entidade.
+            </p>
+          </div>
+          <SeletorEmpresa />
+        </div>
 
         <nav className="mt-5 flex gap-2 overflow-x-auto pb-1" aria-label="Seções do módulo Contador">
           {SECOES.map((s) => (
@@ -55,7 +63,8 @@ export default function ContadorTab({ setores }: { setores: Setor[] }) {
       {secao === "saude" && <SaudeANS />}
       {secao === "juros" && <CreditoFinanceiro />}
       {secao === "razao" && <RazaoCreditos />}
+      {secao === "empresas" && <Empresas />}
       {secao === "plano" && <PlanoContas />}
-    </PlanoProvider>
+    </EmpresasProvider>
   );
 }
