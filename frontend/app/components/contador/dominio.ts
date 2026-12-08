@@ -76,13 +76,17 @@ export function partidasDoGrupo(g: GrupoLancamento): PartidasGrupo {
   };
 }
 
-/* Complemento do histórico: o texto único, se houver; senão o título do lançamento e o histórico da conta. */
+/*
+ * Complemento do histórico: o texto único, se houver; senão o título do lançamento e o histórico da conta.
+ * Sai sempre em letras maiúsculas, como a Domínio pede.
+ */
 function complemento(g: GrupoLancamento, descricao: string, textoUnico: string): string {
-  const fixo = limparTexto(textoUnico);
+  const maiusculas = (s: string) => s.toLocaleUpperCase("pt-BR");
+  const fixo = limparTexto(maiusculas(textoUnico ?? ""));
   if (fixo) return fixo;
   const partes = [g.titulo];
   if (descricao && descricao !== g.titulo) partes.push(descricao);
-  return limparTexto(partes.join(" - "));
+  return limparTexto(maiusculas(partes.join(" - ")));
 }
 
 /* Contas que aparecem nos lançamentos (com valor), sem repetir, na ordem em que surgem. */

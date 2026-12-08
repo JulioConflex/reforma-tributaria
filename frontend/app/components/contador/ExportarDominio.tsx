@@ -150,7 +150,7 @@ export default function ExportarDominio({
                 </Campo>
                 <Campo
                   rotulo="Complemento do histórico (opcional)" className="mb-4 sm:col-span-2"
-                  dica="Em branco, cada linha leva o título do lançamento e o histórico da conta. Se preencher, o mesmo texto vai em todas as linhas."
+                  dica="Em branco, cada linha leva o título do lançamento e o histórico da conta. Se preencher, o mesmo texto vai em todas as linhas. No arquivo, o histórico sai sempre em letras maiúsculas."
                 >
                   <TextField value={textoHistorico} onChange={setTextoHistorico} maxLength={200} placeholder="ex.: FATURAMENTO CONTRAPRESTAÇÃO - 11/2026" autoComplete="off" />
                 </Campo>
