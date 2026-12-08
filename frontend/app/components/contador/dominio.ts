@@ -14,7 +14,7 @@
  *    créditos). Apenas a primeira linha leva Inicia Lote igual a 1 e o Código Matriz/Filial;
  *    nas demais essas duas colunas ficam vazias.
  */
-import type { GrupoLancamento, LinhaLancamento } from "./tipos";
+import type { GrupoLancamento, LinhaLancamento, TipoConta } from "./tipos";
 import { dataValida, somenteDigitos } from "./formatos";
 
 export type PlanoReduzido = Record<string, { reduzido?: string } | undefined>;
@@ -39,7 +39,7 @@ export interface PartidasGrupo {
   aberto: boolean;                   // mais de uma conta de um lado: sai como lançamento aberto
 }
 
-export interface ContaUsada { chave: string; nome: string }
+export interface ContaUsada { chave: string; nome: string; tipo?: TipoConta }
 
 export interface ResultadoDominio {
   linhas: string[];
@@ -97,7 +97,7 @@ export function contasUsadas(grupos: GrupoLancamento[]): ContaUsada[] {
     for (const l of g.linhas) {
       if (!(l.debito > 0 || l.credito > 0) || vistas.has(l.conta)) continue;
       vistas.add(l.conta);
-      out.push({ chave: l.conta, nome: l.conta_nome });
+      out.push({ chave: l.conta, nome: l.conta_nome, tipo: l.conta_tipo });
     }
   }
   return out;

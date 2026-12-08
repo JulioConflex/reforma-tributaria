@@ -273,7 +273,7 @@ export default function SaudeANS() {
               )}
               {mesAtual && <TabelaLancamentos grupos={mesAtual.lancamentos} />}
               <p className="text-[11.5px] text-ink-400 mt-3 leading-snug">
-                A exportação leva os lançamentos de todos os meses. No plano da ANS as deduções ficam em (-) Tributos Diretos de Operações de Assistência
+                A exportação leva os lançamentos de todos os meses. No plano da ANS as deduções ficam nas contas redutoras da receita (-) Tributos Diretos de Operações de Assistência
                 (federal para a CBS, estadual e municipal para o IBS): use a aba Plano de contas para aplicar esses códigos.
               </p>
             </Cartao>

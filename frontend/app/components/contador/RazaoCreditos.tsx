@@ -23,15 +23,15 @@ const vazio = (): Entrada => ({
 interface LinhaForm { chave: Campo; rotulo: string; dica?: string; secao?: string; negativo?: boolean }
 
 const LINHAS: LinhaForm[] = [
-  { chave: "a_apropriar_inicial", rotulo: "Saldo inicial a apropriar", secao: "Crédito a apropriar" },
+  { chave: "a_apropriar_inicial", rotulo: "Saldo inicial a apropriar", secao: "Crédito a apropriar (conta do ativo)" },
   { chave: "entradas", rotulo: "(+) Créditos destacados nas notas de entrada" },
   { chave: "estornos_a_apropriar", rotulo: "(-) Estornos e devoluções" },
   { chave: "apropriado_no_periodo", rotulo: "(-) Passou para apropriado no período", dica: "Quando o débito do fornecedor foi extinto: informação da apuração assistida ou da DeRE." },
-  { chave: "apropriado_inicial", rotulo: "Saldo inicial apropriado", secao: "Crédito apropriado" },
+  { chave: "apropriado_inicial", rotulo: "Saldo inicial apropriado", secao: "Crédito apropriado (conta do ativo)" },
   { chave: "estornos_apropriado", rotulo: "(-) Estornos" },
   { chave: "utilizado_compensacao", rotulo: "(-) Utilizado na compensação com débitos" },
-  { chave: "pedido_ressarcimento", rotulo: "(-) Pedido de ressarcimento" },
-  { chave: "debitos_periodo", rotulo: "Débitos do período (notas emitidas)", secao: "Apuração" },
+  { chave: "pedido_ressarcimento", rotulo: "(-) Pedido de ressarcimento", dica: "O valor passa para a conta do ativo Pedido de Ressarcimento." },
+  { chave: "debitos_periodo", rotulo: "Débitos do período (notas emitidas)", secao: "Apuração (IBS e CBS a recolher, conta do passivo)" },
   { chave: "resultado_apuracao_assistida", rotulo: "Resultado no portal da apuração assistida", dica: "Opcional, para conciliar. Positivo é devedor e negativo é credor.", negativo: true },
 ];
 
@@ -57,14 +57,14 @@ function BlocoTributo({ r }: { r: RazaoTributoResultado }) {
   return (
     <div className="rounded-2xl bg-white hairline px-6 py-5">
       <h4 className="font-display text-[17px] font-bold text-ink-900 mb-3">{r.nome}</h4>
-      <div className="text-[10.5px] uppercase tracking-[0.08em] text-ink-500 font-semibold mb-1">A apropriar</div>
+      <div className="text-[10.5px] uppercase tracking-[0.08em] text-ink-500 font-semibold mb-1">A apropriar (conta do ativo)</div>
       <Linha rotulo="Saldo inicial" valor={r.a_apropriar.inicial} />
       <Linha rotulo="Entradas do período" valor={r.a_apropriar.entradas} sinal="+" />
       <Linha rotulo="Estornos" valor={r.a_apropriar.estornos} sinal="-" />
       <Linha rotulo="Passou para apropriado" valor={r.a_apropriar.apropriado} sinal="-" />
       <Linha rotulo="Saldo final a apropriar" valor={r.a_apropriar.final} negrito />
 
-      <div className="text-[10.5px] uppercase tracking-[0.08em] text-ink-500 font-semibold mt-4 mb-1">Apropriado</div>
+      <div className="text-[10.5px] uppercase tracking-[0.08em] text-ink-500 font-semibold mt-4 mb-1">Apropriado (conta do ativo)</div>
       <Linha rotulo="Saldo inicial" valor={r.apropriado.inicial} />
       <Linha rotulo="Vindo de a apropriar" valor={r.apropriado.apropriado} sinal="+" />
       <Linha rotulo="Estornos" valor={r.apropriado.estornos} sinal="-" />
@@ -72,7 +72,7 @@ function BlocoTributo({ r }: { r: RazaoTributoResultado }) {
       <Linha rotulo="Pedido de ressarcimento" valor={r.apropriado.pedido_ressarcimento} sinal="-" />
       <Linha rotulo="Saldo final apropriado" valor={r.apropriado.final} negrito />
 
-      <div className="text-[10.5px] uppercase tracking-[0.08em] text-ink-500 font-semibold mt-4 mb-1">Apuração do período</div>
+      <div className="text-[10.5px] uppercase tracking-[0.08em] text-ink-500 font-semibold mt-4 mb-1">Apuração do período (conta do passivo a recolher)</div>
       <Linha rotulo="Débitos das notas emitidas" valor={r.debitos} />
       <Linha rotulo="Crédito utilizado" valor={r.apropriado.utilizado} sinal="-" />
       <Linha rotulo={r.resultado_contabil >= 0 ? "Resultado: a pagar" : "Resultado: a recuperar"} valor={Math.abs(r.resultado_contabil)} negrito />
@@ -97,8 +97,9 @@ export default function RazaoCreditos() {
       <Cartao eyebrow="Razão auxiliar de créditos" titulo="Movimento do período">
         <p className="text-[12.5px] text-ink-500 leading-snug mb-4 max-w-3xl">
           O crédito de IBS e CBS passa por estágios: nasce <strong>a apropriar</strong> na entrada da nota, vira <strong>apropriado</strong> quando o débito da etapa
-          anterior é extinto (Art. 27) e só então pode ser <strong>utilizado</strong> na compensação ou pedido em ressarcimento. Preencha o movimento do mês para
-          ver os saldos, os lançamentos e conciliar com a apuração assistida.
+          anterior é extinto (Art. 27) e só então pode ser <strong>utilizado</strong> na compensação ou pedido em ressarcimento. Os saldos a apropriar e apropriado
+          são contas do ativo; os débitos do período vão para o IBS e a CBS a recolher, contas do passivo. Preencha o movimento do mês para ver os saldos, os
+          lançamentos e conciliar com a apuração assistida.
         </p>
         <div className="max-w-xs mb-4">
           <div className="text-[10.5px] uppercase tracking-[0.08em] text-ink-500 font-semibold mb-1">Período</div>

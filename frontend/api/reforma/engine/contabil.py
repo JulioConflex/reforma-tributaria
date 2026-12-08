@@ -56,9 +56,19 @@ G_RES = "Resultado, receitas, deduções e despesas"
 G_TESTE = "Período de teste de 2026 (contas redutoras)"
 
 
-def _c(chave, nome, grupo, natureza, uso, *, redutora=False, teste=False, perfil="geral", fonte=""):
+# Tipo da conta: o que ela é no balanço ou no resultado. As contas redutoras (as que têm "(-)" no nome) reduzem uma
+# conta do tipo indicado. A tela mostra o tipo sempre que cita o nome de uma conta.
+TIPOS_CONTA = (
+    "ativo", "passivo", "receita", "despesa",
+    "redutora_ativo", "redutora_passivo", "redutora_receita", "redutora_despesa",
+)
+
+
+def _c(chave, nome, grupo, natureza, uso, *, tipo, teste=False, perfil="geral", fonte=""):
+    assert tipo in TIPOS_CONTA, (chave, tipo)
     return {
-        "chave": chave, "nome": nome, "grupo": grupo, "natureza": natureza, "redutora": redutora,
+        "chave": chave, "nome": nome, "grupo": grupo, "natureza": natureza, "tipo": tipo,
+        "redutora": tipo.startswith("redutora_"),
         "teste": teste, "perfil": perfil, "uso": uso, "fonte": fonte,
     }
 
@@ -66,68 +76,69 @@ def _c(chave, nome, grupo, natureza, uso, *, redutora=False, teste=False, perfil
 CONTAS = [
     _c("ibs_a_apropriar", "IBS a Apropriar", G_CRED, "devedora",
        "Expectativa de crédito lançada na entrada da nota fiscal, enquanto o débito da etapa anterior não foi extinto.",
-       fonte="Slides 15 e 16 (Regulamento, Art. 2º, VI, a)"),
+       fonte="Slides 15 e 16 (Regulamento, Art. 2º, VI, a)", tipo="ativo"),
     _c("cbs_a_apropriar", "CBS a Apropriar", G_CRED, "devedora",
        "Expectativa de crédito lançada na entrada da nota fiscal, enquanto o débito da etapa anterior não foi extinto.",
-       fonte="Slides 15 e 16 (Regulamento, Art. 2º, VI, a)"),
+       fonte="Slides 15 e 16 (Regulamento, Art. 2º, VI, a)", tipo="ativo"),
     _c("ibs_apropriado", "IBS Apropriado", G_CRED, "devedora",
        "Crédito disponível para compensação ou ressarcimento, depois da extinção do débito da etapa anterior (Art. 27 da LC 214).",
-       fonte="Slides 15 a 19 (Regulamento, Art. 2º, VI, b)"),
+       fonte="Slides 15 a 19 (Regulamento, Art. 2º, VI, b)", tipo="ativo"),
     _c("cbs_apropriado", "CBS Apropriado", G_CRED, "devedora",
        "Crédito disponível para compensação ou ressarcimento, depois da extinção do débito da etapa anterior (Art. 27 da LC 214).",
-       fonte="Slides 15 a 19 (Regulamento, Art. 2º, VI, b)"),
+       fonte="Slides 15 a 19 (Regulamento, Art. 2º, VI, b)", tipo="ativo"),
     _c("ibs_ressarcimento", "IBS, Pedido de Ressarcimento", G_CRED, "devedora",
-       "Crédito de IBS com pedido de ressarcimento enviado e ainda não recebido.", fonte="Slide 16"),
+       "Crédito de IBS com pedido de ressarcimento enviado e ainda não recebido.", fonte="Slide 16", tipo="ativo"),
     _c("cbs_ressarcimento", "CBS, Pedido de Ressarcimento", G_CRED, "devedora",
-       "Crédito de CBS com pedido de ressarcimento enviado e ainda não recebido.", fonte="Slide 16"),
+       "Crédito de CBS com pedido de ressarcimento enviado e ainda não recebido.", fonte="Slide 16", tipo="ativo"),
     _c("credito_ibs_teste", "(-) Crédito IBS Período Teste", G_TESTE, "credora",
        "Contrapartida dos créditos de IBS lançados em 2026; neutraliza o ativo e é baixada em 31/12/2026.",
-       redutora=True, teste=True, fonte="Slides 6 a 8"),
+       teste=True, fonte="Slides 6 a 8", tipo="redutora_ativo"),
     _c("credito_cbs_teste", "(-) Crédito CBS Período Teste", G_TESTE, "credora",
        "Contrapartida dos créditos de CBS lançados em 2026; neutraliza o ativo e é baixada em 31/12/2026.",
-       redutora=True, teste=True, fonte="Slides 6 a 8"),
+       teste=True, fonte="Slides 6 a 8", tipo="redutora_ativo"),
     _c("ibs_recolher_teste", "(-) IBS a Recolher Período de Teste", G_TESTE, "devedora",
        "Contrapartida dos débitos de IBS destacados em 2026; neutraliza o passivo e é zerada em 31/12/2026.",
-       redutora=True, teste=True, fonte="Slides 6 a 8"),
+       teste=True, fonte="Slides 6 a 8", tipo="redutora_passivo"),
     _c("cbs_recolher_teste", "(-) CBS a Recolher Período de Teste", G_TESTE, "devedora",
        "Contrapartida dos débitos de CBS destacados em 2026; neutraliza o passivo e é zerada em 31/12/2026.",
-       redutora=True, teste=True, fonte="Slides 6 a 8"),
+       teste=True, fonte="Slides 6 a 8", tipo="redutora_passivo"),
     _c("ibs_a_recolher", "IBS a Recolher", G_PASS, "credora",
        "Débito de IBS destacado nas notas emitidas; extingue-se por compensação, pagamento ou split payment (Art. 27).",
-       fonte="Slides 7, 13 e 19"),
+       fonte="Slides 7, 13 e 19", tipo="passivo"),
     _c("cbs_a_recolher", "CBS a Recolher", G_PASS, "credora",
        "Débito de CBS destacado nas notas emitidas; extingue-se por compensação, pagamento ou split payment (Art. 27).",
-       fonte="Slides 7, 13 e 19"),
-    _c("contas_receber", "Contas a Receber (clientes)", G_APOIO, "devedora", "Valor total da nota, com IBS e CBS.", fonte="Slide 13"),
-    _c("bancos", "Bancos", G_APOIO, "devedora", "Pagamentos e recebimentos.", fonte="Slides 28 e 38"),
-    _c("estoque", "Estoques", G_APOIO, "devedora", "Aquisição de mercadorias e insumos para revenda ou produção."),
+       fonte="Slides 7, 13 e 19", tipo="passivo"),
+    _c("contas_receber", "Contas a Receber (clientes)", G_APOIO, "devedora", "Valor total da nota, com IBS e CBS.", fonte="Slide 13", tipo="ativo"),
+    _c("bancos", "Bancos", G_APOIO, "devedora", "Pagamentos e recebimentos.", fonte="Slides 28 e 38", tipo="ativo"),
+    _c("estoque", "Estoques", G_APOIO, "devedora", "Aquisição de mercadorias e insumos para revenda ou produção.", tipo="ativo"),
     _c("imobilizado", "Imobilizado", G_APOIO, "devedora",
-       "Custo do bem sem o IBS e a CBS recuperáveis; é a base de depreciação.", fonte="Slide 31"),
+       "Custo do bem sem o IBS e a CBS recuperáveis; é a base de depreciação.", fonte="Slide 31", tipo="ativo"),
     _c("adiantamento_fornecedores", "Adiantamento a Fornecedores", G_APOIO, "devedora",
-       "Pagamento antecipado, baixado quando a nota de fornecimento referencia a nota de antecipação.", fonte="Slide 38"),
-    _c("fornecedores", "Fornecedores", G_APOIO, "credora", "Valor total da nota de compra, com IBS e CBS.", fonte="Slides 18 e 21"),
-    _c("receita", "Receita de Vendas e Serviços", G_RES, "credora", "Receita pelo valor sem o tributo (tributo por fora) ou pelo valor total (com dedução).", fonte="Slide 13"),
+       "Pagamento antecipado, baixado quando a nota de fornecimento referencia a nota de antecipação.", fonte="Slide 38", tipo="ativo"),
+    _c("fornecedores", "Fornecedores", G_APOIO, "credora", "Valor total da nota de compra, com IBS e CBS.", fonte="Slides 18 e 21", tipo="passivo"),
+    _c("receita", "Receita de Vendas e Serviços", G_RES, "credora", "Receita pelo valor sem o tributo (tributo por fora) ou pelo valor total (com dedução).", fonte="Slide 13", tipo="receita"),
     _c("ibs_s_receitas_uf", "(-) IBS s/ Receitas, estadual", G_RES, "devedora",
-       "Dedução da receita, no modelo em que a receita é lançada pelo valor total da nota.", redutora=True, fonte="Slides 11 e 13"),
+       "Dedução da receita, no modelo em que a receita é lançada pelo valor total da nota.", fonte="Slides 11 e 13", tipo="redutora_receita"),
     _c("ibs_s_receitas_mun", "(-) IBS s/ Receitas, municipal", G_RES, "devedora",
-       "Dedução da receita, no modelo em que a receita é lançada pelo valor total da nota.", redutora=True, fonte="Slides 11 e 13"),
+       "Dedução da receita, no modelo em que a receita é lançada pelo valor total da nota.", fonte="Slides 11 e 13", tipo="redutora_receita"),
     _c("cbs_s_receitas", "(-) CBS s/ Receitas", G_RES, "devedora",
-       "Dedução da receita, no modelo em que a receita é lançada pelo valor total da nota.", redutora=True, fonte="Slides 11 e 13"),
+       "Dedução da receita, no modelo em que a receita é lançada pelo valor total da nota.", fonte="Slides 11 e 13", tipo="redutora_receita"),
     _c("despesa", "Despesa ou Custo da Aquisição", G_RES, "devedora",
-       "Registrada pelo valor total da nota e reduzida pelo crédito de IBS e CBS a apropriar.", fonte="Slide 18"),
+       "Registrada pelo valor total da nota e reduzida pelo crédito de IBS e CBS a apropriar.", fonte="Slide 18", tipo="despesa"),
     _c("custo_assistencial", "Custo Assistencial (operadoras)", G_RES, "devedora",
        "Rede credenciada: sem crédito, o tributo integra o custo (o valor é deduzido da base, Arts. 235 e 303).",
-       perfil="ans", fonte="Slide 21"),
+       perfil="ans", fonte="Slide 21", tipo="despesa"),
     _c("receita_financeira", "Receita Financeira (multa e juros recebidos)", G_RES, "credora",
-       "Multa e juros recebidos por atraso; entram na base do IBS e da CBS (Art. 12, § 1º, II).", fonte="Slides 23 a 25"),
+       "Multa e juros recebidos por atraso; entram na base do IBS e da CBS (Art. 12, § 1º, II).", fonte="Slides 23 a 25", tipo="receita"),
     _c("despesa_financeira", "Despesa Financeira (multa e juros pagos)", G_RES, "devedora",
-       "Multa e juros pagos por atraso.", fonte="Slides 28 e 29"),
+       "Multa e juros pagos por atraso.", fonte="Slides 28 e 29", tipo="despesa"),
     _c("credito_multa_juros", "(-) Crédito IBS/CBS sobre Multas e Juros Pagos", G_RES, "credora",
        "Alternativa à redução direta da despesa financeira pelo crédito de IBS e CBS da nota de multa e juros.",
-       redutora=True, fonte="Slides 28 e 29"),
+       fonte="Slides 28 e 29", tipo="redutora_despesa"),
 ]
 
 _NOME = {c["chave"]: c["nome"] for c in CONTAS}
+_TIPO = {c["chave"]: c["tipo"] for c in CONTAS}
 
 # Códigos que o plano da ANS já traz para contas parecidas (carteira médico-hospitalar e odontológica).
 ANS_CODIGOS = {
@@ -146,21 +157,21 @@ ANS_CODIGOS = {
 }
 
 PLANO_ANS_REFERENCIA = [
-    {"codigo": "3.2.1.1.1.9", "nome": "(-) Tributos Diretos de Operações de Assistência Médico-Hospitalar", "nivel": "grupo", "uso": ""},
-    {"codigo": "3.2.1.1.1.9.0.1", "nome": "(-) Tributos Diretos de Operações de Assistência Médico-Hospitalar", "nivel": "grupo", "uso": ""},
-    {"codigo": "3.2.1.1.1.9.0.1.1", "nome": "(-) Tributos Federais", "nivel": "conta", "uso": "Sugestão: CBS."},
-    {"codigo": "3.2.1.1.1.9.0.1.2", "nome": "(-) Tributos Estaduais", "nivel": "conta", "uso": "Sugestão: IBS estadual."},
-    {"codigo": "3.2.1.1.1.9.0.1.3", "nome": "(-) Tributos Municipais", "nivel": "conta", "uso": "Sugestão: IBS municipal."},
-    {"codigo": "3.2.1.1.2.9", "nome": "(-) Tributos Diretos de Operações de Assistência Odontológica", "nivel": "grupo", "uso": ""},
-    {"codigo": "3.2.1.1.2.9.0.1", "nome": "(-) Tributos Diretos de Operações de Assistência Odontológica", "nivel": "grupo", "uso": ""},
-    {"codigo": "3.2.1.1.2.9.0.1.1", "nome": "(-) Tributos Federais", "nivel": "conta", "uso": "Sugestão: CBS."},
-    {"codigo": "3.2.1.1.2.9.0.1.2", "nome": "(-) Tributos Estaduais", "nivel": "conta", "uso": "Sugestão: IBS estadual."},
-    {"codigo": "3.2.1.1.2.9.0.1.3", "nome": "(-) Tributos Municipais", "nivel": "conta", "uso": "Sugestão: IBS municipal."},
-    {"codigo": "3.5.2.1.1.9.0.1.1", "nome": "Receitas por Recebimentos em Atraso", "nivel": "conta",
+    {"codigo": "3.2.1.1.1.9", "nome": "(-) Tributos Diretos de Operações de Assistência Médico-Hospitalar", "nivel": "grupo", "tipo": "redutora_receita", "uso": ""},
+    {"codigo": "3.2.1.1.1.9.0.1", "nome": "(-) Tributos Diretos de Operações de Assistência Médico-Hospitalar", "nivel": "grupo", "tipo": "redutora_receita", "uso": ""},
+    {"codigo": "3.2.1.1.1.9.0.1.1", "nome": "(-) Tributos Federais", "nivel": "conta", "tipo": "redutora_receita", "uso": "Sugestão: CBS."},
+    {"codigo": "3.2.1.1.1.9.0.1.2", "nome": "(-) Tributos Estaduais", "nivel": "conta", "tipo": "redutora_receita", "uso": "Sugestão: IBS estadual."},
+    {"codigo": "3.2.1.1.1.9.0.1.3", "nome": "(-) Tributos Municipais", "nivel": "conta", "tipo": "redutora_receita", "uso": "Sugestão: IBS municipal."},
+    {"codigo": "3.2.1.1.2.9", "nome": "(-) Tributos Diretos de Operações de Assistência Odontológica", "nivel": "grupo", "tipo": "redutora_receita", "uso": ""},
+    {"codigo": "3.2.1.1.2.9.0.1", "nome": "(-) Tributos Diretos de Operações de Assistência Odontológica", "nivel": "grupo", "tipo": "redutora_receita", "uso": ""},
+    {"codigo": "3.2.1.1.2.9.0.1.1", "nome": "(-) Tributos Federais", "nivel": "conta", "tipo": "redutora_receita", "uso": "Sugestão: CBS."},
+    {"codigo": "3.2.1.1.2.9.0.1.2", "nome": "(-) Tributos Estaduais", "nivel": "conta", "tipo": "redutora_receita", "uso": "Sugestão: IBS estadual."},
+    {"codigo": "3.2.1.1.2.9.0.1.3", "nome": "(-) Tributos Municipais", "nivel": "conta", "tipo": "redutora_receita", "uso": "Sugestão: IBS municipal."},
+    {"codigo": "3.5.2.1.1.9.0.1.1", "nome": "Receitas por Recebimentos em Atraso", "nivel": "conta", "tipo": "receita",
      "uso": "Onde cairiam os juros recebidos; a segregação do IBS e da CBS sobre eles é dúvida em aberto (slide 25)."},
-    {"codigo": "1.2.6.1.1.9", "nome": "Créditos Tributários", "nivel": "grupo",
+    {"codigo": "1.2.6.1.1.9", "nome": "Créditos Tributários", "nivel": "grupo", "tipo": "ativo",
      "uso": "Não há contas específicas para IBS e CBS (slide 2); criar subcontas neste grupo até a ANS definir."},
-    {"codigo": "1.2.6.1.1.9.0.8.8", "nome": "Outros Créditos Tributários e Previdenciários", "nivel": "conta", "uso": "Conta residual existente no plano."},
+    {"codigo": "1.2.6.1.1.9.0.8.8", "nome": "Outros Créditos Tributários e Previdenciários", "nivel": "conta", "tipo": "ativo", "uso": "Conta residual existente no plano."},
 ]
 
 OPERACOES = [
@@ -261,6 +272,7 @@ def _L(conta: str, d: Decimal | None = None, c: Decimal | None = None, h: str = 
     return {
         "conta": conta,
         "conta_nome": _NOME[conta],
+        "conta_tipo": _TIPO[conta],
         "debito": _f(d) if d else 0.0,
         "credito": _f(c) if c else 0.0,
         "historico": h,
@@ -343,7 +355,7 @@ def _teste_credito(t: _T) -> dict:
         "Crédito destacado na nota de entrada (período de teste de 2026)",
         _linhas_trib(t, "ibs_a_apropriar", "cbs_a_apropriar", "d")
         + [_L("credito_ibs_teste", c=t.ibs, h="IBS"), _L("credito_cbs_teste", c=t.cbs, h="CBS")],
-        "O valor comercial da compra é lançado como hoje; este registro guarda o crédito destacado com contrapartida redutora.",
+        "O valor comercial da compra é lançado como hoje; este registro guarda o crédito destacado, com contrapartida em conta redutora do ativo.",
     )
 
 
@@ -355,7 +367,7 @@ def _op_venda(p) -> dict:
             "Débito destacado na nota emitida (período de teste de 2026)",
             [_L("ibs_recolher_teste", d=t.ibs, h="IBS"), _L("cbs_recolher_teste", d=t.cbs, h="CBS"),
              _L("ibs_a_recolher", c=t.ibs, h="IBS"), _L("cbs_a_recolher", c=t.cbs, h="CBS")],
-            "A venda em si é lançada como hoje; este registro guarda o débito destacado com contrapartida redutora.",
+            "A venda em si é lançada como hoje; este registro guarda o débito destacado, com contrapartida em conta redutora do passivo.",
         )]
         avisos.append("Em 2026 o recolhimento é dispensado para quem cumpre as obrigações acessórias (Art. 348, § 1º); PIS e COFINS seguem devidos.")
         fontes.append(f"{FONTE}, slides 6 e 7")
@@ -376,7 +388,7 @@ def _op_venda(p) -> dict:
                 _L("cbs_s_receitas", d=t.cbs, h="CBS"), _L("cbs_a_recolher", c=t.cbs, h="CBS"),
             ]),
         ]
-        avisos.append("Modelo alternativo do slide 13: receita bruta com dedução. No plano da ANS as deduções caem em (-) Tributos Federais, Estaduais e Municipais.")
+        avisos.append("Modelo alternativo do slide 13: receita bruta com dedução. No plano da ANS as deduções caem nas contas redutoras da receita (-) Tributos Federais, Estaduais e Municipais.")
     return {"resumo": _resumo_tributos(t), "grupos": grupos, "avisos": avisos, "fontes": fontes, "extras": {}}
 
 
@@ -453,9 +465,9 @@ def _op_devolucao(p) -> dict:
          *_linhas_trib(t, contas[0], contas[1], "c")],
     )]
     avisos_est = {
-        "a_apropriar": "Crédito ainda a apropriar: estorna o crédito e a parcela do débito do fornecedor que ainda não foi extinta.",
-        "apropriado": "Crédito apropriado e ainda não utilizado: estorna o crédito apropriado; para o fornecedor, a parcela extinta volta pela modalidade de extinção que a originou.",
-        "utilizado": "Crédito já utilizado: a devolução gera um débito do mesmo valor na apuração do adquirente (a recolher).",
+        "a_apropriar": "Crédito ainda a apropriar (conta do ativo): estorna o crédito e a parcela do débito do fornecedor que ainda não foi extinta.",
+        "apropriado": "Crédito apropriado (conta do ativo) e ainda não utilizado: estorna o crédito apropriado; para o fornecedor, a parcela extinta volta pela modalidade de extinção que a originou.",
+        "utilizado": "Crédito já utilizado: a devolução gera um débito do mesmo valor na apuração do adquirente (conta do passivo a recolher).",
     }
     avisos = [avisos_est[est], "Use a nota de devolução com o mesmo IBS e CBS da nota de origem; a nota de crédito do fornecedor deve referenciá-la."]
     return {"resumo": _resumo_tributos(t, "Valor devolvido (sem IBS e CBS)"), "grupos": grupos, "avisos": avisos,
@@ -572,7 +584,7 @@ def _op_mj_pagos(p) -> dict:
         _G("Nota de multa e juros: lançar só os tributos",
            [*_linhas_trib(t, "ibs_a_apropriar", "cbs_a_apropriar", "d"),
             _L(contra, c=t.trib, h="Crédito de IBS e CBS sobre multa e juros")],
-           "A segunda opção do estudo usa uma conta redutora específica em vez de reduzir a despesa financeira."),
+           "A segunda opção do estudo usa uma conta redutora da despesa específica em vez de reduzir diretamente a despesa financeira."),
     ]
     avisos = [
         "O fornecedor deve emitir a nota de débito 'tipo 04, Multa e Juros'. Se não emitir, o adquirente pode suprir com a nota de crédito 'tipo 01, Multa e Juros', referenciando os itens da nota original.",
@@ -752,7 +764,7 @@ def apurar_saude(p) -> dict:
             [_L("cbs_s_receitas", d=cbs, h="CBS"), _L("cbs_a_recolher", c=cbs, h="CBS"),
              _L("ibs_s_receitas_uf", d=ibs_uf, h="IBS estadual"), _L("ibs_a_recolher", c=ibs_uf, h="IBS estadual"),
              _L("ibs_s_receitas_mun", d=ibs_mun, h="IBS municipal"), _L("ibs_a_recolher", c=ibs_mun, h="IBS municipal")],
-            "Modelo com dedução da receita; no plano da ANS: (-) Tributos Federais (CBS), Estaduais e Municipais (IBS).",
+            "Modelo com dedução da receita; no plano da ANS, nas contas redutoras da receita (-) Tributos Federais (CBS), Estaduais e Municipais (IBS).",
         )]
         meses.append({
             "rotulo": rot,
@@ -857,9 +869,9 @@ def _razao_tributo(nome: str, m, conta_ap, conta_apr, conta_res, conta_rec) -> d
     fin_apr = ini_apr + apropr - est_apr - util - pedido
     inconsist = []
     if fin_ap < 0:
-        inconsist.append(f"{nome}: o saldo final a apropriar ficou negativo; confira as entradas e as apropriações.")
+        inconsist.append(f"{nome}: o saldo final da conta do ativo a apropriar ficou negativo; confira as entradas e as apropriações.")
     if fin_apr < 0:
-        inconsist.append(f"{nome}: o saldo final apropriado ficou negativo; a utilização e o pedido superam o crédito disponível.")
+        inconsist.append(f"{nome}: o saldo final da conta do ativo apropriado ficou negativo; a utilização e o pedido superam o crédito disponível.")
     if util > deb:
         inconsist.append(f"{nome}: a compensação supera o débito do período.")
     resultado = deb - util  # positivo: devedor
@@ -909,6 +921,6 @@ def razao_creditos(p) -> dict:
     out["avisos"] = [
         AVISO_MODELO,
         "Resultado positivo é devedor (imposto a pagar) e negativo é credor, como no portal da apuração assistida.",
-        "O crédito só passa de 'a apropriar' para 'apropriado' quando o débito da etapa anterior é extinto (Art. 27); a apuração assistida mostra essa informação.",
+        "O crédito (contas do ativo) só passa de 'a apropriar' para 'apropriado' quando o débito da etapa anterior é extinto (Art. 27); a apuração assistida mostra essa informação.",
     ]
     return out

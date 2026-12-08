@@ -2,19 +2,20 @@
 
 import { useState } from "react";
 import { usePlano, type MapaContas } from "./cadastro";
-import { Avisos, Botao, Cartao, ErroBox, baixarArquivo, useCatalogo } from "./comum";
+import { Avisos, Botao, Cartao, ErroBox, TipoContaChip, baixarArquivo, useCatalogo } from "./comum";
 import { AvisoEstadoEmpresas } from "./Empresas";
 import { slug, somenteDigitos } from "./formatos";
+import { rotuloTipoConta } from "./tipoConta";
 import type { Catalogo, ContaCatalogo } from "./tipos";
 
 const CAMPO = "w-full rounded-lg bg-white text-ink-900 text-[13px] font-medium py-1.5 px-2.5 hairline-strong focus:outline-none focus:ring-2 focus:ring-brand-400/40 transition";
 
 function csvPlano(cat: Catalogo, mapa: MapaContas): string {
   const aspas = (s: string) => `"${s.replace(/"/g, '""')}"`;
-  const cab = ["Conta padrão", "Natureza", "Grupo", "Código reduzido", "Classificação no seu plano", "Nome no seu plano"].join(";");
+  const cab = ["Conta padrão", "Tipo da conta", "Natureza", "Grupo", "Código reduzido", "Classificação no seu plano", "Nome no seu plano"].join(";");
   const corpo = cat.contas.map((c) =>
     [
-      aspas(c.nome), c.natureza, aspas(c.grupo),
+      aspas(c.nome), aspas(rotuloTipoConta(c.tipo)), c.natureza, aspas(c.grupo),
       aspas(mapa[c.chave]?.reduzido ?? ""), aspas(mapa[c.chave]?.codigo ?? ""), aspas(mapa[c.chave]?.nome ?? ""),
     ].join(";"));
   return [cab, ...corpo].join("\r\n");
@@ -111,8 +112,8 @@ export default function PlanoContas() {
           )}
         </div>
         <p className="text-[11.5px] text-ink-400 mt-1 leading-snug">
-          As classificações da ANS preenchem só as contas que o plano da agência já tem de forma parecida (deduções da receita por tributo
-          federal, estadual e municipal, e receitas por recebimentos em atraso) e vão na coluna Classificação. O código reduzido é sempre
+          As classificações da ANS preenchem só as contas que o plano da agência já tem de forma parecida (contas redutoras da receita por
+          tributo federal, estadual e municipal, e a conta de receita por recebimentos em atraso) e vão na coluna Classificação. O código reduzido é sempre
           o da Domínio desta empresa e não vem pronto. As demais contas não existem no plano da ANS e ficam por sua conta.
         </p>
       </div>
@@ -135,6 +136,7 @@ export default function PlanoContas() {
                     <td className="px-1 py-2.5 pr-4">
                       <div className="font-medium text-ink-900">
                         {c.nome}
+                        <TipoContaChip tipo={c.tipo} />
                         <span className="ml-2 text-[10px] uppercase tracking-[0.06em] font-semibold text-ink-400">{c.natureza}</span>
                         {c.perfil === "ans" && (
                           <span className="ml-2 text-[10px] uppercase tracking-[0.06em] font-semibold text-brand-700 bg-brand-50 rounded-full px-1.5 py-0.5">Operadoras</span>
@@ -176,8 +178,8 @@ export default function PlanoContas() {
       >
         {!verAns ? (
           <p className="text-[12.5px] text-ink-500 leading-snug">
-            O plano da ANS ainda não tem contas de IBS e CBS: as deduções de tributos diretos (3.2.1.1.1.9 e 3.2.1.1.2.9) e as contas de créditos
-            tributários (1.2.6.1.1) são os pontos mais próximos. Abra a lista para ver os códigos.
+            O plano da ANS ainda não tem contas de IBS e CBS: as contas redutoras da receita de tributos diretos (3.2.1.1.1.9 e 3.2.1.1.2.9) e as
+            contas do ativo de créditos tributários (1.2.6.1.1) são os pontos mais próximos. Abra a lista para ver os códigos.
           </p>
         ) : (
           <div className="overflow-x-auto">
@@ -186,7 +188,10 @@ export default function PlanoContas() {
                 {cat.plano_ans_referencia.map((c) => (
                   <tr key={c.codigo} className="align-top">
                     <td className="py-2 pr-4 font-mono text-[12px] text-ink-700 whitespace-nowrap">{c.codigo}</td>
-                    <td className={`py-2 pr-4 ${c.nivel === "grupo" ? "font-semibold text-ink-800" : "text-ink-700"}`}>{c.nome}</td>
+                    <td className={`py-2 pr-4 ${c.nivel === "grupo" ? "font-semibold text-ink-800" : "text-ink-700"}`}>
+                      {c.nome}
+                      <TipoContaChip tipo={c.tipo} />
+                    </td>
                     <td className="py-2 text-ink-500">{c.uso}</td>
                   </tr>
                 ))}

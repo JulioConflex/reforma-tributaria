@@ -4,7 +4,8 @@ import { useEffect, useState, type ReactNode } from "react";
 import { API } from "../types";
 import { FieldLabel, TextField, mensagemErro, parseBRL } from "../ui";
 import { usePlano, type MapaContas } from "./cadastro";
-import type { Catalogo, GrupoLancamento, ItemResumo } from "./tipos";
+import { DESCRICAO_TIPO_CONTA, ESTILO_TIPO_CONTA, ROTULO_TIPO_CONTA, rotuloTipoConta } from "./tipoConta";
+import type { Catalogo, GrupoLancamento, ItemResumo, TipoConta } from "./tipos";
 
 /* ── Formatação ─────────────────────────────────────────────────── */
 export const n2 = (v: number) =>
@@ -238,27 +239,27 @@ export function baixarArquivo(nome: string, conteudo: string, tipo = "text/csv;c
 
 function linhasExportacao(grupos: GrupoLancamento[], mapa: MapaContas) {
   const out: {
-    grupo: string; reduzido: string; classificacao: string; conta: string; debito: number; credito: number; historico: string;
+    grupo: string; reduzido: string; classificacao: string; conta: string; tipo: string; debito: number; credito: number; historico: string;
   }[] = [];
   for (const g of grupos) {
     for (const l of g.linhas) {
       const m = mapa[l.conta];
       out.push({
         grupo: g.titulo, reduzido: m?.reduzido ?? "", classificacao: m?.codigo ?? "", conta: m?.nome || l.conta_nome,
-        debito: l.debito, credito: l.credito, historico: l.historico,
+        tipo: rotuloTipoConta(l.conta_tipo), debito: l.debito, credito: l.credito, historico: l.historico,
       });
     }
   }
   return out;
 }
 
-const CABECALHO_LANCAMENTOS = ["Grupo", "Código reduzido", "Classificação", "Conta", "Débito", "Crédito", "Histórico"];
+const CABECALHO_LANCAMENTOS = ["Grupo", "Código reduzido", "Classificação", "Conta", "Tipo da conta", "Débito", "Crédito", "Histórico"];
 
 export function csvLancamentos(grupos: GrupoLancamento[], mapa: MapaContas): string {
   const aspas = (s: string) => `"${s.replace(/"/g, '""')}"`;
   const corpo = linhasExportacao(grupos, mapa).map((l) =>
     [
-      aspas(l.grupo), aspas(l.reduzido), aspas(l.classificacao), aspas(l.conta),
+      aspas(l.grupo), aspas(l.reduzido), aspas(l.classificacao), aspas(l.conta), aspas(l.tipo),
       l.debito ? csvNum(l.debito) : "", l.credito ? csvNum(l.credito) : "", aspas(l.historico),
     ].join(";"));
   return [CABECALHO_LANCAMENTOS.join(";"), ...corpo].join("\r\n");
@@ -267,13 +268,26 @@ export function csvLancamentos(grupos: GrupoLancamento[], mapa: MapaContas): str
 export function tsvLancamentos(grupos: GrupoLancamento[], mapa: MapaContas): string {
   const corpo = linhasExportacao(grupos, mapa).map((l) =>
     [
-      l.grupo, l.reduzido, l.classificacao, l.conta,
+      l.grupo, l.reduzido, l.classificacao, l.conta, l.tipo,
       l.debito ? csvNum(l.debito) : "", l.credito ? csvNum(l.credito) : "", l.historico,
     ].join("\t"));
   return [CABECALHO_LANCAMENTOS.join("\t"), ...corpo].join("\n");
 }
 
 /* ── Peças visuais ──────────────────────────────────────────────── */
+/* Etiqueta com o tipo da conta (ativo, passivo, receita, despesa ou redutora): vai sempre ao lado do nome da conta. */
+export function TipoContaChip({ tipo, className = "ml-2" }: { tipo?: TipoConta; className?: string }) {
+  if (!tipo || !ROTULO_TIPO_CONTA[tipo]) return null;
+  return (
+    <span
+      title={DESCRICAO_TIPO_CONTA[tipo]}
+      className={`inline-block align-middle whitespace-nowrap rounded-full border px-1.5 py-px text-[10px] font-semibold leading-4 ${ESTILO_TIPO_CONTA[tipo]} ${className}`}
+    >
+      {ROTULO_TIPO_CONTA[tipo]}
+    </span>
+  );
+}
+
 export function Botao({
   children, onClick, variante = "secundario", disabled, type = "button", className = "",
 }: {
@@ -418,6 +432,7 @@ export function TabelaLancamentos({ grupos }: { grupos: GrupoLancamento[] }) {
                         )}
                         {m?.codigo && <span title="Classificação" className="font-mono text-[11px] text-ink-400 mr-2">{m.codigo}</span>}
                         {m?.nome || l.conta_nome}
+                        <TipoContaChip tipo={l.conta_tipo} />
                       </td>
                       <td className="px-3 py-2 text-right tab-num text-ink-900">{l.debito ? n2(l.debito) : ""}</td>
                       <td className="px-3 py-2 text-right tab-num text-ink-900">{l.credito ? n2(l.credito) : ""}</td>

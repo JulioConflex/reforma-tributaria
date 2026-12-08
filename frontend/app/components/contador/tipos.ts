@@ -1,8 +1,14 @@
 /* Tipos das respostas da API do módulo Contador (/api/py/contador). */
 
+/* O que a conta é no balanço ou no resultado. A redutora reduz uma conta do tipo indicado. */
+export type TipoConta =
+  | "ativo" | "passivo" | "receita" | "despesa"
+  | "redutora_ativo" | "redutora_passivo" | "redutora_receita" | "redutora_despesa";
+
 export interface LinhaLancamento {
   conta: string;
   conta_nome: string;
+  conta_tipo: TipoConta;
   debito: number;
   credito: number;
   historico: string;
@@ -28,6 +34,7 @@ export interface ContaCatalogo {
   nome: string;
   grupo: string;
   natureza: "devedora" | "credora";
+  tipo: TipoConta;
   redutora: boolean;
   teste: boolean;
   perfil: string;
@@ -52,6 +59,7 @@ export interface ContaReferenciaAns {
   codigo: string;
   nome: string;
   nivel: string;
+  tipo: TipoConta;
   uso: string;
 }
 

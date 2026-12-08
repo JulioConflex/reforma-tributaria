@@ -182,7 +182,7 @@ export default function Lancamentos({ setores }: { setores: Setor[] }) {
         </Campo>
 
         {aceitaTeste && (
-          <Campo rotulo="Quando" dica={fase === "teste_2026" ? "Em 2026 o valor comercial segue como hoje; o registro guarda só o IBS e a CBS destacados, com contrapartida redutora." : undefined}>
+          <Campo rotulo="Quando" dica={fase === "teste_2026" ? "Em 2026 o valor comercial segue como hoje; o registro guarda só o IBS e a CBS destacados, com contrapartida em conta redutora (do ativo na compra, do passivo na venda)." : undefined}>
             <Segmentado
               valor={fase} onChange={trocarFase}
               opcoes={[{ valor: "regular", rotulo: "2027 em diante" }, { valor: "teste_2026", rotulo: "Período de teste (2026)" }]}
@@ -278,7 +278,7 @@ export default function Lancamentos({ setores }: { setores: Setor[] }) {
         )}
 
         {op === "venda" && faseEfetiva === "regular" && (
-          <Campo rotulo="Apresentação da receita" dica="Os dois modelos do treinamento: tributo por fora (a receita já sai sem IBS e CBS) ou receita bruta com dedução.">
+          <Campo rotulo="Apresentação da receita" dica="Os dois modelos do treinamento: tributo por fora (a receita já sai sem IBS e CBS) ou receita bruta com dedução (o IBS e a CBS vão para contas redutoras da receita).">
             <Segmentado
               valor={modeloReceita} onChange={setModeloReceita}
               opcoes={[{ valor: "por_fora", rotulo: "Tributo por fora" }, { valor: "com_deducao", rotulo: "Receita com dedução" }]}
@@ -290,9 +290,9 @@ export default function Lancamentos({ setores }: { setores: Setor[] }) {
           <>
             <Campo rotulo="Conta de débito da compra">
               <SelectField value={contaDebito} onChange={setContaDebito}>
-                <option value="despesa">Despesa ou custo</option>
-                <option value="estoque">Estoques</option>
-                <option value="custo_assistencial">Custo assistencial (operadora)</option>
+                <option value="despesa">Despesa ou custo (conta de despesa)</option>
+                <option value="estoque">Estoques (conta do ativo)</option>
+                <option value="custo_assistencial">Custo assistencial da operadora (conta de despesa)</option>
               </SelectField>
             </Campo>
             {contaDebito !== "custo_assistencial" && (
@@ -307,10 +307,10 @@ export default function Lancamentos({ setores }: { setores: Setor[] }) {
         {(op === "devolucao_compra" || op === "adiantamento") && (
           <Campo rotulo={op === "adiantamento" ? "Conta do bem ou serviço recebido" : "Conta que recebeu a compra"}>
             <SelectField value={contaAtivo} onChange={setContaAtivo}>
-              <option value="estoque">Estoques</option>
-              <option value="despesa">Despesa ou custo</option>
-              <option value="custo_assistencial">Custo assistencial (operadora)</option>
-              <option value="imobilizado">Imobilizado</option>
+              <option value="estoque">Estoques (conta do ativo)</option>
+              <option value="despesa">Despesa ou custo (conta de despesa)</option>
+              <option value="custo_assistencial">Custo assistencial da operadora (conta de despesa)</option>
+              <option value="imobilizado">Imobilizado (conta do ativo)</option>
             </SelectField>
           </Campo>
         )}
@@ -318,9 +318,9 @@ export default function Lancamentos({ setores }: { setores: Setor[] }) {
         {op === "devolucao_compra" && (
           <Campo rotulo="Situação do crédito da compra original">
             <SelectField value={estadoCredito} onChange={setEstadoCredito}>
-              <option value="a_apropriar">A apropriar (débito do fornecedor ainda não extinto)</option>
-              <option value="apropriado">Apropriado e ainda não utilizado</option>
-              <option value="utilizado">Já utilizado na apuração</option>
+              <option value="a_apropriar">A apropriar, conta do ativo (fornecedor ainda não extinto)</option>
+              <option value="apropriado">Apropriado, conta do ativo (ainda não utilizado)</option>
+              <option value="utilizado">Já utilizado na apuração (IBS e CBS a recolher, conta do passivo)</option>
             </SelectField>
           </Campo>
         )}
@@ -333,13 +333,13 @@ export default function Lancamentos({ setores }: { setores: Setor[] }) {
           <>
             <Campo rotulo="Contrapartida do crédito" dica="O estudo mostra as duas formas.">
               <SelectField value={contrapartida} onChange={(v) => setContrapartida(v as "reduz_despesa" | "conta_redutora")}>
-                <option value="reduz_despesa">Reduz a despesa financeira</option>
-                <option value="conta_redutora">Conta redutora específica</option>
+                <option value="reduz_despesa">Reduz a despesa financeira (conta de despesa)</option>
+                <option value="conta_redutora">Conta redutora específica (redutora da despesa)</option>
               </SelectField>
             </Campo>
             <label className="flex items-start gap-2 cursor-pointer mb-4">
               <input type="checkbox" checked={custoAssist} onChange={(e) => setCustoAssist(e.target.checked)} className="mt-0.5 accent-brand-600" />
-              <span className="text-[12.5px] text-ink-700 leading-snug">A multa e os juros vêm de custo assistencial (operadora de saúde)</span>
+              <span className="text-[12.5px] text-ink-700 leading-snug">A multa e os juros vêm de custo assistencial (conta de despesa da operadora de saúde)</span>
             </label>
           </>
         )}
@@ -391,7 +391,7 @@ export default function Lancamentos({ setores }: { setores: Setor[] }) {
             </Cartao>
 
             {dados.extras.evento_imobilizacao && (
-              <Cartao eyebrow="Controle e NF-e" titulo="Imobilizado: depreciação e evento de imobilização">
+              <Cartao eyebrow="Controle e NF-e" titulo="Imobilizado (conta do ativo): depreciação e evento de imobilização">
                 <div className="grid sm:grid-cols-2 gap-4 text-[13px]">
                   <div className="rounded-xl border border-ink-100 px-4 py-3.5">
                     <div className="text-[10.5px] uppercase tracking-[0.08em] text-ink-500 font-semibold mb-1">Base de depreciação</div>

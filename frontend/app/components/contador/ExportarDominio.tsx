@@ -10,7 +10,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { FieldLabel, SelectField, TextField } from "../ui";
 import { usePlano } from "./cadastro";
-import { Botao, Campo, baixarArquivo } from "./comum";
+import { Botao, Campo, TipoContaChip, baixarArquivo } from "./comum";
 import { montarDominio, reduzidoValido, textoDominio } from "./dominio";
 import { AvisoEstadoEmpresas } from "./Empresas";
 import { mascararData, slug, somenteDigitos, ultimoDiaMesAnterior } from "./formatos";
@@ -193,6 +193,7 @@ export default function ExportarDominio({
                             <tr key={c.chave} className={faltando && editavel ? "bg-amber-50/70" : ""}>
                               <td className="px-4 py-2 text-ink-800">
                                 {m?.nome || c.nome}
+                                <TipoContaChip tipo={c.tipo} />
                                 {m?.codigo && <span className="ml-2 font-mono text-[11px] text-ink-400">{m.codigo}</span>}
                               </td>
                               <td className="px-3 py-1.5">
