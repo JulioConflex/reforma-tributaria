@@ -8,6 +8,7 @@ from .routes.pdf_estudo import router as pdf_router
 from .routes.estudo import router as estudo_router
 from .routes.simples import router as simples_router
 from .routes.ferramentas import router as ferramentas_router
+from .routes.contador import router as contador_router
 
 app = FastAPI(
     title="Sistema Reforma Tributária, LC 214/2025",
@@ -34,6 +35,7 @@ app.include_router(pdf_router)
 app.include_router(estudo_router)
 app.include_router(simples_router)
 app.include_router(ferramentas_router)
+app.include_router(contador_router)
 
 
 @app.get("/")
