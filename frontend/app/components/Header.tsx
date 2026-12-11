@@ -73,7 +73,7 @@ function TooltipHover({ texto, subtexto }: { texto: string; subtexto?: string })
 }
 
 export default function Header({ aba, setAba, onAbrirOnboarding }: Props) {
-  const { papel, modulos, sair } = useAuth();
+  const { papel, modulos, carregando, sair } = useAuth();
   const [cadeadoAtivo, setCadeadoAtivo] = useState<string | null>(null);
   const [ferramentasAberto, setFerramentasAberto] = useState(false);
   const [userMenuAberto, setUserMenuAberto] = useState(false);
@@ -94,6 +94,7 @@ export default function Header({ aba, setAba, onAbrirOnboarding }: Props) {
   }, []);
 
   function clicarAba(id: Aba, modulo: string) {
+    if (carregando) return; // o perfil ainda está sendo lido: não trata como bloqueado nem libera
     if (modulos.includes(modulo)) {
       setAba(id);
     } else {
@@ -332,17 +333,19 @@ export default function Header({ aba, setAba, onAbrirOnboarding }: Props) {
                   { id: "markup",     label: "Markup",     modulo: "markup"     },
                   { id: "comparador", label: "Regime ideal", modulo: "comparador" },
                 ] as { id: Aba; label: string; modulo: string }[]).map((a) => {
-                  const bloqueada = !modulos.includes(a.modulo);
+                  const bloqueada = !carregando && !modulos.includes(a.modulo);
                   return (
                     <div key={a.id} className="relative">
                       <button
                         onClick={() => clicarAba(a.id, a.modulo)}
                         className={`flex items-center gap-1.5 px-4 py-2 text-[13px] font-semibold rounded-lg transition-all ${
-                          bloqueada
-                            ? "text-white/30 cursor-default"
-                            : aba === a.id
-                              ? "bg-white text-brand-800 shadow-[0_2px_8px_rgba(0,0,0,.25)]"
-                              : "text-brand-200 hover:text-white"
+                          carregando
+                            ? "text-white/50 cursor-wait animate-pulse"
+                            : bloqueada
+                              ? "text-white/30 cursor-default"
+                              : aba === a.id
+                                ? "bg-white text-brand-800 shadow-[0_2px_8px_rgba(0,0,0,.25)]"
+                                : "text-brand-200 hover:text-white"
                         }`}
                       >
                         {bloqueada && <IconCadeado />}
