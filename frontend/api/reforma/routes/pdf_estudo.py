@@ -72,6 +72,14 @@ def pct(value: float, decimals: int = 2) -> str:
     """Percentual em pt-BR (vírgula decimal), arredondado como nos gráficos."""
     return pct_br(value, decimals)
 
+def _nota_cbs_senado() -> str:
+    """Frase sobre a CBS de 2027 já fixada pelo Senado, quando o cronograma traz a referência oficial."""
+    try:
+        cbs = (get_cronograma(2027).get("referencia_oficial_senado") or {}).get("cbs")
+    except Exception:
+        cbs = None
+    return f" A CBS de 2027 já foi fixada em {pct_br(cbs * 100, 1)} pelo Senado." if cbs else ""
+
 def _styles() -> dict:
     def s(name, **kw):
         return ParagraphStyle(name, **kw)
@@ -489,8 +497,8 @@ def _base_legal_section(
         cron_2033 = get_cronograma(2033)
     except Exception:
         cron_2033 = {}
-    cbs_ref = cron_2033.get("cbs_percentual", 0.088)
-    ibs_ref = cron_2033.get("ibs_percentual", 0.192)
+    cbs_ref = cron_2033.get("cbs_percentual", 0.105)
+    ibs_ref = cron_2033.get("ibs_percentual", 0.175)
 
     elements.append(KeepTogether([
         Spacer(1, 8),
@@ -782,10 +790,10 @@ def _analise_regimes_section(
 
     try:
         c33 = get_cronograma(2033)
-        cbs_ef = round(c33.get("cbs_percentual", 0.088) * (1 - redução) * 100, 2)
-        ibs_ef = round(c33.get("ibs_percentual", 0.192) * (1 - redução) * 100, 2)
+        cbs_ef = round(c33.get("cbs_percentual", 0.105) * (1 - redução) * 100, 2)
+        ibs_ef = round(c33.get("ibs_percentual", 0.175) * (1 - redução) * 100, 2)
     except Exception:
-        cbs_ef, ibs_ef = 8.8, 19.2
+        cbs_ef, ibs_ef = 10.5, 17.5
 
     disponiveis = [r for r in comp.comparativo if r.disponivel]
     melhor_key  = comp.regime_mais_vantajoso
@@ -930,11 +938,15 @@ def _simples_nacional_section(
     regime_nome = "MEI" if is_mei else "Simples Nacional"
 
     # Percentual estimado de CBS+IBS dentro do DAS (proxy conservador)
-    # Em 2027, CBS = 8,8% mas no DAS a fatia e menor (estimativa ~1%)
-    # Em 2033, proxy ~3% dentro do DAS vs 27% no hibrido
+    # Em 2027, a CBS é cheia no híbrido, mas no DAS a fatia é menor (estimativa ~1%)
+    # Em 2033, proxy ~3% dentro do DAS vs CBS + IBS do cronograma no híbrido
+    _cbs27, _ibs27 = aliquotas_do_ano(2027)
+    _cbs33_s, _ibs33_s = aliquotas_plenas()
+    _txt_27 = pct_br((_cbs27 + _ibs27) * 100, 1)
+    _txt_33 = pct_br((_cbs33_s + _ibs33_s) * 100, 1)
     credito_client_normal_2027 = fat_anual / 12 * 0.01   # ~1% da aliq CBS no DAS
-    credito_client_hibrido_2027 = fat_anual / 12 * 0.085  # ~8,5% estimado 2027
-    credito_client_hibrido_2033 = fat_anual / 12 * 0.27   # ~27% estimado 2033
+    credito_client_hibrido_2027 = fat_anual / 12 * (_cbs27 + _ibs27)      # CBS + IBS de 2027
+    credito_client_hibrido_2033 = fat_anual / 12 * (_cbs33_s + _ibs33_s)  # CBS + IBS de 2033
 
     elements.append(KeepTogether([
         Spacer(1, 8),
@@ -975,10 +987,10 @@ def _simples_nacional_section(
          Paragraph("Hibrido (CBS/IBS por fora)", ST["cell_header"])],
         [Paragraph("Carga tributária", ST["cell_l"]),
          Paragraph("Menor, alíquotas beneficiadas do Simples", ST["cell_l"]),
-         Paragraph("Maior, alíquotas plenas do IVA (8,5% em 2027; ate ~27% em 2033)", ST["cell_l"])],
+         Paragraph(f"Maior, alíquotas plenas do IVA ({_txt_27} em 2027; até ~{_txt_33} em 2033)", ST["cell_l"])],
         [Paragraph("Credito para cliente PJ", ST["cell_l"]),
          Paragraph("Mínimo, baseado na fatia CBS/IBS dentro do DAS (~1%)", ST["cell_l"]),
-         Paragraph("Integral, igual ao regime regular (8,5% em 2027; ~27% em 2033)", ST["cell_l"])],
+         Paragraph(f"Integral, igual ao regime regular ({_txt_27} em 2027; ~{_txt_33} em 2033)", ST["cell_l"])],
         [Paragraph("Burocracia", ST["cell_l"]),
          Paragraph("Simples, 1 guia DAS", ST["cell_l"]),
          Paragraph("Alta, apuracao mensal de credito e debito de CBS/IBS separados", ST["cell_l"])],
@@ -1032,11 +1044,11 @@ def _simples_nacional_section(
         [Paragraph("Hibrido (CBS/IBS por fora)", ST["cell_bold"]),
          Paragraph("2027", ST["cell_r"]),
          Paragraph(brl(credito_client_hibrido_2027), ST["cell_r"]),
-         Paragraph("Integral, igual ao regime normal (est. 8,5%)", ST["cell_l"])],
+         Paragraph(f"Integral, igual ao regime normal (est. {_txt_27})", ST["cell_l"])],
         [Paragraph("Hibrido (CBS/IBS por fora)", ST["cell_bold"]),
          Paragraph("2033", ST["cell_r"]),
          Paragraph(brl(credito_client_hibrido_2033), ST["cell_r"]),
-         Paragraph("Integral, sistema pleno (~27% estimado)", ST["cell_l"])],
+         Paragraph(f"Integral, sistema pleno (~{_txt_33} estimado)", ST["cell_l"])],
     ]
     t_ex = Table(ex_rows, colWidths=[3.8*cm, 1.5*cm, 3.0*cm, 8.1*cm])
     t_ex.setStyle(TableStyle([
@@ -1727,8 +1739,9 @@ def _cronograma_timeline_section(ST: dict, sec: int, setor_obj: dict | None, icm
 
     elements.append(Spacer(1, 3))
     elements.append(Paragraph(
-        f"(*) Alíquotas CBS ({pct_br(CBS33 * 100, 1)}) e IBS ({pct_br(IBS33 * 100, 1)}) sao referencias provisórias, "
-        f"sujeitas a confirmacao por Resolucao do Senado (LC 214/2025, Art. 361)."
+        f"(*) Alíquotas CBS ({pct_br(CBS33 * 100, 1)}) e IBS ({pct_br(IBS33 * 100, 1)}) são referências provisórias, "
+        f"sujeitas a confirmação por Resolução do Senado (LC 214/2025, Art. 361)."
+        + _nota_cbs_senado()
         + (f" Setor com redução de {red_pct}%: CBS {cbs_ef:.2f}% + IBS {ibs_ef:.2f}% = {total_ef:.2f}% ef."
            if red_pct > 0 else ""),
         ST["small_j"]))
@@ -2612,8 +2625,8 @@ def _build_pdf(inp: EstudoInput) -> bytes:
         story.append(Paragraph(
             f"<b>Atenção:</b> As alíquotas de referencia do IBS ({pct_br(_ibs_pl * 100, 1)}) e CBS "
             f"({pct_br(_cbs_pl * 100, 1)}) "
-            "sao provisórias e sujeitas a confirmacao por Resolucao do Senado Federal "
-            "(LC 214/2025, Art. 361). Os valores do novo sistema sao estimativas.",
+            "são provisórias e sujeitas a confirmação por Resolução do Senado Federal "
+            "(LC 214/2025, Art. 361)." + _nota_cbs_senado() + " Os valores do novo sistema são estimativas.",
             ST["small"]))
 
     # ── BASE LEGAL ───────────────────────────────────────────────────────────
@@ -2740,8 +2753,8 @@ def _build_pdf(inp: EstudoInput) -> bytes:
         if _red_pct_n > 0:
             try:
                 _c33 = get_cronograma(2033)
-                _cbs33 = round(_c33.get("cbs_percentual", 0.088) * (1 - _red_setor) * 100, 2)
-                _ibs33 = round(_c33.get("ibs_percentual", 0.192) * (1 - _red_setor) * 100, 2)
+                _cbs33 = round(_c33.get("cbs_percentual", 0.105) * (1 - _red_setor) * 100, 2)
+                _ibs33 = round(_c33.get("ibs_percentual", 0.175) * (1 - _red_setor) * 100, 2)
                 _narra_n += (
                     f"O setor <b>{comp.setor}</b> beneficia-se de redução setorial de <b>{_red_pct_n}%</b>, "
                     f"com alíquotas efetivas de CBS {_cbs33}% e IBS {_ibs33}% (em 2033). "
