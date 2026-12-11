@@ -31,7 +31,7 @@ from .pdf_graficos import (
     grafico_comparativo, grafico_evolucao, grafico_composicao_regimes,
     grafico_composicao_anual, grafico_impacto_reforma, grafico_economia_migracao,
     grafico_dre, grafico_vigencia, grafico_split, grafico_credito_b2b,
-    arredonda_pct, carga_no_ano, pct_br,
+    aliquotas_do_ano, aliquotas_plenas, arredonda_pct, carga_no_ano, economia_anual, pct_br,
 )
 
 _log = logging.getLogger(__name__)
@@ -69,7 +69,8 @@ def brl(value: float) -> str:
     return f"-{s}" if value < 0 else s
 
 def pct(value: float, decimals: int = 2) -> str:
-    return f"{value:.{decimals}f}%"
+    """Percentual em pt-BR (vírgula decimal), arredondado como nos gráficos."""
+    return pct_br(value, decimals)
 
 def _styles() -> dict:
     def s(name, **kw):
@@ -1300,7 +1301,7 @@ def _direito_credito_section(
     setor_nome = so.get("nome", inp.razao_social)
     regime   = inp.regime_atual or ""
 
-    CBS33, IBS33 = 0.088, 0.192
+    CBS33, IBS33 = aliquotas_plenas()     # referência plena (2033), lida do cronograma
     cbs_ef_dec = CBS33 * (1 - redução)
     ibs_ef_dec = IBS33 * (1 - redução)
     cbs_ef_pct = round(cbs_ef_dec * 100, 2)
@@ -1495,11 +1496,9 @@ def _direito_credito_section(
             f"Alíquotas de referencia sujeitas a confirmacao pelo Senado Federal.",
             ST["small_j"]))
 
-        # Tabela ano a ano do credito (2027, 2029, 2031, 2033)
-        # IBS: inexistente em 2027; fases 10%/20%/30%/40% em 2029-2032; pleno 2033
+        # Tabela ano a ano do credito (2027, 2029, 2031, 2033), com as alíquotas de cada ano
+        # lidas do cronograma do motor (as mesmas do gráfico logo abaixo)
         anos_tabela = [2027, 2029, 2031, 2033]
-        cbs_yr = {2027: 0.088, 2029: 0.088, 2031: 0.088, 2033: 0.088}
-        ibs_yr = {2027: 0.0,   2029: 0.192*0.1, 2031: 0.192*0.3, 2033: 0.192}
 
         elements.append(KeepTogether([
             Spacer(1, 8),
@@ -1516,8 +1515,9 @@ def _direito_credito_section(
             Paragraph("Liquido/mes", ST["cell_header"]),
         ]]
         for yr in anos_tabela:
-            c = round(cbs_yr[yr] * (1 - redução), 4)
-            ib = round(ibs_yr[yr] * (1 - redução), 4)
+            cbs_a, ibs_a = aliquotas_do_ano(yr)
+            c = round(cbs_a * (1 - redução), 4)
+            ib = round(ibs_a * (1 - redução), 4)
             bruto = fat_mensal * (c + ib)
             cred  = bruto * cred_pct
             liq   = bruto - cred
@@ -1544,7 +1544,7 @@ def _direito_credito_section(
         elements.append(t_yr)
         elements.append(Spacer(1, 3))
         elements.append(Paragraph(
-            "2027: apenas CBS plena + IBS 0,1% (teste). "
+            "2027: CBS da referência menos 0,1 p.p. (Art. 347) + IBS de teste a 0,1%. "
             "2029: IBS a 10% da referencia. "
             "2031: IBS a 30% da referencia. "
             "2033: sistema pleno.",
@@ -1606,7 +1606,7 @@ def _cronograma_timeline_section(ST: dict, sec: int, setor_obj: dict | None, icm
     red_pct  = int(round(redução * 100))
     setor_nome = (setor_obj or {}).get("nome", "analisado")
 
-    CBS33, IBS33 = 0.088, 0.192
+    CBS33, IBS33 = aliquotas_plenas()     # referência plena (2033), lida do cronograma
     cbs_ef = round(CBS33 * (1 - redução) * 100, 2)
     ibs_ef = round(IBS33 * (1 - redução) * 100, 2)
     total_ef = round((CBS33 + IBS33) * (1 - redução) * 100, 2)
@@ -1727,7 +1727,7 @@ def _cronograma_timeline_section(ST: dict, sec: int, setor_obj: dict | None, icm
 
     elements.append(Spacer(1, 3))
     elements.append(Paragraph(
-        f"(*) Alíquotas CBS (8,8%) e IBS (19,2%) sao referencias provisórias, "
+        f"(*) Alíquotas CBS ({pct_br(CBS33 * 100, 1)}) e IBS ({pct_br(IBS33 * 100, 1)}) sao referencias provisórias, "
         f"sujeitas a confirmacao por Resolucao do Senado (LC 214/2025, Art. 361)."
         + (f" Setor com redução de {red_pct}%: CBS {cbs_ef:.2f}% + IBS {ibs_ef:.2f}% = {total_ef:.2f}% ef."
            if red_pct > 0 else ""),
@@ -1763,7 +1763,7 @@ def _reforma_section(
     tipo_trib = "ISS" if tipo == "servico" else "ICMS"
     setor_nome = so.get("nome", comp.setor)
 
-    CBS33, IBS33 = 0.088, 0.192
+    CBS33, IBS33 = aliquotas_plenas()     # referência plena (2033), lida do cronograma
     cbs_ef_dec  = CBS33 * (1 - redução)
     ibs_ef_dec  = IBS33 * (1 - redução)
     cbs_ef_pct  = round(cbs_ef_dec * 100, 2)
@@ -1851,7 +1851,8 @@ def _reforma_section(
         elements.append(Paragraph(
             f"(*) Redução de <b>{red_pct}%</b> nas alíquotas de CBS e IBS para o setor "
             f"<b>{setor_nome}</b>, conforme a LC 214/2025 (Título IV, regimes diferenciados). "
-            f"CBS: 8,8% reduzida para {cbs_ef_pct}%; IBS: 19,2% reduzida para {ibs_ef_pct}%.",
+            f"CBS: {pct_br(CBS33 * 100, 1)} reduzida para {cbs_ef_pct}%; "
+            f"IBS: {pct_br(IBS33 * 100, 1)} reduzida para {ibs_ef_pct}%.",
             ST["small_j"]))
 
     # ── 2. CBS ──────────────────────────────────────────────────────────────
@@ -1864,7 +1865,7 @@ def _reforma_section(
             f"Sua principal diferenca estrutural e a <b>não cumulatividade plena</b>: toda compra, "
             f"contratacao de servico ou aquisição de ativo ligada a atividade gera credito de CBS, "
             f"que reduz o imposto a pagar no período, eliminando o efeito cascata do sistema atual."
-            + (f" Para o setor <b>{setor_nome}</b>, a alíquota de referencia de 8,8% e reduzida "
+            + (f" Para o setor <b>{setor_nome}</b>, a alíquota de referencia de {pct_br(CBS33 * 100, 1)} e reduzida "
                f"em {red_pct}%, resultando em alíquota efetiva de <b>{cbs_ef_pct}%</b>."
                if red_pct > 0 else
                f" A alíquota de referencia da CBS para este setor e <b>{cbs_ef_pct}%</b>.")
@@ -1881,7 +1882,7 @@ def _reforma_section(
         Spacer(1, 3),
         Paragraph(
             f"O IBS substitui o {tipo_trib} e passa a ser gerido pelo Comite Gestor do IBS (CG-IBS), "
-            f"com alíquota de referencia de 19,2% compartilhada entre estados e municípios. "
+            f"com alíquota de referencia de {pct_br(IBS33 * 100, 1)} compartilhada entre estados e municípios. "
             + (f"Com a redução setorial de {red_pct}%, a alíquota efetiva para <b>{setor_nome}</b> e "
                f"<b>{ibs_ef_pct}%</b>."
                if red_pct > 0 else
@@ -2495,39 +2496,45 @@ def _build_pdf(inp: EstudoInput) -> bytes:
 
     # ── VISÃO GERAL VISUAL ───────────────────────────────────────────────────
     if setor_obj is not None and len(disponiveis) >= 2 and comp.valor_base > 0:
-        story.append(Paragraph("1. Comparativo entre regimes", ST["h1"]))
-        story.append(Paragraph(
-            "Carga tributária total como % do faturamento · valores ilustrativos",
-            ST["small"]))
-        story.append(Spacer(1, 6))
+        # Os gráficos são montados antes dos títulos: se um falhar (o _seguro devolve None), o
+        # PDF sai sem o título e sem a leitura dele, em vez de um título solto sem gráfico.
         _g1 = _seguro(grafico_comparativo, disponiveis, comp.ano, melhor_key,
                       inp.regime_atual, comp, inp, setor_obj, icms_uf)
-        if _g1 is not None:
-            story.append(_g1)
-        story.append(Spacer(1, 16))
-
-        story.append(Paragraph("2. Evolução da carga ano a ano", ST["h1"]))
-        story.append(Paragraph(
-            f"Carga total como % do faturamento, 2026 a 2033 · valores ilustrativos",
-            ST["small"]))
-        story.append(Spacer(1, 6))
         _g2 = _seguro(grafico_evolucao, disponiveis, comp.ano, melhor_key,
                       comp, inp, setor_obj, icms_uf)
+        sec = 1
+        if _g1 is not None:
+            story.append(Paragraph(f"{sec}. Comparativo entre regimes", ST["h1"]))
+            story.append(Paragraph(
+                "Carga tributária total como % do faturamento · valores ilustrativos",
+                ST["small"]))
+            story.append(Spacer(1, 6))
+            story.append(_g1)
+            story.append(Spacer(1, 16))
+            sec += 1
         if _g2 is not None:
+            story.append(Paragraph(f"{sec}. Evolução da carga ano a ano", ST["h1"]))
+            story.append(Paragraph(
+                f"Carga total como % do faturamento, 2026 a 2033 · valores ilustrativos",
+                ST["small"]))
+            story.append(Spacer(1, 6))
             story.append(_g2)
-        story.append(Spacer(1, 4))
-        story.append(Paragraph(
-            "Faixa azul-clara: ano de referência do estudo.", ST["small"]))
-        story.append(Spacer(1, 10))
+            story.append(Spacer(1, 4))
+            story.append(Paragraph(
+                "Faixa azul-clara: ano de referência do estudo.", ST["small"]))
+            story.append(Spacer(1, 10))
+            sec += 1
 
-        # Box "Leitura do gráfico"
-        _melhor_obj = next((r for r in disponiveis if r.regime == melhor_key), None)
-        _p33 = (_seguro(carga_no_ano, _melhor_obj, 2033, comp, inp, setor_obj, icms_uf)
-                if _melhor_obj is not None else None)
-        story.append(_caixa_leitura(
-            ST, _gerar_leitura_grafico(disponiveis, comp.ano, melhor_key, _p33)))
-        story.append(PageBreak())
-        sec = 3
+        # Box "Leitura do gráfico": só com os dois gráficos, porque a frase compara hoje,
+        # o ano do estudo e 2033
+        if _g1 is not None and _g2 is not None:
+            _melhor_obj = next((r for r in disponiveis if r.regime == melhor_key), None)
+            _p33 = (_seguro(carga_no_ano, _melhor_obj, 2033, comp, inp, setor_obj, icms_uf)
+                    if _melhor_obj is not None else None)
+            story.append(_caixa_leitura(
+                ST, _gerar_leitura_grafico(disponiveis, comp.ano, melhor_key, _p33)))
+        if _g1 is not None or _g2 is not None:
+            story.append(PageBreak())
 
         # ── Segunda página de gráficos: de onde vem a carga ──────────────────
         _pg2: list = []
@@ -2600,9 +2607,11 @@ def _build_pdf(inp: EstudoInput) -> bytes:
     story.append(Paragraph(intro, ST["body_j"]))
 
     if comp.valores_projetados:
+        _cbs_pl, _ibs_pl = aliquotas_plenas()
         story.append(Spacer(1, 4))
         story.append(Paragraph(
-            "<b>Atenção:</b> As alíquotas de referencia do IBS (19,2%) e CBS (8,8%) "
+            f"<b>Atenção:</b> As alíquotas de referencia do IBS ({pct_br(_ibs_pl * 100, 1)}) e CBS "
+            f"({pct_br(_cbs_pl * 100, 1)}) "
             "sao provisórias e sujeitas a confirmacao por Resolucao do Senado Federal "
             "(LC 214/2025, Art. 361). Os valores do novo sistema sao estimativas.",
             ST["small"]))
@@ -2767,7 +2776,7 @@ def _build_pdf(inp: EstudoInput) -> bytes:
         if r.disponivel:
             diff = r.diferenca or 0
             prefix = "+" if diff > 0 else ""
-            eco = r.economia_anual_estimada or 0
+            eco = economia_anual(r, comp, inp)    # a mesma conta do gráfico de impacto
             rows_v.append([nome_p,
                            Paragraph(brl(r.total_atual or 0), ST["cell_r"]),
                            Paragraph(brl(r.total_novo or 0), ST["cell_bold_r"] if is_best else ST["cell_r"]),

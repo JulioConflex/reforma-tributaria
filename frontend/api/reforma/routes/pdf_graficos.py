@@ -93,7 +93,8 @@ def brl_curto(v: float, sinal: bool = False) -> str:
     a = abs(v)
     if a < 0.5:
         return "R$ 0"
-    if a >= 1_000_000:
+    # de 999.950 em diante o "mil" arredondaria para 1.000,0 mil: já vai para milhões
+    if a >= 1_000_000 or _arred(a / 1_000, 1) >= 1_000:
         t = f"R$ {num_br(a / 1_000_000, 2)} mi"
     elif a >= 10_000:
         t = f"R$ {num_br(a / 1_000, 1)} mil"
@@ -104,13 +105,24 @@ def brl_curto(v: float, sinal: bool = False) -> str:
     return "+" + t if sinal else t
 
 
+def _casas(x: float, maximo: int) -> int:
+    """Menor número de casas decimais (até `maximo`) que mostra `x` sem perder dígito."""
+    dec = 0
+    while dec < maximo and abs(x * 10 ** dec - round(x * 10 ** dec)) > 1e-6:
+        dec += 1
+    return dec
+
+
 def _brl_eixo(v: float) -> str:
-    """Rótulo de eixo: R$ 0, R$ 800, R$ 20 mil, R$ 12,5 mil, R$ 1,5 mi."""
+    """Rótulo de eixo: R$ 0, R$ 800, R$ 20 mil, R$ 12,5 mil, R$ 1,25 mil, R$ 1,5 mi.
+    Com passo de 2,5 (250, 2.500, 250 mil) os ticks são 1,25 mil e 1,75 mil: duas casas."""
     a = abs(v)
     if a >= 1_000_000:
-        return f"R$ {num_br(a / 1_000_000, 0 if a % 1_000_000 == 0 else 1)} mi"
+        x = a / 1_000_000
+        return f"R$ {num_br(x, _casas(x, 2))} mi"
     if a >= 1_000:
-        return f"R$ {num_br(a / 1_000, 0 if a % 1_000 == 0 else 1)} mil"
+        x = a / 1_000
+        return f"R$ {num_br(x, _casas(x, 2))} mil"
     return f"R$ {num_br(a, 0)}"
 
 
@@ -287,6 +299,35 @@ def carga_no_ano(r, ano: int, comp, inp, setor_obj, icms_uf) -> float:
     return _pct_novo(r, ano, comp, inp, setor_obj, icms_uf)
 
 
+def economia_anual(r, comp, inp) -> float:
+    """Economia anual da reforma no regime `r` (positivo = a carga cai, negativo = sobe), sobre
+    o faturamento anual do estudo. É a conta da coluna 'Econ./Ano est.' da tabela de Variação
+    e do gráfico de impacto, para os dois nunca divergirem. Sai dos totais, e não de
+    `economia_anual_estimada`, que no comparador tem o sinal oposto (diferença x 12)."""
+    diferenca = round((r.total_novo or 0.0) - (r.total_atual or 0.0), 2)
+    if comp.valor_base > 0 and inp.faturamento_anual:
+        escala = inp.faturamento_anual / comp.valor_base
+    else:
+        escala = 12.0
+    return round(-diferenca * escala, 2)
+
+
+def aliquotas_do_ano(ano: int) -> tuple[float, float]:
+    """(CBS, IBS) cobradas em `ano`, em fração da operação e antes da redução do setor.
+    É a mesma leitura do cronograma que o motor faz: CBS de referência menos a redução de
+    transição (0,1 p.p. em 2027 e 2028, Art. 347) e IBS com o teste de 0,1% e depois a fase
+    de 10% a 40%. Quando a referência da CBS mudar, basta atualizar o cronograma.json."""
+    c = get_cronograma(ano)
+    return (c.get("cbs_percentual", 0.0) - c.get("cbs_reducao_transicao_pp", 0.0),
+            c.get("ibs_percentual", 0.0))
+
+
+def aliquotas_plenas() -> tuple[float, float]:
+    """(CBS, IBS) de referência do sistema pleno (2033), como no cronograma do motor."""
+    c = get_cronograma(2033)
+    return c.get("cbs_percentual", 0.0), c.get("ibs_percentual", 0.0)
+
+
 def _grupo(nome: str) -> str:
     n = nome.strip().upper()
     if n.startswith(("PIS", "COFINS")):
@@ -442,12 +483,19 @@ def grafico_evolucao(disponiveis, ano_ref: int, melhor_key, comp, inp, setor_obj
             px, py = ponto(i, v)
             d.add(Circle(px, py, 2.4 if melhor else 1.8, fillColor=cor, strokeColor=WHITE, strokeWidth=0.5))
         if melhor:
-            for i in sorted({0, anos.index(ano_ref) if ano_ref in anos else 0, len(anos) - 1}):
+            # valor do ponto no primeiro ano e no ano do estudo; o do último ano já aparece
+            # no nome da linha, à direita (repeti-lo encostava no nome)
+            marcados = {0}
+            if ano_ref in anos and anos.index(ano_ref) < len(anos) - 1:
+                marcados.add(anos.index(ano_ref))
+            for i in sorted(marcados):
                 px, py = ponto(i, pts[i])
-                # o valor vai acima do ponto, a menos que outra linha passe logo ali
+                # o valor vai acima do ponto; só vai abaixo se outra linha passa logo ali em
+                # cima e ainda sobra espaço antes do rótulo do ano
                 outras = [ponto(i, p2[i])[1] for r2, p2 in series if r2.regime != melhor_key]
                 ocupado = any(0 < oy - py < 13 for oy in outras)
-                _t(d, px, py + (-10 if ocupado else 5), pct_br(pts[i], 1), 6.5, NAVY, True, "middle")
+                abaixo = ocupado and py - 10 >= y0 + 1.5
+                _t(d, px, py + (-10 if abaixo else 5), pct_br(pts[i], 1), 6.5, NAVY, True, "middle")
 
     # nomes no fim das linhas (rótulo direto no lugar de legenda)
     fim = [ponto(len(anos) - 1, pts[-1])[1] - 2.5 for _, pts in series]
@@ -692,14 +740,12 @@ def _barras_divergentes(itens: list[tuple], rot_pos: str, rot_neg: str) -> Drawi
 
 def grafico_impacto_reforma(disponiveis, regime_atual, comp, inp):
     """Economia (ou custo a mais) anual da reforma em cada regime: sistema atual x novo.
-    Sai dos totais (e não de `economia_anual_estimada`, cujo sinal difere entre o
-    comparador e o PDF), com o mesmo faturamento anual das tabelas."""
+    Usa `economia_anual`, a mesma conta da coluna 'Econ./Ano est.' da tabela de Variação."""
     if not disponiveis or comp.valor_base <= 0 or not inp.faturamento_anual:
         return None
-    esc = inp.faturamento_anual / comp.valor_base
     itens = []
     for r in disponiveis:
-        eco = ((r.total_atual or 0.0) - (r.total_novo or 0.0)) * esc
+        eco = economia_anual(r, comp, inp)
         dp = r.diferenca_percentual
         sub = None
         if dp is not None:
@@ -750,7 +796,7 @@ def grafico_dre(receita: float, trib_atual: float, trib_novo: float, cbs_ibs: fl
         segs = [("Tributos sobre a receita (por dentro)", trib, AMBER)]
         if extra > 0.005:
             segs.append(("CBS e IBS (por fora)", extra, BRAND))
-        if custos is not None:
+        if custos_v > 0.005:            # despesas informadas como zero não viram trecho vazio
             segs.append(("Custos e despesas", custos_v, c_custos))
         if irpj > 0.005:
             segs.append(("IRPJ e CSLL", irpj, c_irpj))
@@ -769,11 +815,14 @@ def grafico_dre(receita: float, trib_atual: float, trib_novo: float, cbs_ibs: fl
     W = LARGURA
     leg = _legenda_layout(legenda, W)
     leg_h = len(leg) * _ALT_LEG
-    BAR_H, GAP, TOP = 22.0, 18.0, 14.0
-    H = TOP + 2 * BAR_H + GAP + 8.0 + leg_h + 4.0
-    x0, bw = 104.0, W - 104.0 - 6.0
     # escala única para as duas barras; passa de 100% da receita só quando há prejuízo
     base = max([receita] + [sum(v for _, v, _ in segs) for _, segs, _ in barras])
+    acima_100 = base > receita * 1.001
+    BAR_H, GAP = 22.0, 18.0
+    # com prejuízo entra o rótulo "100% da receita" no alto, acima dos valores das barras
+    TOP = 24.0 if acima_100 else 14.0
+    H = TOP + 2 * BAR_H + GAP + 8.0 + leg_h + 4.0
+    x0, bw = 104.0, W - 104.0 - 6.0
     d = Drawing(W, H)
     d.hAlign = "CENTER"
     y_top = H - TOP
@@ -797,11 +846,14 @@ def grafico_dre(receita: float, trib_atual: float, trib_novo: float, cbs_ibs: fl
                 _t(d, cx, y + BAR_H + 3, txt, 6.5, _misturar(cor, INK_900, 0.45), True, "middle")
                 livre = cx + lw / 2
             x += w
-    if base > receita * 1.001:
+    if acima_100:
         x100 = x0 + receita / base * bw
-        d.add(Line(x100, y_top - 2 * BAR_H - GAP - 3, x100, y_top + 3, strokeColor=INK_600,
+        d.add(Line(x100, y_top - 2 * BAR_H - GAP - 3, x100, H - 9, strokeColor=INK_600,
                    strokeWidth=0.6, strokeDashArray=[2, 2]))
-        _t(d, x100, H - 7, "100% da receita", 6.5, INK_600, True, "middle")
+        rot100 = "100% da receita"
+        # o rótulo não passa da borda direita quando a marca fica perto do fim da barra
+        cx100 = min(x100, W - _larg(rot100, 6.5, True) / 2 - 1)
+        _t(d, cx100, H - 7, rot100, 6.5, INK_600, True, "middle")
     _legenda_desenhar(d, leg, 4.0 + leg_h, W)
     return d
 
@@ -811,8 +863,24 @@ def grafico_vigencia(tipo_setor):
     """Quanto da alíquota de cada tributo está em vigor em cada ano de 2026 a 2033."""
     anos = list(range(2026, 2034))
     cr = {a: get_cronograma(a) for a in anos}
-    ref_cbs = cr[2033].get("cbs_percentual") or 0.088
-    ref_ibs = cr[2033].get("ibs_percentual") or 0.192
+
+    def vig_cbs(a: int) -> float:
+        # 2026 é só teste (fração da referência do primeiro ano pleno); de 2027 em diante a
+        # CBS vigora por inteiro, seja qual for a referência que o Senado fixar
+        if a >= 2027:
+            return 100.0
+        ref = cr[2027].get("cbs_percentual") or 0.0
+        return min(100.0, cr[a].get("cbs_percentual", 0.0) / ref * 100.0) if ref > 0 else 0.0
+
+    def vig_ibs(a: int) -> float:
+        # a fase de 10% a 40% (e 100% em 2033) é o fator do cronograma; antes dela só há o
+        # IBS de teste de 0,1%, medido contra a referência plena
+        c = cr[a]
+        if (c.get("ibs_fator") or 0.0) > 0:
+            return min(100.0, c["ibs_fator"] * 100.0)
+        ref = cr[2033].get("ibs_percentual") or 0.0
+        return min(100.0, c.get("ibs_percentual", 0.0) / ref * 100.0) if ref > 0 else 0.0
+
     H_ = colors.HexColor
     linhas = [("PIS e COFINS (federais)",
                [100.0 if cr[a].get("pis_cofins_ativo") else 0.0 for a in anos], H_("#FEF3C7"), H_("#F59E0B"))]
@@ -822,10 +890,8 @@ def grafico_vigencia(tipo_setor):
     if tipo_setor != "produto":
         linhas.append(("ISS (municipal)", [cr[a].get("iss_fator", 0.0) * 100.0 for a in anos],
                        H_("#FFEDD5"), H_("#EA580C")))
-    linhas.append(("CBS (federal)", [cr[a].get("cbs_percentual", 0.0) / ref_cbs * 100.0 for a in anos],
-                   H_("#DBEAFE"), BRAND))
-    linhas.append(("IBS (estadual e municipal)", [cr[a].get("ibs_percentual", 0.0) / ref_ibs * 100.0 for a in anos],
-                   H_("#E0E7FF"), NAVY))
+    linhas.append(("CBS (federal)", [vig_cbs(a) for a in anos], H_("#DBEAFE"), BRAND))
+    linhas.append(("IBS (estadual e municipal)", [vig_ibs(a) for a in anos], H_("#E0E7FF"), NAVY))
 
     W = LARGURA
     ROW_H, HEAD, TOP = 20.0, 16.0, 4.0
@@ -855,16 +921,17 @@ def grafico_vigencia(tipo_setor):
 
 
 # ─── Direito a crédito: CBS e IBS bruto, crédito e líquido por ano ───────────
-def grafico_split(fat_mensal: float, cred_pct: float, reducao: float,
-                  cbs_ref: float = 0.088, ibs_ref: float = 0.192):
-    """CBS+IBS mensal de 2027 a 2033: o que é compensado por crédito e o que é recolhido."""
+def grafico_split(fat_mensal: float, cred_pct: float, reducao: float):
+    """CBS+IBS mensal de 2027 a 2033: o que é compensado por crédito e o que é recolhido.
+    As alíquotas de cada ano vêm do cronograma do motor (`aliquotas_do_ano`), as mesmas da
+    tabela 'Progressão do Crédito' da seção."""
     if fat_mensal <= 0:
         return None
-    fase_ibs = {2027: 0.0, 2028: 0.0, 2029: 0.1, 2030: 0.2, 2031: 0.3, 2032: 0.4, 2033: 1.0}
-    anos = list(fase_ibs)
+    anos = list(range(2027, 2034))
     valores = []
     for a in anos:
-        bruto = fat_mensal * (cbs_ref + ibs_ref * fase_ibs[a]) * (1 - reducao)
+        cbs, ibs = aliquotas_do_ano(a)
+        bruto = fat_mensal * (cbs + ibs) * (1 - reducao)
         cred = bruto * cred_pct
         valores.append([bruto - cred, cred])
     return _colunas_empilhadas(
