@@ -121,13 +121,13 @@ def _intents() -> list[dict]:
             "kw": _tokens("aliquota aliquotas referencia total percentual carga quanto paga imposto porcentagem"),
             "resposta": (
                 "A lei **não fixa** as alíquotas de referência: o Senado as define por resolução, com base em "
-                "cálculo do TCU (Art. 349). O TCU calculou a **CBS de 2027 em 11,3%** (28/10/2026). "
-                f"O simulador usa uma **projeção** de CBS {cbs_ref}% + IBS {ibs_ref}% = **{soma_ref}%** "
+                "cálculo do TCU (Art. 349). O Senado fixou a **CBS de 2027 em 10,5%** (9/12/2026, PRS 76/2026), abaixo dos 11,3% calculados pelo TCU. "
+                f"Para os demais anos, o simulador usa uma **projeção** de CBS {cbs_ref}% + IBS {ibs_ref}% = **{soma_ref}%** "
                 "(valores provisórios). Se a estimativa de 2033 passar de 26,5%, o Executivo deve propor medidas "
                 "para reduzi-la (Art. 475, §11). Com os créditos das compras e as reduções por setor, a carga efetiva "
                 "costuma ser menor. Use o **Simulador** para ver o valor no seu caso."
             ),
-            "fontes": ["LC 214/2025, Arts. 349 e 475, §11; cálculo do TCU de 28/10/2026"],
+            "fontes": ["LC 214/2025, Arts. 349 e 475, §11; cálculo do TCU de 28/10/2026; Resolução do Senado (PRS 76/2026, 9/12/2026)"],
         },
         {
             "titulo": "Reduções por setor",

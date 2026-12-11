@@ -42,8 +42,8 @@ export default function ResultadoSimulacao({ resultado, ano, setAno, inputData }
             </p>
             <p className="text-[12.5px] text-amber-800 leading-relaxed">
               A lei não fixa as alíquotas de referência: cabem ao Senado, por resolução, com cálculo do TCU (LC 214/2025, Arts. 18 e 349).
-              As usadas aqui (IBS 19,2% e CBS 8,8%) são projeções do simulador. O TCU já calculou a CBS de 2027 em 11,3%,
-              valor que passa a valer em 1º/1/2027 se o Senado não fixar outro no prazo (Art. 349, §2º); o IBS ainda não tem referência definida.
+              O Senado fixou a CBS de 2027 em 10,5% (PRS 76/2026, aprovado em 9/12/2026), abaixo dos 11,3% calculados pelo TCU.
+              Para os demais anos, as alíquotas usadas aqui (CBS 10,5% e IBS 17,5%, total de 28%) são projeções do simulador, pois o Senado fixa as referências ano a ano (Art. 349) e o IBS ainda não tem referência definida.
               Os valores exibidos são estimativas e <strong>poderão ser diferentes</strong> quando os valores definitivos forem divulgados.
               Consulte seu contador antes de tomar decisões estratégicas.
             </p>
@@ -809,7 +809,7 @@ function ProjectionDetail({ r, ano, setAno }: { r: SimulacaoResult; ano: number;
       </div>
       <p className="text-xs text-ink-400 mt-3 pt-3 border-t border-ink-100">
         <span className="font-semibold text-amber-600">Estimativa</span> Anos 2027-2033: valores estimados com alíquotas de referência provisórias
-        (CBS 8,8% + IBS 19,2% = 28%), sujeitas a fixação pelo Senado Federal com cálculo do TCU (Arts. 18 e 349).
+        (CBS 10,5% + IBS 17,5% = 28%; a CBS de 2027 já foi fixada pelo Senado em 10,5%), sujeitas a fixação anual pelo Senado Federal com cálculo do TCU (Arts. 18 e 349).
         Cronograma da transição: LC 214/2025, Arts. 342 a 348; fixação das alíquotas de referência: Arts. 349 a 369.
       </p>
     </div>
@@ -962,7 +962,7 @@ function BaseLegal() {
         ))}
       </ul>
       <p className="mt-4 pt-4 border-t border-ink-100 text-[11.5px] text-ink-400 leading-relaxed">
-        Alíquotas de referência do IBS (19,2%) e CBS (8,8%) são projeções do simulador, sujeitas a resolução do Senado Federal com cálculo do TCU (LC 214/2025, Arts. 18 e 349).
+        Alíquotas de referência do IBS (17,5%) e da CBS (10,5%, já fixada pelo Senado para 2027) são projeções do simulador para os demais anos, sujeitas a resolução do Senado Federal com cálculo do TCU (LC 214/2025, Arts. 18 e 349).
       </p>
     </div>
   );

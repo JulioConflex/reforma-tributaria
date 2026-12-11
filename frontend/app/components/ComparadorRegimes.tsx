@@ -329,9 +329,10 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
                   </p>
                   <p className="text-[12.5px] text-amber-800 leading-relaxed">
                     A lei não fixa as alíquotas de referência: cabem ao Senado, por resolução, com cálculo do TCU
-                    (LC 214/2025, Arts. 18 e 349). O TCU já calculou a CBS de 2027 em 11,3%, valor que passa a valer em
-                    1º/1/2027 se o Senado não fixar outro no prazo, e o IBS ainda não tem referência definida. As alíquotas
-                    usadas nesta aba são projeções do simulador e podem diferir desses valores.
+                    (LC 214/2025, Arts. 18 e 349). O Senado fixou a CBS de 2027 em 10,5% (PRS 76/2026, aprovado em
+                    9/12/2026), abaixo dos 11,3% calculados pelo TCU; as referências dos demais anos e a do IBS ainda não
+                    foram definidas. Para esses anos, as alíquotas usadas nesta aba são projeções do simulador (CBS 10,5% e
+                    IBS 17,5%, total de 28%) e podem diferir do que o Senado vier a fixar.
                     Para <strong>Simples Nacional e MEI</strong>, a LC 214/2025 traz as tabelas do DAS com CBS e IBS
                     (Anexos XVIII a XXIII) e permite optar pelo regime regular de IBS/CBS (Art. 41, §3º); os valores
                     exibidos são estimativas. Os resultados reais poderão ser diferentes.

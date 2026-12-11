@@ -14,9 +14,9 @@
       "nome_completo": "Contribuição sobre Bens e Serviços",
       "resumo": "Novo imposto federal que substitui o PIS e o COFINS a partir de 2027.",
       "analogia": "Pense como o PIS+COFINS que você paga hoje, porém unificado e com alíquota diferente. A grande diferença é que agora você pode descontar os impostos que seus fornecedores já pagaram nas compras que você fez.",
-      "impacto": "Empresas no Lucro Presumido pagam hoje 3,65% (PIS+COFINS). A alíquota de referência da CBS ainda não foi fixada: o simulador usa uma projeção de ~8,8%, mas o TCU calculou 11,3% para 2027. Descontando os créditos das compras, o impacto real pode ser menor ou maior dependendo do seu negócio.",
+      "impacto": "Empresas no Lucro Presumido pagam hoje 3,65% (PIS+COFINS). O Senado fixou a alíquota de referência da CBS de 2027 em 10,5% (o TCU havia calculado 11,3%) e o simulador projeta os mesmos 10,5% para os anos seguintes. Descontando os créditos das compras, o impacto real pode ser menor ou maior dependendo do seu negócio.",
       "vigencia": "Em 2026 é de teste (0,9%): compensada com PIS/COFINS e dispensada de recolhimento para quem cumprir as obrigações acessórias (Art. 348). A partir de 2027 vige pela alíquota de referência, menos 0,1 ponto percentual em 2027 e 2028 (Art. 347).",
-      "aviso": "A lei não fixa o valor da alíquota de referência: o Senado a fixa por resolução, com cálculo do TCU (Arts. 18 e 349 da LC 214/2025). O valor usado no simulador é provisório e o final pode ser diferente (o TCU calculou 11,3% para 2027, em 28/10/2026)."
+      "aviso": "A lei não fixa o valor da alíquota de referência: o Senado a fixa por resolução, com cálculo do TCU (Arts. 18 e 349 da LC 214/2025). Para 2027 o Senado fixou 10,5% em 9/12/2026 (PRS 76/2026), abaixo dos 11,3% calculados pelo TCU em 28/10/2026. A referência é fixada ano a ano, então os valores de 2028 a 2033 usados no simulador são projeções e podem mudar."
     },
     "ibs": {
       "sigla": "IBS",
@@ -98,7 +98,7 @@
       "nome_completo": "Imposto sobre Valor Agregado Dual",
       "resumo": "O novo sistema tributário brasileiro, formado pela soma do CBS (federal) + IBS (estadual/municipal).",
       "analogia": "A maioria dos países europeus tem um IVA único. O Brasil criou dois (daí o nome 'Dual'): um federal (CBS) e um para estados e municípios (IBS). Juntos, formam o novo sistema.",
-      "impacto": "Não há alíquota total fixada em lei. O simulador usa uma projeção de ~28% (CBS 8,8% + IBS 19,2%), mas o TCU já calculou a CBS de 2027 em 11,3% e o IBS ainda não tem referência. Com créditos de compras e exceções por setor, o impacto real costuma ser menor que o número bruto.",
+      "impacto": "Não há alíquota total fixada em lei. O simulador usa uma projeção de ~28% (CBS 10,5% + IBS 17,5%): a CBS de 2027 já foi fixada pelo Senado em 10,5% (o TCU havia calculado 11,3%) e o IBS ainda não tem referência. Com créditos de compras e exceções por setor, o impacto real costuma ser menor que o número bruto.",
       "vigencia": "Sistema pleno apenas em 2033."
     },
     "pis": {
