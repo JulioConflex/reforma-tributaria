@@ -4,6 +4,7 @@ from pydantic import BaseModel, Field
 from typing import Optional
 from io import BytesIO
 import datetime
+import logging
 import os
 import re
 import unicodedata
@@ -26,6 +27,14 @@ from ..engine.calculadora import (
 )
 from ..engine.regras import get_setor, get_cronograma, get_icms_uf, get_iss_padrao
 from .recomendacao import _CREDITO_POR_REGIME
+from .pdf_graficos import (
+    grafico_comparativo, grafico_evolucao, grafico_composicao_regimes,
+    grafico_composicao_anual, grafico_impacto_reforma, grafico_economia_migracao,
+    grafico_dre, grafico_vigencia, grafico_split, grafico_credito_b2b,
+    arredonda_pct, carga_no_ano, pct_br,
+)
+
+_log = logging.getLogger(__name__)
 
 
 def _cred_regime(regime: str, padrao: float) -> float:
@@ -100,8 +109,8 @@ def _styles() -> dict:
         "metric":         s("MT",   fontName="Helvetica-Bold",    fontSize=12, textColor=BRAND,   leading=16, alignment=TA_CENTER),
         "metric_lbl":     s("ML",   fontName="Helvetica",         fontSize=8,  textColor=INK_400, leading=11, alignment=TA_CENTER),
         "toc_title":      s("TCT",  fontName="Helvetica-Bold",    fontSize=16, textColor=BRAND,   leading=22, spaceAfter=12),
-        "toc0":           s("TC0",  fontName="Helvetica-Bold",    fontSize=10, textColor=INK_700, leading=16, leftIndent=0,  spaceAfter=3),
-        "toc1":           s("TC1",  fontName="Helvetica",         fontSize=9,  textColor=INK_400, leading=14, leftIndent=14, spaceAfter=2),
+        "toc0":           s("TC0",  fontName="Helvetica-Bold",    fontSize=10, textColor=INK_700, leading=14, leftIndent=0,  spaceAfter=1),
+        "toc1":           s("TC1",  fontName="Helvetica",         fontSize=9,  textColor=INK_400, leading=12.5, leftIndent=14, spaceAfter=0),
     }
 
 def _table_style(header_color=NAVY, stripe=True) -> TableStyle:
@@ -149,6 +158,40 @@ class ColorBar(Flowable):
     def draw(self):
         self.canv.setFillColor(self._color)
         self.canv.rect(0, 0, self.width, self.height, fill=1, stroke=0)
+
+def _seguro(fn, *args, **kwargs):
+    """Monta um gráfico; se der erro, registra no log e devolve None (o PDF sai sem ele)."""
+    try:
+        return fn(*args, **kwargs)
+    except Exception:
+        _log.exception("Falha ao montar o gráfico %s do estudo", getattr(fn, "__name__", fn))
+        return None
+
+
+def _bloco_grafico(ST: dict, titulo: str, desenho, legenda: str | None = None):
+    """Título, gráfico e uma linha de explicação, sempre na mesma página."""
+    itens = [Paragraph(titulo, ST["label"]), Spacer(1, 3), desenho]
+    if legenda:
+        itens += [Spacer(1, 2), Paragraph(legenda, ST["small"])]
+    return KeepTogether(itens)
+
+
+def _caixa_leitura(ST: dict, texto: str):
+    """Caixa azul 'Leitura do gráfico' com a conclusão em uma ou duas frases."""
+    t = Table(
+        [[Paragraph(f"<b>Leitura do gráfico:</b> {texto}", ST["body"])]],
+        colWidths=[CONTENT_W],
+    )
+    t.setStyle(TableStyle([
+        ("BACKGROUND",    (0, 0), (-1, -1), colors.HexColor("#EFF6FF")),
+        ("BOX",           (0, 0), (-1, -1), 0.5, colors.HexColor("#93C5FD")),
+        ("TOPPADDING",    (0, 0), (-1, -1), 8),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
+        ("LEFTPADDING",   (0, 0), (-1, -1), 10),
+        ("RIGHTPADDING",  (0, 0), (-1, -1), 10),
+    ]))
+    return t
+
 
 # ─── Pydantic schema ──────────────────────────────────────────────────────────
 class RegimeResult(BaseModel):
@@ -697,6 +740,15 @@ def _dre_section(
     t_dre.setStyle(TableStyle(cmds))
     elements.append(t_dre)
 
+    _gdre = _seguro(grafico_dre, receita_bruta, tributos_atuais_anual, residual_anual,
+                    cbs_ibs_anual, custos_anuais, irpj_csll_anual, ano)
+    if _gdre is not None:
+        elements.append(Spacer(1, 8))
+        elements.append(_bloco_grafico(
+            ST, "Para onde vai a receita bruta (cada barra soma 100% do faturamento)", _gdre,
+            "Tributos por dentro reduzem a receita líquida; CBS e IBS são cobrados por fora, via "
+            "Split Payment. Os valores são os mesmos da tabela acima."))
+
     elements.append(Spacer(1, 4))
     if despesas_mensais is None:
         elements.append(Paragraph(
@@ -1003,6 +1055,17 @@ def _simples_nacional_section(
         "Valores ilustrativos com base no faturamento informado. "
         "Alíquotas estimadas, sujeitas a confirmacao pelo Senado Federal e CG-IBS.",
         ST["small_j"]))
+
+    _gb2b = _seguro(grafico_credito_b2b, [
+        ("Tradicional (DAS), 2027", credito_client_normal_2027, INK_400),
+        ("Híbrido (CBS/IBS por fora), 2027", credito_client_hibrido_2027, BRAND),
+        ("Híbrido (CBS/IBS por fora), 2033", credito_client_hibrido_2033, NAVY),
+    ])
+    if _gb2b is not None:
+        elements.append(Spacer(1, 6))
+        elements.append(_bloco_grafico(
+            ST, f"Crédito mensal que o comprador PJ recupera sobre {brl(exemplo_val)} de compras", _gb2b,
+            "Os mesmos valores da tabela acima: o regime Híbrido gera crédito integral ao cliente PJ."))
 
     # ── 4. JANELA DE DECISAO ─────────────────────────────────────────────────
     elements.append(KeepTogether([
@@ -1487,6 +1550,14 @@ def _direito_credito_section(
             "2033: sistema pleno.",
             ST["small_j"]))
 
+        _gsp = _seguro(grafico_split, fat_mensal, cred_pct, redução)
+        if _gsp is not None:
+            elements.append(Spacer(1, 6))
+            elements.append(_bloco_grafico(
+                ST, "CBS e IBS por mês: parte compensada por crédito e parte recolhida", _gsp,
+                f"Estimativa mensal com crédito de entrada de {int(cred_pct*100)}%. A altura da coluna "
+                "inteira é o CBS e IBS bruto sobre as vendas; a parte verde abate o valor a recolher."))
+
     elif regime in ("simples_nacional", "mei"):
         elements.append(Spacer(1, 6))
         elements.append(_insight_box(
@@ -1661,6 +1732,15 @@ def _cronograma_timeline_section(ST: dict, sec: int, setor_obj: dict | None, icm
         + (f" Setor com redução de {red_pct}%: CBS {cbs_ef:.2f}% + IBS {ibs_ef:.2f}% = {total_ef:.2f}% ef."
            if red_pct > 0 else ""),
         ST["small_j"]))
+
+    _gvig = _seguro(grafico_vigencia, (setor_obj or {}).get("tipo"))
+    if _gvig is not None:
+        elements.append(Spacer(1, 8))
+        elements.append(_bloco_grafico(
+            ST, "Vigência de cada tributo durante a transição", _gvig,
+            "Percentual da alíquota de referência de cada tributo em vigor em cada ano. A CBS "
+            "substitui PIS e COFINS em 2027; o IBS vai substituindo ICMS e ISS de 2029 a 2032, "
+            "até a extinção deles em 2033. Em 2026, CBS e IBS são apenas de teste."))
 
     return elements
 
@@ -2144,190 +2224,36 @@ def _reforma_section(
     return elements
 
 
-# ─── Gráficos vetoriais (reportlab.graphics) ─────────────────────────────────
-from reportlab.graphics.shapes import Drawing, Rect, String, Group
-from reportlab.graphics.charts.barcharts import VerticalBarChart
-from reportlab.graphics.charts.linecharts import HorizontalLineChart
-from reportlab.graphics.charts.legends import Legend
+# ─── Gráficos ─────────────────────────────────────────────────────────────────
+# Os gráficos vetoriais ficam em pdf_graficos.py (reportlab.graphics).
 
 
-def _bar_chart_comparativo(
-    disponiveis: list,
-    ano: int,
-    melhor_key: str,
-    comp,
-    inp,
-    setor_obj: dict,
-    icms_uf: float,
-) -> Drawing:
-    """Gráfico de barras: Hoje / {ano} / 2033 para cada regime disponível."""
-    # calcular percentuais para 2033: CBS/IBS via calcular_sistema_novo + IRPJ/CSLL fixo
-    pcts: list[tuple[float, float, float]] = []
-    for r in disponiveis:
-        irpj_pct = round((r.irpj_csll_estimado or 0) / comp.valor_base * 100, 2) if comp.valor_base else 0.0
-        try:
-            res33 = calcular_sistema_novo(
-                comp.valor_base, r.regime, setor_obj, comp.uf, 2033,
-                _cred_regime(r.regime, inp.credito_entrada), inp.faturamento_anual, inp.folha_pagamento_mensal,
-                _icms_uf=icms_uf,
-            )
-            p33 = round(res33.total / comp.valor_base * 100 + irpj_pct, 2) if comp.valor_base else 0.0
-        except Exception:
-            p33 = 0.0
-        pcts.append((round(r.percentual_atual or 0, 2), round(r.percentual_novo or 0, 2), p33))
-
-    # Estrutura: categorias = regimes, séries = Hoje / {ano} / 2033
-    COR_HOJE  = colors.HexColor("#9CA3AF")
-    COR_ANO   = NAVY
-    COR_2033  = colors.HexColor("#374151")
-    nomes = [r.nome for r in disponiveis]
-
-    d = Drawing(CONTENT_W, 185)
-    bc = VerticalBarChart()
-    bc.x, bc.y = 50, 40
-    bc.width  = float(CONTENT_W) - 60
-    bc.height = 120
-
-    # uma série por coluna temporal, cada série tem len(disponiveis) valores
-    bc.data = [
-        [p[0] for p in pcts],  # Hoje
-        [p[1] for p in pcts],  # {ano}
-        [p[2] for p in pcts],  # 2033
-    ]
-    bc.categoryAxis.categoryNames = nomes
-    bc.categoryAxis.labels.fontSize = 7.5
-    bc.categoryAxis.labels.angle = 0
-    bc.valueAxis.valueMin = 0
-    bc.valueAxis.labelTextFormat = lambda v: f"{v:.1f}%"
-    bc.valueAxis.labels.fontSize = 7
-    bc.valueAxis.gridStrokeColor = colors.HexColor("#F3F4F6")
-    bc.valueAxis.gridStrokeWidth = 0.3
-    bc.barSpacing = 1
-    bc.groupSpacing = 6
-    bc.bars[0].fillColor = COR_HOJE
-    bc.bars[1].fillColor = COR_ANO
-    bc.bars[2].fillColor = COR_2033
-    for i in range(3):
-        bc.bars[i].strokeColor = None
-        bc.bars[i].strokeWidth = 0
-    d.add(bc)
-
-    # Legenda horizontal centralizada abaixo do eixo X
-    leg = Legend()
-    leg.x = float(CONTENT_W) / 2
-    leg.y = 10
-    leg.alignment = "left"
-    leg.colorNamePairs = [
-        (COR_HOJE, "Hoje"),
-        (COR_ANO,  str(ano)),
-        (COR_2033, "2033"),
-    ]
-    leg.fontName = "Helvetica"
-    leg.fontSize  = 7.5
-    leg.columnMaximum = 3  # força linha unica
-    leg.deltax    = 65
-    leg.deltay    = 0
-    leg.dx        = 8
-    leg.dy        = 8
-    leg.boxAnchor = "s"
-    d.add(leg)
-
-    return d
-
-
-def _line_chart_evolucao(
-    disponiveis: list,
-    ano_ref: int,
-    melhor_key: str,
-    comp,
-    inp,
-    setor_obj: dict,
-    icms_uf: float,
-) -> Drawing:
-    """Gráfico de linha: carga total (%) de 2026 a 2033 por regime."""
-    anos = list(range(2026, 2034))
-    series: list[list[float]] = []
-    for r in disponiveis:
-        irpj_pct = round((r.irpj_csll_estimado or 0) / comp.valor_base * 100, 2) if comp.valor_base else 0.0
-        pts: list[float] = []
-        for yr in anos:
-            try:
-                res = calcular_sistema_novo(
-                    comp.valor_base, r.regime, setor_obj, comp.uf, yr,
-                    _cred_regime(r.regime, inp.credito_entrada), inp.faturamento_anual, inp.folha_pagamento_mensal,
-                    _icms_uf=icms_uf,
-                )
-                pts.append(round(res.total / comp.valor_base * 100 + irpj_pct, 2) if comp.valor_base else 0.0)
-            except Exception:
-                pts.append(0.0)
-        series.append(pts)
-
-    dw = float(CONTENT_W)
-    d = Drawing(dw, 185)
-
-    # Faixa azul-clara no ano de referência
-    if ano_ref in anos:
-        idx = anos.index(ano_ref)
-        col_w = (dw - 70) / len(anos)
-        rx = 50 + idx * col_w
-        d.add(Rect(rx, 38, col_w, 122, fillColor=colors.HexColor("#DBEAFE"), strokeColor=None))
-
-    lc = HorizontalLineChart()
-    lc.x, lc.y = 50, 38
-    lc.width  = dw - 70
-    lc.height = 122
-    lc.data   = series
-    lc.categoryAxis.categoryNames = [str(y) for y in anos]
-    lc.categoryAxis.labels.fontSize = 7.5
-    lc.valueAxis.labelTextFormat = lambda v: f"{v:.1f}%"
-    lc.valueAxis.labels.fontSize = 7
-    lc.valueAxis.gridStrokeColor = colors.HexColor("#F3F4F6")
-    lc.valueAxis.gridStrokeWidth = 0.3
-
-    for i, r in enumerate(disponiveis):
-        is_best = r.regime == melhor_key
-        lc.lines[i].strokeColor = NAVY if is_best else colors.HexColor("#9CA3AF")
-        lc.lines[i].strokeWidth = 2.0 if is_best else 1.2
-        lc.lines[i].symbol = None
-
-    d.add(lc)
-
-    # Legenda horizontal centralizada abaixo do eixo X
-    leg = Legend()
-    leg.x = float(dw) / 2
-    leg.y = 10
-    leg.alignment = "left"
-    leg.colorNamePairs = [
-        (NAVY if r.regime == melhor_key else colors.HexColor("#9CA3AF"), r.nome)
-        for r in disponiveis
-    ]
-    leg.fontName = "Helvetica"
-    leg.fontSize  = 7.5
-    leg.columnMaximum = len(disponiveis)  # força linha unica
-    leg.deltax    = 90
-    leg.deltay    = 0
-    leg.dx        = 8
-    leg.dy        = 8
-    leg.boxAnchor = "s"
-    d.add(leg)
-
-    return d
-
-
-def _gerar_leitura_grafico(disponiveis: list, ano_ref: int, melhor_key: str) -> str:
+def _gerar_leitura_grafico(disponiveis: list, ano_ref: int, melhor_key: str,
+                           pct_2033: float | None = None) -> str:
     """Gera frase automática de conclusão do gráfico de linha."""
     melhor = next((r for r in disponiveis if r.regime == melhor_key), None)
     if not melhor:
         return "Consulte os detalhes nas seções a seguir."
-    atual = round(melhor.percentual_atual or 0, 1)
-    novo  = round(melhor.percentual_novo  or 0, 1)
+    # a variação sai dos valores já arredondados, para a frase fechar com os rótulos do gráfico
+    atual = arredonda_pct(melhor.percentual_atual or 0)
+    novo  = arredonda_pct(melhor.percentual_novo  or 0)
     delta = round(novo - atual, 1)
-    sinal = "queda" if delta < 0 else "alta"
-    abs_d = abs(delta)
+    if delta == 0:
+        variacao = "sem variação"
+    else:
+        variacao = f"{'queda' if delta < 0 else 'alta'} de {pct_br(abs(delta), 1).replace('%', '')} p.p."
+    if ano_ref >= 2033:
+        frase_2033 = ""
+    elif pct_2033 is not None:
+        frase_2033 = (f"Em 2033, com o sistema pleno (IBS + CBS), a carga chega a "
+                      f"{pct_br(pct_2033, 1)}. ")
+    else:
+        frase_2033 = ("Em 2033, com o sistema pleno (IBS + CBS), a carga atinge o valor "
+                      "indicado no gráfico. ")
     return (
-        f"No regime {melhor.nome}, a carga passa de {atual:.1f}% (sistema atual) "
-        f"para {novo:.1f}% em {ano_ref} ({sinal} de {abs_d:.1f} p.p.). "
-        f"Em 2033, com o sistema pleno (IBS + CBS), a carga atinge o valor indicado no gráfico. "
+        f"No regime {melhor.nome}, a carga passa de {pct_br(atual, 1)} (sistema atual) "
+        f"para {pct_br(novo, 1)} em {ano_ref} ({variacao}). "
+        f"{frase_2033}"
         f"Os valores são estimativas sujeitas à regulamentação do CG-IBS."
     )
 
@@ -2553,6 +2479,14 @@ def _build_pdf(inp: EstudoInput) -> bytes:
     toc = TableOfContents()
     toc.levelStyles = [ST["toc0"], ST["toc1"]]
     toc.dotsMinLevel = 0
+    # linhas mais juntas: com os gráficos novos o sumário ganhou entradas e passava para a página 3
+    toc.tableStyle = TableStyle([
+        ("VALIGN",        (0, 0), (-1, -1), "TOP"),
+        ("RIGHTPADDING",  (0, 0), (-1, -1), 0),
+        ("LEFTPADDING",   (0, 0), (-1, -1), 0),
+        ("TOPPADDING",    (0, 0), (-1, -1), 1),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
+    ])
     story.append(PageBreak())
     story.append(Paragraph("Sumário", ST["toc_title"]))
     story.append(HRFlowable(width="100%", thickness=1, color=BRAND, spaceAfter=8))
@@ -2566,8 +2500,10 @@ def _build_pdf(inp: EstudoInput) -> bytes:
             "Carga tributária total como % do faturamento · valores ilustrativos",
             ST["small"]))
         story.append(Spacer(1, 6))
-        story.append(_bar_chart_comparativo(
-            disponiveis, comp.ano, melhor_key, comp, inp, setor_obj, icms_uf))
+        _g1 = _seguro(grafico_comparativo, disponiveis, comp.ano, melhor_key,
+                      inp.regime_atual, comp, inp, setor_obj, icms_uf)
+        if _g1 is not None:
+            story.append(_g1)
         story.append(Spacer(1, 16))
 
         story.append(Paragraph("2. Evolução da carga ano a ano", ST["h1"]))
@@ -2575,30 +2511,57 @@ def _build_pdf(inp: EstudoInput) -> bytes:
             f"Carga total como % do faturamento, 2026 a 2033 · valores ilustrativos",
             ST["small"]))
         story.append(Spacer(1, 6))
-        story.append(_line_chart_evolucao(
-            disponiveis, comp.ano, melhor_key, comp, inp, setor_obj, icms_uf))
+        _g2 = _seguro(grafico_evolucao, disponiveis, comp.ano, melhor_key,
+                      comp, inp, setor_obj, icms_uf)
+        if _g2 is not None:
+            story.append(_g2)
         story.append(Spacer(1, 4))
         story.append(Paragraph(
             "Faixa azul-clara: ano de referência do estudo.", ST["small"]))
         story.append(Spacer(1, 10))
 
         # Box "Leitura do gráfico"
-        _leitura = _gerar_leitura_grafico(disponiveis, comp.ano, melhor_key)
-        _leitura_t = Table(
-            [[Paragraph(f"<b>Leitura do gráfico:</b> {_leitura}", ST["body"])]],
-            colWidths=[CONTENT_W],
-        )
-        _leitura_t.setStyle(TableStyle([
-            ("BACKGROUND",    (0, 0), (-1, -1), colors.HexColor("#EFF6FF")),
-            ("BOX",           (0, 0), (-1, -1), 0.5, colors.HexColor("#93C5FD")),
-            ("TOPPADDING",    (0, 0), (-1, -1), 8),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
-            ("LEFTPADDING",   (0, 0), (-1, -1), 10),
-            ("RIGHTPADDING",  (0, 0), (-1, -1), 10),
-        ]))
-        story.append(_leitura_t)
+        _melhor_obj = next((r for r in disponiveis if r.regime == melhor_key), None)
+        _p33 = (_seguro(carga_no_ano, _melhor_obj, 2033, comp, inp, setor_obj, icms_uf)
+                if _melhor_obj is not None else None)
+        story.append(_caixa_leitura(
+            ST, _gerar_leitura_grafico(disponiveis, comp.ano, melhor_key, _p33)))
         story.append(PageBreak())
         sec = 3
+
+        # ── Segunda página de gráficos: de onde vem a carga ──────────────────
+        _pg2: list = []
+        _leit2: list[str] = []
+        _g3 = _seguro(grafico_composicao_regimes, disponiveis, comp.ano, melhor_key,
+                      inp.regime_atual, comp, inp, setor_obj, icms_uf)
+        if _g3 is not None:
+            _pg2 += [
+                Paragraph(f"{sec}. Composição da carga por tributo", ST["h1"]),
+                Paragraph(
+                    f"Carga total como % do faturamento, dividida por tributo · "
+                    f"sistema atual e novo sistema em {comp.ano}",
+                    ST["small"]),
+                Spacer(1, 6), _g3[0], Spacer(1, 16),
+            ]
+            _leit2.append(_g3[1])
+            sec += 1
+        _r_melhor = next((r for r in disponiveis if r.regime == melhor_key), disponiveis[0])
+        _g4 = _seguro(grafico_composicao_anual, _r_melhor, comp.ano, comp, inp, setor_obj, icms_uf)
+        if _g4 is not None:
+            _pg2 += [
+                Paragraph(f"{sec}. Evolução da composição da carga ({_r_melhor.nome})", ST["h1"]),
+                Paragraph(
+                    "Carga total como % do faturamento, 2026 a 2033 · "
+                    "faixa azul-clara: ano de referência do estudo",
+                    ST["small"]),
+                Spacer(1, 6), _g4[0], Spacer(1, 10),
+            ]
+            _leit2.append(_g4[1])
+            sec += 1
+        if _pg2:
+            story.extend(_pg2)
+            story.append(_caixa_leitura(ST, "<br/>".join(_leit2)))
+            story.append(PageBreak())
     else:
         sec = 1
 
@@ -2820,6 +2783,14 @@ def _build_pdf(inp: EstudoInput) -> bytes:
         Paragraph(f"{sec}. Variação: Sistema Atual x Novo Sistema", ST["h1"]),
     ]))
     story.append(t_v)
+    if disponiveis and comp.valor_base > 0:
+        _gv = _seguro(grafico_impacto_reforma, disponiveis, inp.regime_atual, comp, inp)
+        if _gv is not None:
+            story.append(Spacer(1, 8))
+            story.append(_bloco_grafico(
+                ST, f"Impacto anual da reforma em cada regime ({comp.ano} contra o sistema atual)", _gv,
+                f"Estimativa anual sobre o faturamento de {brl(inp.faturamento_anual)}, a mesma "
+                "da coluna Econ./Ano est. da tabela."))
     if disponiveis:
         _sorted_var = sorted(disponiveis, key=lambda x: x.diferenca or 0)
         _mv = _sorted_var[0]
@@ -2891,6 +2862,16 @@ def _build_pdf(inp: EstudoInput) -> bytes:
             ("LINEBEFORE", (0, 0), (0, -1), 3, NAVY),
         ]))
         story.append(dest_t)
+        _gm = _seguro(grafico_economia_migracao, disponiveis, inp.regime_atual, comp, inp)
+        if _gm is not None:
+            story.append(Spacer(1, 8))
+            story.append(_bloco_grafico(
+                ST,
+                f"Economia anual ao mudar de regime, em relação ao {_gm[1]}",
+                _gm[0],
+                f"Novo sistema em {comp.ano}, sobre o faturamento de {brl(inp.faturamento_anual)}. "
+                + ("A referência é o regime atual da empresa." if _gm[2]
+                   else "A referência é o regime de maior carga entre os comparados.")))
         if eco_anual > 0:
             _atual_obj_dest = next((r for r in disponiveis if r.regime == inp.regime_atual), None)
             if _atual_obj_dest and inp.regime_atual != melhor_key:
@@ -3253,23 +3234,28 @@ def _build_pdf(inp: EstudoInput) -> bytes:
         sec += 1
 
     # ── ASSINATURA, sempre ao final de tudo ────────────────────────────────
-    story.append(Spacer(1, 14))
-    story.append(HRFlowable(width="100%", thickness=0.5, color=INK_100, spaceAfter=8))
-    story.append(Paragraph(
-        "Este estudo tem carater informativo e foi elaborado com base nos dados fornecidos "
-        "e na legislacao vigente na data de emissão. Nao substitui a análise individualizada "
-        "do contador responsavel. Decisões de mudança de regime tributário devem ser validadas "
-        "por profissional habilitado antes de qualquer comunicação a Receita Federal.",
-        ST["disclaimer"]))
-    story.append(Spacer(1, 14))
-    story.append(Paragraph("______________________________", ST["body"]))
+    # Tudo num KeepTogether: com os gráficos o fecho cai perto do fim da página e a
+    # linha de assinatura ficava numa página e o nome do contador na seguinte.
+    fecho = [
+        Spacer(1, 14),
+        HRFlowable(width="100%", thickness=0.5, color=INK_100, spaceAfter=8),
+        Paragraph(
+            "Este estudo tem carater informativo e foi elaborado com base nos dados fornecidos "
+            "e na legislacao vigente na data de emissão. Nao substitui a análise individualizada "
+            "do contador responsavel. Decisões de mudança de regime tributário devem ser validadas "
+            "por profissional habilitado antes de qualquer comunicação a Receita Federal.",
+            ST["disclaimer"]),
+        Spacer(1, 14),
+        Paragraph("______________________________", ST["body"]),
+    ]
     if inp.contador_nome:
-        story.append(Paragraph(inp.contador_nome, ST["body"]))
+        fecho.append(Paragraph(inp.contador_nome, ST["body"]))
         if inp.contador_crc:
-            story.append(Paragraph(f"CRC {inp.contador_crc}", ST["small"]))
+            fecho.append(Paragraph(f"CRC {inp.contador_crc}", ST["small"]))
     else:
-        story.append(Paragraph("Conflex Contabilidade", ST["body"]))
-        story.append(Paragraph(f"Data: {today}", ST["small"]))
+        fecho.append(Paragraph("Conflex Contabilidade", ST["body"]))
+        fecho.append(Paragraph(f"Data: {today}", ST["small"]))
+    story.append(KeepTogether(fecho))
 
     doc.multiBuild(story, onFirstPage=on_page, onLaterPages=on_page)
     return buf.getvalue()
