@@ -30,13 +30,21 @@ def _sufixo_cenario(mc) -> str:
     return f" (cenário: {_esc(rotulo)})" if rotulo else ""
 
 
+_MENOS = "\u2212"   # sinal de menos real (U+2212), o mesmo de _sinal_br e _pp
+
+
 def _br(x: float) -> str:
-    s = f"{x:,.2f}".replace(",", "§").replace(".", ",").replace("§", ".")
-    return f"R$ {s}"
+    """Valor em reais no padrão brasileiro; negativo sai como −R$ 0,98 (e nunca como "R$ -0,98" ou "-0,00")."""
+    neg = round(x, 2) < 0
+    s = f"{abs(x):,.2f}".replace(",", "§").replace(".", ",").replace("§", ".")
+    return f"{_MENOS if neg else ''}R$ {s}"
 
 
 def _n(x: float, dec: int = 2) -> str:
-    return f"{x:,.{dec}f}".replace(",", "§").replace(".", ",").replace("§", ".")
+    """Número no padrão brasileiro (milhar com ponto, decimal com vírgula); negativo com sinal de menos real."""
+    neg = round(x, dec) < 0
+    s = f"{abs(x):,.{dec}f}".replace(",", "§").replace(".", ",").replace("§", ".")
+    return (_MENOS if neg else "") + s
 
 
 def _pct(x: float) -> str:
@@ -71,13 +79,13 @@ def _fmt_ref_pct(frac: float) -> str:
 
 _RE_RS_MILHAR_EN = re.compile(r"(R\$\s?)(\d{1,3}(?:,\d{3})+)(?![\d,])")    # R$ 62,100 -> R$ 62.100
 _RE_RS_DECIMAL_PONTO = re.compile(r"(R\$\s?)(\d+)\.(\d{2})(?![\d.])")       # R$ 81.05 -> R$ 81,05
-_RE_PCT_DECIMAL_PONTO = re.compile(r"(?<![\w.,])(\d+)\.(\d+)(?=\s?%)")      # 10.5% -> 10,5%
+_RE_PCT_DECIMAL_PONTO = re.compile(r"(?<![\w.,])(\d+)\.(\d+)(?=\s?(?:%|p\.p\.))")  # 10.5% -> 10,5%; 0.1 p.p. -> 0,1 p.p.
 
 
 def _ptbr(texto) -> str:
     """
     Normaliza para o padrão brasileiro os números das frases que vêm do motor de cálculo
-    (que mistura vírgula e ponto decimal): "0.65%" -> "0,65%", "R$ 62,100" -> "R$ 62.100".
+    (que mistura vírgula e ponto decimal): "0.65%" -> "0,65%", "0.1 p.p." -> "0,1 p.p.", "R$ 62,100" -> "R$ 62.100".
     Só deve ser aplicado a textos do motor; os valores já formatados em pt-BR passam sem alteração.
     """
     if not texto:

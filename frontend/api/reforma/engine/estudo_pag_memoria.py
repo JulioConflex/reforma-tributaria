@@ -387,9 +387,12 @@ def _tabela_cem(dados, rg: str) -> str:
         desp = ent.despesas_mensais / dados.valor * 100
         linhas += f'<tr><td style="{_TD}color:#6B7592">Despesas informadas</td>' + "".join(
             f'<td style="{_TD}text-align:right;color:#6B7592;font-variant-numeric:tabular-nums">R$ {_esc(_n(desp))}</td>' for _ in periodos) + '</tr>'
+        def _cor_sobra(k: str) -> str:
+            # sobra negativa (tributos e despesas maiores que o faturamento) em vermelho, nunca em verde
+            return "#C0392B" if 100 - tot[k] - desp < 0 else "#1A6B3C"
         linhas += (
             f'<tr><td style="{_TD}font-weight:700;color:#1A6B3C">Sobra para a empresa</td>'
-            + "".join(f'<td style="{_TD}text-align:right;font-weight:700;color:#1A6B3C;font-variant-numeric:tabular-nums">R$ {_esc(_n(100 - tot[k] - desp))}</td>' for k, _ in periodos)
+            + "".join(f'<td style="{_TD}text-align:right;font-weight:700;color:{_cor_sobra(k)};font-variant-numeric:tabular-nums">{_esc(_br(100 - tot[k] - desp))}</td>' for k, _ in periodos)
             + '</tr>'
         )
     return (

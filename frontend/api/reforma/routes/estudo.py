@@ -5,6 +5,7 @@ from fastapi.responses import Response
 from pydantic import BaseModel, Field
 from typing import Optional
 from ..models.schemas import SimulacaoInput
+from ..engine.estudo_base import _ptbr
 from ..engine.estudo_dados import montar_dados
 from ..engine.gerador_estudo import gerar_html_estudo
 from .recomendacao import _CREDITO_POR_REGIME
@@ -34,7 +35,8 @@ def gerar_estudo(req: GerarEstudoRequest):
     try:
         dados = montar_dados(req.input_data, req.credito_manual, _CREDITO_POR_REGIME)
     except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        # as mensagens do motor trazem valores como "R$ 12,000,000"; aqui vão para a tela do usuário
+        raise HTTPException(status_code=400, detail=_ptbr(str(e)))
 
     html = gerar_html_estudo(req.empresa_nome, dados,
                              contador_nome=req.contador_nome,

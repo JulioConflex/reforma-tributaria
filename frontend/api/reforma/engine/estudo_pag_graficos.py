@@ -308,16 +308,16 @@ def _grafico_cem_reais(dados) -> str:
                 "segmentos": [("trib", t), ("ic", ic), ("desp", desp), ("sobra", max(sobra, 0.0))],
             })
     svg = svg_composicao(
-        linhas, familias, uid="g6", fmt=lambda v: f"R$ {v:.2f}".replace(".", ","), margem_esq=150.0,
+        linhas, familias, uid="g6", fmt=_br, margem_esq=150.0,
     )
     rp = dados.principal
     frases = [
-        f'No {_esc(_lbl(rp))}, de cada R$ 100 faturados sobram R$ {sobra_info[(rp, "hoje")]:.2f}'.replace(".", ",")
-        + f' hoje e R$ {sobra_info[(rp, "ref")]:.2f}'.replace(".", ",") + f' em {dados.ano}, depois de tributos e despesas.'
+        f'No {_esc(_lbl(rp))}, de cada R$ 100 faturados sobram {_br(sobra_info[(rp, "hoje")])}'
+        + f' hoje e {_br(sobra_info[(rp, "ref")])}' + f' em {dados.ano}, depois de tributos e despesas.'
     ]
     if melhor != rp:
         frases.append(
-            f'No {_esc(_lbl(melhor))}, em {dados.ano}, sobrariam R$ {sobra_info[(melhor, "ref")]:.2f}'.replace(".", ",")
+            f'No {_esc(_lbl(melhor))}, em {dados.ano}, sobrariam {_br(sobra_info[(melhor, "ref")])}'
             + ' de cada R$ 100.'
         )
     if any(v < 0 for v in sobra_info.values()):
