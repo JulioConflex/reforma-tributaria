@@ -133,7 +133,10 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
         empresa_nome: pdfForm.razao_social || "Empresa",
         contador_nome: pdfForm.contador_nome || undefined,
         contador_crc: pdfForm.contador_crc || undefined,
+        // Mesma regra de crédito da comparação na tela: o estudo impresso traz a recomendação que o usuário viu.
+        credito_manual: creditoModo === "personalizado",
         input_data: {
+          config_overrides: configOverrides,
           valor: parseBRL(valor),
           regime,
           setor_id: setorId,
