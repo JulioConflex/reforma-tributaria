@@ -9,7 +9,7 @@ from __future__ import annotations
 from .estudo_base import _esc, _br, _pct, _wrap, _sec, _C_SRC, _ptbr, REGIME_LABEL
 from .estudo_dados import ANO_PLENO, trechos_melhor
 from .estudo_graficos import rs_inteiro
-from .estudo_textos import frase_sensibilidade
+from .estudo_textos import frase_sensibilidade, aviso_regime_especifico, regime_planos_saude, FRASE_ALERTA_REGIME_ESPECIFICO
 
 
 def _lbl(rg: str) -> str:
@@ -221,23 +221,43 @@ def _passos(dados) -> list:
     rp, rb = dados.regimes[principal], dados.regimes[best]
     best_lbl = _lbl(best)
     sobe = (rb.carga_novo - rp.carga_atual) > 0
+    saude = regime_planos_saude(rp.setor)
     passos: list = []
     if best != principal:
         passos.append(f"Avalie a migração para o {best_lbl} antes de 2027, quando entra a CBS. Em regra, a mudança de regime só produz efeito a partir do início do ano-calendário seguinte.")
     else:
         passos.append(f"Mantenha o {best_lbl} como regime atual: nenhuma mudança de regime é necessária por ora.")
-    if best == "lucro_real":
+    if saude:
         passos.append(
-            "Certifique-se de que todos os pagamentos são comprovados por NF-e: as deduções de PIS/COFINS (e futuramente de CBS/IBS) exigem "
-            "documentação fiscal completa. Pagamentos sem nota fiscal são acrescidos à base de cálculo do IRPJ/CSLL."
+            "Acompanhe a apuração mensal em base de caixa: o IBS e a CBS incidem sobre os prêmios e contraprestações efetivamente recebidos, "
+            "menos os custos assistenciais e demais deduções efetivamente pagos (Art. 235). Pagamentos acima dos recebimentos geram base "
+            "negativa, compensável nas bases positivas dos 5 anos seguintes, sem atualização (Art. 301)."
         )
+    if best == "lucro_real":
+        if saude:
+            passos.append(
+                "Certifique-se de que todos os pagamentos são comprovados por documento fiscal idôneo: o crédito de CBS/IBS sobre as compras "
+                "e a dedução do custo assistencial da base exigem documentação completa. Pagamentos sem nota fiscal são acrescidos à base "
+                "de cálculo do IRPJ/CSLL."
+            )
+        else:
+            passos.append(
+                "Certifique-se de que todos os pagamentos são comprovados por NF-e: as deduções de PIS/COFINS (e futuramente de CBS/IBS) exigem "
+                "documentação fiscal completa. Pagamentos sem nota fiscal são acrescidos à base de cálculo do IRPJ/CSLL."
+            )
         if best != principal:
             passos.append(
                 "Analise o histórico trimestral de resultado antes de protocolar a mudança: o Lucro Real compensa principalmente quando há prejuízo "
                 "contábil consistente em pelo menos três trimestres, pois o retorno ao lucro pode tornar a mudança desvantajosa."
             )
     passos.append("Adapte os sistemas de emissão de NF-e para o destaque separado de CBS e IBS (obrigatório a partir de 2026).")
-    passos.append("Implemente controle de fornecedores para aproveitar os créditos de CBS/IBS sobre as compras: quanto maior o crédito, menor a carga.")
+    if saude:
+        passos.append(
+            "Implemente controle de fornecedores para aproveitar os créditos de CBS/IBS sobre as compras operacionais (não há crédito sobre o "
+            "custo assistencial, já deduzido da base: Art. 303): quanto maior o crédito, menor a carga."
+        )
+    else:
+        passos.append("Implemente controle de fornecedores para aproveitar os créditos de CBS/IBS sobre as compras: quanto maior o crédito, menor a carga.")
     if sobe:
         passos.append(
             "Revise os contratos com clientes: o CBS e o IBS são cobrados 'por fora' (calculados sobre o valor da operação), diferente do ISS atual; "
@@ -257,9 +277,13 @@ def _pontos_atencao(dados) -> list:
     lr = dados.regimes.get("lucro_real")
     if lr is not None and not lr.ic_estimavel:
         pts.append(("Despesas não informadas", "Sem as despesas mensais o IRPJ/CSLL do Lucro Real não foi estimado, o que favorece esse regime na comparação."))
+    aviso = aviso_regime_especifico(dados)
+    if aviso:
+        pts.append(("Regime específico", f"{aviso[0]}. {aviso[1]}"))
     alertas = []
     for rg, rgd in dados.regimes.items():
-        if rgd.res.alerta and rgd.res.alerta not in alertas:
+        # o alerta do regime específico já saiu acima, em linguagem de cliente
+        if rgd.res.alerta and rgd.res.alerta not in alertas and not (aviso and FRASE_ALERTA_REGIME_ESPECIFICO in rgd.res.alerta):
             alertas.append(rgd.res.alerta)
     for a in alertas[:1]:
         pts.append(("Valores projetados", _ptbr(a).replace("⚠️", "").strip()))

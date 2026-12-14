@@ -16,7 +16,9 @@ from .estudo_base import (  # noqa: F401  (alguns nomes são reexportados para a
     _hdr, _ftr, _wrap, _sec, _titulo_simples, numerar, TOK_PG,
 )
 from .estudo_dados import trechos_melhor
-from .estudo_textos import _txt_credito
+from .estudo_textos import (
+    _txt_credito, aviso_regime_especifico, regime_planos_saude, nota_credito_planos_saude, CREDITO_PLANOS_SAUDE,
+)
 from .estudo_pag_graficos import p_graficos
 from .estudo_pag_cenarios import p_cenarios_credito
 from .estudo_pag_memoria import p_memoria
@@ -147,6 +149,21 @@ def _p2_sumario(empresa: str, secoes: list) -> str:
     return _wrap(body, empresa)
 
 
+def _aviso_regime_especifico_html(dados) -> str:
+    """Aviso, no Resumo, de que o setor tem regime específico que o estudo não reproduz por inteiro (ex.: planos de saúde)."""
+    aviso = aviso_regime_especifico(dados)
+    if not aviso:
+        return ""
+    titulo, texto = aviso
+    return (
+        f'<div style="background:#FFF4E5;border:1px solid #F5C77E;border-left:4px solid #E8A838;border-radius:8px;padding:10px 14px">'
+        f'<div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9A6B00;margin-bottom:3px">'
+        f'Atenção: regime específico</div>'
+        f'<div style="font-size:10px;color:#6B5700;line-height:1.6"><strong>{_esc(titulo)}.</strong> {_esc(texto)}</div>'
+        f'</div>'
+    )
+
+
 def _p3_metricas(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict, dados) -> str:
     regime_atual = REGIME_LABEL.get(r.regime, r.regime)
     regime_cor = REGIME_COLOR.get(r.regime, "#0A2540")
@@ -273,7 +290,7 @@ def _p3_metricas(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict,
             f'</div>'
         )
 
-    body = _sec("resumo", "Resumo Executivo", f"Regime: {regime_atual} · Setor: {r.setor_nome} · Ano de referência: {r.ano}") + intro + kpi_row + regime_cards + bloco_principais_conclusoes(dados) + mc_note + perf_html
+    body = _sec("resumo", "Resumo Executivo", f"Regime: {regime_atual} · Setor: {r.setor_nome} · Ano de referência: {r.ano}") + intro + _aviso_regime_especifico_html(dados) + kpi_row + regime_cards + bloco_principais_conclusoes(dados) + mc_note + perf_html
     return _wrap(body, empresa)
 
 
@@ -847,7 +864,44 @@ def _p13_reforma(empresa: str) -> str:
     return _wrap(body, empresa)
 
 
-def _p14_credito(empresa: str, today: str, contador_nome: Optional[str] = None, contador_crc: Optional[str] = None) -> str:
+_CREDITO_GERA_PADRAO = [
+    'Aquisição de <strong style="color:#0A2540">insumos tributados</strong> com CBS/IBS',
+    'Serviços contratados <strong style="color:#0A2540">ligados à atividade-fim</strong>',
+    'Locação de imóveis para uso operacional',
+    'Equipamentos e tecnologia utilizados na prestação do serviço',
+    'Software e licenças de uso profissional',
+    'Telecomunicações ligadas à atividade',
+]
+_CREDITO_NAO_GERA_PADRAO = [
+    'Folha de pagamento e encargos sociais (CPP)',
+    'Pró-labore de sócios',
+    'Despesas <strong style="color:#0A2540">não ligadas à atividade-fim</strong>',
+    'Consumo pessoal dos sócios / administradores',
+    'Operações imunes ou isentas de CBS/IBS',
+    'Serviços adquiridos de contribuintes do Simples Nacional',
+]
+
+
+def _itens_credito(itens: list) -> str:
+    """Linhas de uma coluna da página de crédito (a última não leva divisória)."""
+    n = len(itens)
+    return "\n".join(
+        f'        <div style="padding:8px 12px{";border-bottom:1px solid #F0F3F8" if i < n - 1 else ""}">{txt}</div>'
+        for i, txt in enumerate(itens)
+    )
+
+
+def _p14_credito(empresa: str, today: str, contador_nome: Optional[str] = None, contador_crc: Optional[str] = None,
+                 setor: Optional[dict] = None) -> str:
+    saude = regime_planos_saude(setor)
+    gera = CREDITO_PLANOS_SAUDE["gera"] if saude else _CREDITO_GERA_PADRAO
+    nao_gera = CREDITO_PLANOS_SAUDE["nao_gera"] if saude else _CREDITO_NAO_GERA_PADRAO
+    nota_setor = "\n" + (
+        f'<div style="background:#F5F7FC;border:1px solid #DCE3EF;border-radius:8px;padding:12px 16px">'
+        f'<div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#334E6E;margin-bottom:5px">'
+        f'{_esc(CREDITO_PLANOS_SAUDE["nota_titulo"])}</div>'
+        f'<div style="font-size:10px;color:#3D4559;line-height:1.65">{_esc(nota_credito_planos_saude(setor))}</div></div>'
+    ) if saude else ""
     body = (
         _sec("credito", "Direito a Crédito de CBS e IBS", "O que gera e o que não gera crédito, conforme LC 214/2025") +
         f'''<div style="display:flex;gap:12px">
@@ -856,12 +910,7 @@ def _p14_credito(empresa: str, today: str, contador_nome: Optional[str] = None, 
     <div style="border:1px solid #B6E0C8;border-radius:8px;overflow:hidden">
       <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#2E7D52;padding:7px 12px;background:#EDF7F2;border-bottom:1px solid #B6E0C8">Operações que geram crédito</div>
       <div style="font-size:11px;color:#3D4559;line-height:1.5">
-        <div style="padding:8px 12px;border-bottom:1px solid #F0F3F8">Aquisição de <strong style="color:#0A2540">insumos tributados</strong> com CBS/IBS</div>
-        <div style="padding:8px 12px;border-bottom:1px solid #F0F3F8">Serviços contratados <strong style="color:#0A2540">ligados à atividade-fim</strong></div>
-        <div style="padding:8px 12px;border-bottom:1px solid #F0F3F8">Locação de imóveis para uso operacional</div>
-        <div style="padding:8px 12px;border-bottom:1px solid #F0F3F8">Equipamentos e tecnologia utilizados na prestação do serviço</div>
-        <div style="padding:8px 12px;border-bottom:1px solid #F0F3F8">Software e licenças de uso profissional</div>
-        <div style="padding:8px 12px">Telecomunicações ligadas à atividade</div>
+{_itens_credito(gera)}
       </div>
     </div>
   </div>
@@ -870,16 +919,11 @@ def _p14_credito(empresa: str, today: str, contador_nome: Optional[str] = None, 
     <div style="border:1px solid #F4B8B8;border-radius:8px;overflow:hidden">
       <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#9B1C1C;padding:7px 12px;background:#FEF0F0;border-bottom:1px solid #F4B8B8">Operações sem direito a crédito</div>
       <div style="font-size:11px;color:#3D4559;line-height:1.5">
-        <div style="padding:8px 12px;border-bottom:1px solid #F0F3F8">Folha de pagamento e encargos sociais (CPP)</div>
-        <div style="padding:8px 12px;border-bottom:1px solid #F0F3F8">Pró-labore de sócios</div>
-        <div style="padding:8px 12px;border-bottom:1px solid #F0F3F8">Despesas <strong style="color:#0A2540">não ligadas à atividade-fim</strong></div>
-        <div style="padding:8px 12px;border-bottom:1px solid #F0F3F8">Consumo pessoal dos sócios / administradores</div>
-        <div style="padding:8px 12px;border-bottom:1px solid #F0F3F8">Operações imunes ou isentas de CBS/IBS</div>
-        <div style="padding:8px 12px">Serviços adquiridos de contribuintes do Simples Nacional</div>
+{_itens_credito(nao_gera)}
       </div>
     </div>
   </div>
-</div>
+</div>{nota_setor}
 <div style="border:1px solid #DCE3EF;border-radius:8px;padding:12px 16px">
   <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#9BA8C2;margin-bottom:5px">Nota de Responsabilidade</div>
   <div style="font-size:9px;color:#6B7592;line-height:1.65">Este estudo foi elaborado com base na legislação tributária vigente e na LC 214/2025. As alíquotas de CBS ({_ref_txt(_ref_plena()[0])}) e IBS ({_ref_txt(_ref_plena()[1])}) são provisórias e sujeitas a alteração. As projeções são estimativas para fins de planejamento e não constituem garantia de resultado. A decisão sobre alteração de regime deve ser precedida de análise contábil e jurídica específica.</div>
@@ -935,7 +979,7 @@ def gerar_html_estudo(
         *p_memoria(empresa_nome, dados),
         _p12_cronograma(empresa_nome),
         _p13_reforma(empresa_nome),
-        _p14_credito(empresa_nome, today, contador_nome, contador_crc),
+        _p14_credito(empresa_nome, today, contador_nome, contador_crc, dados.regimes[dados.principal].setor),
     ]
     numeradas, secoes = numerar(paginas)
     numeradas[1] = _p2_sumario(empresa_nome, secoes).replace(TOK_PG, "2")
