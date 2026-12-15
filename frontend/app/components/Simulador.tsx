@@ -5,6 +5,7 @@ import type { Setor, SimulacaoResult } from "./types";
 import { REGIMES, UFS, API } from "./types";
 import { FieldLabel, SelectField, CurrencyField, parseBRL, mensagemErro } from "./ui";
 import AvisoSetor from "./AvisoSetor";
+import CamposOperadora, { baseMargem, aceitaCooperativa } from "./CamposOperadora";
 import SeletorCenario, { campoCenario, reducaoEfetiva } from "./CenarioReducao";
 import TooltipGlossario from "./TooltipGlossario";
 import Header, { type Aba } from "./Header";
@@ -64,6 +65,9 @@ export default function Simulador() {
   const [faturamentoMensal, setFaturamentoMensal] = useState("");
   const [despesasMensais, setDespesasMensais] = useState("");
   const [issManual, setIssManual] = useState("");
+  // Operadoras de planos de saúde: eventos pagos (base do IBS/CBS pela margem) e marca de cooperativa
+  const [eventosPagos, setEventosPagos] = useState("");
+  const [cooperativa, setCooperativa] = useState(false);
 
   // Carrega setores
   useEffect(() => {
@@ -121,6 +125,8 @@ export default function Simulador() {
   const mostrarFatorR =
     regime === "simples_nacional" && setor?.anexo_simples === "FATOR_R";
   const mostrarLucroReal = regime === "lucro_real";
+  const operadoraMargem = baseMargem(setor);
+  const operadoraCooperativa = aceitaCooperativa(setor) && cooperativa;
   const mostrarISS =
     setor?.tipo === "servico" &&
     regime !== "simples_nacional" &&
@@ -135,7 +141,7 @@ export default function Simulador() {
     }, 280);
     return () => clearTimeout(handler);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [valor, regime, setorId, cenario, uf, ano, credito, pisCofinsRegime, faturamento, folhaPagamento, faturamentoMensal, despesasMensais, issManual, setores, aba]);
+  }, [valor, regime, setorId, cenario, uf, ano, credito, pisCofinsRegime, faturamento, folhaPagamento, faturamentoMensal, despesasMensais, issManual, eventosPagos, cooperativa, setores, aba]);
 
   const simular = async () => {
     if (meiBloqueado) return;
@@ -166,6 +172,10 @@ export default function Simulador() {
         if (!isNaN(issVal) && issVal >= 0 && issVal <= 5) {
           body.aliquota_iss = issVal / 100;
         }
+      }
+      if (operadoraMargem) {
+        if (parseBRL(eventosPagos) > 0) body.eventos_pagos_mensais = parseBRL(eventosPagos);
+        if (operadoraCooperativa) body.cooperativa = true;
       }
       Object.assign(body, campoCenario(setor, cenario));
       body.config_overrides = configOverrides;
@@ -207,6 +217,8 @@ export default function Simulador() {
               faturamentoMensal={faturamentoMensal} setFaturamentoMensal={setFaturamentoMensal}
               despesasMensais={despesasMensais} setDespesasMensais={setDespesasMensais}
               issManual={issManual} setIssManual={setIssManual}
+              eventosPagos={eventosPagos} setEventosPagos={setEventosPagos}
+              cooperativa={cooperativa} setCooperativa={setCooperativa}
               setores={setores}
               mostrarFatorR={mostrarFatorR}
               mostrarLucroReal={mostrarLucroReal}
@@ -334,6 +346,8 @@ interface FormPanelProps {
   faturamentoMensal: string; setFaturamentoMensal: (v: string) => void;
   despesasMensais: string; setDespesasMensais: (v: string) => void;
   issManual: string; setIssManual: (v: string) => void;
+  eventosPagos: string; setEventosPagos: (v: string) => void;
+  cooperativa: boolean; setCooperativa: (v: boolean) => void;
   setores: Setor[];
   mostrarFatorR: boolean;
   mostrarLucroReal: boolean;
@@ -456,7 +470,7 @@ function FormPanel(p: FormPanelProps) {
               Redução setorial de {(reducaoEfetiva(p.setor, p.cenario) * 100).toFixed(0)}%
             </div>
           )}
-          {p.setorId === "operadoras_planos_saude_odontologicos" && <AlertaOperadoraANS />}
+          {p.setorId === "operadoras_planos_saude_odontologicos" && <AlertaOperadoraANS comCampos />}
         </div>
         <div>
           <FieldLabel>UF</FieldLabel>
@@ -467,6 +481,12 @@ function FormPanel(p: FormPanelProps) {
       </div>
 
       <SeletorCenario setor={p.setor} value={p.cenario} onChange={p.setCenario} className="mb-5" />
+
+      <CamposOperadora
+        setor={p.setor}
+        eventos={p.eventosPagos} setEventos={p.setEventosPagos}
+        cooperativa={p.cooperativa} setCooperativa={p.setCooperativa}
+      />
 
       {showSimples && (
         <div className="mb-5 anim-in">
@@ -574,11 +594,22 @@ function FormPanel(p: FormPanelProps) {
   );
 }
 
-export function AlertaOperadoraANS() {
+/** `comCampos`: a tela tem o campo de eventos pagos, então o aviso manda usá-lo em vez de digitar a margem. */
+export function AlertaOperadoraANS({ comCampos = false }: { comCampos?: boolean }) {
   return (
     <div className="mt-2.5 rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-3 text-[12px] text-amber-800 leading-snug">
       <strong className="font-semibold">Regime específico ANS (Arts. 234-238 LC 214/2025):</strong>{" "}
-      a base real de cálculo é a <strong>margem</strong> (prêmios recebidos − sinistros − despesas assistenciais), não o faturamento bruto.
+      {comCampos ? (
+        <>
+          a base de IBS e CBS é a <strong>margem em caixa</strong> (contraprestações recebidas − eventos pagos e demais deduções do Art. 235).
+          Informe os <strong>eventos pagos</strong> no campo abaixo para o cálculo usar a margem; sem eles, a alíquota incide sobre todo o valor informado.
+          PIS, COFINS, ISS e IRPJ/CSLL seguem sobre o valor informado.
+        </>
+      ) : (
+        <>
+          a base real de cálculo é a <strong>margem</strong> (prêmios recebidos − sinistros − despesas assistenciais), não o faturamento bruto.
+        </>
+      )}{" "}
       O crédito de IBS/CBS é <strong>amplo sobre compras operacionais</strong>, mas <strong>vedado sobre sinistros e despesas assistenciais</strong> já deduzidos da base.
       Os valores abaixo são orientativos, consulte seu contador para o cálculo exato.
     </div>

@@ -10,6 +10,7 @@ from .estudo_base import _esc, _br, _pct, _wrap, _sec, _C_SRC, _ptbr, REGIME_LAB
 from .estudo_dados import ANO_PLENO, trechos_melhor
 from .estudo_graficos import rs_inteiro
 from .estudo_textos import frase_sensibilidade, aviso_regime_especifico, regime_planos_saude, FRASE_ALERTA_REGIME_ESPECIFICO
+from .operadoras import PASSO_COOPERATIVA
 
 
 def _lbl(rg: str) -> str:
@@ -233,6 +234,8 @@ def _passos(dados) -> list:
             "menos os custos assistenciais e demais deduções efetivamente pagos (Art. 235). Pagamentos acima dos recebimentos geram base "
             "negativa, compensável nas bases positivas dos 5 anos seguintes, sem atualização (Art. 301)."
         )
+    if saude and rp.res.memoria_calculo and rp.res.memoria_calculo.cooperativa:
+        passos.append(PASSO_COOPERATIVA)
     if best == "lucro_real":
         if saude:
             passos.append(

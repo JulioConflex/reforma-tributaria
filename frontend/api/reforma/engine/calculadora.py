@@ -8,6 +8,9 @@ from .regras import (
     SUBLIMITE_SIMPLES,
     FATOR_R_THRESHOLD,
 )
+from .operadoras import (
+    base_por_margem, eventos_do_setor, cooperativa_do_setor, alerta_margem, NOTA_COOPERATIVA,
+)
 from ..models.schemas import (
     DetalheTributo, ResultadoSistema,
     SimulacaoInput, SimulacaoOutput,
@@ -225,6 +228,7 @@ def calcular_sistema_novo(
     pis_cofins_regime: str | None = None,
     _cron: dict | None = None,
     _icms_uf: float | None = None,
+    eventos_pagos: float = 0.0,
 ) -> ResultadoSistema:
     detalhes: list[DetalheTributo] = []
     cron = _cron if _cron is not None else get_cronograma(ano)
@@ -354,7 +358,10 @@ def calcular_sistema_novo(
         ))
 
     # 2) Base "por fora" do IBS/CBS = valor da operação − tributos que saem da base.
-    base_consumo = max(0.0, valor - (pis + cofins + icms_valor + iss_valor))
+    #    Planos de saúde (Art. 235): a base é a margem, então os eventos pagos também saem dela.
+    eventos = eventos_do_setor(setor, eventos_pagos)
+    base_bruta = valor - eventos - (pis + cofins + icms_valor + iss_valor)
+    base_consumo = max(0.0, base_bruta)
     base_fmt = _br(base_consumo)
     # Em 2026, CBS/IBS de teste são simbólicos (compensados com PIS/COFINS) → informativos, fora do total.
     simbolico = (ano == 2026)
@@ -363,14 +370,27 @@ def calcular_sistema_novo(
     # Ordem lógica: deduções da base primeiro, para que o cliente veja como a base foi formada
     # antes de ver os tributos que incidem sobre ela.
     detalhes.extend(det_antigos)
-    if det_antigos:
-        partes = " − ".join(f"R$ {_br(d.valor)}" for d in det_antigos)
+    if det_antigos or eventos > 0:
+        deducoes = []
+        if eventos > 0:
+            deducoes.append(f"R$ {_br(eventos)} (eventos pagos, Art. 235, II)")
+        deducoes.extend(f"R$ {_br(d.valor)}" for d in det_antigos)
+        resultado_base = f"R$ {base_fmt}"
+        if base_bruta < 0:
+            resultado_base += " (os eventos superam a receita do mês: base negativa, sem CBS/IBS no mês; o saldo é compensável em até 5 anos, Art. 301)"
+        if eventos > 0:
+            base_legal_base = (
+                "LC 214/2025, Art. 235 (base dos planos de saúde: recebimentos menos eventos pagos) e Art. 12, §2º "
+                "(IBS/CBS por fora; ICMS, ISS, PIS e COFINS ficam fora da base de 2026 a 2032)"
+            )
+        else:
+            base_legal_base = "LC 214/2025, Art. 12, §2º, I e V: IBS/CBS por fora; ICMS, ISS, PIS e COFINS ficam fora da base de 2026 a 2032"
         detalhes.append(_detalhe(
             "Base de cálculo CBS/IBS",
             0.0,
             base_consumo,
-            "LC 214/2025, Art. 12, §2º, I e V: IBS/CBS por fora; ICMS, ISS, PIS e COFINS ficam fora da base de 2026 a 2032",
-            formula=f"R$ {_br(valor)} (operação) − {partes} = R$ {base_fmt}",
+            base_legal_base,
+            formula=f"R$ {_br(valor)} (operação) − {' − '.join(deducoes)} = {resultado_base}",
             informativo=True,
             separador=True,
         ))
@@ -406,7 +426,7 @@ def calcular_sistema_novo(
     # IS compõe a base de CBS/IBS: não consta das exclusões do Art. 12, §2º (LC 214/2025)
     base_cbs_ibs = base_consumo + is_valor
     base_cbs_ibs_fmt = _br(base_cbs_ibs)
-    nota_is = " incl. IS" if is_valor > 0 else ""
+    nota_is = (" líquida dos eventos pagos" if eventos > 0 else "") + (" incl. IS" if is_valor > 0 else "")
 
     # 4) CBS e IBS, calculados sobre a base "por fora" que inclui IS quando aplicável.
     cbs_pp = cron.get("cbs_reducao_transicao_pp", 0.0)
@@ -432,7 +452,7 @@ def calcular_sistema_novo(
         ibs_fator = cron.get("ibs_fator", 0.0)
         if simbolico:
             nome_ibs = "IBS (simbólico em 2026, compensado)"
-            formula_ibs = f"R$ {base_cbs_ibs_fmt} (base por fora) × {cron['ibs_percentual']*100:.1f}% (IBS ref.){red_txt}{cred_txt} = R$ {_br(ibs_valor)}{nota_simb}"
+            formula_ibs = f"R$ {base_cbs_ibs_fmt} (base por fora{nota_is}) × {cron['ibs_percentual']*100:.1f}% (IBS ref.){red_txt}{cred_txt} = R$ {_br(ibs_valor)}{nota_simb}"
         elif ibs_fator > 0 and ibs_fator < 1:
             ibs_ref_full = cron["ibs_percentual"] / ibs_fator
             nome_ibs = f"IBS, {int(ibs_fator*100)}% em vigência (ref. plena {ibs_ref_full*100:.1f}%)"
@@ -1143,9 +1163,13 @@ def simular(inp: SimulacaoInput) -> SimulacaoComProjecaoOutput:
             mei_incompativel = True
             mei_motivo = motivo
 
+    # Operadoras de planos de saúde: eventos pagos (base por margem, Art. 235) e marca de cooperativa (Arts. 271 e 272)
+    eventos = eventos_do_setor(setor, inp.eventos_pagos_mensais)
+    cooperativa = cooperativa_do_setor(setor, inp.cooperativa)
+
     simples_ok, simples_motivo = (True, None)
     if inp.regime == "simples_nacional":
-        simples_ok, simples_motivo = validar_simples(setor, inp.faturamento_anual)
+        simples_ok, simples_motivo = validar_simples(setor, inp.faturamento_anual, cooperativa)
 
     # ── Cálculo principal ─────────────────────────────────────────────────────
     atual = calcular_sistema_atual(
@@ -1164,6 +1188,7 @@ def simular(inp: SimulacaoInput) -> SimulacaoComProjecaoOutput:
         pis_cofins_regime=inp.pis_cofins_regime,
         _cron=cron,
         _icms_uf=icms_uf_resolved,
+        eventos_pagos=eventos,
     )
 
     diferenca = novo.total - atual.total
@@ -1218,10 +1243,16 @@ def simular(inp: SimulacaoInput) -> SimulacaoComProjecaoOutput:
             "Não haverá IBS nem CBS sobre estas operações."
         )
     elif regime_esp and not regime_esp.get("modelado", True):
-        alerta = (
-            f"⚠️ {regime_esp.get('nome', 'Regime específico')} ({regime_esp.get('artigos', 'LC 214/2025')}): "
-            f"o simulador não reproduz todas as regras deste regime. {regime_esp.get('aviso', '')}".strip()
-        )
+        if base_por_margem(setor):
+            alerta = alerta_margem(
+                regime_esp.get("nome", "Regime específico"), regime_esp.get("artigos", "LC 214/2025"),
+                regime_esp.get("aviso", ""), eventos, cooperativa,
+            )
+        else:
+            alerta = (
+                f"⚠️ {regime_esp.get('nome', 'Regime específico')} ({regime_esp.get('artigos', 'LC 214/2025')}): "
+                f"o simulador não reproduz todas as regras deste regime. {regime_esp.get('aviso', '')}".strip()
+            )
     elif setor.get("is_aplicavel"):
         aviso_est = " (estimativa, alíquota sujeita a regulamentação complementar)" if setor.get("aviso_estimativa") else ""
         alerta = (
@@ -1253,6 +1284,7 @@ def simular(inp: SimulacaoInput) -> SimulacaoComProjecaoOutput:
             pis_cofins_regime=inp.pis_cofins_regime,
             _cron=cron_ano,
             _icms_uf=icms_uf_resolved,
+            eventos_pagos=eventos,
         )
         projecao.append(ProjecaoAnual(
             ano=ano,
@@ -1333,7 +1365,13 @@ def simular(inp: SimulacaoInput) -> SimulacaoComProjecaoOutput:
         iss_fator=cron["iss_fator"],
         pis_cofins_ativo=cron.get("pis_cofins_ativo", False),
         passos_irpj_csll=passos_irpj,
-        observacoes=_obs_cenario(setor) + [
+        eventos_pagos_mensais=eventos if base_por_margem(setor) else None,
+        cooperativa=cooperativa,
+        observacoes=_obs_cenario(setor) + ([
+            "Planos de assistência à saúde (Arts. 234 a 243): o IBS e a CBS incidem sobre a margem apurada em base de caixa, isto é, "
+            "os recebimentos menos os eventos pagos (Art. 235, II, a). Aqui a base é o valor informado menos os eventos pagos; "
+            "PIS, COFINS, ISS e IRPJ/CSLL seguem sobre o valor informado."
+        ] if base_por_margem(setor) and eventos > 0 else []) + ([NOTA_COOPERATIVA] if cooperativa else []) + [
             "IBS e CBS são calculados “por fora” (Art. 12, §2º, I): somados ao preço, sobre uma base que exclui ICMS, ISS, PIS e COFINS de 2026 a 2032 (Art. 12, §2º, V). No sistema atual, esses tributos são “por dentro” (embutidos no preço).",
             "Crédito (Arts. 47 a 57): compras e serviços usados na atividade geram crédito de IBS/CBS quando o débito do fornecedor é extinto e há documento fiscal eletrônico. Uso e consumo pessoal não gera (Art. 57); operações com alíquota zero, isenção ou imunidade não geram crédito ao adquirente (Art. 49); fornecedor do Simples gera crédito limitado ao que ele devia no Simples (Art. 47, §9º); quem compra refeições de bares e restaurantes não toma crédito (Art. 276).",
             "Em 2026 (Arts. 343 e 346), CBS de 0,9% e IBS de 0,1% são simbólicos: o recolhimento é dispensado a quem cumprir as obrigações acessórias (Art. 348, §1º) e, quando devido, é compensado com PIS/COFINS (Art. 348, I). Não aumentam a carga real.",

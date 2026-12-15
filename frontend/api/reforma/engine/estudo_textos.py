@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from .estudo_base import _esc, _br, _fmt_ref_pct, REGIME_LABEL
 from .estudo_dados import REGIMES_COM_CREDITO
+from .operadoras import base_por_margem, eventos_do_setor, cooperativa_do_setor, NOTA_COOPERATIVA
 
 
 def _txt_credito(dados) -> str:
@@ -70,15 +71,13 @@ AVISO_PRELIMINAR = (
 # base de caixa, não o faturamento, e não há crédito sobre o custo assistencial (Arts. 235, 302 e 303).
 # O estudo aplica as alíquotas sobre o valor informado, então o cliente precisa ler isso logo no início.
 
-SETORES_PLANOS_SAUDE = ("operadoras_planos_saude_odontologicos", "planos_saude_animal")
-
 # Trecho do alerta que o motor (calculadora.simular) gera para setor com regime específico não reproduzido por inteiro.
 FRASE_ALERTA_REGIME_ESPECIFICO = "não reproduz todas as regras deste regime"
 
 
 def regime_planos_saude(setor) -> bool:
-    """True para operadoras de planos de saúde (ANS) e planos de saúde de animais domésticos."""
-    return (setor or {}).get("id") in SETORES_PLANOS_SAUDE
+    """True para operadoras de planos de saúde (ANS) e planos de saúde de animais domésticos (base pela margem)."""
+    return base_por_margem(setor)
 
 
 def _para_o_cliente(txt: str) -> str:
@@ -86,25 +85,46 @@ def _para_o_cliente(txt: str) -> str:
     return txt.replace("no simulador", "no estudo").replace("O simulador", "Este estudo").replace("o simulador", "o estudo")
 
 
-def aviso_regime_especifico(dados):
+def aviso_regime_especifico(dados, resumido: bool = False):
     """
     (título, texto) do aviso sobre regime específico que o estudo não reproduz por inteiro (setor com
     regime_especifico.modelado = false e sem bloqueio), ou None quando o setor não tem esse caso.
+    `resumido` encurta a nota da cooperativa (o Resumo tem pouco espaço; o texto completo vai em "Pontos de atenção").
     """
-    setor = dados.regimes[dados.principal].setor or {}
+    rp = dados.regimes[dados.principal]
+    setor = rp.setor or {}
     rge = setor.get("regime_especifico") or {}
     if not rge or rge.get("modelado", True) or rge.get("bloquear_simulacao"):
         return None
     titulo = f"{rge.get('nome', 'Regime específico')} ({rge.get('artigos', 'LC 214/2025')})"
     if regime_planos_saude(setor):
-        texto = (
-            "O IBS e a CBS incidem sobre a margem apurada em base de caixa: prêmios e contraprestações efetivamente "
-            "recebidos, menos os custos assistenciais e as demais deduções efetivamente pagos (Art. 235). "
-            f"Este estudo aplica as alíquotas sobre o valor informado como base mensal da operação ({_br(dados.valor)}); "
-            "para refletir a regra legal, esse valor deve ser a margem do mês. PIS, COFINS, ISS e IRPJ/CSLL também são "
-            "estimados sobre esse mesmo valor, embora tenham bases de cálculo próprias; por isso a comparação entre "
-            "regimes é uma estimativa inicial, a refinar com os dados contábeis da operadora."
+        eventos = eventos_do_setor(setor, rp.entrada.eventos_pagos_mensais)
+        cooperativa = cooperativa_do_setor(setor, rp.entrada.cooperativa)
+        if eventos > 0:
+            texto = (
+                "O IBS e a CBS incidem sobre a margem apurada em base de caixa: os recebimentos menos os eventos pagos e as "
+                f"demais deduções do Art. 235. Neste estudo a base é o valor informado ({_br(dados.valor)} por mês) "
+                f"menos os eventos pagos ({_br(eventos)} por mês). "
+            )
+        else:
+            texto = (
+                "O IBS e a CBS incidem sobre a margem apurada em base de caixa: prêmios e contraprestações efetivamente "
+                "recebidos, menos os custos assistenciais e as demais deduções efetivamente pagos (Art. 235). Como os eventos "
+                f"pagos não foram informados, este estudo aplicou as alíquotas sobre todo o valor informado ({_br(dados.valor)} "
+                "por mês), o que tende a superestimar o IBS e a CBS; informe os eventos pagos e gere o estudo novamente. "
+            )
+        texto += (
+            "PIS, COFINS, ISS e IRPJ/CSLL continuam estimados sobre o valor informado, embora tenham bases de cálculo "
+            "próprias; por isso a comparação entre regimes é uma estimativa inicial, a refinar com os dados contábeis da operadora."
         )
+        if "simples_nacional" in dados.regimes:
+            texto += " No Simples Nacional, o DAS incide sobre o valor informado, sem a dedução dos eventos."
+        if cooperativa:
+            titulo += " e sociedades cooperativas (Arts. 271 e 272)"
+            texto += (
+                " Operadora cooperativa: vale também o regime das cooperativas (Arts. 271 e 272) e o Simples Nacional não está "
+                "disponível; os detalhes estão em Pontos de atenção."
+            ) if resumido else " " + NOTA_COOPERATIVA
     else:
         texto = _para_o_cliente(rge.get("aviso") or "")
     return (titulo, texto) if texto else None
@@ -137,16 +157,23 @@ CREDITO_PLANOS_SAUDE = {
 }
 
 
-def nota_credito_planos_saude(setor) -> str:
+def nota_credito_planos_saude(setor, cooperativa: bool = False) -> str:
     """Nota da página de crédito: o que a operadora aproveita e por que o contratante do plano não toma crédito."""
     base = (
         "A operadora apropria crédito sobre as compras operacionais (Art. 302), mas não sobre os valores deduzidos da base, "
         "como o custo assistencial (Art. 303). "
     )
     if (setor or {}).get("id") == "planos_saude_animal":
-        return base + "O contratante do plano de saúde animal também não toma crédito de CBS/IBS sobre as contraprestações (Art. 243)."
-    return base + (
-        "O contratante do plano também não toma crédito de CBS/IBS sobre as contraprestações (Art. 238); a exceção é o "
-        "empregador que contrata plano para empregados e dependentes por acordo ou convenção coletiva de trabalho "
-        "(Art. 238, parágrafo único, e Art. 57, § 3º, IV, f)."
-    )
+        nota = base + "O contratante do plano de saúde animal também não toma crédito de CBS/IBS sobre as contraprestações (Art. 243)."
+    else:
+        nota = base + (
+            "O contratante do plano também não toma crédito de CBS/IBS sobre as contraprestações (Art. 238); a exceção é o "
+            "empregador que contrata plano para empregados e dependentes por acordo ou convenção coletiva de trabalho "
+            "(Art. 238, parágrafo único, e Art. 57, § 3º, IV, f)."
+        )
+    if cooperativa:
+        nota += (
+            " Na cooperativa que optou pelo regime do Art. 271, os cooperados podem transferir à cooperativa os créditos das "
+            "operações antecedentes (Art. 272), o que pode elevar o crédito de entrada aproveitado."
+        )
+    return nota

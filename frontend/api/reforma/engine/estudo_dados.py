@@ -19,6 +19,7 @@ from typing import Optional
 
 from ..models.schemas import RegimeTributario, SimulacaoComProjecaoOutput, SimulacaoInput
 from .calculadora import _irpj_csll_por_operacao, simular
+from .operadoras import cooperativa_do_setor
 from .regras import get_setor, validar_mei, validar_simples
 
 REGIMES = ("lucro_real", "lucro_presumido", "simples_nacional", "mei")
@@ -166,11 +167,12 @@ def montar_dados(
         base = base.model_copy(update={"faturamento_mensal": valor})
 
     principal = entrada.regime.value if hasattr(entrada.regime, "value") else str(entrada.regime)
+    cooperativa = cooperativa_do_setor(setor, entrada.cooperativa)
 
     # Como na tela, o regime simulado precisa ser permitido para o faturamento e a atividade informados: um estudo
     # que "recomenda" um regime que a tela marca como indisponível seria enganoso.
     if principal == "simples_nacional":
-        permitido, motivo = validar_simples(setor, fat)
+        permitido, motivo = validar_simples(setor, fat, cooperativa)
     elif principal == "mei":
         permitido, motivo = validar_mei(setor, fat)
     elif principal == "lucro_presumido":
@@ -183,7 +185,7 @@ def montar_dados(
     regimes: dict = {}
     for r in REGIMES:
         if r != principal:
-            if r == "simples_nacional" and not validar_simples(setor, fat)[0]:
+            if r == "simples_nacional" and not validar_simples(setor, fat, cooperativa)[0]:
                 continue
             if r == "lucro_presumido" and fat > LIMITE_LP:
                 continue

@@ -16,6 +16,7 @@ from .estudo_base import (  # noqa: F401  (alguns nomes são reexportados para a
     _hdr, _ftr, _wrap, _sec, _titulo_simples, numerar, TOK_PG,
 )
 from .estudo_dados import trechos_melhor
+from .operadoras import cooperativa_do_setor
 from .estudo_textos import (
     _txt_credito, aviso_regime_especifico, regime_planos_saude, nota_credito_planos_saude, CREDITO_PLANOS_SAUDE,
 )
@@ -151,7 +152,7 @@ def _p2_sumario(empresa: str, secoes: list) -> str:
 
 def _aviso_regime_especifico_html(dados) -> str:
     """Aviso, no Resumo, de que o setor tem regime específico que o estudo não reproduz por inteiro (ex.: planos de saúde)."""
-    aviso = aviso_regime_especifico(dados)
+    aviso = aviso_regime_especifico(dados, resumido=True)
     if not aviso:
         return ""
     titulo, texto = aviso
@@ -242,6 +243,8 @@ def _p3_metricas(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict,
             f'<strong>Crédito de entrada:</strong> {_txt_credito(dados)} · '
             f'<strong>CBS:</strong> {_pct(mc.cbs_percentual * 100)} · <strong>IBS:</strong> {_pct(mc.ibs_percentual * 100)} (alíquotas provisórias) · '
             f'<strong>Redução setorial:</strong> {_pct(mc.reducao_setor * 100)}{_sufixo_cenario(mc)} · <strong>UF:</strong> {_esc(r.uf)} · <strong>Setor:</strong> {_esc(r.setor_nome)}'
+            + (f' · <strong>Eventos pagos:</strong> {_br(mc.eventos_pagos_mensais)} por mês' if mc.eventos_pagos_mensais else '')
+            + (' · <strong>Operadora cooperativa:</strong> sim' if mc.cooperativa else '') +
             f'</div></div>'
         )
 
@@ -892,7 +895,7 @@ def _itens_credito(itens: list) -> str:
 
 
 def _p14_credito(empresa: str, today: str, contador_nome: Optional[str] = None, contador_crc: Optional[str] = None,
-                 setor: Optional[dict] = None) -> str:
+                 setor: Optional[dict] = None, cooperativa: bool = False) -> str:
     saude = regime_planos_saude(setor)
     gera = CREDITO_PLANOS_SAUDE["gera"] if saude else _CREDITO_GERA_PADRAO
     nao_gera = CREDITO_PLANOS_SAUDE["nao_gera"] if saude else _CREDITO_NAO_GERA_PADRAO
@@ -900,7 +903,7 @@ def _p14_credito(empresa: str, today: str, contador_nome: Optional[str] = None, 
         f'<div style="background:#F5F7FC;border:1px solid #DCE3EF;border-radius:8px;padding:12px 16px">'
         f'<div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#334E6E;margin-bottom:5px">'
         f'{_esc(CREDITO_PLANOS_SAUDE["nota_titulo"])}</div>'
-        f'<div style="font-size:10px;color:#3D4559;line-height:1.65">{_esc(nota_credito_planos_saude(setor))}</div></div>'
+        f'<div style="font-size:10px;color:#3D4559;line-height:1.65">{_esc(nota_credito_planos_saude(setor, cooperativa))}</div></div>'
     ) if saude else ""
     body = (
         _sec("credito", "Direito a Crédito de CBS e IBS", "O que gera e o que não gera crédito, conforme LC 214/2025") +
@@ -979,7 +982,8 @@ def gerar_html_estudo(
         *p_memoria(empresa_nome, dados),
         _p12_cronograma(empresa_nome),
         _p13_reforma(empresa_nome),
-        _p14_credito(empresa_nome, today, contador_nome, contador_crc, dados.regimes[dados.principal].setor),
+        _p14_credito(empresa_nome, today, contador_nome, contador_crc, dados.regimes[dados.principal].setor,
+                     cooperativa_do_setor(dados.regimes[dados.principal].setor, dados.regimes[dados.principal].entrada.cooperativa)),
     ]
     numeradas, secoes = numerar(paginas)
     numeradas[1] = _p2_sumario(empresa_nome, secoes).replace(TOK_PG, "2")

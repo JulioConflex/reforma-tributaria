@@ -63,6 +63,10 @@ def _itens_premissas(dados) -> list:
     ]
     if dados.faturamento_anual:
         itens.append(("Faturamento anual", _rs(dados.faturamento_anual)))
+    if mc and mc.eventos_pagos_mensais:
+        itens.append(("Eventos pagos, por mês", _rs(mc.eventos_pagos_mensais)))
+    if mc and mc.cooperativa:
+        itens.append(("Operadora cooperativa", "sim (Arts. 271 e 272)"))
     itens.append(("Despesas mensais", _rs(ent.despesas_mensais) if ent.despesas_mensais else "não informadas"))
     if ent.folha_pagamento_mensal:
         itens.append(("Folha de pagamento mensal", _rs(ent.folha_pagamento_mensal)))

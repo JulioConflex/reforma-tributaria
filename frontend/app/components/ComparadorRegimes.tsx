@@ -6,6 +6,7 @@ import { UFS, API } from "./types";
 import { useConfigOverrides } from "./ConfigOverridesContext";
 import { FieldLabel, SelectField, brl, CurrencyField, parseBRL, mensagemErro } from "./ui";
 import AvisoSetor from "./AvisoSetor";
+import CamposOperadora, { baseMargem, aceitaCooperativa } from "./CamposOperadora";
 import SeletorCenario, { campoCenario, setorComCenario } from "./CenarioReducao";
 import TransitionTimeline from "./Timeline";
 import CreditoEntrada, { type ModoCredito } from "./CreditoEntrada";
@@ -40,6 +41,9 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
   const [folhaPagamento, setFolhaPagamento] = useState("");
   const [despesasMensais, setDespesasMensais] = useState("");
   const [issManual, setIssManual] = useState("");
+  // Operadoras de planos de saúde: eventos pagos (base do IBS/CBS pela margem) e marca de cooperativa
+  const [eventosPagos, setEventosPagos] = useState("");
+  const [cooperativa, setCooperativa] = useState(false);
 
   const [result, setResult] = useState<ComparadorResult | null>(null);
   const [erro, setErro] = useState<string | null>(null);
@@ -65,6 +69,8 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
   const setor = setores.find((s) => s.id === setorId);
   const mostrarFatorR = setor?.anexo_simples === "FATOR_R";
   const mostrarISS = setor?.tipo === "servico";
+  const operadoraMargem = baseMargem(setor);
+  const operadoraCooperativa = aceitaCooperativa(setor) && cooperativa;
 
   // Pre-preenche ISS com o padrão do setor ao trocar de setor
   useEffect(() => {
@@ -81,7 +87,7 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
     const t = setTimeout(() => comparar(), 280);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [valor, faturamento, credito, creditoModo, setorId, cenario, uf, ano, folhaPagamento, despesasMensais, issManual, setores.length]);
+  }, [valor, faturamento, credito, creditoModo, setorId, cenario, uf, ano, folhaPagamento, despesasMensais, issManual, eventosPagos, cooperativa, setores.length]);
 
   const comparar = async () => {
     setCarregando(true);
@@ -102,6 +108,10 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
       }
       if (parseBRL(despesasMensais) > 0) {
         body.despesas_mensais = parseBRL(despesasMensais);
+      }
+      if (operadoraMargem) {
+        if (parseBRL(eventosPagos) > 0) body.eventos_pagos_mensais = parseBRL(eventosPagos);
+        if (operadoraCooperativa) body.cooperativa = true;
       }
       if (mostrarISS && issManual) {
         const issVal = parseFloat(issManual.replace(",", "."));
@@ -147,6 +157,8 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
           ...(faturamento ? { faturamento_anual: parseBRL(faturamento) } : {}),
           ...(mostrarFatorR && folhaPagamento ? { folha_pagamento_mensal: parseBRL(folhaPagamento) } : {}),
           ...(despesasMensais ? { despesas_mensais: parseBRL(despesasMensais) } : {}),
+          ...(operadoraMargem && parseBRL(eventosPagos) > 0 ? { eventos_pagos_mensais: parseBRL(eventosPagos) } : {}),
+          ...(operadoraMargem && operadoraCooperativa ? { cooperativa: true } : {}),
           ...(mostrarISS && issManual ? (() => {
             const v = parseFloat(issManual.replace(",", "."));
             return !isNaN(v) && v >= 0 && v <= 5 ? { aliquota_iss: v / 100 } : {};
@@ -248,6 +260,13 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
 
         <SeletorCenario setor={setor} value={cenario} onChange={setCenario} />
 
+        <CamposOperadora
+          setor={setor}
+          eventos={eventosPagos} setEventos={setEventosPagos}
+          cooperativa={cooperativa} setCooperativa={setCooperativa}
+          className="mb-4"
+        />
+
         {mostrarFatorR && (
           <div className="mb-4 anim-in">
             <FieldLabel>
@@ -284,7 +303,7 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
           <ul className="space-y-2 text-[12px]">
             {[
               { reg: "MEI",             val: "R$ 81 mil", fits: parseBRL(faturamento) <= 81000 },
-              { reg: "Simples Nacional", val: "R$ 4,8 mi", fits: parseBRL(faturamento) <= 4800000 },
+              { reg: "Simples Nacional", val: operadoraCooperativa ? "vedado a cooperativa" : "R$ 4,8 mi", fits: parseBRL(faturamento) <= 4800000 && !operadoraCooperativa },
               { reg: "Lucro Presumido",  val: "R$ 78 mi",  fits: parseBRL(faturamento) <= 78000000 },
               { reg: "Lucro Real",       val: "Qualquer",  fits: true },
             ].map((l) => (

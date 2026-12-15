@@ -37,6 +37,9 @@ export interface Setor {
   // PIS/COFINS especial (ex.: operadoras ANS, regime cumulativo obrigatório com alíquotas próprias)
   pis_aliquota_especial?: number;
   cofins_aliquota_especial?: number;
+  // Planos de saúde: "margem" = a base de IBS/CBS é a margem em caixa (receita menos eventos pagos, Art. 235)
+  regime_calculo?: string;
+  permite_cooperativa?: boolean;    // a operadora pode ser cooperativa (Arts. 271 e 272)
 }
 
 export interface DetalheTributo {
@@ -116,6 +119,8 @@ export interface ComparadorResult {
   regime_mais_vantajoso_nome: string | null;
   obs: string;
   valores_projetados?: boolean;
+  eventos_pagos_mensais?: number;
+  cooperativa?: boolean;
 }
 
 export interface IrpjCsllInfo {
@@ -155,6 +160,8 @@ export interface MemoriaCalculo {
   passos_irpj_csll: PassoMemoria[];
   observacoes: string[];
   cenario_reducao?: string | null;  // rótulo do cenário de enquadramento, quando difere do padrão do setor
+  eventos_pagos_mensais?: number | null;  // operadoras de planos de saúde: eventos pagos deduzidos da base de CBS/IBS
+  cooperativa?: boolean;                  // operadora cooperativa (Arts. 271 e 272)
 }
 
 export interface SimplesNacionalComparativo {

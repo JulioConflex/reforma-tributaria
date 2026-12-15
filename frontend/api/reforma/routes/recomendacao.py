@@ -5,6 +5,7 @@ from ..engine.regras import get_setor, validar_mei, validar_simples, get_cronogr
 from ..engine.calculadora import (
     calcular_sistema_atual, calcular_sistema_novo, _irpj_csll_por_operacao,
 )
+from ..engine.operadoras import eventos_do_setor, cooperativa_do_setor
 from ..models.schemas import ConfigOverrides
 
 router = APIRouter(prefix="/api/py", tags=["recomendacao"])
@@ -60,6 +61,17 @@ class ComparadorInput(BaseModel):
         default=None,
         description="ID do cenário de enquadramento do setor (ver cenarios_reducao em /setores). Vazio: padrão.",
     )
+    eventos_pagos_mensais: Optional[float] = Field(
+        default=None, ge=0,
+        description=(
+            "Operadoras de planos de saúde: eventos pagos no mês (R$), deduzidos da base do IBS e da CBS (Art. 235, II, a). "
+            "Só vale para setores com base por margem."
+        ),
+    )
+    cooperativa: bool = Field(
+        default=False,
+        description="Operadora cooperativa (Arts. 271 e 272): aplica os dois regimes específicos e o Simples Nacional fica indisponível.",
+    )
 
 
 @router.post("/comparar-regimes")
@@ -74,6 +86,9 @@ def comparar_regimes(inp: ComparadorInput):
         setor = get_setor(inp.setor_id, ov_set or None, inp.cenario_reducao)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
+
+    eventos = eventos_do_setor(setor, inp.eventos_pagos_mensais)
+    cooperativa = cooperativa_do_setor(setor, inp.cooperativa)
 
     regimes = [
         ("mei", "MEI", "Autônomo/MEI, faturamento até R$ 81 mil/ano"),
@@ -109,7 +124,7 @@ def comparar_regimes(inp: ComparadorInput):
         lim = _LIMITE_FATURAMENTO.get(regime_key)
         motivo_vedado = None
         if regime_key == "simples_nacional":
-            simples_ok, simples_motivo = validar_simples(setor, inp.faturamento_anual)
+            simples_ok, simples_motivo = validar_simples(setor, inp.faturamento_anual, cooperativa)
             if not simples_ok:
                 motivo_vedado = simples_motivo
         elif lim and inp.faturamento_anual > lim[0]:
@@ -151,6 +166,7 @@ def comparar_regimes(inp: ComparadorInput):
             aliquota_iss=inp.aliquota_iss,
             _cron=cron_comp,
             _icms_uf=icms_uf_resolved,
+            eventos_pagos=eventos,
         )
         # Carga TOTAL: soma o IRPJ/CSLL atribuível à operação (Simples/MEI já no DAS → 0).
         ic_op = _irpj_csll_por_operacao(
@@ -189,6 +205,8 @@ def comparar_regimes(inp: ComparadorInput):
 
     return {
         "valor_base": inp.valor,
+        "eventos_pagos_mensais": eventos,
+        "cooperativa": cooperativa,
         "setor": setor["nome"],
         "uf": inp.uf.upper(),
         "ano": inp.ano,

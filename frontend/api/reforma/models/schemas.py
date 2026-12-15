@@ -82,6 +82,23 @@ class SimulacaoInput(BaseModel):
         default=None,
         description="ID do cenário de enquadramento do setor (ver cenarios_reducao em /setores). Vazio: cenário padrão.",
     )
+    eventos_pagos_mensais: Optional[float] = Field(
+        default=None, ge=0,
+        description=(
+            "Operadoras de planos de saúde (Arts. 234 a 243): eventos indenizáveis efetivamente pagos no mês, em R$ "
+            "(custo assistencial, com reembolsos e corresponsabilidade cedida). São deduzidos da base do IBS e da CBS "
+            "(Art. 235, II, a); podem incluir as demais deduções do Art. 235 (comissões de intermediação e taxa de "
+            "administração). Só vale para setores com base por margem (regime_calculo = 'margem')."
+        ),
+    )
+    cooperativa: bool = Field(
+        default=False,
+        description=(
+            "Operadora de plano de saúde constituída como cooperativa (Art. 234, III e IV): fica sujeita ao regime dos "
+            "planos de saúde e ao das cooperativas (Arts. 271 e 272); o Simples Nacional fica indisponível. "
+            "Só vale para setores que aceitam cooperativa."
+        ),
+    )
 
 
 class DetalheTributo(BaseModel):
@@ -212,6 +229,8 @@ class MemoriaCalculo(BaseModel):
     passos_irpj_csll: list[PassoMemoria] = []
     observacoes: list[str] = []
     cenario_reducao: Optional[str] = None   # rótulo do cenário de enquadramento, quando não é o padrão
+    eventos_pagos_mensais: Optional[float] = None   # operadoras: eventos pagos deduzidos da base de CBS/IBS (R$ por mês)
+    cooperativa: bool = False                        # operadora cooperativa (Arts. 271 e 272)
 
 
 class SimulacaoComProjecaoOutput(SimulacaoOutput):

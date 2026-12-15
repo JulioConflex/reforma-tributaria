@@ -2,6 +2,8 @@ import json
 from pathlib import Path
 from functools import lru_cache
 
+from .operadoras import MOTIVO_SIMPLES_COOPERATIVA
+
 _BASE = Path(__file__).parent.parent.parent / "dados"
 
 
@@ -474,7 +476,7 @@ def get_mei_aliquota_efetiva(setor: dict, faturamento_anual: float | None, ano: 
     return round(aliq, 6)
 
 
-def validar_simples(setor: dict, faturamento_anual: float | None) -> tuple[bool, str | None]:
+def validar_simples(setor: dict, faturamento_anual: float | None, cooperativa: bool = False) -> tuple[bool, str | None]:
     """
     Verifica se a atividade pode optar pelo Simples Nacional.
     Retorna (permitido: bool, motivo_bloqueio: str | None).
@@ -484,6 +486,8 @@ def validar_simples(setor: dict, faturamento_anual: float | None) -> tuple[bool,
     """
     if setor.get("simples_vedado"):
         return False, setor.get("simples_vedado_motivo") or "Atividade vedada ao Simples Nacional (LC 123, Art. 17)."
+    if cooperativa and setor.get("permite_cooperativa"):
+        return False, MOTIVO_SIMPLES_COOPERATIVA
     if faturamento_anual is not None and faturamento_anual > LIMITE_SIMPLES:
         return False, (
             f"Faturamento anual informado (R$ {faturamento_anual:,.0f}) acima do limite do Simples Nacional "
