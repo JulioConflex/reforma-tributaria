@@ -103,8 +103,16 @@ def _ref_plena() -> tuple[float, float]:
     return c["cbs_percentual"] * 100, c["ibs_percentual"] * 100
 
 
+def _pct_ref(x: float) -> str:
+    """
+    Alíquota de referência em %, SEM arredondar: até quatro casas e sem zeros sobrando, vírgula decimal
+    (10,5 -> 10,5%; 1,75 -> 1,75%; 3,675 -> 3,675%). A quarta casa só absorve o ruído do ponto flutuante.
+    """
+    return f"{x:.4f}".rstrip("0").rstrip(".").replace(".", ",") + "%"
+
+
 def _ref_txt(x: float) -> str:
-    return f"{x:.1f}".replace(".", ",") + "%"
+    return _pct_ref(x)
 
 
 REGIME_LABEL = {

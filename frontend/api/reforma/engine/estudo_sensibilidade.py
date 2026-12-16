@@ -104,10 +104,12 @@ def _avaliar(rg: RegimeEstudo, credito: float) -> tuple:
     """(atual, ref, pleno) em carga total para um crédito."""
     res = simular(rg.entrada.model_copy(update={"percentual_credito_entrada": credito}))
     pleno = next(p.total_sistema_novo for p in res.projecao_2026_2033 if p.ano == ANO_PLENO)
+    # No Lucro Real o IRPJ/CSLL acompanha o crédito (ele reduz os tributos sobre a receita e, com isso, o lucro cresce); no
+    # Presumido o `res` não influi.
     return (
-        res.sistema_atual.total + rg.ic_hoje,
-        res.sistema_novo.total + rg.ic_op,
-        pleno + rg.ic_pleno,
+        res.sistema_atual.total + rg.ic_total("hoje", res),
+        res.sistema_novo.total + rg.ic_total("ref", res),
+        pleno + rg.ic_total(ANO_PLENO, res),
     )
 
 

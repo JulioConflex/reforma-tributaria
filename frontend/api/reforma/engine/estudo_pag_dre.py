@@ -8,7 +8,7 @@ receita. Sob cada tabela fica a base de cálculo do IRPJ/CSLL do regime, para qu
 from __future__ import annotations
 
 from .estudo_base import _esc, _br, _n, _pct, _wrap, _sec, REGIME_LABEL, REGIME_COLOR, _fmt_ref_pct
-from .estudo_dados import decompor, FAMILIAS_ORDEM, FAMILIA_LABEL, ANO_SISTEMA_ATUAL
+from .estudo_dados import decompor, FAMILIAS_ORDEM, FAMILIA_LABEL
 
 DESPESA_ASSUMIDA = 0.60          # quando as despesas não foram informadas (mesma regra de sempre da DRE do estudo)
 _TH = ("font-size:8.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#9BA8C2;"
@@ -34,8 +34,8 @@ def _calculo(rg, desp: float) -> dict:
     """Todos os valores da DRE de um regime, no sistema atual e no regime regular do IBS e CBS."""
     val = rg.valor
     tem_ic = rg.regime in ("lucro_presumido", "lucro_real")
-    det = rg.ic_detalhe(desp) if tem_ic else None                                              # regras do ano de referência
-    det_a = rg.ic_detalhe(desp, ano=min(rg.res.ano, ANO_SISTEMA_ATUAL)) if tem_ic else None   # regras de hoje (2026)
+    det = rg.ic_detalhe(desp, periodo="ref") if tem_ic else None      # regras do ano de referência e tributos do regime regular
+    det_a = rg.ic_detalhe(desp, periodo="hoje") if tem_ic else None   # regras de hoje (2026) e tributos do sistema atual
     out = {"rg": rg, "val": val, "det": det, "det_atual": det_a, "desp": desp,
            "irpj": det["irpj"] if det else 0.0, "csll": det["csll"] if det else 0.0}
     for chave, sistema, d in (("atual", rg.res.sistema_atual, det_a), ("novo", rg.res.sistema_novo, det)):
@@ -172,6 +172,8 @@ def _base_irpj(c: dict) -> str:
             )
         return txt
     # Lucro Real
+    da = c["det_atual"]
+    ano = c["rg"].res.ano
     pct = det["lucro"] / val * 100 if val else 0.0
     if det["lucro"] <= 0:
         resto = "O lucro real é zero ou negativo, então não há IRPJ/CSLL a recolher no período."
@@ -180,14 +182,23 @@ def _base_irpj(c: dict) -> str:
             f'O IRPJ é 15% do lucro mais {_esc(_br(det["adicional_irpj"]))} de adicional (10% sobre o que passa de R$ 20.000 por mês); '
             f'a CSLL é 9% do lucro.'
         )
-    return (
-        f'<strong>Base de cálculo (Lucro Real):</strong> receita {_esc(_br(val))} − despesas {_esc(_br(det["despesas"]))} − '
-        f'PIS, COFINS e ISS de hoje, à alíquota cheia, {_esc(_br(det["tributos_dedutiveis"]))} = lucro real de '
-        f'{_esc(_br(det["lucro"]))} ({_pct(pct)} da receita). {resto} '
-        f'Essa base não considera os créditos de PIS/COFINS e é mantida igual no regime regular, por isso não coincide com o '
-        f'resultado antes do IRPJ/CSLL da tabela, que usa os tributos líquidos de crédito de cada sistema. '
-        f'O lucro real de verdade sai da escrituração contábil da empresa.'
+    txt = (
+        f'<strong>Base de cálculo (Lucro Real, coluna {_esc(str(ano))}):</strong> receita {_esc(_br(val))} − despesas {_esc(_br(det["despesas"]))} − '
+        f'tributos sobre a receita, líquidos do crédito de entrada, {_esc(_br(det["tributos_dedutiveis"]))} = lucro real de '
+        f'{_esc(_br(det["lucro"]))} ({_pct(pct)} da receita), o mesmo "resultado antes do IRPJ/CSLL" da tabela. {resto} '
     )
+    if da is not None:
+        txt += (
+            f'<strong>Na coluna "hoje"</strong> os tributos do sistema atual somam {_esc(_br(da["tributos_dedutiveis"]))}, o lucro real é '
+            f'{_esc(_br(da["lucro"]))} e o IRPJ/CSLL é {_esc(_br(da["total"]))}. O IRPJ/CSLL muda entre as colunas porque a reforma muda os tributos '
+            f'sobre a receita e, com eles, o lucro. '
+        )
+    txt += (
+        'As despesas informadas são tratadas como valores brutos (com os tributos das compras embutidos), então o crédito de '
+        'entrada reduz o tributo e aumenta o lucro. O lucro real de verdade sai da escrituração contábil da empresa, com as adições e '
+        'exclusões do LALUR.'
+    )
+    return txt
 
 
 # ─── Blocos e páginas ─────────────────────────────────────────────────────
@@ -300,8 +311,10 @@ def _nota(dados, desp_nota: str, desp: float) -> str:
         f'Despesas operacionais de {_esc(_br(desp))} por mês, {_esc(desp_nota)}; são as mesmas em todos os regimes e em todos os cenários.',
         f'CBS e IBS aparecem líquidos do crédito de entrada ({_fmt_ref_pct(cred)} no regime em questão) e entram em "tributos sobre a receita" '
         f'para a comparação com o sistema atual. Na nota fiscal eles são destacados por fora e não compõem a receita reconhecida.',
-        'IRPJ e CSLL: a reforma (LC 214/2025) não os altera. No Lucro Presumido a diferença entre as colunas vem do acréscimo da presunção acima de '
-        'R$ 5 milhões por ano (10% em 2026, 20% em 2027, LC 224/2025 e LC 239/2026); no Lucro Real e no Simples o valor é o mesmo nas duas colunas.',
+        'IRPJ e CSLL: a reforma (LC 214/2025) não muda as alíquotas, mas muda a base no Lucro Real, que é a receita menos despesas e tributos sobre a '
+        'receita (líquidos do crédito de entrada): com tributos diferentes em cada coluna, o IRPJ/CSLL também difere. No Lucro Presumido a diferença '
+        'entre as colunas vem do acréscimo da presunção acima de R$ 5 milhões por ano (10% em 2026, 20% em 2027, LC 224/2025 e LC 239/2026); '
+        'no Simples o IRPJ e a CSLL estão no DAS.',
         'Resultado para fins de planejamento tributário; não substitui a demonstração contábil oficial.',
     ]
     lis = "".join(f'<li style="margin-bottom:2px">{t}</li>' for t in itens)

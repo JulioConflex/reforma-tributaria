@@ -100,9 +100,13 @@ def _tokens(s: str) -> list[str]:
 # ── Intents curados (ancorados na lei) ────────────────────────────────────────
 def _intents() -> list[dict]:
     cron_33 = _load("cronograma")["anos"]["2033"]
-    cbs_ref = f"{cron_33['cbs_percentual'] * 100:.1f}".replace(".", ",")
-    ibs_ref = f"{cron_33['ibs_percentual'] * 100:.1f}".replace(".", ",")
-    soma_ref = f"{(cron_33['cbs_percentual'] + cron_33['ibs_percentual']) * 100:.1f}".replace(".", ",")
+    def _exato(frac: float) -> str:
+        """Alíquota de referência sem arredondar: até quatro casas, sem zeros sobrando (0,105 -> 10,5)."""
+        return f"{frac * 100:.4f}".rstrip("0").rstrip(".").replace(".", ",")
+
+    cbs_ref = _exato(cron_33['cbs_percentual'])
+    ibs_ref = _exato(cron_33['ibs_percentual'])
+    soma_ref = _exato(cron_33['cbs_percentual'] + cron_33['ibs_percentual'])
     return [
         {
             "titulo": "Cronograma / vigência",

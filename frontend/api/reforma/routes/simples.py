@@ -26,6 +26,7 @@ from ..engine.regras import (
     get_simples_composicao, calcular_simples_hibrido, validar_simples,
     calcular_fator_r, FATOR_R_THRESHOLD, SUBLIMITE_SIMPLES,
 )
+from ..engine.calculadora import _aliq_txt   # alíquota de referência sem arredondar
 
 router = APIRouter(prefix="/api/py", tags=["simples"])
 
@@ -204,12 +205,12 @@ def _calcular_analise(inp: SimplesAnaliseInput) -> SimplesAnaliseOutput:
         fator_reducao = 1.0 - setor.get("reducao_aliquota", 0.0)
         if h["cbs_regular"] > 0:
             componentes_hibrido.append({
-                "nome": f"CBS, {cbs_ref * 100:.1f}% × {fator_reducao * 100:.0f}% de redução setorial{cred_txt}",
+                "nome": f"CBS, {_aliq_txt(cbs_ref)} × {fator_reducao * 100:.0f}% de redução setorial{cred_txt}",
                 "aliq_pct": round(h["cbs_regular"] / B * 100, 4), "valor": round(h["cbs_regular"], 2),
             })
         if h["ibs_regular"] > 0:
             componentes_hibrido.append({
-                "nome": f"IBS, {ibs_ref * 100:.2f}% × {fator_reducao * 100:.0f}% de redução setorial{cred_txt}",
+                "nome": f"IBS, {_aliq_txt(ibs_ref)} × {fator_reducao * 100:.0f}% de redução setorial{cred_txt}",
                 "aliq_pct": round(h["ibs_regular"] / B * 100, 4), "valor": round(h["ibs_regular"], 2),
             })
 
@@ -358,8 +359,8 @@ def _calcular_analise(inp: SimplesAnaliseInput) -> SimplesAnaliseOutput:
         marcos=marcos,
         setor_nome=setor.get("nome", inp.setor_id),
         ano=inp.ano,
-        cbs_ref_pct=round(cbs_ref * 100, 2),
-        ibs_ref_pct=round(ibs_ref * 100, 2),
+        cbs_ref_pct=round(cbs_ref * 100, 6),
+        ibs_ref_pct=round(ibs_ref * 100, 6),
         faixa=comp["faixa"],
         das_cbs_pct=round(comp["cbs"] * 100, 4),
         das_ibs_pct=round(comp["ibs"] * 100, 4),

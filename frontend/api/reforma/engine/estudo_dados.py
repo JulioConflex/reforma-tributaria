@@ -49,37 +49,73 @@ class RegimeEstudo:
     def valor(self) -> float:
         return self.res.valor_operacao
 
-    def ic_detalhe(self, despesas_mensais: Optional[float] = None, ano: Optional[int] = None) -> Optional[dict]:
+    def _tributos_op(self, periodo, res=None) -> float:
         """
-        Passo a passo do IRPJ/CSLL da operação (bases, percentuais, adicional) nas regras do `ano` (padrão: ano de referência);
-        None no Simples/MEI e sem despesas no Lucro Real.
+        Tributos sobre a receita da operação (R$, líquidos do crédito de entrada) no período, no `res` dado (padrão: o do regime).
+        periodo: "hoje" (sistema atual), "ref" (regime regular no ano de referência) ou um ano da transição.
         """
+        res = res or self.res
+        if periodo == "hoje":
+            return res.sistema_atual.total
+        ano = res.ano if periodo == "ref" else periodo
+        if ano == res.ano:
+            return res.sistema_novo.total
+        for p in res.projecao_2026_2033:
+            if p.ano == ano:
+                return p.total_sistema_novo
+        raise KeyError(ano)
+
+    def _ano_regras(self, periodo) -> int:
+        """Ano cujas regras de IRPJ/CSLL valem no período: "hoje" é 2026, "ref" é o ano de referência."""
+        if periodo == "hoje":
+            return min(self.res.ano, ANO_SISTEMA_ATUAL)
+        return self.res.ano if periodo == "ref" else periodo
+
+    def ic_detalhe(
+        self, despesas_mensais: Optional[float] = None, ano: Optional[int] = None,
+        periodo=None, res=None,
+    ) -> Optional[dict]:
+        """
+        Passo a passo do IRPJ/CSLL da operação (bases, percentuais, adicional) no período: "hoje", "ref" (padrão, ano de
+        referência) ou um ano (`ano=`). `res` refaz o cálculo com outro resultado do motor (outro crédito de entrada).
+        No Lucro Real o lucro é a receita menos as despesas menos os tributos sobre a receita DO PRÓPRIO PERÍODO, líquidos do
+        crédito (o "resultado antes do IRPJ/CSLL" da DRE); no Presumido só as regras do ano mudam. None no Simples/MEI e sem
+        despesas no Lucro Real.
+        """
+        if periodo is None:
+            periodo = ano if ano is not None else "ref"
         desp = despesas_mensais if despesas_mensais is not None else self.entrada.despesas_mensais
         return _irpj_csll_detalhe(
-            self.regime, self.setor, self.valor, self.faturamento_anual, desp, ano or self.res.ano,
+            self.regime, self.setor, self.valor, self.faturamento_anual, desp, self._ano_regras(periodo),
             aliquota_iss=self.entrada.aliquota_iss,
+            tributos_liquidos_op=self._tributos_op(periodo, res) if self.regime == "lucro_real" else None,
         )
+
+    def ic_total(self, periodo, res=None) -> float:
+        """IRPJ + CSLL da operação (R$) no período, com as despesas informadas (0 quando não há o que calcular)."""
+        det = self.ic_detalhe(periodo=periodo, res=res)
+        return det["total"] if det else 0.0
 
     def ic_ano(self, ano: int) -> float:
         """
-        IRPJ + CSLL da operação nas regras de `ano`. Só o Lucro Presumido muda entre anos (acréscimo da presunção sobre a parcela
-        acima de R$ 5 milhões: 10% em 2026, 20% de 2027 em diante); nos demais regimes é o mesmo valor em todos os anos.
+        IRPJ + CSLL da operação no ano da transição. Muda entre anos no Lucro Presumido (acréscimo da presunção sobre a parcela
+        acima de R$ 5 milhões: 10% em 2026, 20% de 2027 em diante) e no Lucro Real (os tributos sobre a receita de cada ano mudam
+        o lucro); no Simples e no MEI não há IRPJ/CSLL somado.
         """
         if ano == self.res.ano:
             return self.ic_op
-        if self.regime != "lucro_presumido":
+        if self.regime not in ("lucro_presumido", "lucro_real"):
             return self.ic_op
         if ano not in self._cache_ic:
-            self._cache_ic[ano] = _irpj_csll_por_operacao(
-                self.regime, self.setor, self.valor, self.faturamento_anual, self.entrada.despesas_mensais, ano,
-                aliquota_iss=self.entrada.aliquota_iss,
-            )
+            self._cache_ic[ano] = self.ic_total(ano)
         return self._cache_ic[ano]
 
     @property
     def ic_hoje(self) -> float:
-        """IRPJ/CSLL com as regras de hoje (a coluna "sistema atual")."""
-        return self.ic_ano(min(self.res.ano, ANO_SISTEMA_ATUAL))
+        """IRPJ/CSLL de hoje (a coluna "sistema atual"): regras de 2026 e, no Lucro Real, os tributos do sistema atual."""
+        if "hoje" not in self._cache_ic:
+            self._cache_ic["hoje"] = self.ic_total("hoje") if self.regime in ("lucro_presumido", "lucro_real") else self.ic_op
+        return self._cache_ic["hoje"]
 
     @property
     def ic_pleno(self) -> float:
@@ -233,7 +269,8 @@ def montar_dados(
                 raise
             continue
         ic = _irpj_csll_por_operacao(r, setor, valor, fat, entrada.despesas_mensais, entrada.ano,
-                                     aliquota_iss=entrada.aliquota_iss)
+                                     aliquota_iss=entrada.aliquota_iss,
+                                     tributos_liquidos_op=res.sistema_novo.total if r == "lucro_real" else None)
         estimavel = not (r == "lucro_real" and entrada.despesas_mensais is None)
         regimes[r] = RegimeEstudo(
             regime=r, credito=cred, entrada=ent, res=res, res_pleno=res_pleno,

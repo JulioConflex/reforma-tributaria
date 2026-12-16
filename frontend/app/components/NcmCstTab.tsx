@@ -151,7 +151,8 @@ export default function NcmCstTab() {
     if (aba === "cst") carregarCst();
   }
 
-  const pct = (n: number) => n.toFixed(2).replace(".", ",");
+  // Alíquotas de referência sem arredondar: no mínimo 2 casas (10,50) e até 4 quando a alíquota tem (3,675).
+  const pct = (n: number) => n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 4 });
   const resumoRef = (reducao: number) =>
     referencia
       ? `CBS ${pct(referencia.cbs_pct * (1 - reducao))}% + IBS ${pct(referencia.ibs_pct * (1 - reducao))}% = ${pct(referencia.total_pct * (1 - reducao))}%`
@@ -251,12 +252,12 @@ export default function NcmCstTab() {
                     {[
                       {
                         label: "CBS efetiva",
-                        value: `${ncmResult.cbs_efetiva?.toFixed(2)}%`,
-                        sub: `Ref. ${ncmResult.cbs_referencia?.toFixed(1)}%`,
+                        value: `${pct(ncmResult.cbs_efetiva ?? 0)}%`,
+                        sub: `Ref. ${pct(ncmResult.cbs_referencia ?? 0)}%`,
                       },
                       {
                         label: "IBS efetiva",
-                        value: `${ncmResult.ibs_efetiva?.toFixed(2)}%`,
+                        value: `${pct(ncmResult.ibs_efetiva ?? 0)}%`,
                         sub: "Estado + Município",
                       },
                       {
@@ -266,7 +267,7 @@ export default function NcmCstTab() {
                       },
                       {
                         label: "Total CBS+IBS",
-                        value: `${ncmResult.total_efetivo?.toFixed(2)}%`,
+                        value: `${pct(ncmResult.total_efetivo ?? 0)}%`,
                         sub: ncmResult.is_aliquota ? `+IS ${ncmResult.is_aliquota?.toFixed(1)}%` : "Sem IS",
                       },
                     ].map((m) => (

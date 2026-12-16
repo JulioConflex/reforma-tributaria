@@ -8,7 +8,7 @@ o IRPJ/CSLL, a tabela "de cada R$ 100 faturados", as observações legais e um g
 from __future__ import annotations
 
 from .estudo_base import (
-    _esc, _br, _n, _pct, _wrap, _sec, _ptbr, _ref_plena, _fmt_ref_pct, REGIME_LABEL, REGIME_COLOR,
+    _esc, _br, _n, _pct, _pct_ref, _wrap, _sec, _ptbr, _ref_plena, _fmt_ref_pct, REGIME_LABEL, REGIME_COLOR,
 )
 from .estudo_dados import (
     ANO_PLENO, FAMILIA_LABEL, FAMILIAS_ORDEM, composicao_pct, familia,
@@ -120,10 +120,10 @@ def _linhas_parametros(dados) -> list:
     cbs_pl, ibs_pl = _ref_plena()
     fase = (mc.ibs_percentual * 100 / ibs_pl) if ibs_pl else 0.0
     linhas = [
-        ("CBS (referência)", _pct_frac(mc.cbs_percentual), "Contribuição federal que substitui PIS e COFINS (alíquota provisória)"),
-        ("IBS no ano", _pct_frac(mc.ibs_percentual),
-         (f"{_fmt_ref_pct(fase)} da alíquota plena de {_pct(ibs_pl)}; entra aos poucos de 2029 a 2033 (provisória)" if ano >= 2029
-          else f"Alíquota de teste até 2028; a alíquota plena de {_pct(ibs_pl)} é atingida em 2033 (provisória)")),
+        ("CBS (referência)", _pct_ref(mc.cbs_percentual * 100), "Contribuição federal que substitui PIS e COFINS (alíquota provisória)"),
+        ("IBS no ano", _pct_ref(mc.ibs_percentual * 100),
+         (f"{_fmt_ref_pct(fase)} da alíquota plena de {_pct_ref(ibs_pl)}; entra aos poucos de 2029 a 2033 (provisória)" if ano >= 2029
+          else f"Alíquota de teste até 2028; a alíquota plena de {_pct_ref(ibs_pl)} é atingida em 2033 (provisória)")),
         ("ISS ainda vigente", _fmt_ref_pct(mc.iss_fator), "Parcela do ISS atual cobrada no ano; reduz até ser extinto em 2033"),
         ("ICMS ainda vigente", _fmt_ref_pct(mc.icms_fator), "Parcela do ICMS atual cobrada no ano; mesma transição do ISS"),
         ("PIS/COFINS", "ainda vigentes" if mc.pis_cofins_ativo else "substituídos pela CBS",
@@ -165,7 +165,10 @@ def _roteiro(dados) -> str:
             (f"<strong>{_esc(_rs(rp.ic_op))}</strong> ({_esc(_pct(rp.pct(rp.ic_op)))}), os mesmos nos dois sistemas."
              if abs(rp.ic_op - rp.ic_hoje) < 0.005 else
              f"Hoje <strong>{_esc(_rs(rp.ic_hoje))}</strong> ({_esc(_pct(rp.pct(rp.ic_hoje)))}); em {dados.ano} <strong>{_esc(_rs(rp.ic_op))}</strong> "
-             f"({_esc(_pct(rp.pct(rp.ic_op)))}), pelo acréscimo da presunção acima de R$ 5 milhões (LC 239/2026).") if rp.ic_op > 0.004 else
+             f"({_esc(_pct(rp.pct(rp.ic_op)))}), " + (
+                 "porque o lucro real acompanha os tributos sobre a receita de cada sistema (receita, menos despesas, menos esses tributos)."
+                 if dados.principal == "lucro_real" else
+                 "pelo acréscimo da presunção acima de R$ 5 milhões (LC 224/2025 e LC 239/2026).")) if rp.ic_op > 0.004 else
             "Já incluídos no DAS." if dados.principal in ("simples_nacional", "mei") else
             "Não estimados (despesas não informadas)."
         )),
@@ -339,8 +342,18 @@ def _passos_irpj(dados, rg: str) -> str:
                 f'<td style="{_TD}">{_esc(_ptbr(p.formula))}</td>'
                 f'<td style="{_TD}text-align:right;font-weight:700;white-space:nowrap">{_esc(_n(p.valor))}</td></tr>'
             )
-        extra = ('<div style="font-size:9px;color:#6B7592;line-height:1.55;margin-top:5px">O lucro real deduz o PIS, a COFINS e o ISS de hoje, à alíquota '
-                 'cheia e sem créditos de PIS/COFINS, e é mantido igual nos demais anos. O lucro real definitivo depende da escrituração contábil da empresa.</div>')
+        det_h, det_r, det_p = rgd.ic_detalhe(periodo="hoje"), rgd.ic_detalhe(periodo="ref"), rgd.ic_detalhe(periodo=ANO_PLENO)
+        por_periodo = ""
+        if det_h and det_r and det_p:
+            por_periodo = (
+                f' Por período: hoje, lucro de {_esc(_rs(det_h["lucro"]))} e IRPJ/CSLL de <strong>{_esc(_rs(det_h["total"]))}</strong>; '
+                f'em {dados.ano}, lucro de {_esc(_rs(det_r["lucro"]))} e IRPJ/CSLL de <strong>{_esc(_rs(det_r["total"]))}</strong>; '
+                f'em {ANO_PLENO}, lucro de {_esc(_rs(det_p["lucro"]))} e IRPJ/CSLL de <strong>{_esc(_rs(det_p["total"]))}</strong>.'
+            )
+        extra = ('<div style="font-size:9px;color:#6B7592;line-height:1.55;margin-top:5px">O lucro real é a receita menos as despesas menos os tributos '
+                 'sobre a receita do período, líquidos do crédito de entrada (as despesas informadas são tratadas como brutas, com os tributos das '
+                 'compras embutidos). Como esses tributos mudam com a reforma, o lucro e o IRPJ/CSLL mudam junto.' + por_periodo +
+                 ' O lucro real definitivo depende da escrituração contábil da empresa.</div>')
     elif rg == "lucro_real":
         linhas = ""
         extra = ('<div style="font-size:10px;color:#9A3412;line-height:1.6">As despesas mensais não foram informadas, então o IRPJ/CSLL do Lucro Real '
@@ -443,9 +456,11 @@ def _pagina_irpj_cem(empresa: str, dados) -> str:
         regs_ic = [principal] + regs_ic
     blocos_ic = "".join(f'<div>{_passos_irpj(dados, r)}</div>' for r in regs_ic)
     intro_ic = _cartao(
-        "A reforma não altera o IRPJ nem a CSLL",
-        "Os dois incidem sobre o lucro e continuam como hoje. No estudo eles são somados aos tributos sobre a receita para comparar a "
-        "<strong>carga total</strong> de cada regime. O valor é o mesmo no sistema atual e no regime regular do IBS e CBS.",
+        "A reforma não altera as alíquotas do IRPJ e da CSLL",
+        "Os dois incidem sobre o lucro e continuam com as mesmas alíquotas. No estudo eles são somados aos tributos sobre a receita para comparar a "
+        "<strong>carga total</strong> de cada regime. O valor pode mudar entre o sistema atual e o regime regular do IBS e CBS: no Lucro Presumido, pelo "
+        "acréscimo da presunção sobre a receita acima de R$ 5 milhões (10% em 2026, 20% em 2027); no Lucro Real, porque a base é o lucro, que acompanha "
+        "os tributos sobre a receita de cada período.",
     )
     corpo = (
         _sec("memoria", "Memória de Cálculo", cont=True) +

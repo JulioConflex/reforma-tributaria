@@ -335,6 +335,11 @@ function pctBR(x: number) {
   return (x * 100).toFixed(2).replace(".", ",") + "%";
 }
 
+/** Alíquota de referência sem arredondar: no mínimo 2 casas (10,50%) e até 4 quando a alíquota tem (3,675%). */
+function pctRef(x: number) {
+  return (x * 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 4 }) + "%";
+}
+
 function MemoSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
@@ -436,8 +441,8 @@ function MemoriaCalculoCard({ m, r }: { m: MemoriaCalculo; r: SimulacaoResult })
 
           {showFormulas && (
             <MemoSection title={`Alíquotas de referência em ${m.ano}`}>
-              <MemoRow k="CBS (federal)" v={pctBR(m.cbs_percentual)} />
-              <MemoRow k="IBS (estadual/municipal)" v={pctBR(m.ibs_percentual)} />
+              <MemoRow k="CBS (federal)" v={pctRef(m.cbs_percentual)} />
+              <MemoRow k="IBS (estadual/municipal)" v={pctRef(m.ibs_percentual)} />
               <MemoRow k="ICMS ainda em vigor" v={pctBR(m.icms_fator)} />
               <MemoRow k="ISS ainda em vigor" v={pctBR(m.iss_fator)} />
               {m.reducao_setor > 0 && <MemoRow k="Redução setorial IBS/CBS" v={pctBR(m.reducao_setor)} />}

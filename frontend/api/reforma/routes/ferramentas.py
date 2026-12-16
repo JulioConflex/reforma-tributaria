@@ -2,7 +2,7 @@ from fastapi import APIRouter, Query
 from pydantic import BaseModel
 from typing import Optional
 
-from ..engine.ncm_data import buscar_ncm, listar_capitulos, aliquotas_referencia, CBS_REFERENCIA, IBS_REFERENCIA
+from ..engine.ncm_data import buscar_ncm, listar_capitulos, aliquotas_referencia, CBS_REFERENCIA, IBS_REFERENCIA, _pct_exato
 from ..engine.anexos_lc214 import buscar_itens
 from ..engine.cst_data import CST_CBS_IBS, CST_IS, CCLASS_TRIB
 
@@ -140,7 +140,7 @@ async def simular_documento(req: SimularDocumentoRequest):
         },
         "regime_comprador": req.regime_comprador,
         "observacao": (
-            f"Alíquotas de referência {ref['ano']} (CBS {ref['cbs_pct']:.1f}% e IBS {ref['ibs_pct']:.1f}%), "
+            f"Alíquotas de referência {ref['ano']} (CBS {_pct_exato(ref['cbs_pct'])}% e IBS {_pct_exato(ref['ibs_pct'])}%), "
             "LC 214/2025. Simulação estimada para fins de planejamento."
         ),
     }

@@ -47,6 +47,11 @@ const CRON_ANOS = [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033];
 // ─── helpers ─────────────────────────────────────────────────────────────────
 
 const pct = (v?: number | null) => v != null ? (v * 100).toFixed(2) : "";
+/** Alíquota de referência (fração) em %, sem arredondar: no mínimo 2 casas (10.50) e até 6 quando a alíquota tem (3.675). */
+const pctExato = (v: number) => {
+  const [inteiro, dec = ""] = String(parseFloat((v * 100).toFixed(6))).split(".");
+  return `${inteiro}.${dec.padEnd(2, "0")}`;
+};
 const parsePct = (s: string) => {
   const n = parseFloat(s.replace(",", "."));
   return isNaN(n) ? null : n / 100;
@@ -660,8 +665,8 @@ export default function AdminPanel({ meId, meEmail }: { meId: string; meEmail: s
                                   {ano}
                                   {hasOv && <span className="ml-2 text-[10px] font-semibold text-amber-600 bg-amber-100 px-1.5 py-0.5 rounded-full">editado</span>}
                                 </td>
-                                {numField("cbs_percentual", (v) => (v * 100).toFixed(2), parsePct)}
-                                {numField("ibs_percentual", (v) => (v * 100).toFixed(2), parsePct)}
+                                {numField("cbs_percentual", pctExato, parsePct)}
+                                {numField("ibs_percentual", pctExato, parsePct)}
                                 {numField("ibs_fator", (v) => v.toFixed(2), parseFator)}
                                 {numField("icms_fator", (v) => v.toFixed(2), parseFator)}
                                 {numField("iss_fator", (v) => v.toFixed(2), parseFator)}

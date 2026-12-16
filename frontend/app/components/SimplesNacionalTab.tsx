@@ -73,6 +73,11 @@ function pct2(v: number) {
   return v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
 }
 
+/** Alíquota de referência sem arredondar: no mínimo 2 casas (10,50%) e até 4 quando a alíquota tem (3,675%). */
+function pctRef(v: number) {
+  return v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 4 }) + "%";
+}
+
 const TIPO_DOT: Record<string, string> = {
   decisao:      "bg-amber-500",
   obrigacao:    "bg-red-500",
@@ -549,9 +554,9 @@ function MemoriaCalculo({ r, creditoPct, faturamentoAnual }: { r: SimplesAnalise
     passos.push({
       titulo: "2. CBS e IBS de referência neste ano",
       linhas: [
-        { label: `CBS (Contribuição sobre Bens e Serviços), ${r.ano}`, valor: pct2(r.cbs_ref_pct) },
-        { label: `IBS (Imposto sobre Bens e Serviços), ${r.ano}`, valor: pct2(r.ibs_ref_pct) },
-        { label: "Total CBS + IBS", valor: pct2(r.cbs_ref_pct + r.ibs_ref_pct), destaque: true },
+        { label: `CBS (Contribuição sobre Bens e Serviços), ${r.ano}`, valor: pctRef(r.cbs_ref_pct) },
+        { label: `IBS (Imposto sobre Bens e Serviços), ${r.ano}`, valor: pctRef(r.ibs_ref_pct) },
+        { label: "Total CBS + IBS", valor: pctRef(r.cbs_ref_pct + r.ibs_ref_pct), destaque: true },
       ],
       nota: "Alíquotas de referência da LC 214/2025. No regime Híbrido, CBS e IBS são cobrados por fora do DAS a essas alíquotas.",
     });

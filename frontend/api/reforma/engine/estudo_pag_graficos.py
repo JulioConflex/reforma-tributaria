@@ -26,8 +26,8 @@ def _lbl(rg: str) -> str:
     return REGIME_LABEL.get(rg, rg)
 
 
-def _bloco(titulo: str, sub: str, svg: str, leitura: str = "") -> str:
-    """Cartão de gráfico: título, subtítulo, figura e o texto 'Como ler'."""
+def _bloco(titulo: str, sub: str, svg: str, leitura: str = "", extra: str = "") -> str:
+    """Cartão de gráfico: título, subtítulo, figura, o texto 'Como ler' e, opcionalmente, um bloco extra (tabela da conta)."""
     sub_h = (
         f'<div style="font-size:9px;color:#9BA8C2;margin:2px 0 8px">{sub}</div>' if sub
         else '<div style="height:8px"></div>'
@@ -39,7 +39,7 @@ def _bloco(titulo: str, sub: str, svg: str, leitura: str = "") -> str:
     return (
         f'<div style="border:1px solid #E6EBF4;border-radius:10px;padding:12px 14px 11px">'
         f'<div style="font-size:11.5px;font-weight:700;color:#0A2540">{_esc(titulo)}</div>'
-        f'{sub_h}{svg}{leit_h}</div>'
+        f'{sub_h}{svg}{leit_h}{extra}</div>'
     )
 
 
@@ -73,7 +73,7 @@ def _grafico_regimes(dados) -> str:
         })
     svg = svg_barras_regimes(
         grupos, [("Hoje", COR_HOJE), (f"Ano de referência ({ano})", COR_REF), (f"Sistema pleno ({ANO_PLENO})", COR_PLENO)],
-        uid="g1", h=280,
+        uid="g1", h=225,
     )
 
     # Leitura
@@ -103,13 +103,51 @@ def _grafico_regimes(dados) -> str:
             f'({_pct(r33.pct(r33.carga_pleno))}).'
         )
     frases.append(
-        'A parte hachurada das barras é o IRPJ/CSLL, que a reforma não altera; '
+        'A parte hachurada das barras é o IRPJ/CSLL, cujas alíquotas a reforma não altera; '
         'no Simples Nacional e no MEI ele já está dentro do DAS.'
     )
     return _bloco(
         "Carga total por regime: hoje, ano de referência e sistema pleno",
         "Percentual da receita. Carga total = tributos sobre a receita + IRPJ/CSLL",
-        svg, " ".join(frases),
+        svg, " ".join(frases), extra=_tabela_conta(dados),
+    )
+
+
+def _tabela_conta(dados) -> str:
+    """
+    A conta por trás de cada barra: tributos sobre a receita + IRPJ/CSLL = carga total, em % da receita, para cada regime
+    e período. O detalhe de cada tributo (fórmula, base legal) está na memória de cálculo, e a do IRPJ/CSLL nas DRE.
+    """
+    ano = dados.ano
+    periodos = (("hoje", "Hoje"), ("ref", str(ano)), ("pleno", str(ANO_PLENO)))
+    th = "font-size:8px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#9BA8C2;padding:4px 6px;border-bottom:1.5px solid #DCE3EF;"
+    td = "font-size:9px;padding:3px 6px;border-bottom:1px solid #F0F3F8;font-variant-numeric:tabular-nums;white-space:nowrap;"
+    cab = f'<th style="{th}text-align:left">Regime</th>' + "".join(f'<th style="{th}text-align:right">{_esc(r)}</th>' for _, r in periodos)
+    linhas = ""
+    for rg, rgd in dados.regimes.items():
+        cor = REGIME_COLOR.get(rg, "#334E6E")
+        celulas = ""
+        for k, _ in periodos:
+            sistema = rgd.res.sistema_atual if k == "hoje" else rgd.res_pleno.sistema_novo if k == "pleno" else rgd.res.sistema_novo
+            ic = rgd.ic_hoje if k == "hoje" else rgd.ic_pleno if k == "pleno" else rgd.ic_op
+            trib = rgd.pct(sistema.total)
+            if rg in ("simples_nacional", "mei"):
+                txt = f'<strong style="color:#0A2540">{_pct(trib)}</strong> <span style="color:#9BA8C2">(DAS, com IRPJ/CSLL)</span>'
+            elif rg == "lucro_real" and not rgd.ic_estimavel:
+                txt = f'{_pct(trib)} + <span style="color:#9BA8C2">IRPJ/CSLL não estimado</span>'
+            else:
+                txt = f'{_pct(trib)} + {_pct(rgd.pct(ic))} = <strong style="color:#0A2540">{_pct(rgd.pct(sistema.total + ic))}</strong>'
+            celulas += f'<td style="{td}text-align:right">{txt}</td>'
+        linhas += f'<tr><td style="{td}font-weight:700;color:{cor}">{_esc(_lbl(rg))}</td>{celulas}</tr>'
+    return (
+        f'<div style="margin-top:9px;padding-top:8px;border-top:1px dashed #DCE3EF">'
+        f'<div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#334E6E;margin-bottom:4px">'
+        f'Como chegamos a cada percentual</div>'
+        f'<table style="width:100%;border-collapse:collapse"><thead><tr>{cab}</tr></thead><tbody>{linhas}</tbody></table>'
+        f'<div style="font-size:8.5px;color:#6B7592;line-height:1.55;margin-top:4px">'
+        f'Em cada célula: tributos sobre a receita + IRPJ/CSLL = carga total, em % da receita (a soma pode diferir 0,01 ponto por arredondamento). '
+        f'O detalhe de cada tributo, com a fórmula e a base legal, está na seção @@SEC:memoria@@ (Memória de Cálculo, '
+        f'página @@PAG:memoria@@), e o IRPJ/CSLL, com a base de cada período, nas DRE da seção @@SEC:dre@@ (página @@PAG:dre@@).</div></div>'
     )
 
 
@@ -126,7 +164,7 @@ def _grafico_evolucao(dados) -> str:
         })
     rp = dados.regimes[principal]
     hoje = rp.pct(rp.carga_atual)
-    svg = svg_evolucao(series, anos, ano, (hoje, f"hoje no {_lbl(principal)}: {_pct(hoje)}"), h=280)
+    svg = svg_evolucao(series, anos, ano, (hoje, f"hoje no {_lbl(principal)}: {_pct(hoje)}"), h=235)
 
     p_ref = rp.pct(rp.carga_ano(ano)) if ano in anos else rp.pct(rp.carga_novo)
     p_fim = rp.pct(rp.carga_ano(anos[-1]))
@@ -182,6 +220,11 @@ def _grafico_composicao(dados, rg: str, uid: str, titulo_extra: str = "") -> str
     ]
     if ic_pct > 0.005 and abs(ic_pct - ic_hoje_pct) < 0.005:
         frases.append(f'O IRPJ/CSLL ({_pct(ic_pct)} da receita) é o mesmo nos três períodos.')
+    elif ic_pct > 0.005 and rg == "lucro_real":
+        frases.append(
+            f'O IRPJ/CSLL passa de {_pct(ic_hoje_pct)} da receita hoje para {_pct(ic_pct)} em {ano} e {_pct(rgd.pct(rgd.ic_pleno))} em {ANO_PLENO}: '
+            f'no Lucro Real a base é o lucro (receita menos despesas e menos os tributos sobre a receita), e esses tributos mudam a cada período.'
+        )
     elif ic_pct > 0.005:
         frases.append(
             f'O IRPJ/CSLL passa de {_pct(ic_hoje_pct)} da receita hoje para {_pct(ic_pct)} em {ano}: a presunção do Lucro Presumido sobre a receita '

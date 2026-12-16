@@ -281,7 +281,7 @@ def _passos(dados) -> list:
 
 
 def _txt_irpj_atencao(dados) -> str:
-    txt = "São estimados para uma operação mensal típica. A reforma (LC 214/2025) não os altera."
+    txt = "São estimados para uma operação mensal típica. A reforma (LC 214/2025) não muda as alíquotas, mas pode mudar a base no Lucro Real."
     lp, lr = dados.regimes.get("lucro_presumido"), dados.regimes.get("lucro_real")
     d_lp = lp.ic_detalhe() if lp is not None else None
     if d_lp and d_lp["acrescimo"] > 0:
@@ -292,8 +292,9 @@ def _txt_irpj_atencao(dados) -> str:
         )
     if lr is not None and lr.ic_estimavel:
         txt += (
-            " No Lucro Real, o lucro é estimado com as despesas informadas e os tributos sobre a receita de hoje (PIS/COFINS à alíquota cheia e o ISS informado); "
-            "o resultado definitivo depende da escrituração contábil da empresa."
+            " No Lucro Real, o lucro é a receita menos as despesas informadas (tratadas como brutas) menos os tributos sobre a receita de cada período, "
+            "líquidos do crédito de entrada: por isso o IRPJ/CSLL muda entre hoje, o ano de referência e 2033. O resultado definitivo depende da "
+            "escrituração contábil da empresa."
         )
     return txt
 

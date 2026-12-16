@@ -46,8 +46,11 @@ def _detalhe(
 
 
 def _aliq_txt(frac: float) -> str:
-    """Alíquota em fração como percentual com até duas casas, sem zeros à direita (0,0525 -> 5.25%; 0,052 -> 5.2%; 0,0005 -> 0.05%)."""
-    return f"{frac * 100:.2f}".rstrip("0").rstrip(".") + "%"
+    """
+    Alíquota de referência em fração como percentual, SEM arredondar: até quatro casas e sem zeros à direita
+    (0,0525 -> 5.25%; 0,03675 -> 3.675%; 0,105 -> 10.5%; 0,0005 -> 0.05%). A quarta casa só absorve o ruído do ponto flutuante.
+    """
+    return f"{frac * 100:.4f}".rstrip("0").rstrip(".") + "%"
 
 
 def _get_pis_cofins(setor: dict, regime: str, pis_cofins_regime: str | None = None) -> tuple[float, str, float, str]:
@@ -308,7 +311,7 @@ def calcular_sistema_novo(
                         detalhes.append(_detalhe(
                             "IBS regular fora do DAS, acima do sublimite", ibs_ef, v_ibs,
                             "LC 123/2006, Art. 13-A; LC 214/2025",
-                            formula=f"R$ {_br(valor)} × {ibs_ef*100:.2f}% (IBS ref.{_cred_txt_simples(percentual_credito)}) = R$ {_br(v_ibs)}",
+                            formula=f"R$ {_br(valor)} × {_aliq_txt(ibs_ef)} (IBS ref.{_cred_txt_simples(percentual_credito)}) = R$ {_br(v_ibs)}",
                         ))
             total_s = sum(d.valor for d in detalhes if not d.informativo)
             return ResultadoSistema(
@@ -435,7 +438,7 @@ def calcular_sistema_novo(
 
     # 4) CBS e IBS, calculados sobre a base "por fora" que inclui IS quando aplicável.
     cbs_pp = cron.get("cbs_reducao_transicao_pp", 0.0)
-    nota_cbs_pp = f" − {cbs_pp*100:.1f} p.p. (IBS-teste, Art. 347)" if cbs_pp else ""
+    nota_cbs_pp = f" − {_aliq_txt(cbs_pp)[:-1]} p.p. (IBS-teste, Art. 347)" if cbs_pp else ""
     if cron["cbs_percentual"] > 0:
         cbs_bruto = (cron["cbs_percentual"] - cbs_pp) * fator_reducao
         cbs_efetivo = cbs_bruto * (1 - percentual_credito)
@@ -445,7 +448,7 @@ def calcular_sistema_novo(
         detalhes.append(_detalhe(
             nome_cbs, cbs_efetivo, cbs_valor,
             "LC 214/2025, Art. 12, §2º, I (CBS por fora); créditos: Arts. 47 a 57",
-            formula=f"R$ {base_cbs_ibs_fmt} (base por fora{nota_is}) × {cron['cbs_percentual']*100:.1f}%{nota_cbs_pp} (CBS ref.){red_txt}{cred_txt} = R$ {_br(cbs_valor)}{nota_simb}",
+            formula=f"R$ {base_cbs_ibs_fmt} (base por fora{nota_is}) × {_aliq_txt(cron['cbs_percentual'])}{nota_cbs_pp} (CBS ref.){red_txt}{cred_txt} = R$ {_br(cbs_valor)}{nota_simb}",
             informativo=simbolico,
             valor_bruto=base_cbs_ibs * cbs_bruto,
         ))
@@ -457,17 +460,17 @@ def calcular_sistema_novo(
         ibs_fator = cron.get("ibs_fator", 0.0)
         if simbolico:
             nome_ibs = "IBS (simbólico em 2026, compensado)"
-            formula_ibs = f"R$ {base_cbs_ibs_fmt} (base por fora{nota_is}) × {cron['ibs_percentual']*100:.1f}% (IBS ref.){red_txt}{cred_txt} = R$ {_br(ibs_valor)}{nota_simb}"
+            formula_ibs = f"R$ {base_cbs_ibs_fmt} (base por fora{nota_is}) × {_aliq_txt(cron['ibs_percentual'])} (IBS ref.){red_txt}{cred_txt} = R$ {_br(ibs_valor)}{nota_simb}"
         elif ibs_fator > 0 and ibs_fator < 1:
             ibs_ref_full = cron["ibs_percentual"] / ibs_fator
-            nome_ibs = f"IBS, {int(ibs_fator*100)}% em vigência (ref. plena {ibs_ref_full*100:.1f}%)"
+            nome_ibs = f"IBS, {int(ibs_fator*100)}% em vigência (ref. plena {_aliq_txt(ibs_ref_full)})"
             formula_ibs = (
-                f"R$ {base_cbs_ibs_fmt} (base por fora{nota_is}) × {ibs_ref_full*100:.1f}% (IBS ref. plena){red_txt}"
+                f"R$ {base_cbs_ibs_fmt} (base por fora{nota_is}) × {_aliq_txt(ibs_ref_full)} (IBS ref. plena){red_txt}"
                 f" × {int(ibs_fator*100)}% (fase-in 2029-2032){cred_txt} = R$ {_br(ibs_valor)}"
             )
         else:
             nome_ibs = f"IBS (alíquota-ref. {_aliq_txt(ibs_bruto)}, crédito {percentual_credito*100:.0f}%)"
-            formula_ibs = f"R$ {base_cbs_ibs_fmt} (base por fora{nota_is}) × {cron['ibs_percentual']*100:.1f}% (IBS ref.){red_txt}{cred_txt} = R$ {_br(ibs_valor)}"
+            formula_ibs = f"R$ {base_cbs_ibs_fmt} (base por fora{nota_is}) × {_aliq_txt(cron['ibs_percentual'])} (IBS ref.){red_txt}{cred_txt} = R$ {_br(ibs_valor)}"
         detalhes.append(_detalhe(
             nome_ibs, ibs_efetivo, ibs_valor,
             "LC 214/2025, Art. 12, §2º, I (IBS por fora); CF, Art. 156-A; créditos: Arts. 47 a 57",
@@ -727,8 +730,8 @@ def gerar_recomendacoes(
             titulo=f"Redução especial de {reducao:.0f}% no seu setor",
             texto=(
                 f"Seu setor tem desconto de {reducao:.0f}% nas alíquotas do IBS e CBS. "
-                f"Em vez de pagar ~{_aliquota_referencia_total_pct():.0f}%, você paga "
-                f"~{_aliquota_referencia_total_pct()*(1-reducao/100):.1f}%. "
+                f"Em vez de pagar {_aliq_txt(_aliquota_referencia_total_pct() / 100)}, você paga "
+                f"{_aliq_txt(_aliquota_referencia_total_pct() / 100 * (1 - reducao / 100))}. "
                 f"Use isso a seu favor na formação de preços."
             ),
             icone="🟢",
@@ -868,6 +871,27 @@ def _aliquotas_dedutiveis_lucro_real(
     return pis_r + cof_r + iss_r
 
 
+def _tributos_dedutiveis_lucro_real(
+    setor: dict,
+    base: float,
+    valor: float,
+    tributos_liquidos_op: float | None,
+    aliquota_iss: float | None,
+    pis_cofins_regime: str | None,
+) -> float:
+    """
+    Tributos sobre a receita que reduzem o lucro real, em R$, para uma `base` de receita (mês ou ano).
+
+    Com `tributos_liquidos_op` (tributos da operação de `valor` no sistema do período, já líquidos do crédito de entrada, que é
+    o que a DRE do estudo mostra), a proporção da operação vale para toda a receita: o lucro real passa a ser o "resultado
+    antes do IRPJ/CSLL" da DRE e muda de um período para outro (hoje, ano de referência, 2033), como as despesas são brutas
+    e o crédito reduz o tributo. Sem ele, cai na regra antiga: PIS + COFINS + ISS à alíquota cheia, igual em todos os anos.
+    """
+    if tributos_liquidos_op is not None and valor > 0:
+        return base * (tributos_liquidos_op / valor)
+    return base * _aliquotas_dedutiveis_lucro_real(setor, aliquota_iss, pis_cofins_regime)
+
+
 def _calcular_irpj_csll_info(
     regime: str,
     setor: dict,
@@ -878,6 +902,7 @@ def _calcular_irpj_csll_info(
     ano: int = 2026,
     aliquota_iss: float | None = None,
     pis_cofins_regime: str | None = None,
+    tributos_liquidos_op: float | None = None,
 ) -> IrpjCsllInfo:
     """
     Gera informação sobre IRPJ/CSLL para exibição ao usuário.
@@ -897,7 +922,9 @@ def _calcular_irpj_csll_info(
     if regime == "lucro_real":
         # Estimável quando o usuário informa faturamento e despesas médias mensais.
         if faturamento_mensal and despesas_mensais is not None:
-            tributos_receita = faturamento_mensal * _aliquotas_dedutiveis_lucro_real(setor, aliquota_iss, pis_cofins_regime)
+            tributos_receita = _tributos_dedutiveis_lucro_real(
+                setor, faturamento_mensal, valor, tributos_liquidos_op, aliquota_iss, pis_cofins_regime,
+            )
             lucro_mensal = faturamento_mensal - despesas_mensais - tributos_receita
             if lucro_mensal <= 0:
                 return IrpjCsllInfo(
@@ -907,7 +934,7 @@ def _calcular_irpj_csll_info(
                     adicional_irpj_possivel=False,
                     mensagem_leigo=(
                         f"Com receita de R$ {_br(faturamento_mensal)}/mês, despesas de "
-                        f"R$ {_br(despesas_mensais)}/mês e tributos sobre a receita de "
+                        f"R$ {_br(despesas_mensais)}/mês e tributos sobre a receita (líquidos do crédito) de "
                         f"R$ {_br(tributos_receita)}/mês, o lucro real é zero ou negativo, "
                         f"sem IRPJ/CSLL a recolher no período. (Estimativa; confirme com seu contador.)"
                     ),
@@ -931,11 +958,11 @@ def _calcular_irpj_csll_info(
                 tributos_dedutiveis_mensal=round(tributos_receita, 2),
                 mensagem_leigo=(
                     f"Lucro real ≈ R$ {_br(lucro_mensal)}/mês (receita R$ {_br(faturamento_mensal)} "
-                    f"− despesas R$ {_br(despesas_mensais)} − tributos s/ receita R$ {_br(tributos_receita)}). "
+                    f"− despesas R$ {_br(despesas_mensais)} − tributos s/ receita, líquidos do crédito, R$ {_br(tributos_receita)}). "
                     f"IRPJ = 15% × lucro{adic_txt} = R$ {_br(irpj_total)}/mês; "
                     f"CSLL = 9% × lucro = R$ {_br(csll)}/mês. "
                     f"Total IRPJ+CSLL ≈ R$ {_br(irpj_total + csll)}/mês. "
-                    f"Estimativa, confirme com seu contador. (A reforma não altera IRPJ/CSLL.)"
+                    f"Estimativa, confirme com seu contador. (A reforma não muda as alíquotas de IRPJ/CSLL, mas os tributos sobre a receita mudam o lucro.)"
                 ),
             )
         return IrpjCsllInfo(
@@ -1017,12 +1044,15 @@ def _irpj_csll_detalhe(
     ano: int = 2026,
     aliquota_iss: float | None = None,
     pis_cofins_regime: str | None = None,
+    tributos_liquidos_op: float | None = None,
 ) -> dict | None:
     """
     IRPJ e CSLL atribuíveis a uma operação de 'valor', com o passo a passo (bases, percentuais e adicional).
     O total anual é rateado para a operação pela fração (valor / faturamento_anual).
     Retorna None quando não há o que calcular (Simples/MEI, que têm IRPJ/CSLL no DAS; sem faturamento;
     Lucro Real sem despesas informadas).
+    `tributos_liquidos_op`: só no Lucro Real, tributos sobre a receita da operação (R$, líquidos do crédito) no sistema do período
+    calculado (atual, regime regular de um ano); o lucro real fica igual ao resultado antes do IRPJ/CSLL da DRE.
     Chaves comuns: regime, fracao, irpj, adicional_irpj (já incluído em irpj), csll, total.
     Lucro Presumido: base_irpj, base_csll, pres_irpj, pres_csll (efetivas), pres_irpj_base, pres_csll_base, acrescimo.
     Lucro Real: lucro, despesas, tributos_dedutiveis.
@@ -1054,7 +1084,9 @@ def _irpj_csll_detalhe(
     elif regime == "lucro_real":
         if despesas_mensais is None:
             return None
-        tributos_receita_anual = faturamento_anual * _aliquotas_dedutiveis_lucro_real(setor, aliquota_iss, pis_cofins_regime)
+        tributos_receita_anual = _tributos_dedutiveis_lucro_real(
+            setor, faturamento_anual, valor, tributos_liquidos_op, aliquota_iss, pis_cofins_regime,
+        )
         lucro_anual = faturamento_anual - despesas_mensais * 12.0 - tributos_receita_anual
         det.update(
             lucro=lucro_anual * fracao, despesas=despesas_mensais * 12.0 * fracao,
@@ -1087,6 +1119,7 @@ def _irpj_csll_por_operacao(
     ano: int = 2026,
     aliquota_iss: float | None = None,
     pis_cofins_regime: str | None = None,
+    tributos_liquidos_op: float | None = None,
 ) -> float:
     """
     IRPJ + CSLL atribuível a uma operação de 'valor', para comparar a CARGA TOTAL
@@ -1096,11 +1129,14 @@ def _irpj_csll_por_operacao(
     - Simples/MEI: IRPJ/CSLL já estão no DAS → retorna 0 (não soma de novo).
     - Lucro Presumido: presunção legal (8%/12% produto; 32%/32% serviço) + adicional.
                        Sobre a parcela do faturamento anual acima de R$ 5 mi, a presunção sobe 10% (2026) ou 20% (2027 em diante).
-    - Lucro Real: sobre o lucro real (faturamento − despesas − PIS/COFINS/ISS) + adicional 10% > R$ 240k/ano.
-                  O ISS é o informado (ou o padrão do setor). Sem despesas informadas → retorna 0 (não estimável).
+    - Lucro Real: sobre o lucro real (faturamento − despesas − tributos sobre a receita) + adicional 10% > R$ 240k/ano.
+                  Com `tributos_liquidos_op` (o que o motor calcula para o sistema do período, líquido do crédito) o lucro real
+                  é o resultado antes do IRPJ/CSLL da DRE e acompanha cada período; sem ele, PIS/COFINS/ISS à alíquota cheia
+                  (o ISS é o informado ou o padrão do setor). Sem despesas informadas → retorna 0 (não estimável).
     """
     det = _irpj_csll_detalhe(
         regime, setor, valor, faturamento_anual, despesas_mensais, ano, aliquota_iss, pis_cofins_regime,
+        tributos_liquidos_op,
     )
     return det["total"] if det else 0.0
 
@@ -1163,20 +1199,20 @@ def _calcular_simples_por_fora(
     if cbs_ref > 0:
         cbs_val = round(h["cbs_regular"], 2)
         detalhes.append(_detalhe(
-            f"CBS, regime regular ({cbs_ref*100:.1f}% ref.)",
+            f"CBS, regime regular ({_aliq_txt(cbs_ref)} ref.)",
             cbs_ref * fator_reducao * (1 - percentual_credito), cbs_val,
             "LC 214/2025, Art. 41, §3º, opção pelo regime regular",
-            formula=f"R$ {_br(valor)} × {cbs_ref*100:.1f}% (CBS ref.){red_txt}{cred_txt} = R$ {_br(cbs_val)}",
+            formula=f"R$ {_br(valor)} × {_aliq_txt(cbs_ref)} (CBS ref.){red_txt}{cred_txt} = R$ {_br(cbs_val)}",
         ))
 
     ibs_pct = cron.get("ibs_percentual", 0.0)
     if ibs_pct > 0:
         ibs_val = round(h["ibs_regular"], 2)
         detalhes.append(_detalhe(
-            f"IBS, regime regular ({ibs_pct*100:.2f}% em {ano})",
+            f"IBS, regime regular ({_aliq_txt(ibs_pct)} em {ano})",
             ibs_pct * fator_reducao * (1 - percentual_credito), ibs_val,
             "LC 214/2025, Art. 41, §3º, opção pelo regime regular",
-            formula=f"R$ {_br(valor)} × {ibs_pct*100:.2f}% (IBS ref. do ano){red_txt}{cred_txt} = R$ {_br(ibs_val)}",
+            formula=f"R$ {_br(valor)} × {_aliq_txt(ibs_pct)} (IBS ref. do ano){red_txt}{cred_txt} = R$ {_br(ibs_val)}",
         ))
 
     # ICMS/ISS recolhidos fora do DAS acima do sublimite valem nas duas opções
@@ -1396,6 +1432,7 @@ def simular(inp: SimulacaoInput) -> SimulacaoComProjecaoOutput:
         inp.regime, setor, inp.valor, inp.faturamento_anual,
         inp.faturamento_mensal, inp.despesas_mensais, inp.ano,
         aliquota_iss=inp.aliquota_iss, pis_cofins_regime=inp.pis_cofins_regime,
+        tributos_liquidos_op=novo.total,
     )
 
     # ── Memória de cálculo (premissas + passos de IRPJ/CSLL) ──────────────────
@@ -1403,17 +1440,15 @@ def simular(inp: SimulacaoInput) -> SimulacaoComProjecaoOutput:
     passos_irpj: list[PassoMemoria] = []
     if (inp.regime == "lucro_real" and irpj_csll_info and irpj_csll_info.estimavel
             and inp.faturamento_mensal and inp.despesas_mensais is not None):
-        pis_r_m, _, cof_r_m, _ = _get_pis_cofins(setor, "lucro_real", getattr(inp, "pis_cofins_regime", None))
-        tipo_m = setor.get("tipo", "servico")
-        iss_r_m = iss_setor_aliq if tipo_m == "servico" else 0.0
-        tributos_m = inp.faturamento_mensal * (pis_r_m + cof_r_m + iss_r_m)
-        lucro = inp.faturamento_mensal - inp.despesas_mensais - tributos_m
+        tributos_m = irpj_csll_info.tributos_dedutiveis_mensal or 0.0   # os mesmos tributos líquidos que a DRE mostra
+        lucro = irpj_csll_info.lucro_real_mensal if irpj_csll_info.lucro_real_mensal is not None else (
+            inp.faturamento_mensal - inp.despesas_mensais - tributos_m)
         passos_irpj.append(PassoMemoria(
             rotulo="Lucro real mensal",
             formula=(
                 f"R$ {_br(inp.faturamento_mensal)} (receita) "
                 f"− R$ {_br(inp.despesas_mensais)} (despesas) "
-                f"− R$ {_br(tributos_m)} (PIS/COFINS/ISS dedutíveis) "
+                f"− R$ {_br(tributos_m)} (tributos sobre a receita, líquidos do crédito de entrada) "
                 f"= R$ {_br(lucro)}"
             ),
             valor=round(lucro, 2),
@@ -1462,7 +1497,7 @@ def simular(inp: SimulacaoInput) -> SimulacaoComProjecaoOutput:
             "Crédito (Arts. 47 a 57): compras e serviços usados na atividade geram crédito de IBS/CBS quando o débito do fornecedor é extinto e há documento fiscal eletrônico. Uso e consumo pessoal não gera (Art. 57); operações com alíquota zero, isenção ou imunidade não geram crédito ao adquirente (Art. 49); fornecedor do Simples gera crédito limitado ao que ele devia no Simples (Art. 47, §9º); quem compra refeições de bares e restaurantes não toma crédito (Art. 276).",
             "Em 2026 (Arts. 343 e 346), CBS de 0,9% e IBS de 0,1% são simbólicos: o recolhimento é dispensado a quem cumprir as obrigações acessórias (Art. 348, §1º) e, quando devido, é compensado com PIS/COFINS (Art. 348, I). Não aumentam a carga real.",
             "IRPJ e CSLL incidem sobre o lucro (mensal/anual) e NÃO entram no comparativo da reforma, ela não altera esses tributos.",
-            f"Alíquotas de referência de IBS/CBS são provisórias: CBS {get_cronograma(2033)['cbs_percentual']*100:.1f}% + IBS {get_cronograma(2033)['ibs_percentual']*100:.1f}% = {_aliquota_referencia_total_pct():.1f}% (fixadas por Resolução do Senado, Arts. 18 e 349; a CBS de 2027 foi fixada em 10,5% em 9/12/2026 (PRS 76/2026), abaixo dos 11,3% calculados pelo TCU, e as demais são projeções).",
+            f"Alíquotas de referência de IBS/CBS são provisórias: CBS {_aliq_txt(get_cronograma(2033)['cbs_percentual'])} + IBS {_aliq_txt(get_cronograma(2033)['ibs_percentual'])} = {_aliq_txt(_aliquota_referencia_total_pct() / 100)} (fixadas por Resolução do Senado, Arts. 18 e 349; a CBS de 2027 foi fixada em 10,5% em 9/12/2026 (PRS 76/2026), abaixo dos 11,3% calculados pelo TCU, e as demais são projeções).",
         ] + ([
             "Zona Franca de Manaus e Áreas de Livre Comércio (LC 214/2025, Arts. 439 a 470): os benefícios (por exemplo "
             "alíquota zero na venda a contribuinte habilitado, Art. 445, crédito presumido de IBS e IPI zero, Art. 454) "

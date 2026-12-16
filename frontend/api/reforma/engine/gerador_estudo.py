@@ -11,7 +11,7 @@ from typing import Optional
 from ..models.schemas import SimulacaoComProjecaoOutput
 from .regras import get_cronograma
 from .estudo_base import (  # noqa: F401  (alguns nomes são reexportados para as páginas deste arquivo)
-    _esc, _br, _n, _pct, _pct1, _pp, _sinal_br, _ref_plena, _ref_txt, _sufixo_cenario, _ptbr,
+    _esc, _br, _n, _pct, _pct1, _pp, _sinal_br, _ref_plena, _ref_txt, _pct_ref, _sufixo_cenario, _ptbr,
     REGIME_LABEL, REGIME_COLOR, LOGO_LIGHT, LOGO_DARK, WM, _LOGO_SRC, _C_SRC,
     _hdr, _ftr, _wrap, _sec, _titulo_simples, numerar, TOK_PG,
 )
@@ -192,7 +192,7 @@ def _p3_metricas(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict,
         f'setor <strong style="color:#0A2540">{_esc(r.setor_nome)}</strong>, para o ano de referência <strong style="color:#0A2540">{r.ano}</strong>. '
         f'O <em>Sistema Atual</em> representa os tributos sobre a receita vigentes hoje (PIS/COFINS e ISS/ICMS, ou o DAS no Simples e no MEI). '
         f'O <em>Regime regular do IBS e CBS</em> estima a carga após a entrada desses tributos, conforme o cronograma da reforma (no Simples e no MEI, o IBS e a CBS ficam dentro do DAS). '
-        f'O IRPJ e a CSLL, que a reforma não altera, são somados na comparação entre regimes (carga total).'
+        f'O IRPJ e a CSLL, cujas alíquotas a reforma não altera, são somados na comparação entre regimes (carga total).'
         f'</div>'
     )
 
@@ -242,7 +242,7 @@ def _p3_metricas(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict,
             f'<div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9A6B00;margin-bottom:3px">Premissas utilizadas no cálculo</div>'
             f'<div style="font-size:10px;color:#6B5700;line-height:1.7">'
             f'<strong>Crédito de entrada:</strong> {_txt_credito(dados)} · '
-            f'<strong>CBS:</strong> {_pct(mc.cbs_percentual * 100)} · <strong>IBS:</strong> {_pct(mc.ibs_percentual * 100)} (alíquotas provisórias) · '
+            f'<strong>CBS:</strong> {_pct_ref(mc.cbs_percentual * 100)} · <strong>IBS:</strong> {_pct_ref(mc.ibs_percentual * 100)} (alíquotas de referência provisórias) · '
             f'<strong>Redução setorial:</strong> {_pct(mc.reducao_setor * 100)}{_sufixo_cenario(mc)} · <strong>UF:</strong> {_esc(r.uf)} · <strong>Setor:</strong> {_esc(r.setor_nome)}'
             + (f' · <strong>Eventos pagos:</strong> {_br(mc.eventos_pagos_mensais)} por mês' if mc.eventos_pagos_mensais else '')
             + (' · <strong>Operadora cooperativa:</strong> sim' if mc.cooperativa else '') +
@@ -465,8 +465,8 @@ def _p6_base_legal(empresa: str, r: SimulacaoComProjecaoOutput, dados) -> str:
         f'<tr><td style="color:#C0392B;font-weight:600">PIS / COFINS</td><td>CBS, Contribuição sobre Bens e Serviços</td><td style="font-size:10px;color:#1A6B3C">Substituído</td><td style="font-size:10px">Lei 9.718/98 → LC 214/2025</td></tr>'
         f'<tr><td style="color:#C0392B;font-weight:600">ISS</td><td>IBS, Imposto sobre Bens e Serviços</td><td style="font-size:10px;color:#1A6B3C">Substituído</td><td style="font-size:10px">LC 116/2003 → LC 214/2025</td></tr>'
         f'<tr><td style="color:#334E6E;font-weight:500">IRPJ / CSLL</td><td>Mantido, incide sobre o lucro</td><td style="font-size:10px;color:#9BA8C2">Vigente</td><td style="font-size:10px">Lei 9.249/95 / Lei 7.689/88</td></tr>'
-        f'<tr><td style="color:#334E6E;font-weight:500">IBS</td><td>Alíquota provisória: {_pct((mc.ibs_percentual * 100) if mc else _ref_plena()[1])}</td><td style="font-size:10px;color:#E8A838">Provisória</td><td style="font-size:10px">Comitê Gestor / Senado</td></tr>'
-        f'<tr><td style="color:#334E6E;font-weight:500">CBS</td><td>Alíquota provisória: {_pct((mc.cbs_percentual * 100) if mc else _ref_plena()[0])}</td><td style="font-size:10px;color:#E8A838">Provisória</td><td style="font-size:10px">Resolução Senado Federal</td></tr>'
+        f'<tr><td style="color:#334E6E;font-weight:500">IBS</td><td>Alíquota provisória: {_pct_ref((mc.ibs_percentual * 100) if mc else _ref_plena()[1])}</td><td style="font-size:10px;color:#E8A838">Provisória</td><td style="font-size:10px">Comitê Gestor / Senado</td></tr>'
+        f'<tr><td style="color:#334E6E;font-weight:500">CBS</td><td>Alíquota provisória: {_pct_ref((mc.cbs_percentual * 100) if mc else _ref_plena()[0])}</td><td style="font-size:10px;color:#E8A838">Provisória</td><td style="font-size:10px">Resolução Senado Federal</td></tr>'
     )
 
     profile_items = [
@@ -644,9 +644,10 @@ def _p10_evolucao(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict
     )
 
     nota_ic = (
-        "A reforma (LC 214/2025) não altera o IRPJ nem a CSLL. A única variação entre os anos é a do Lucro Presumido: a presunção sobre a receita acima de "
-        "R$ 5 milhões por ano tem acréscimo de 10% em 2026 e de 20% a partir de 2027 (LC 224/2025 e LC 239/2026). No Simples Nacional e no MEI "
-        "eles já estão dentro do DAS."
+        "A reforma (LC 214/2025) não muda as alíquotas do IRPJ e da CSLL, mas o valor varia entre os anos em dois regimes. No Lucro Presumido, pela presunção "
+        "sobre a receita acima de R$ 5 milhões por ano, que tem acréscimo de 10% em 2026 e de 20% a partir de 2027 (LC 224/2025 e LC 239/2026). No Lucro Real, "
+        "porque o lucro é a receita menos as despesas e menos os tributos sobre a receita de cada ano, que mudam durante a transição. No Simples Nacional e "
+        "no MEI eles já estão dentro do DAS."
     )
 
     body = (
@@ -671,9 +672,8 @@ def _p10_evolucao(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict
 
 
 def _fmt_aliq(x: float) -> str:
-    """Alíquota em fração (0,0175) como percentual pt-BR com a precisão que ela tem: 1,75% / 10,5% / 0,1%."""
-    s = f"{x * 100:.2f}".rstrip("0").rstrip(".")
-    return s.replace(".", ",") + "%"
+    """Alíquota de referência em fração (0,0175) como percentual pt-BR, sem arredondar: 1,75% / 10,5% / 0,1% / 3,675%."""
+    return _pct_ref(x * 100)
 
 
 def _linha_cronograma(ano: int, c: dict) -> tuple:

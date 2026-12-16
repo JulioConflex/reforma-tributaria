@@ -30,12 +30,17 @@ CBS_REFERENCIA = _REF["cbs"]
 IBS_REFERENCIA = _REF["ibs"]
 
 
+def _pct_exato(x: float) -> str:
+    """Alíquota em % sem arredondar: até quatro casas, sem zeros sobrando, vírgula decimal (10.5 -> 10,5)."""
+    return f"{x:.4f}".rstrip("0").rstrip(".").replace(".", ",")
+
+
 def aliquotas_referencia() -> dict:
     return {
         "ano": _REF["ano"],
-        "cbs_pct": round(CBS_REFERENCIA * 100, 2),
-        "ibs_pct": round(IBS_REFERENCIA * 100, 2),
-        "total_pct": round((CBS_REFERENCIA + IBS_REFERENCIA) * 100, 2),
+        "cbs_pct": round(CBS_REFERENCIA * 100, 6),   # alíquotas de referência sem arredondar (só tira o ruído do ponto flutuante)
+        "ibs_pct": round(IBS_REFERENCIA * 100, 6),
+        "total_pct": round((CBS_REFERENCIA + IBS_REFERENCIA) * 100, 6),
         "provisoria": _REF["provisoria"],
         "fonte": "cronograma.json do sistema",
     }
@@ -356,8 +361,8 @@ def buscar_ncm(codigo: str) -> dict:
         "cst_is_sugerido": cat_is.get("cst_is") if cat_is else None,
         "cclasstrib_is_sugerido": cat_is.get("cclasstrib_is") if cat_is else None,
         "observacao": (
-            f"Alíquotas de referência plenas de {_REF['ano']}: CBS {CBS_REFERENCIA * 100:.1f}% e IBS "
-            f"{IBS_REFERENCIA * 100:.1f}% (cronograma do sistema"
+            f"Alíquotas de referência plenas de {_REF['ano']}: CBS {_pct_exato(CBS_REFERENCIA * 100)}% e IBS "
+            f"{_pct_exato(IBS_REFERENCIA * 100)}% (cronograma do sistema"
             f"{', valores projetados' if _REF['provisoria'] else ''}). "
             "Sujeitas a ajuste por lei complementar de cada ente federativo. "
             "Taxas transitórias se aplicam de 2026 a 2032."

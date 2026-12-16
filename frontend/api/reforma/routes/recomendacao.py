@@ -176,15 +176,18 @@ def comparar_regimes(inp: ComparadorInput):
             eventos_pagos=eventos,
         )
         # Carga TOTAL: soma o IRPJ/CSLL atribuível à operação (Simples/MEI já no DAS → 0).
+        # No Lucro Real o lucro é o resultado antes do IRPJ/CSLL da DRE de cada período: receita − despesas − os tributos
+        # sobre a receita do próprio sistema (líquidos do crédito). Por isso muda de "hoje" para o ano simulado.
+        lr = regime_key == "lucro_real"
         ic_op = _irpj_csll_por_operacao(
             regime_key, setor, inp.valor, inp.faturamento_anual, inp.despesas_mensais, inp.ano,
-            aliquota_iss=inp.aliquota_iss,
+            aliquota_iss=inp.aliquota_iss, tributos_liquidos_op=novo.total if lr else None,
         )
         # "Hoje" usa as regras de 2026: no Lucro Presumido a presunção acima de R$ 5 mi tem acréscimo de 10% (LC 224/2025),
-        # que sobe para 20% em 2027 (LC 239/2026). Nos demais regimes o IRPJ/CSLL é o mesmo.
-        ic_atual = ic_op if inp.ano <= 2026 else _irpj_csll_por_operacao(
-            regime_key, setor, inp.valor, inp.faturamento_anual, inp.despesas_mensais, 2026,
-            aliquota_iss=inp.aliquota_iss,
+        # que sobe para 20% em 2027 (LC 239/2026); no Lucro Real, os tributos de hoje (sistema atual).
+        ic_atual = _irpj_csll_por_operacao(
+            regime_key, setor, inp.valor, inp.faturamento_anual, inp.despesas_mensais, min(inp.ano, 2026),
+            aliquota_iss=inp.aliquota_iss, tributos_liquidos_op=atual.total if lr else None,
         )
         total_atual = round(atual.total + ic_atual, 2)
         total_novo = round(novo.total + ic_op, 2)
