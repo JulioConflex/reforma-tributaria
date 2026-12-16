@@ -68,6 +68,13 @@ class SimulacaoInput(BaseModel):
             "No Simples Nacional o ISS já está embutido no DAS."
         )
     )
+    presuncao_lp: Optional[str] = Field(
+        default=None,
+        description=(
+            "Presunção do Lucro Presumido escolhida pelo usuário: '1_6_12', '8_12', '16_12' ou '32_32' "
+            "(IRPJ e CSLL, em %). Vazio: a presunção padrão do setor. Só afeta o IRPJ/CSLL do Lucro Presumido."
+        ),
+    )
     pis_cofins_regime: Optional[str] = Field(
         default=None,
         description=(
@@ -152,6 +159,15 @@ class IrpjCsllInfo(BaseModel):
     csll_percentual: Optional[float] = None
     adicional_irpj_possivel: bool = False       # Adicional 10% IRPJ se lucro > R$ 20k/mês
     mensagem_leigo: str = ""
+    # Lucro Presumido: percentuais de presunção exatos (frações, sem arredondar) e o acréscimo da LC 224/2025 e da LC 239/2026
+    presuncao_irpj_base: Optional[float] = None      # percentual legal da atividade (ex.: 0,08)
+    presuncao_csll_base: Optional[float] = None
+    presuncao_irpj_efetiva: Optional[float] = None   # média ponderada com o acréscimo sobre a parcela acima de R$ 5 mi/ano
+    presuncao_csll_efetiva: Optional[float] = None
+    acrescimo_presuncao: Optional[float] = None      # 0,0 (faturamento até R$ 5 mi), 0,10 (2026) ou 0,20 (2027 em diante)
+    # Lucro Real: como o lucro foi estimado (R$ por mês, na base da operação)
+    lucro_real_mensal: Optional[float] = None
+    tributos_dedutiveis_mensal: Optional[float] = None
 
 
 class SimulacaoOutput(BaseModel):

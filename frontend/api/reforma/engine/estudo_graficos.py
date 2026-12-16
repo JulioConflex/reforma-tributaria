@@ -496,10 +496,10 @@ def svg_curva_credito(deltas: list, series: list, viradas: list | None = None, h
     d = math.ceil(d0 / passo_x) * passo_x
     while d <= d1 + 1e-9:
         partes.append(f'<line x1="{x(d):.1f}" y1="{mt + ph:.1f}" x2="{x(d):.1f}" y2="{mt + ph + 4:.1f}" stroke="{COR_EIXO}" stroke-width="0.8"/>')
-        rot = "base" if d == 0 else (f"+{d:.0f}" if d > 0 else f"−{abs(d):.0f}")
+        rot = "base" if d == 0 else (f"+{d:.0f} p.p." if d > 0 else f"−{abs(d):.0f} p.p.")
         partes.append(_t(x(d), mt + ph + 15, rot, 8.5, COR_NAVY if d == 0 else COR_SUAVE, "middle", 700 if d == 0 else 400))
         d += passo_x
-    partes.append(_t(ml + pw / 2, mt + ph + 29, "variação do crédito de entrada (pontos percentuais)", 8, COR_EIXO, "middle"))
+    partes.append(_t(ml + pw / 2, mt + ph + 29, "variação do crédito de entrada em relação ao informado, em pontos percentuais (p.p.)", 8, COR_EIXO, "middle"))
     # base (delta 0)
     if d0 <= 0 <= d1:
         partes.append(f'<line x1="{x(0):.1f}" y1="{mt - 4:.1f}" x2="{x(0):.1f}" y2="{mt + ph:.1f}" stroke="{COR_NAVY}" stroke-width="1" stroke-dasharray="4,3"/>')

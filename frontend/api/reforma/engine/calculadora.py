@@ -45,6 +45,11 @@ def _detalhe(
     )
 
 
+def _aliq_txt(frac: float) -> str:
+    """Alíquota em fração como percentual com até duas casas, sem zeros à direita (0,0525 -> 5.25%; 0,052 -> 5.2%; 0,0005 -> 0.05%)."""
+    return f"{frac * 100:.2f}".rstrip("0").rstrip(".") + "%"
+
+
 def _get_pis_cofins(setor: dict, regime: str, pis_cofins_regime: str | None = None) -> tuple[float, str, float, str]:
     """
     Retorna (pis_rate, pis_base_legal, cofins_rate, cofins_base_legal).
@@ -436,7 +441,7 @@ def calcular_sistema_novo(
         cbs_efetivo = cbs_bruto * (1 - percentual_credito)
         cbs_valor = base_cbs_ibs * cbs_efetivo
         nome_cbs = ("CBS (simbólica em 2026, compensada)" if simbolico
-                    else f"CBS (alíquota-ref. {cbs_bruto*100:.1f}%, crédito {percentual_credito*100:.0f}%)")
+                    else f"CBS (alíquota-ref. {_aliq_txt(cbs_bruto)}, crédito {percentual_credito*100:.0f}%)")
         detalhes.append(_detalhe(
             nome_cbs, cbs_efetivo, cbs_valor,
             "LC 214/2025, Art. 12, §2º, I (CBS por fora); créditos: Arts. 47 a 57",
@@ -461,7 +466,7 @@ def calcular_sistema_novo(
                 f" × {int(ibs_fator*100)}% (fase-in 2029-2032){cred_txt} = R$ {_br(ibs_valor)}"
             )
         else:
-            nome_ibs = f"IBS (alíquota-ref. {ibs_bruto*100:.1f}%, crédito {percentual_credito*100:.0f}%)"
+            nome_ibs = f"IBS (alíquota-ref. {_aliq_txt(ibs_bruto)}, crédito {percentual_credito*100:.0f}%)"
             formula_ibs = f"R$ {base_cbs_ibs_fmt} (base por fora{nota_is}) × {cron['ibs_percentual']*100:.1f}% (IBS ref.){red_txt}{cred_txt} = R$ {_br(ibs_valor)}"
         detalhes.append(_detalhe(
             nome_ibs, ibs_efetivo, ibs_valor,
@@ -847,6 +852,22 @@ def _presuncao_lp_ponderada(
     return pres_base * peso_base + pres_excedente * (1.0 - peso_base)
 
 
+def _aliquotas_dedutiveis_lucro_real(
+    setor: dict,
+    aliquota_iss: float | None = None,
+    pis_cofins_regime: str | None = None,
+) -> float:
+    """
+    Soma das alíquotas dos tributos sobre a receita que se deduzem para chegar ao lucro real (PIS + COFINS + ISS).
+    O ISS é o informado pelo usuário; sem ele, o padrão do setor. Setores de produto não têm ISS (o ICMS não entra aqui).
+    """
+    pis_r, _, cof_r, _ = _get_pis_cofins(setor, "lucro_real", pis_cofins_regime)
+    iss_r = 0.0
+    if setor.get("tipo", "servico") == "servico":
+        iss_r = aliquota_iss if aliquota_iss is not None else get_iss_padrao(setor)
+    return pis_r + cof_r + iss_r
+
+
 def _calcular_irpj_csll_info(
     regime: str,
     setor: dict,
@@ -855,6 +876,8 @@ def _calcular_irpj_csll_info(
     faturamento_mensal: float | None = None,
     despesas_mensais: float | None = None,
     ano: int = 2026,
+    aliquota_iss: float | None = None,
+    pis_cofins_regime: str | None = None,
 ) -> IrpjCsllInfo:
     """
     Gera informação sobre IRPJ/CSLL para exibição ao usuário.
@@ -874,10 +897,7 @@ def _calcular_irpj_csll_info(
     if regime == "lucro_real":
         # Estimável quando o usuário informa faturamento e despesas médias mensais.
         if faturamento_mensal and despesas_mensais is not None:
-            pis_r, _, cof_r, _ = _get_pis_cofins(setor, "lucro_real")
-            tipo = setor.get("tipo", "servico")
-            iss_r = get_iss_padrao(setor) if tipo == "servico" else 0.0
-            tributos_receita = faturamento_mensal * (pis_r + cof_r + iss_r)
+            tributos_receita = faturamento_mensal * _aliquotas_dedutiveis_lucro_real(setor, aliquota_iss, pis_cofins_regime)
             lucro_mensal = faturamento_mensal - despesas_mensais - tributos_receita
             if lucro_mensal <= 0:
                 return IrpjCsllInfo(
@@ -907,6 +927,8 @@ def _calcular_irpj_csll_info(
                 irpj_percentual=round(irpj_total / faturamento_mensal * 100, 2),
                 csll_percentual=round(csll / faturamento_mensal * 100, 2),
                 adicional_irpj_possivel=adicional > 0,
+                lucro_real_mensal=round(lucro_mensal, 2),
+                tributos_dedutiveis_mensal=round(tributos_receita, 2),
                 mensagem_leigo=(
                     f"Lucro real ≈ R$ {_br(lucro_mensal)}/mês (receita R$ {_br(faturamento_mensal)} "
                     f"− despesas R$ {_br(despesas_mensais)} − tributos s/ receita R$ {_br(tributos_receita)}). "
@@ -930,8 +952,11 @@ def _calcular_irpj_csll_info(
     tipo = setor.get("tipo", "servico")
     _def_irpj  = 0.08 if tipo == "produto" else 0.32
     _def_csll  = 0.12 if tipo == "produto" else 0.32
-    pres_irpj  = _presuncao_lp_ponderada(faturamento_anual, setor.get("presuncao_irpj", _def_irpj), ano)
-    pres_csll  = _presuncao_lp_ponderada(faturamento_anual, setor.get("presuncao_csll", _def_csll), ano)
+    base_irpj  = setor.get("presuncao_irpj", _def_irpj)
+    base_csll  = setor.get("presuncao_csll", _def_csll)
+    pres_irpj  = _presuncao_lp_ponderada(faturamento_anual, base_irpj, ano)
+    pres_csll  = _presuncao_lp_ponderada(faturamento_anual, base_csll, ano)
+    acresc_pres = 0.0 if (not faturamento_anual or faturamento_anual <= _LIMITE_FAIXA_LP) else (0.20 if ano >= 2027 else 0.10)
     if pres_irpj <= 0.08:
         tipo_label = "comércio/indústria/serv. hospitalares/transp. cargas"
     elif pres_irpj <= 0.16:
@@ -953,6 +978,14 @@ def _calcular_irpj_csll_info(
         " Atenção: pode incidir adicional de 10% de IRPJ sobre o lucro acima de "
         "R$ 20.000/mês (R$ 240.000/ano)." if adicional else ""
     )
+    medias_txt = f"{pres_irpj*100:.2f}% (IRPJ) e {pres_csll*100:.2f}% (CSLL)".replace(".", ",")
+    acresc_txt = (
+        f" Como o faturamento anual passa de R$ 5 milhões, a parcela acima desse valor tem a presunção acrescida de "
+        f"{round(acresc_pres * 100)}% (LC 224/2025, Art. 4º, §§ 4º e 5º"
+        f"{', com a nova redação da LC 239/2026' if acresc_pres >= 0.20 else ''}); "
+        f"a presunção média fica em {medias_txt}."
+        if acresc_pres > 0 else ""
+    )
 
     return IrpjCsllInfo(
         estimavel=True,
@@ -961,13 +994,88 @@ def _calcular_irpj_csll_info(
         irpj_percentual=round(irpj_pct * 100, 2),
         csll_percentual=round(csll_pct * 100, 2),
         adicional_irpj_possivel=adicional,
+        presuncao_irpj_base=base_irpj,
+        presuncao_csll_base=base_csll,
+        presuncao_irpj_efetiva=pres_irpj,
+        presuncao_csll_efetiva=pres_csll,
+        acrescimo_presuncao=acresc_pres,
         mensagem_leigo=(
             f"Estimativa para Lucro Presumido ({tipo_label}): IRPJ ≈ {irpj_pct*100:.2f}% "
             f"+ CSLL ≈ {csll_pct*100:.2f}% = ≈ {total_pct:.2f}% sobre a receita da operação. "
-            f"Base: presunção de {int(pres_irpj*100)}% (IRPJ) e {int(pres_csll*100)}% (CSLL) "
-            f"conforme RIR/1999 e IN RFB 1.700/2017.{adic_txt}"
+            f"Base: presunção de {base_irpj*100:g}% (IRPJ) e {base_csll*100:g}% (CSLL) "
+            f"conforme RIR/1999 e IN RFB 1.700/2017.{acresc_txt}{adic_txt}"
         ),
     )
+
+
+def _irpj_csll_detalhe(
+    regime: str,
+    setor: dict,
+    valor: float,
+    faturamento_anual: float | None,
+    despesas_mensais: float | None,
+    ano: int = 2026,
+    aliquota_iss: float | None = None,
+    pis_cofins_regime: str | None = None,
+) -> dict | None:
+    """
+    IRPJ e CSLL atribuíveis a uma operação de 'valor', com o passo a passo (bases, percentuais e adicional).
+    O total anual é rateado para a operação pela fração (valor / faturamento_anual).
+    Retorna None quando não há o que calcular (Simples/MEI, que têm IRPJ/CSLL no DAS; sem faturamento;
+    Lucro Real sem despesas informadas).
+    Chaves comuns: regime, fracao, irpj, adicional_irpj (já incluído em irpj), csll, total.
+    Lucro Presumido: base_irpj, base_csll, pres_irpj, pres_csll (efetivas), pres_irpj_base, pres_csll_base, acrescimo.
+    Lucro Real: lucro, despesas, tributos_dedutiveis.
+    """
+    if regime in ("simples_nacional", "mei"):
+        return None
+    if not faturamento_anual or faturamento_anual <= 0:
+        return None
+
+    tipo = setor.get("tipo", "servico")
+    fracao = valor / faturamento_anual
+    det: dict = {"regime": regime, "fracao": fracao}
+    if regime == "lucro_presumido":
+        base_irpj = setor.get("presuncao_irpj", 0.08 if tipo == "produto" else 0.32)
+        base_csll = setor.get("presuncao_csll", 0.12 if tipo == "produto" else 0.32)
+        pres_irpj = _presuncao_lp_ponderada(faturamento_anual, base_irpj, ano)
+        pres_csll = _presuncao_lp_ponderada(faturamento_anual, base_csll, ano)
+        lucro_irpj = faturamento_anual * pres_irpj
+        lucro_csll = faturamento_anual * pres_csll
+        adicional_anual = max(0.0, lucro_irpj - 240_000.0) * 0.10
+        irpj_anual = lucro_irpj * 0.15 + adicional_anual
+        csll_anual = lucro_csll * 0.09
+        acrescimo = 0.0 if faturamento_anual <= _LIMITE_FAIXA_LP else (0.20 if ano >= 2027 else 0.10)
+        det.update(
+            base_irpj=lucro_irpj * fracao, base_csll=lucro_csll * fracao,
+            pres_irpj=pres_irpj, pres_csll=pres_csll,
+            pres_irpj_base=base_irpj, pres_csll_base=base_csll, acrescimo=acrescimo,
+        )
+    elif regime == "lucro_real":
+        if despesas_mensais is None:
+            return None
+        tributos_receita_anual = faturamento_anual * _aliquotas_dedutiveis_lucro_real(setor, aliquota_iss, pis_cofins_regime)
+        lucro_anual = faturamento_anual - despesas_mensais * 12.0 - tributos_receita_anual
+        det.update(
+            lucro=lucro_anual * fracao, despesas=despesas_mensais * 12.0 * fracao,
+            tributos_dedutiveis=tributos_receita_anual * fracao,
+        )
+        if lucro_anual <= 0:
+            adicional_anual = irpj_anual = csll_anual = 0.0
+        else:
+            adicional_anual = max(0.0, lucro_anual - 240_000.0) * 0.10
+            irpj_anual = lucro_anual * 0.15 + adicional_anual
+            csll_anual = lucro_anual * 0.09
+    else:
+        return None
+
+    total = round((irpj_anual + csll_anual) * fracao, 2)
+    irpj = round(irpj_anual * fracao, 2)
+    det.update(
+        irpj=irpj, csll=round(total - irpj, 2), total=total,
+        adicional_irpj=round(adicional_anual * fracao, 2),
+    )
+    return det
 
 
 def _irpj_csll_por_operacao(
@@ -977,6 +1085,8 @@ def _irpj_csll_por_operacao(
     faturamento_anual: float | None,
     despesas_mensais: float | None,
     ano: int = 2026,
+    aliquota_iss: float | None = None,
+    pis_cofins_regime: str | None = None,
 ) -> float:
     """
     IRPJ + CSLL atribuível a uma operação de 'valor', para comparar a CARGA TOTAL
@@ -985,39 +1095,14 @@ def _irpj_csll_por_operacao(
 
     - Simples/MEI: IRPJ/CSLL já estão no DAS → retorna 0 (não soma de novo).
     - Lucro Presumido: presunção legal (8%/12% produto; 32%/32% serviço) + adicional.
-    - Lucro Real: sobre o lucro real (faturamento − despesas) + adicional 10% > R$ 240k/ano.
-                  Sem despesas informadas → retorna 0 (não estimável).
+                       Sobre a parcela do faturamento anual acima de R$ 5 mi, a presunção sobe 10% (2026) ou 20% (2027 em diante).
+    - Lucro Real: sobre o lucro real (faturamento − despesas − PIS/COFINS/ISS) + adicional 10% > R$ 240k/ano.
+                  O ISS é o informado (ou o padrão do setor). Sem despesas informadas → retorna 0 (não estimável).
     """
-    if regime in ("simples_nacional", "mei"):
-        return 0.0
-    if not faturamento_anual or faturamento_anual <= 0:
-        return 0.0
-
-    tipo = setor.get("tipo", "servico")
-    if regime == "lucro_presumido":
-        pres_irpj = _presuncao_lp_ponderada(faturamento_anual, setor.get("presuncao_irpj", 0.08 if tipo == "produto" else 0.32), ano)
-        pres_csll  = _presuncao_lp_ponderada(faturamento_anual, setor.get("presuncao_csll", 0.12 if tipo == "produto" else 0.32), ano)
-        lucro_irpj = faturamento_anual * pres_irpj
-        lucro_csll = faturamento_anual * pres_csll
-        irpj_anual = lucro_irpj * 0.15 + max(0.0, lucro_irpj - 240_000.0) * 0.10
-        csll_anual = lucro_csll * 0.09
-    elif regime == "lucro_real":
-        if despesas_mensais is None:
-            return 0.0
-        pis_r, _, cof_r, _ = _get_pis_cofins(setor, "lucro_real")
-        tipo = setor.get("tipo", "servico")
-        iss_r = get_iss_padrao(setor) if tipo == "servico" else 0.0
-        tributos_receita_anual = faturamento_anual * (pis_r + cof_r + iss_r)
-        lucro_anual = faturamento_anual - despesas_mensais * 12.0 - tributos_receita_anual
-        if lucro_anual <= 0:
-            return 0.0
-        irpj_anual = lucro_anual * 0.15 + max(0.0, lucro_anual - 240_000.0) * 0.10
-        csll_anual = lucro_anual * 0.09
-    else:
-        return 0.0
-
-    total_anual = irpj_anual + csll_anual
-    return round(total_anual * (valor / faturamento_anual), 2)
+    det = _irpj_csll_detalhe(
+        regime, setor, valor, faturamento_anual, despesas_mensais, ano, aliquota_iss, pis_cofins_regime,
+    )
+    return det["total"] if det else 0.0
 
 
 def _calcular_simples_por_fora(
@@ -1150,7 +1235,7 @@ def simular(inp: SimulacaoInput) -> SimulacaoComProjecaoOutput:
     ov_set: dict  = _ov.setores  if _ov else {}
     ov_est: dict  = _ov.estados  if _ov else {}
     icms_uf_resolved = get_icms_uf(inp.uf, ov_est or None)
-    setor = get_setor(inp.setor_id, ov_set or None, inp.cenario_reducao)
+    setor = get_setor(inp.setor_id, ov_set or None, inp.cenario_reducao, inp.presuncao_lp)
     cron = get_cronograma(inp.ano, ov_cron or None)
 
     # ── Validação MEI ─────────────────────────────────────────────────────────
@@ -1310,6 +1395,7 @@ def simular(inp: SimulacaoInput) -> SimulacaoComProjecaoOutput:
     irpj_csll_info = _calcular_irpj_csll_info(
         inp.regime, setor, inp.valor, inp.faturamento_anual,
         inp.faturamento_mensal, inp.despesas_mensais, inp.ano,
+        aliquota_iss=inp.aliquota_iss, pis_cofins_regime=inp.pis_cofins_regime,
     )
 
     # ── Memória de cálculo (premissas + passos de IRPJ/CSLL) ──────────────────

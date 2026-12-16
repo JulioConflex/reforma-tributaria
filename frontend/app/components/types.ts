@@ -13,6 +13,8 @@ export interface Setor {
   nome: string;
   tipo: "produto" | "servico";
   reducao_aliquota: number;
+  presuncao_irpj?: number;          // Lucro Presumido: presunção do IRPJ da atividade típica do setor (fração)
+  presuncao_csll?: number;          // idem para a CSLL
   is_aplicavel: boolean;
   credito_adquirente?: string;      // "vedado": quem compra deste setor não toma crédito (ex.: bares e restaurantes, Art. 276)
   simples_vedado?: boolean;         // atividade vedada ao Simples Nacional (LC 123, Art. 17)

@@ -105,9 +105,9 @@ def _avaliar(rg: RegimeEstudo, credito: float) -> tuple:
     res = simular(rg.entrada.model_copy(update={"percentual_credito_entrada": credito}))
     pleno = next(p.total_sistema_novo for p in res.projecao_2026_2033 if p.ano == ANO_PLENO)
     return (
-        res.sistema_atual.total + rg.ic_op,
+        res.sistema_atual.total + rg.ic_hoje,
         res.sistema_novo.total + rg.ic_op,
-        pleno + rg.ic_op,
+        pleno + rg.ic_pleno,
     )
 
 

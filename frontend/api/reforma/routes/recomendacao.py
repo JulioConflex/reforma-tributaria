@@ -56,6 +56,13 @@ class ComparadorInput(BaseModel):
         default=None, ge=0.0, le=0.05,
         description="Alíquota municipal do ISS (0 a 5%). Quando informada, substitui o padrão do setor.",
     )
+    presuncao_lp: Optional[str] = Field(
+        default=None,
+        description=(
+            "Presunção do Lucro Presumido escolhida: '1_6_12', '8_12', '16_12' ou '32_32' (IRPJ e CSLL, em %). "
+            "Vazio: a presunção padrão do setor."
+        ),
+    )
     config_overrides: Optional[ConfigOverrides] = None
     cenario_reducao: Optional[str] = Field(
         default=None,
@@ -83,7 +90,7 @@ def comparar_regimes(inp: ComparadorInput):
     icms_uf_resolved = get_icms_uf(inp.uf, ov_est or None)
 
     try:
-        setor = get_setor(inp.setor_id, ov_set or None, inp.cenario_reducao)
+        setor = get_setor(inp.setor_id, ov_set or None, inp.cenario_reducao, inp.presuncao_lp)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
@@ -170,9 +177,16 @@ def comparar_regimes(inp: ComparadorInput):
         )
         # Carga TOTAL: soma o IRPJ/CSLL atribuível à operação (Simples/MEI já no DAS → 0).
         ic_op = _irpj_csll_por_operacao(
-            regime_key, setor, inp.valor, inp.faturamento_anual, inp.despesas_mensais, inp.ano
+            regime_key, setor, inp.valor, inp.faturamento_anual, inp.despesas_mensais, inp.ano,
+            aliquota_iss=inp.aliquota_iss,
         )
-        total_atual = round(atual.total + ic_op, 2)
+        # "Hoje" usa as regras de 2026: no Lucro Presumido a presunção acima de R$ 5 mi tem acréscimo de 10% (LC 224/2025),
+        # que sobe para 20% em 2027 (LC 239/2026). Nos demais regimes o IRPJ/CSLL é o mesmo.
+        ic_atual = ic_op if inp.ano <= 2026 else _irpj_csll_por_operacao(
+            regime_key, setor, inp.valor, inp.faturamento_anual, inp.despesas_mensais, 2026,
+            aliquota_iss=inp.aliquota_iss,
+        )
+        total_atual = round(atual.total + ic_atual, 2)
         total_novo = round(novo.total + ic_op, 2)
         diff = total_novo - total_atual
         resultados.append({

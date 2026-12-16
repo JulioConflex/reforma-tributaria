@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from typing import Optional
 
 from ..models.schemas import RegimeTributario, SimulacaoComProjecaoOutput, SimulacaoInput
-from .calculadora import _irpj_csll_por_operacao, simular
+from .calculadora import _irpj_csll_detalhe, _irpj_csll_por_operacao, simular
 from .operadoras import cooperativa_do_setor
 from .regras import get_setor, validar_mei, validar_simples
 
@@ -27,6 +27,7 @@ REGIMES_COM_CREDITO = ("lucro_presumido", "lucro_real")
 LIMITE_LP = 78_000_000.0
 MOTIVO_LIMITE_LP = "Faturamento anual acima do limite do Lucro Presumido (R$ 78 milhões/ano), obrigatório Lucro Real."
 ANO_PLENO = 2033
+ANO_SISTEMA_ATUAL = 2026   # "hoje": as regras em vigor na data do estudo (presunção do Lucro Presumido com acréscimo de 10%)
 _ROTULO = {"mei": "MEI", "simples_nacional": "Simples Nacional", "lucro_presumido": "Lucro Presumido", "lucro_real": "Lucro Real"}
 
 
@@ -42,20 +43,51 @@ class RegimeEstudo:
     ic_estimavel: bool = True               # False: Lucro Real sem despesas informadas (IRPJ/CSLL = 0)
     setor: dict = field(default_factory=dict)
     faturamento_anual: float = 0.0
+    _cache_ic: dict = field(default_factory=dict, repr=False)
 
     @property
     def valor(self) -> float:
         return self.res.valor_operacao
 
-    def ic_com_despesas(self, despesas_mensais: float) -> float:
-        """IRPJ/CSLL da operação para uma despesa mensal assumida (usado na DRE quando ela não foi informada)."""
-        return _irpj_csll_por_operacao(
-            self.regime, self.setor, self.valor, self.faturamento_anual, despesas_mensais, self.res.ano,
+    def ic_detalhe(self, despesas_mensais: Optional[float] = None, ano: Optional[int] = None) -> Optional[dict]:
+        """
+        Passo a passo do IRPJ/CSLL da operação (bases, percentuais, adicional) nas regras do `ano` (padrão: ano de referência);
+        None no Simples/MEI e sem despesas no Lucro Real.
+        """
+        desp = despesas_mensais if despesas_mensais is not None else self.entrada.despesas_mensais
+        return _irpj_csll_detalhe(
+            self.regime, self.setor, self.valor, self.faturamento_anual, desp, ano or self.res.ano,
+            aliquota_iss=self.entrada.aliquota_iss,
         )
+
+    def ic_ano(self, ano: int) -> float:
+        """
+        IRPJ + CSLL da operação nas regras de `ano`. Só o Lucro Presumido muda entre anos (acréscimo da presunção sobre a parcela
+        acima de R$ 5 milhões: 10% em 2026, 20% de 2027 em diante); nos demais regimes é o mesmo valor em todos os anos.
+        """
+        if ano == self.res.ano:
+            return self.ic_op
+        if self.regime != "lucro_presumido":
+            return self.ic_op
+        if ano not in self._cache_ic:
+            self._cache_ic[ano] = _irpj_csll_por_operacao(
+                self.regime, self.setor, self.valor, self.faturamento_anual, self.entrada.despesas_mensais, ano,
+                aliquota_iss=self.entrada.aliquota_iss,
+            )
+        return self._cache_ic[ano]
+
+    @property
+    def ic_hoje(self) -> float:
+        """IRPJ/CSLL com as regras de hoje (a coluna "sistema atual")."""
+        return self.ic_ano(min(self.res.ano, ANO_SISTEMA_ATUAL))
+
+    @property
+    def ic_pleno(self) -> float:
+        return self.ic_ano(ANO_PLENO)
 
     @property
     def carga_atual(self) -> float:
-        return self.res.sistema_atual.total + self.ic_op
+        return self.res.sistema_atual.total + self.ic_hoje
 
     @property
     def carga_novo(self) -> float:
@@ -63,13 +95,13 @@ class RegimeEstudo:
 
     @property
     def carga_pleno(self) -> float:
-        return self.res_pleno.sistema_novo.total + self.ic_op
+        return self.res_pleno.sistema_novo.total + self.ic_pleno
 
     def carga_ano(self, ano: int) -> float:
-        """Carga total do sistema novo no ano (tributos da projeção + IRPJ/CSLL do ano de referência)."""
+        """Carga total do ano da transição: tributos da projeção + IRPJ/CSLL com as regras daquele ano."""
         for p in self.res.projecao_2026_2033:
             if p.ano == ano:
-                return p.total_sistema_novo + self.ic_op
+                return p.total_sistema_novo + self.ic_ano(ano)
         raise KeyError(ano)
 
     def pct(self, v: float) -> float:
@@ -157,7 +189,7 @@ def montar_dados(
 
     ov = entrada.config_overrides
     ov_set = ov.setores if ov else {}
-    setor = get_setor(entrada.setor_id, ov_set or None, entrada.cenario_reducao)
+    setor = get_setor(entrada.setor_id, ov_set or None, entrada.cenario_reducao, entrada.presuncao_lp)
 
     fat = entrada.faturamento_anual or 0.0
     valor = entrada.valor
@@ -200,7 +232,8 @@ def montar_dados(
             if r == principal:
                 raise
             continue
-        ic = _irpj_csll_por_operacao(r, setor, valor, fat, entrada.despesas_mensais, entrada.ano)
+        ic = _irpj_csll_por_operacao(r, setor, valor, fat, entrada.despesas_mensais, entrada.ano,
+                                     aliquota_iss=entrada.aliquota_iss)
         estimavel = not (r == "lucro_real" and entrada.despesas_mensais is None)
         regimes[r] = RegimeEstudo(
             regime=r, credito=cred, entrada=ent, res=res, res_pleno=res_pleno,
@@ -290,17 +323,17 @@ def composicao_pct(rg: "RegimeEstudo", periodo: str) -> list:
     periodo: 'hoje' (sistema atual), 'ref' (sistema novo no ano de referência) ou 'pleno' (2033).
     """
     if periodo == "hoje":
-        sistema = rg.res.sistema_atual
+        sistema, ic = rg.res.sistema_atual, rg.ic_hoje
     elif periodo == "pleno":
-        sistema = rg.res_pleno.sistema_novo
+        sistema, ic = rg.res_pleno.sistema_novo, rg.ic_pleno
     else:
-        sistema = rg.res.sistema_novo
+        sistema, ic = rg.res.sistema_novo, rg.ic_op
     por_fam = decompor(sistema)
     v = rg.valor or 1.0
     saida = []
     for f in FAMILIAS_ORDEM:
         if f == "irpj_csll":
-            val = rg.ic_op
+            val = ic
         else:
             val = por_fam.get(f, {}).get("valor", 0.0)
         saida.append((f, val / v * 100))

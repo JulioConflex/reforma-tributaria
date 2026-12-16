@@ -13,8 +13,24 @@ def _load(nome: str) -> dict:
         return json.load(f)
 
 
-def get_setor(setor_id: str, overrides: dict | None = None, cenario: str | None = None) -> dict:
-    """Setor com os ajustes do painel de administração e, se pedido, o cenário de enquadramento.
+# Presunção do Lucro Presumido que o usuário pode escolher (Lei 9.249/1995, Arts. 15 e 20): IRPJ e CSLL sobre a receita bruta.
+# Cada setor traz a sua presunção padrão em setores.json; esta tabela serve para quando a atividade da empresa não é a do setor
+# (ex.: construção só com mão de obra, que tem 32%, dentro de "construção civil", que tem 8% e 12%).
+PRESUNCOES_LP: dict[str, dict] = {
+    "1_6_12": {"irpj": 0.016, "csll": 0.12, "rotulo": "1,6% (IRPJ) e 12% (CSLL)",
+               "atividade": "Revenda de combustíveis e gás natural"},
+    "8_12": {"irpj": 0.08, "csll": 0.12, "rotulo": "8% (IRPJ) e 12% (CSLL)",
+             "atividade": "Comércio, indústria, transporte de cargas, serviços hospitalares, construção por empreitada com todos os materiais"},
+    "16_12": {"irpj": 0.16, "csll": 0.12, "rotulo": "16% (IRPJ) e 12% (CSLL)",
+              "atividade": "Transporte de passageiros"},
+    "32_32": {"irpj": 0.32, "csll": 0.32, "rotulo": "32% (IRPJ) e 32% (CSLL)",
+              "atividade": "Serviços em geral, intermediação, locação, construção só com mão de obra ou sem fornecer os materiais"},
+}
+
+
+def get_setor(setor_id: str, overrides: dict | None = None, cenario: str | None = None,
+              presuncao: str | None = None) -> dict:
+    """Setor com os ajustes do painel de administração, o cenário de enquadramento e a presunção do Lucro Presumido, se pedidos.
 
     Alguns setores têm enquadramento que depende de interpretação (ex.: obras de infraestrutura e
     saneamento dentro de "construção civil", Art. 252, V) e trazem `cenarios_reducao` em setores.json.
@@ -27,6 +43,13 @@ def get_setor(setor_id: str, overrides: dict | None = None, cenario: str | None 
     setor = dict(setores[setor_id])
     if overrides and setor_id in overrides:
         setor.update({k: v for k, v in overrides[setor_id].items() if v is not None})
+    if presuncao:
+        pres = PRESUNCOES_LP.get(presuncao)
+        if pres is None:
+            raise ValueError(f"Presunção '{presuncao}' não existe. Opções: {', '.join(PRESUNCOES_LP)}.")
+        setor["presuncao_irpj"] = pres["irpj"]
+        setor["presuncao_csll"] = pres["csll"]
+        setor["presuncao_lp_escolhida"] = presuncao
     if cenario:
         escolhido = next((c for c in (setor.get("cenarios_reducao") or []) if c["id"] == cenario), None)
         if escolhido is None:

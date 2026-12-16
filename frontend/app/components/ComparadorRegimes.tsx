@@ -8,6 +8,7 @@ import { FieldLabel, SelectField, brl, CurrencyField, parseBRL, mensagemErro } f
 import AvisoSetor from "./AvisoSetor";
 import CamposOperadora, { baseMargem, aceitaCooperativa } from "./CamposOperadora";
 import SeletorCenario, { campoCenario, setorComCenario } from "./CenarioReducao";
+import SeletorPresuncao, { campoPresuncao } from "./SeletorPresuncao";
 import TransitionTimeline from "./Timeline";
 import CreditoEntrada, { type ModoCredito } from "./CreditoEntrada";
 
@@ -24,10 +25,11 @@ interface Props {
   setAno: (n: number) => void;
   sharedSetorId: string;
   sharedCenario: string;
+  sharedPresuncao?: string;
   sharedUf: string;
 }
 
-export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId, sharedCenario, sharedUf }: Props) {
+export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId, sharedCenario, sharedPresuncao, sharedUf }: Props) {
   const configOverrides = useConfigOverrides();
   const [valor, setValor] = useState("");
   const [faturamento, setFaturamento] = useState("");
@@ -36,7 +38,9 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
   const [setorId, setSetorId] = useState(sharedSetorId || "comercio_geral");
   // Enquadramento do setor (ex.: construção civil com ou sem a redução de 50%). Vazio = padrão; zera ao trocar de setor.
   const [cenario, setCenario] = useState(sharedCenario || "");
-  const trocarSetor = (id: string) => { setSetorId(id); setCenario(""); };
+  // Presunção do Lucro Presumido escolhida (vazio = a padrão do setor); zera ao trocar de setor.
+  const [presuncao, setPresuncao] = useState(sharedPresuncao || "");
+  const trocarSetor = (id: string) => { setSetorId(id); setCenario(""); setPresuncao(""); };
   const [uf, setUf] = useState(sharedUf || "SP");
   const [folhaPagamento, setFolhaPagamento] = useState("");
   const [despesasMensais, setDespesasMensais] = useState("");
@@ -87,7 +91,7 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
     const t = setTimeout(() => comparar(), 280);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [valor, faturamento, credito, creditoModo, setorId, cenario, uf, ano, folhaPagamento, despesasMensais, issManual, eventosPagos, cooperativa, setores.length]);
+  }, [valor, faturamento, credito, creditoModo, setorId, cenario, presuncao, uf, ano, folhaPagamento, despesasMensais, issManual, eventosPagos, cooperativa, setores.length]);
 
   const comparar = async () => {
     setCarregando(true);
@@ -97,6 +101,7 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
         faturamento_anual: parseBRL(faturamento),
         setor_id: setorId,
         ...campoCenario(setor, cenario),
+        ...campoPresuncao(presuncao),
         uf, ano,
         valor: parseBRL(valor),
         percentual_credito_entrada: creditoModo === "personalizado" ? credito / 100 : 0,
@@ -151,6 +156,7 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
           regime,
           setor_id: setorId,
           ...campoCenario(setor, cenario),
+          ...campoPresuncao(presuncao),
           uf,
           ano,
           percentual_credito_entrada: creditoModo === "personalizado" ? credito / 100 : 0,
@@ -259,6 +265,8 @@ export default function ComparadorRegimes({ setores, ano, setAno, sharedSetorId,
         </div>
 
         <SeletorCenario setor={setor} value={cenario} onChange={setCenario} />
+
+        <SeletorPresuncao setor={setor} value={presuncao} onChange={setPresuncao} />
 
         <CamposOperadora
           setor={setor}

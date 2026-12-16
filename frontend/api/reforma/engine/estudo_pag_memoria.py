@@ -74,6 +74,14 @@ def _itens_premissas(dados) -> list:
         itens.append(("ISS informado", _pct_frac(ent.aliquota_iss, 2)))
     elif mc and mc.iss_setor:
         itens.append(("ISS padrão do setor", _pct_frac(mc.iss_setor, 2)))
+    lp = dados.regimes.get("lucro_presumido")
+    det_lp = lp.ic_detalhe() if lp is not None else None
+    if det_lp:
+        origem = "informada" if lp.setor.get("presuncao_lp_escolhida") else "padrão do setor"
+        itens.append((
+            "Presunção do Lucro Presumido",
+            f"{_pct_exato(det_lp['pres_irpj_base'])} (IRPJ) e {_pct_exato(det_lp['pres_csll_base'])} (CSLL), {origem}",
+        ))
     if mc:
         red = _pct_frac(mc.reducao_setor, 2)
         if mc.cenario_reducao:
@@ -152,9 +160,12 @@ def _roteiro(dados) -> str:
     passos = [
         ("1", "Base", f"Receita da operação: <strong>{_esc(_rs(v))}</strong> por mês."),
         ("2", "Sistema atual", f"{_esc(_lista(res.sistema_atual))} = <strong>{_esc(_rs(res.sistema_atual.total))}</strong> ({_esc(_pct(res.sistema_atual.percentual_sobre_valor))})."),
-        ("3", f"Sistema novo ({dados.ano})", f"{_esc(_lista(res.sistema_novo))} = <strong>{_esc(_rs(res.sistema_novo.total))}</strong> ({_esc(_pct(res.sistema_novo.percentual_sobre_valor))})."),
+        ("3", f"Regime regular do IBS e CBS ({dados.ano})", f"{_esc(_lista(res.sistema_novo))} = <strong>{_esc(_rs(res.sistema_novo.total))}</strong> ({_esc(_pct(res.sistema_novo.percentual_sobre_valor))})."),
         ("4", "IRPJ e CSLL", (
-            f"<strong>{_esc(_rs(rp.ic_op))}</strong> ({_esc(_pct(rp.pct(rp.ic_op)))}), os mesmos nos dois sistemas." if rp.ic_op > 0.004 else
+            (f"<strong>{_esc(_rs(rp.ic_op))}</strong> ({_esc(_pct(rp.pct(rp.ic_op)))}), os mesmos nos dois sistemas."
+             if abs(rp.ic_op - rp.ic_hoje) < 0.005 else
+             f"Hoje <strong>{_esc(_rs(rp.ic_hoje))}</strong> ({_esc(_pct(rp.pct(rp.ic_hoje)))}); em {dados.ano} <strong>{_esc(_rs(rp.ic_op))}</strong> "
+             f"({_esc(_pct(rp.pct(rp.ic_op)))}), pelo acréscimo da presunção acima de R$ 5 milhões (LC 239/2026).") if rp.ic_op > 0.004 else
             "Já incluídos no DAS." if dados.principal in ("simples_nacional", "mei") else
             "Não estimados (despesas não informadas)."
         )),
@@ -176,7 +187,7 @@ def _pagina_premissas(empresa: str, dados) -> str:
     intro = _cartao(
         "Como ler esta seção",
         "Todo valor deste estudo pode ser refeito a partir do que está aqui. O estudo compara o <strong>sistema atual</strong> "
-        "(tributos vigentes hoje) com o <strong>sistema novo</strong> (regras da LC 214/2025 no ano de referência), sempre sobre a mesma "
+        "(tributos vigentes hoje) com o <strong>regime regular do IBS e CBS</strong> (regras da LC 214/2025 no ano de referência; no Simples e no MEI, o IBS e a CBS ficam dentro do DAS), sempre sobre a mesma "
         "base da operação. Para cada tributo há a fórmula, a base legal e o valor; no CBS e no IBS aparecem o débito bruto, o crédito de entrada "
         "e o valor a pagar.",
     )
@@ -297,7 +308,7 @@ def _pagina_regime(empresa: str, dados, rg: str, papel: str, cont: bool) -> str:
     corpo = (
         cab + titulo +
         _tabela_sistema("Sistema atual", "Tributos vigentes hoje sobre a receita", res.sistema_atual, dados.valor, rgd.credito, cor) +
-        _tabela_sistema(f"Sistema novo em {dados.ano}", "Regras da LC 214/2025 aplicadas ao ano de referência", res.sistema_novo, dados.valor, rgd.credito, cor) +
+        _tabela_sistema(f"Regime regular do IBS e CBS em {dados.ano}", "Regras da LC 214/2025 aplicadas ao ano de referência", res.sistema_novo, dados.valor, rgd.credito, cor) +
         _bloco_fator_r(res) +
         _bloco_simples_por_fora(res)
     )
@@ -305,6 +316,11 @@ def _pagina_regime(empresa: str, dados, rg: str, papel: str, cont: bool) -> str:
 
 
 # ─── Página: IRPJ/CSLL e cada R$ 100 ─────────────────────────────────────
+
+def _pct_exato(frac: float) -> str:
+    """Fração como percentual sem zeros à direita: 0,08 -> 8%; 0,0948 -> 9,48%."""
+    return (f"{frac * 100:.2f}".rstrip("0").rstrip(".")).replace(".", ",") + "%"
+
 
 def _passos_irpj(dados, rg: str) -> str:
     rgd = dados.regimes[rg]
@@ -323,33 +339,46 @@ def _passos_irpj(dados, rg: str) -> str:
                 f'<td style="{_TD}">{_esc(_ptbr(p.formula))}</td>'
                 f'<td style="{_TD}text-align:right;font-weight:700;white-space:nowrap">{_esc(_n(p.valor))}</td></tr>'
             )
-        extra = ""
+        extra = ('<div style="font-size:9px;color:#6B7592;line-height:1.55;margin-top:5px">O lucro real deduz o PIS, a COFINS e o ISS de hoje, à alíquota '
+                 'cheia e sem créditos de PIS/COFINS, e é mantido igual nos demais anos. O lucro real definitivo depende da escrituração contábil da empresa.</div>')
     elif rg == "lucro_real":
         linhas = ""
         extra = ('<div style="font-size:10px;color:#9A3412;line-height:1.6">As despesas mensais não foram informadas, então o IRPJ/CSLL do Lucro Real '
                  'não foi estimado. Informe as despesas no simulador para completar a comparação.</div>')
     else:
-        # Lucro Presumido: base presumida, IRPJ, adicional e CSLL
+        # Lucro Presumido: base presumida, IRPJ, adicional e CSLL (valores exatos, os mesmos da comparação)
         extra = ""
-        if ii and ii.estimavel:
-            irpj, csll = ii.irpj_estimado or 0.0, ii.csll_estimado or 0.0
-            adicional = max(rgd.ic_op - irpj - csll, 0.0)
-            pres_irpj = (ii.irpj_percentual or 0.0) / 0.15
-            pres_csll = (ii.csll_percentual or 0.0) / 0.09
+        det = rgd.ic_detalhe()
+        if det:
+            irpj_15 = det["irpj"] - det["adicional_irpj"]
+            fat = rgd.faturamento_anual or 0.0
+            ponderacao = ""
+            if det["acrescimo"] > 0 and fat > 0:
+                pb_i, pb_c = det["pres_irpj_base"], det["pres_csll_base"]
+                ac = det["acrescimo"]
+                ponderacao = (
+                    f'<br><span style="color:#6B7592">Os percentuais legais da atividade são {_pct_exato(pb_i)} (IRPJ) e {_pct_exato(pb_c)} (CSLL) '
+                    f'até R$ 5 milhões de receita no ano. Sobre a parcela acima disso (R$ {_n(fat - 5_000_000.0, 0)} de um faturamento de '
+                    f'R$ {_n(fat, 0)}) a presunção sobe {round(ac * 100)}%, para {_pct_exato(pb_i * (1 + ac))} e {_pct_exato(pb_c * (1 + ac))} '
+                    f'(LC 224/2025, Art. 4º, §§ 4º e 5º{", com a redação da LC 239/2026" if ac >= 0.2 else ""}). '
+                    f'A média ponderada pela receita é a presunção usada acima.</span>'
+                )
+            limite_adic = 240_000.0 * det["fracao"]
             linhas = (
                 f'<tr><td style="{_TD}font-weight:600;color:#0A2540;width:110px">Presunção</td>'
-                f'<td style="{_TD}">A receita de {_esc(_rs(dados.valor))} é tratada como lucro na proporção de {_esc(_pct(pres_irpj))} (IRPJ) e {_esc(_pct(pres_csll))} (CSLL), independentemente do resultado real.</td>'
+                f'<td style="{_TD}">A receita de {_esc(_rs(dados.valor))} é tratada como lucro na proporção de {_esc(_pct_exato(det["pres_irpj"]))} (IRPJ) '
+                f'e {_esc(_pct_exato(det["pres_csll"]))} (CSLL), independentemente do resultado real.{ponderacao}</td>'
                 f'<td style="{_TD}text-align:right">&nbsp;</td></tr>'
                 f'<tr><td style="{_TD}font-weight:600;color:#0A2540">IRPJ (15%)</td>'
-                f'<td style="{_TD}">15% × {_esc(_rs(dados.valor * pres_irpj / 100))} (base presumida do IRPJ)</td>'
-                f'<td style="{_TD}text-align:right;font-weight:700;white-space:nowrap">{_esc(_n(irpj))}</td></tr>'
+                f'<td style="{_TD}">15% × {_esc(_rs(det["base_irpj"]))} (base presumida do IRPJ)</td>'
+                f'<td style="{_TD}text-align:right;font-weight:700;white-space:nowrap">{_esc(_n(irpj_15))}</td></tr>'
                 f'<tr><td style="{_TD}font-weight:600;color:#0A2540">Adicional de IRPJ (10%)</td>'
-                f'<td style="{_TD}">10% sobre a parte da base presumida que passa de R$ 20.000 por mês'
-                f'{"" if adicional > 0 else " (não incide neste caso)"}</td>'
-                f'<td style="{_TD}text-align:right;font-weight:700;white-space:nowrap">{_esc(_n(adicional))}</td></tr>'
+                f'<td style="{_TD}">10% × ({_esc(_rs(det["base_irpj"]))} − {_esc(_rs(limite_adic))} de limite do adicional por mês)'
+                f'{"" if det["adicional_irpj"] > 0 else " (não incide neste caso)"}</td>'
+                f'<td style="{_TD}text-align:right;font-weight:700;white-space:nowrap">{_esc(_n(det["adicional_irpj"]))}</td></tr>'
                 f'<tr><td style="{_TD}font-weight:600;color:#0A2540">CSLL (9%)</td>'
-                f'<td style="{_TD}">9% × {_esc(_rs(dados.valor * pres_csll / 100))} (base presumida da CSLL)</td>'
-                f'<td style="{_TD}text-align:right;font-weight:700;white-space:nowrap">{_esc(_n(csll))}</td></tr>'
+                f'<td style="{_TD}">9% × {_esc(_rs(det["base_csll"]))} (base presumida da CSLL)</td>'
+                f'<td style="{_TD}text-align:right;font-weight:700;white-space:nowrap">{_esc(_n(det["csll"]))}</td></tr>'
             )
     total = ""
     if rgd.ic_estimavel and rgd.ic_op > 0.004:
@@ -416,7 +445,7 @@ def _pagina_irpj_cem(empresa: str, dados) -> str:
     intro_ic = _cartao(
         "A reforma não altera o IRPJ nem a CSLL",
         "Os dois incidem sobre o lucro e continuam como hoje. No estudo eles são somados aos tributos sobre a receita para comparar a "
-        "<strong>carga total</strong> de cada regime. O valor é o mesmo no sistema atual e no novo.",
+        "<strong>carga total</strong> de cada regime. O valor é o mesmo no sistema atual e no regime regular do IBS e CBS.",
     )
     corpo = (
         _sec("memoria", "Memória de Cálculo", cont=True) +
@@ -443,7 +472,7 @@ _GLOSSARIO = (
     ("Adicional de IRPJ", "Acréscimo de 10% sobre a parcela do lucro que passa de R$ 20.000 por mês (R$ 60.000 por trimestre)."),
     ("DAS", "Documento de Arrecadação do Simples Nacional: guia única que reúne os tributos do regime."),
     ("Fator R", "Relação entre a folha de pagamento e a receita dos últimos 12 meses. Com 28% ou mais, atividades de serviços podem usar o Anexo III do Simples (alíquotas menores); abaixo disso, o Anexo V."),
-    ("Ponto percentual (p.p.)", "Diferença entre dois percentuais. De 40% para 50% de crédito são 10 pontos percentuais."),
+    ("Ponto percentual (p.p.)", "Diferença simples entre dois percentuais. De 40% para 50% de crédito são 10 pontos percentuais (e não 10%: em termos relativos, o aumento seria de 25%)."),
 )
 
 
@@ -471,8 +500,9 @@ def _pagina_notas(empresa: str, dados) -> str:
     )
     limites = _cartao(
         "Limites deste estudo",
-        "As alíquotas de CBS e IBS são provisórias. O IRPJ e a CSLL são estimados para uma operação mensal típica e mantidos constantes ao longo "
-        "dos anos. O crédito de entrada é uma estimativa (veja a seção de cenários). O estudo não substitui a análise do contador responsável "
+        "As alíquotas de CBS e IBS são provisórias. O IRPJ e a CSLL são estimados para uma operação mensal típica; a reforma (LC 214/2025) não os altera, "
+        "mas no Lucro Presumido a presunção acima de R$ 5 milhões por ano tem acréscimo de 10% em 2026 e de 20% a partir de 2027, e o estudo aplica cada regra ao seu ano. "
+        "O crédito de entrada é uma estimativa (veja a seção de cenários). O estudo não substitui a análise do contador responsável "
         "nem considera benefícios fiscais específicos da empresa.",
         "#FDE68A", "#FFFBEB", "#92400E",
     )

@@ -61,15 +61,14 @@ def _grafico_regimes(dados) -> str:
     melhor = dados.melhor()
     grupos = []
     for rg, rgd in dados.regimes.items():
-        ic = rgd.pct(rgd.ic_op)
         grupos.append({
             "rotulo": _lbl(rg),
             "sub": "regime simulado" if rg == principal else "",
             "destaque": rg == melhor,
             "barras": [
-                {"base": rgd.pct(rgd.res.sistema_atual.total), "ic": ic},
-                {"base": rgd.pct(rgd.res.sistema_novo.total), "ic": ic},
-                {"base": rgd.pct(rgd.res_pleno.sistema_novo.total), "ic": ic},
+                {"base": rgd.pct(rgd.res.sistema_atual.total), "ic": rgd.pct(rgd.ic_hoje)},
+                {"base": rgd.pct(rgd.res.sistema_novo.total), "ic": rgd.pct(rgd.ic_op)},
+                {"base": rgd.pct(rgd.res_pleno.sistema_novo.total), "ic": rgd.pct(rgd.ic_pleno)},
             ],
         })
     svg = svg_barras_regimes(
@@ -175,13 +174,19 @@ def _grafico_composicao(dados, rg: str, uid: str, titulo_extra: str = "") -> str
         return ", ".join(f'{FAMILIA_LABEL.get(f, "Outros")} {_pct(v)}' for f, v in itens) or "nenhum tributo sobre a receita"
 
     ic_pct = rgd.pct(rgd.ic_op)
+    ic_hoje_pct = rgd.pct(rgd.ic_hoje)
     frases = [
         f'<strong>Hoje:</strong> {_esc(_top(resumo["hoje"]))}.',
         f'<strong>{ano}:</strong> {_esc(_top(resumo["ref"]))}.',
         f'<strong>{ANO_PLENO}:</strong> {_esc(_top(resumo["pleno"]))}.',
     ]
-    if ic_pct > 0.005:
+    if ic_pct > 0.005 and abs(ic_pct - ic_hoje_pct) < 0.005:
         frases.append(f'O IRPJ/CSLL ({_pct(ic_pct)} da receita) é o mesmo nos três períodos.')
+    elif ic_pct > 0.005:
+        frases.append(
+            f'O IRPJ/CSLL passa de {_pct(ic_hoje_pct)} da receita hoje para {_pct(ic_pct)} em {ano}: a presunção do Lucro Presumido sobre a receita '
+            f'acima de R$ 5 milhões por ano tem acréscimo de 10% em 2026 e de 20% a partir de 2027 (LC 224/2025 e LC 239/2026).'
+        )
     elif rg in ("simples_nacional", "mei"):
         frases.append('No Simples Nacional e no MEI o IRPJ/CSLL já está dentro do DAS.')
     return _bloco(
@@ -205,7 +210,7 @@ def _grafico_ponte(dados) -> str:
             "PIS/COFINS), por isso a carga sobre a receita é a mesma do sistema atual."
         )
         return _bloco(
-            f"Do sistema atual ao sistema novo ({dados.ano}): {_lbl(dados.principal)}", "",
+            f"Do sistema atual ao regime regular do IBS e CBS ({dados.ano}): {_lbl(dados.principal)}", "",
             _nota(_esc(motivo)),
         )
     svg = svg_ponte(passos, h=290)
@@ -227,7 +232,7 @@ def _grafico_ponte(dados) -> str:
         f'frente ao sistema atual (sem contar o IRPJ/CSLL).'
     )
     return _bloco(
-        f"Do sistema atual ao sistema novo ({dados.ano}): {_lbl(dados.principal)}",
+        f"Do sistema atual ao regime regular do IBS e CBS ({dados.ano}): {_lbl(dados.principal)}",
         "Valores em R$ por mês sobre a base da operação. Vermelho: a carga sobe. Verde: a carga cai",
         svg, " ".join(frases),
     )
@@ -300,7 +305,7 @@ def _grafico_cem_reais(dados) -> str:
             ("ref", f"{_lbl(rg)} {dados.ano}", rgd.res.sistema_novo.total),
         ):
             t = trib / valor * 100
-            ic = rgd.pct(rgd.ic_op)
+            ic = rgd.pct(rgd.ic_hoje if chave == "hoje" else rgd.ic_op)
             sobra = 100 - t - ic - desp
             sobra_info[(rg, chave)] = sobra
             linhas.append({

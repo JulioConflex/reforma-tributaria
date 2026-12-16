@@ -20,10 +20,59 @@ def _lbl(rg: str) -> str:
     return REGIME_LABEL.get(rg, rg)
 
 
-def _delta_txt(d: int) -> str:
+def _delta_rotulo(d: int) -> tuple:
+    """(linha 1, linha 2) do rótulo de cada cenário, por extenso: ninguém precisa saber o que é "p.p." para ler a tabela."""
     if d == 0:
-        return "Crédito base"
-    return f"{'+' if d > 0 else '−'}{abs(d)} p.p."
+        return "Crédito base", "usado no estudo"
+    return f"{abs(d)} pontos a {'mais' if d > 0 else 'menos'}", "de crédito"
+
+
+def _bases_credito(sens) -> list:
+    """Créditos-base (em %, inteiros) dos regimes que aproveitam crédito, sem repetição."""
+    return sorted({round(sens.base[r] * 100) for r in sens.sensiveis})
+
+
+def _explicacao_pp(sens) -> str:
+    """O que são pontos percentuais, com exemplo numérico tirado do crédito informado no estudo."""
+    bases = _bases_credito(sens)
+    base_txt = (
+        '<strong>Como ler os cenários:</strong> o crédito varia em <strong>pontos percentuais</strong> (p.p.), que é a '
+        'diferença simples entre dois percentuais. '
+    )
+    if len(bases) == 1:
+        b = bases[0]
+        partes = []
+        if b + 10 <= 100:
+            relativo = round(b * 1.1)
+            nao = f' (e não a {relativo}%, que seria um aumento de 10% sobre o próprio {b}%)' if relativo != b + 10 else ""
+            partes.append(f'10 pontos a mais levam o crédito a {b + 10}%{nao}')
+        if b - 20 >= 0:
+            partes.append(f'20 pontos a menos levam o crédito a {b - 20}%')
+        elif b - 10 >= 0:
+            partes.append(f'10 pontos a menos levam o crédito a {b - 10}%')
+        if not partes:
+            return base_txt
+        return base_txt + f'Com o crédito informado de {b}%, ' + " e ".join(partes) + '.'
+    com_mais = [b for b in bases if b + 10 <= 100][:2]
+    if not com_mais:
+        return base_txt
+    ex = " e ".join(f'de {b}% a {b + 10}%' for b in com_mais)
+    return base_txt + f'Cada regime parte do seu próprio crédito: 10 pontos a mais levam o crédito {ex}.'
+
+
+def _credito_unico(sens):
+    """Crédito-base em fração quando todos os regimes que aproveitam crédito partem do mesmo; senão None."""
+    bases = _bases_credito(sens)
+    return bases[0] / 100 if len(bases) == 1 else None
+
+
+def _faixa_txt(lo: int, hi: int) -> str:
+    """Faixa dos cenários da tabela, em linguagem de cliente."""
+    if lo == 0:
+        return f"até {hi} pontos percentuais acima do crédito base"
+    if hi == 0:
+        return f"até {abs(lo)} pontos percentuais abaixo do crédito base"
+    return f"de {abs(lo)} pontos percentuais abaixo até {hi} acima do crédito base"
 
 
 def _pct0(frac: float) -> str:
@@ -48,7 +97,7 @@ def _tabela(dados, sens, chave: str) -> str:
     base_best = sens.melhor_base_ref if chave == "ref" else sens.melhor_base_pleno
 
     th = "font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#9BA8C2;padding:7px 6px;border-bottom:2px solid #DCE3EF;"
-    cab = f'<th style="{th}text-align:left;width:88px">Cenário</th>'
+    cab = f'<th style="{th}text-align:left;width:112px">Cenário</th>'
     for rg in regs:
         cab += f'<th style="{th}text-align:center;color:{REGIME_COLOR.get(rg, "#334E6E")}">{_esc(_lbl(rg))}</th>'
     cab += f'<th style="{th}text-align:center;width:108px">Menor carga</th>'
@@ -60,10 +109,11 @@ def _tabela(dados, sens, chave: str) -> str:
         melhor = p.melhor_ref if chave == "ref" else p.melhor_pleno
         eh_base = d == 0
         fundo_linha = f"background:{FUNDO_BASE};" if eh_base else ""
+        rot1, rot2 = _delta_rotulo(d)
         cel = (
             f'<td style="padding:6px 6px;border-bottom:1px solid #F0F3F8;{fundo_linha}">'
-            f'<div style="font-size:10.5px;font-weight:{800 if eh_base else 600};color:#0A2540">{_esc(_delta_txt(d))}</div>'
-            + (f'<div style="font-size:8.5px;color:#6B7592">usado no estudo</div>' if eh_base else "")
+            f'<div style="font-size:10.5px;font-weight:{800 if eh_base else 600};color:#0A2540">{_esc(rot1)}</div>'
+            f'<div style="font-size:8.5px;color:#6B7592">{_esc(rot2)}</div>'
             + '</td>'
         )
         for rg in regs:
@@ -99,9 +149,12 @@ def _tabela(dados, sens, chave: str) -> str:
 
 # ─── Textos de leitura ───────────────────────────────────────────────────
 
-def _virada_txt(v) -> str:
+def _virada_txt(v, sens) -> str:
     sentido = "a menos" if v.delta < 0 else "a mais"
-    return f"com {abs(v.delta)} p.p. {sentido} de crédito o <strong>{_esc(_lbl(v.para))}</strong> passa a ter a menor carga"
+    base = _credito_unico(sens)
+    resultante = f" (crédito de {_pct0(min(1.0, max(0.0, base + v.delta / 100)))})" if base is not None else ""
+    return (f"com {abs(v.delta)} pontos percentuais {sentido} de crédito{resultante} "
+            f"o <strong>{_esc(_lbl(v.para))}</strong> passa a ter a menor carga")
 
 
 def _leitura_cenario(dados, sens, chave: str) -> str:
@@ -119,13 +172,13 @@ def _leitura_cenario(dados, sens, chave: str) -> str:
     if estavel:
         txt = (
             f'Em {ano}, o <strong>{nome}</strong> tem a menor carga em todos os cenários da tabela '
-            f'({_delta_txt(lo)} a {_delta_txt(hi)} em torno do crédito base), então a recomendação não depende de acertar o crédito com precisão.'
+            f'({_faixa_txt(lo, hi)}), então a recomendação não depende de acertar o crédito com precisão.'
         )
-        extras = [_virada_txt(v) for v in (virs.get("baixo"), virs.get("cima")) if v is not None]
+        extras = [_virada_txt(v, sens) for v in (virs.get("baixo"), virs.get("cima")) if v is not None]
         if extras:
             txt += " Só mudaria se o crédito fosse bem diferente: " + " e ".join(extras) + "."
         return txt
-    partes = [_virada_txt(v) for v in (virs.get("baixo"), virs.get("cima")) if v is not None]
+    partes = [_virada_txt(v, sens) for v in (virs.get("baixo"), virs.get("cima")) if v is not None]
     return (
         f'Em {ano}, a escolha depende do crédito aproveitado: com o crédito base o menor é o <strong>{nome}</strong>, '
         f'mas ' + " e ".join(partes) + '. Vale confirmar o crédito real da empresa antes de decidir.'
@@ -144,6 +197,7 @@ def _pagina_tabelas(empresa: str, dados, sens) -> str:
         f'<div style="margin-top:6px"><strong>Neste estudo:</strong> {_esc(_txt_credito(dados))}. '
         f'Como o crédito real só será conhecido na prática, as tabelas abaixo refazem a comparação com créditos '
         f'<strong>acima e abaixo do informado</strong>.</div>'
+        f'<div style="margin-top:6px">{_explicacao_pp(sens)}</div>'
         + (f'<div style="margin-top:6px;color:#92400E"><strong>Atenção:</strong> {_esc(AVISO_PRELIMINAR)}</div>' if dados.preliminar else ""),
     )
     blocos = [
@@ -201,7 +255,7 @@ def _tabela_equilibrio(dados, sens) -> str:
         f'<th style="{th}text-align:center;width:78px">Crédito base</th>'
         f'<th style="{th}text-align:center">Crédito de equilíbrio em {ano}</th>'
         f'<th style="{th}text-align:center">Crédito de equilíbrio em {ANO_PLENO}</th>'
-        f'<th style="{th}text-align:right">Cada +10 p.p. de crédito, em {ano}</th>'
+        f'<th style="{th}text-align:right">Efeito de cada 10 pontos percentuais a mais de crédito, em {ano}</th>'
     )
 
     def _eq(e) -> str:
@@ -229,7 +283,7 @@ def _tabela_equilibrio(dados, sens) -> str:
         f'<div>'
         f'<div style="font-size:11px;font-weight:700;color:#0A2540;margin-bottom:2px">Quanto vale cada ponto de crédito</div>'
         f'<div style="font-size:9px;color:#9BA8C2;margin-bottom:6px">O crédito de equilíbrio é o percentual a partir do qual a reforma deixa de aumentar a carga '
-        f'sobre a receita do regime (comparando o sistema novo com o atual, com o mesmo crédito)</div>'
+        f'sobre a receita do regime (comparando o regime regular do IBS e CBS com o sistema atual, com o mesmo crédito)</div>'
         f'<table style="width:100%;border-collapse:collapse"><thead><tr>{cab}</tr></thead><tbody>{linhas}</tbody></table></div>'
     )
 
@@ -239,9 +293,11 @@ def _pagina_curvas(empresa: str, dados, sens) -> str:
     principal = dados.principal
     if principal in sens.sensiveis and principal in sens.reais_por_pp_ref:
         por_pp = abs(sens.reais_por_pp_ref[principal]) * 10
+        b_pp = round(sens.base[principal] * 100)
+        exemplo_pp = f" (por exemplo, de {b_pp}% para {b_pp + 10}%)" if b_pp + 10 <= 100 else ""
         if por_pp >= 0.5:
             anual = (
-                f' No {_esc(_lbl(principal))}, cada 10 pontos percentuais de crédito valem cerca de '
+                f' No {_esc(_lbl(principal))}, cada 10 pontos percentuais de crédito{exemplo_pp} valem cerca de '
                 f'<strong>{_esc(rs_inteiro(por_pp))} por mês</strong> ({_esc(rs_inteiro(dados.anualiza(por_pp)))} por ano) no ano de referência.'
             )
     como_usar = _cartao(

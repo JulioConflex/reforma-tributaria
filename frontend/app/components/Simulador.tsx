@@ -7,6 +7,7 @@ import { FieldLabel, SelectField, CurrencyField, parseBRL, mensagemErro } from "
 import AvisoSetor from "./AvisoSetor";
 import CamposOperadora, { baseMargem, aceitaCooperativa } from "./CamposOperadora";
 import SeletorCenario, { campoCenario, reducaoEfetiva } from "./CenarioReducao";
+import SeletorPresuncao, { campoPresuncao } from "./SeletorPresuncao";
 import TooltipGlossario from "./TooltipGlossario";
 import Header, { type Aba } from "./Header";
 import { useAuth } from "./AuthProvider";
@@ -54,7 +55,9 @@ export default function Simulador() {
   // Enquadramento do setor quando há mais de um (ex.: construção civil com ou sem a redução de 50%).
   // Vazio é o cenário padrão; ao trocar de setor volta a ser vazio.
   const [cenario, setCenario] = useState("");
-  const trocarSetor = (id: string) => { setSetorId(id); setCenario(""); };
+  // Presunção do Lucro Presumido escolhida pelo usuário. Vazio é a padrão do setor; ao trocar de setor volta a ser vazio.
+  const [presuncao, setPresuncao] = useState("");
+  const trocarSetor = (id: string) => { setSetorId(id); setCenario(""); setPresuncao(""); };
   const [uf, setUf] = useState("SP");
   const [ano, setAno] = useState(2029);
   const [creditoAvancado, setCreditoAvancado] = useState(false);
@@ -141,7 +144,7 @@ export default function Simulador() {
     }, 280);
     return () => clearTimeout(handler);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [valor, regime, setorId, cenario, uf, ano, credito, pisCofinsRegime, faturamento, folhaPagamento, faturamentoMensal, despesasMensais, issManual, eventosPagos, cooperativa, setores, aba]);
+  }, [valor, regime, setorId, cenario, presuncao, uf, ano, credito, pisCofinsRegime, faturamento, folhaPagamento, faturamentoMensal, despesasMensais, issManual, eventosPagos, cooperativa, setores, aba]);
 
   const simular = async () => {
     if (meiBloqueado) return;
@@ -178,6 +181,7 @@ export default function Simulador() {
         if (operadoraCooperativa) body.cooperativa = true;
       }
       Object.assign(body, campoCenario(setor, cenario));
+      if (regime === "lucro_presumido") Object.assign(body, campoPresuncao(presuncao));
       body.config_overrides = configOverrides;
       const res = await fetch(`${API}/simular`, {
         method: "POST",
@@ -208,6 +212,7 @@ export default function Simulador() {
               regime={regime} setRegime={setRegime}
               setorId={setorId} setSetorId={trocarSetor}
               cenario={cenario} setCenario={setCenario}
+              presuncao={presuncao} setPresuncao={setPresuncao}
               uf={uf} setUf={setUf}
               creditoAvancado={creditoAvancado} setCreditoAvancado={setCreditoAvancado}
               credito={credito} setCredito={setCredito}
@@ -270,7 +275,7 @@ export default function Simulador() {
         )}
 
         {aba === "comparador" && (
-          <ComparadorRegimes setores={setores} ano={ano} setAno={setAno} sharedSetorId={setorId} sharedCenario={cenario} sharedUf={uf} />
+          <ComparadorRegimes setores={setores} ano={ano} setAno={setAno} sharedSetorId={setorId} sharedCenario={cenario} sharedPresuncao={presuncao} sharedUf={uf} />
         )}
 
         {aba === "base_legal" && (
@@ -337,6 +342,7 @@ interface FormPanelProps {
   regime: string; setRegime: (v: string) => void;
   setorId: string; setSetorId: (v: string) => void;
   cenario: string; setCenario: (v: string) => void;
+  presuncao: string; setPresuncao: (v: string) => void;
   uf: string; setUf: (v: string) => void;
   creditoAvancado: boolean; setCreditoAvancado: (v: boolean) => void;
   credito: number; setCredito: (v: number) => void;
@@ -481,6 +487,10 @@ function FormPanel(p: FormPanelProps) {
       </div>
 
       <SeletorCenario setor={p.setor} value={p.cenario} onChange={p.setCenario} className="mb-5" />
+
+      {p.regime === "lucro_presumido" && (
+        <SeletorPresuncao setor={p.setor} value={p.presuncao} onChange={p.setPresuncao} className="mb-5" />
+      )}
 
       <CamposOperadora
         setor={p.setor}

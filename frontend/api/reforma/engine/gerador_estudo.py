@@ -22,6 +22,7 @@ from .estudo_textos import (
 )
 from .estudo_pag_graficos import p_graficos
 from .estudo_pag_cenarios import p_cenarios_credito
+from .estudo_pag_dre import p_dre
 from .estudo_pag_memoria import p_memoria
 from .estudo_pag_conclusao import p_conclusao, bloco_principais_conclusoes
 from .estudo_sensibilidade import garantir_sensibilidade
@@ -84,7 +85,7 @@ def _p1_capa(empresa: str, r: SimulacaoComProjecaoOutput, today: str) -> str:
         <div style="font-size:18px;font-weight:800;color:white">{_pct(r.sistema_atual.percentual_sobre_valor)}</div>
       </div>
       <div style="flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 18px;border-top:3px solid #01D1FF">
-        <div style="font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:#8BA3C2;margin-bottom:4px">Sistema Novo ({r.ano})</div>
+        <div style="font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:#8BA3C2;margin-bottom:4px">Regime regular IBS/CBS ({r.ano})</div>
         <div style="font-size:18px;font-weight:800;color:white">{_pct(r.sistema_novo.percentual_sobre_valor)}</div>
       </div>
       <div style="flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 18px;border-top:3px solid {economia_cor}">
@@ -104,11 +105,11 @@ def _p1_capa(empresa: str, r: SimulacaoComProjecaoOutput, today: str) -> str:
 
 _DESC_SECAO = {
     "resumo": "Os números principais e o regime recomendado, em uma página.",
-    "graficos": "Carga por regime, evolução 2026-2033, composição por tributo, ponte do sistema atual ao novo e impacto anual.",
-    "comparativo": "Os regimes elegíveis lado a lado, com a composição do sistema novo.",
+    "graficos": "Carga por regime, evolução 2026-2033, composição por tributo, ponte do sistema atual ao regime regular do IBS e CBS e impacto anual.",
+    "comparativo": "Os regimes elegíveis lado a lado, com a composição do regime regular do IBS e CBS.",
     "base_legal": "Normas aplicáveis e premissas do perfil simulado.",
     "dre": "Efeito da reforma no resultado da empresa.",
-    "analise": "Tributo a tributo, no sistema atual e no sistema novo, em cada regime.",
+    "analise": "Tributo a tributo, no sistema atual e no regime regular do IBS e CBS, em cada regime.",
     "conclusao": "Recomendação, justificativa e próximos passos.",
     "cenarios": "O que muda no resultado se o crédito de entrada for diferente do estimado.",
     "evolucao": "Carga de cada regime em cada ano da transição.",
@@ -190,7 +191,7 @@ def _p3_metricas(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict,
         f'<strong style="color:#0A2540">{_esc(empresa)}</strong>, simulado no regime de <strong style="color:#0A2540">{_esc(regime_atual)}</strong>, '
         f'setor <strong style="color:#0A2540">{_esc(r.setor_nome)}</strong>, para o ano de referência <strong style="color:#0A2540">{r.ano}</strong>. '
         f'O <em>Sistema Atual</em> representa os tributos sobre a receita vigentes hoje (PIS/COFINS e ISS/ICMS, ou o DAS no Simples e no MEI). '
-        f'O <em>Sistema Novo</em> estima a carga após a entrada do IBS e da CBS, conforme cronograma da reforma. '
+        f'O <em>Regime regular do IBS e CBS</em> estima a carga após a entrada desses tributos, conforme o cronograma da reforma (no Simples e no MEI, o IBS e a CBS ficam dentro do DAS). '
         f'O IRPJ e a CSLL, que a reforma não altera, são somados na comparação entre regimes (carga total).'
         f'</div>'
     )
@@ -207,7 +208,7 @@ def _p3_metricas(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict,
         f'<div style="font-size:17px;font-weight:800;color:#0A2540">{_br(r.sistema_atual.total)}</div>'
         f'<div style="font-size:10px;color:#9BA8C2;margin-top:2px">{_pct(r.sistema_atual.percentual_sobre_valor)} do faturamento</div></div>'
         f'<div style="flex:1;border:1px solid #DCE3EF;border-radius:10px;padding:12px 14px;border-top:3px solid #01D1FF">'
-        f'<div style="font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9BA8C2;margin-bottom:3px">Sistema Novo ({r.ano})</div>'
+        f'<div style="font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9BA8C2;margin-bottom:3px">Regime regular IBS/CBS ({r.ano})</div>'
         f'<div style="font-size:9px;color:#C4CCE0;margin-bottom:5px">Estimativa com IBS + CBS após a reforma</div>'
         f'<div style="font-size:17px;font-weight:800;color:#0A2540">{_br(r.sistema_novo.total)}</div>'
         f'<div style="font-size:10px;color:#9BA8C2;margin-top:2px">{_pct(r.sistema_novo.percentual_sobre_valor)} do faturamento</div></div>'
@@ -215,7 +216,7 @@ def _p3_metricas(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict,
         f'<div style="font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9BA8C2;margin-bottom:3px">{kpi_tit}</div>'
         f'<div style="font-size:9px;color:#C4CCE0;margin-bottom:5px">{kpi_sub}</div>'
         f'<div style="font-size:17px;font-weight:800;color:{kpi_cor};white-space:nowrap">{kpi_sinal} {_br(economia_abs)}</div>'
-        f'<div style="font-size:10px;color:#9BA8C2;margin-top:2px">{_pct(economia_pct)} da carga atual</div></div>'
+        f'<div style="font-size:10px;color:#9BA8C2;margin-top:2px">{_pct(economia_pct)} dos tributos sobre a receita de hoje</div></div>'
         f'</div>'
     )
 
@@ -227,7 +228,7 @@ def _p3_metricas(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict,
         f'<div style="font-size:14px;font-weight:700;color:#0A2540">{_esc(regime_atual)}</div></div>'
         f'<div style="flex:1;border:1px solid #DCE3EF;border-radius:10px;padding:14px 16px;background:#EDF7F2;border-color:#B6E0C8">'
         f'<div style="font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#2E7D52;margin-bottom:3px">Regime Recomendado</div>'
-        f'<div style="font-size:9px;color:#6BAF8A;margin-bottom:5px">Regime com menor carga tributária estimada no sistema novo</div>'
+        f'<div style="font-size:9px;color:#6BAF8A;margin-bottom:5px">Regime com menor carga tributária estimada no regime regular do IBS e CBS</div>'
         f'<div style="font-size:14px;font-weight:700;color:#0A2540">{_esc(regime_rec)}</div>'
         f'<div style="font-size:10px;color:{"#9A6B00" if dados.preliminar else "#2E7D52"};margin-top:4px">{"Resultado preliminar: informe as despesas mensais para confirmar." if dados.preliminar else ("Mesmo regime atual: nenhuma mudança necessária." if best_regime == r.regime else "Recomenda-se avaliar migração de regime antes de 2027.")}</div></div>'
         f'</div>'
@@ -253,7 +254,7 @@ def _p3_metricas(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict,
     if mc and mc.faturamento_mensal:
         fat_pf   = mc.faturamento_mensal
         desp_pf  = mc.despesas_mensais
-        irpj_mes = dados.regimes[r.regime].ic_op      # IRPJ/CSLL da operação, igual ao da tela (0 no Simples/MEI)
+        irpj_mes = dados.regimes[r.regime].ic_hoje    # IRPJ/CSLL de hoje (regras de 2026), igual ao da tela (0 no Simples/MEI)
         imp_pf = r.sistema_atual.total + irpj_mes
         rot_trib = (
             "(-) DAS (inclui IRPJ/CSLL)" if r.regime in ("simples_nacional", "mei")
@@ -357,7 +358,7 @@ def _p5_comparativo(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: di
         f'<tr>'
         f'<th style="text-align:left;width:140px">Regime</th>'
         f'<th class="r">Atual</th>'
-        f'<th class="r">Novo</th>'
+        f'<th class="r">Regime regular</th>'
         f'<th class="r">Variação</th>'
         f'<th class="r">IRPJ/CSLL</th>'
         f'<th class="r">Carga total no novo</th>'
@@ -448,10 +449,10 @@ def _p5_comparativo(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: di
         table_css +
         _sec("comparativo", "Comparativo de Regimes", f"Base: {_br(r.valor_operacao)} · Ano: {r.ano}") +
         f'<div style="font-size:9.5px;color:#6B7592;line-height:1.5">Valores em R$ por mês; abaixo de cada valor, o percentual da receita. '
-        f'A <strong>carga total</strong> soma os tributos sobre a receita do sistema novo com o IRPJ e a CSLL, e é o critério da recomendação.</div>' +
+        f'A <strong>carga total</strong> soma os tributos sobre a receita do regime regular do IBS e CBS com o IRPJ e a CSLL, e é o critério da recomendação.</div>' +
         f'<table class="cmp"><thead>{thead}</thead><tbody>{tbody}</tbody></table>' +
         aviso_lr +
-        f'<div style="font-size:10px;font-weight:700;color:#0A2540;margin-top:4px;margin-bottom:8px">Composição do Sistema Novo por Regime</div>' +
+        f'<div style="font-size:10px;font-weight:700;color:#0A2540;margin-top:4px;margin-bottom:8px">Composição do regime regular do IBS e CBS por regime</div>' +
         f'<div style="display:flex;flex-direction:column;gap:6px">{detail_rows}</div>'
     )
     return _wrap(body, empresa)
@@ -513,113 +514,6 @@ def _p6_base_legal(empresa: str, r: SimulacaoComProjecaoOutput, dados) -> str:
     return _wrap(body, empresa)
 
 
-def _p7_dre(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict, dados) -> str:
-    val = r.valor_operacao
-    mc = r.memoria_calculo
-    desp = mc.despesas_mensais if mc and mc.despesas_mensais else val * 0.6
-    desp_nota = "informado" if mc and mc.despesas_mensais else "estimativa 60% da receita"
-
-    # Regime recomendado: o mesmo critério da conclusão (menor carga total, igual à tela)
-    best = dados.melhor()
-
-    def _build_dre_table(res: SimulacaoComProjecaoOutput, despesas: float) -> str:
-        trib_atual = sum(
-            d.valor for d in res.sistema_atual.detalhes
-            if "IRPJ" not in d.nome and "CSLL" not in d.nome and "adicional" not in d.nome.lower()
-        )
-        # IRPJ/CSLL da operação: o mesmo valor usado na comparação de regimes (e na tela). No Lucro Real
-        # sem despesas informadas, a DRE usa a despesa assumida acima para estimá-lo.
-        rg_dre = dados.regimes.get(res.regime)
-        if rg_dre is None:
-            irpjcsll_atual = 0.0
-        elif rg_dre.ic_estimavel:
-            irpjcsll_atual = rg_dre.ic_op
-        else:
-            irpjcsll_atual = rg_dre.ic_com_despesas(despesas)
-
-        trib_novo = res.sistema_novo.total
-        rl_atual = val - trib_atual
-        rl_novo  = val - trib_novo
-        lajir_atual = rl_atual - despesas
-        lajir_novo  = rl_novo  - despesas
-
-        # A reforma não altera IRPJ/CSLL: mesmo valor nos dois sistemas
-        irpjcsll_novo = irpjcsll_atual
-
-        res_atual = lajir_atual - irpjcsll_atual
-        res_novo  = lajir_novo  - irpjcsll_novo
-
-        def _drow(label: str, v1: float, v2: float, style: str = "", bold: bool = False) -> str:
-            wt = "font-weight:700;" if bold else ""
-            sign1 = "−" if v1 < 0 else ""
-            sign2 = "−" if v2 < 0 else ""
-            diff = v2 - v1
-            diff_cor = "#1A6B3C" if diff > 0 else "#C0392B" if diff < 0 else "#9BA8C2"
-            return (
-                f'<tr style="border-bottom:1px solid #F0F3F8;{style}">'
-                f'<td style="font-size:10px;padding:7px 0;color:#3D4559;{wt}">{_esc(label)}</td>'
-                f'<td style="font-size:10px;padding:7px 10px;text-align:right;{wt};font-variant-numeric:tabular-nums">{sign1}{_n(abs(v1))}</td>'
-                f'<td style="font-size:10px;padding:7px 10px;text-align:right;{wt};font-variant-numeric:tabular-nums">{sign2}{_n(abs(v2))}</td>'
-                f'<td style="font-size:10px;padding:7px 0;text-align:right;font-weight:600;color:{diff_cor};font-variant-numeric:tabular-nums">{"+" if diff > 0 else ""}{_n(diff)}</td>'
-                f'</tr>'
-            )
-
-        rows = (
-            _drow("Receita Bruta", val, val) +
-            _drow("(−) Tributos sobre Receita", -trib_atual, -trib_novo) +
-            _drow("(=) Receita Líquida", rl_atual, rl_novo, bold=True) +
-            _drow("(−) Despesas Operacionais", -despesas, -despesas) +
-            _drow("(=) LAJIR", lajir_atual, lajir_novo, bold=True) +
-            _drow("(−) IRPJ / CSLL", -irpjcsll_atual, -irpjcsll_novo) +
-            _drow("(=) Resultado Líquido", res_atual, res_novo, style="border-bottom:2px solid #0A2540", bold=True)
-        )
-        return (
-            f'<table style="width:100%;border-collapse:collapse">'
-            f'<thead><tr>'
-            f'<th style="font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#9BA8C2;padding:7px 0;border-bottom:2px solid #DCE3EF;text-align:left">Item</th>'
-            f'<th style="font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#9BA8C2;padding:7px 10px;border-bottom:2px solid #DCE3EF;text-align:right;width:140px">Sistema Atual (R$)</th>'
-            f'<th style="font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#9BA8C2;padding:7px 10px;border-bottom:2px solid #DCE3EF;text-align:right;width:140px">Sistema Novo (R$)</th>'
-            f'<th style="font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#9BA8C2;padding:7px 0;border-bottom:2px solid #DCE3EF;text-align:right;width:100px">Variação</th>'
-            f'</tr></thead>'
-            f'<tbody>{rows}</tbody></table>'
-        )
-
-    # DRE do regime simulado
-    lbl_atual = REGIME_LABEL.get(r.regime, r.regime)
-    table_atual = (
-        f'<div style="font-size:10px;font-weight:700;color:#0A2540;margin-bottom:6px">{_esc(lbl_atual)}</div>'
-        + _build_dre_table(r, desp)
-    )
-
-    # DRE do regime recomendado (se diferente)
-    table_best = ""
-    if best != r.regime and best in comparativo:
-        best_res = comparativo[best]
-        lbl_best = REGIME_LABEL.get(best, best)
-        cor_best = REGIME_COLOR.get(best, "#0A2540")
-        table_best = (
-            f'<div style="margin-top:18px">'
-            f'<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">'
-            f'<span style="font-size:10px;font-weight:700;color:{cor_best}">{_esc(lbl_best)}</span>'
-            f'<span style="font-size:9px;background:{cor_best};color:white;border-radius:4px;padding:1px 6px;font-weight:600">RECOMENDADO</span>'
-            f'</div>'
-            + _build_dre_table(best_res, desp)
-            + f'</div>'
-        )
-
-    note = (
-        f'<div style="background:#F5F7FC;border-radius:8px;padding:10px 14px;border:1px solid #DCE3EF;margin-top:12px">'
-        f'<div style="font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#334E6E;margin-bottom:3px">Nota metodológica</div>'
-        f'<div style="font-size:9px;color:#6B7592;line-height:1.6">'
-        f'Despesas operacionais estimadas em {_br(desp)} ({_esc(desp_nota)}). '
-        f'IRPJ/CSLL calculados sobre o lucro efetivo (Lucro Real) ou sobre base presumida. '
-        f'Resultado para fins de planejamento tributário; não substitui demonstração contábil oficial.</div></div>'
-    )
-
-    body = _sec("dre", "DRE, Impacto da Reforma Tributária", f"Base: {_br(r.valor_operacao)}") + table_atual + table_best + note
-    return _wrap(body, empresa)
-
-
 def _p8_analise(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict, dados) -> str:
     regimes_order = ["lucro_real", "lucro_presumido", "simples_nacional", "mei"]
     all_results = {r.regime: r}
@@ -671,14 +565,14 @@ def _p8_analise(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict, 
             f'<div style="border:1px solid #DCE3EF;border-radius:8px;overflow:hidden;border-left:3px solid {cor};background:{highlight_bg}">'
             f'<div style="padding:8px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #DCE3EF">'
             f'<span style="font-size:10px;font-weight:700;color:{cor}">{_esc(lbl)}{this_note}</span>'
-            f'<span style="font-size:10px;font-weight:600;color:#0A2540">{_br(res.sistema_novo.total)} no sistema novo ({_pct(res.sistema_novo.percentual_sobre_valor)})</span>'
+            f'<span style="font-size:10px;font-weight:600;color:#0A2540">{_br(res.sistema_novo.total)} no regime regular IBS/CBS ({_pct(res.sistema_novo.percentual_sobre_valor)})</span>'
             f'</div>'
             f'<div style="display:flex">'
             f'<div style="flex:1;border-right:1px solid #F0F3F8">'
             f'<div style="font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#9BA8C2;padding:5px 10px;background:#FAFAFA;border-bottom:1px solid #F0F3F8">Sistema atual</div>'
             f'<table style="width:100%;border-collapse:collapse">{col_hdr}<tbody>{rows_atual}</tbody></table></div>'
             f'<div style="flex:1">'
-            f'<div style="font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#01D1FF;padding:5px 10px;background:#F5FFFE;border-bottom:1px solid #F0F3F8">Sistema novo</div>'
+            f'<div style="font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#01D1FF;padding:5px 10px;background:#F5FFFE;border-bottom:1px solid #F0F3F8">Regime regular IBS/CBS</div>'
             f'<table style="width:100%;border-collapse:collapse">{col_hdr}<tbody>{rows_novo}</tbody></table></div>'
             f'</div></div>'
         )
@@ -750,8 +644,9 @@ def _p10_evolucao(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict
     )
 
     nota_ic = (
-        "IRPJ e CSLL não são alterados pela reforma: entram com o mesmo valor do ano de referência em todas as colunas. "
-        "No Simples Nacional e no MEI eles já estão dentro do DAS."
+        "A reforma (LC 214/2025) não altera o IRPJ nem a CSLL. A única variação entre os anos é a do Lucro Presumido: a presunção sobre a receita acima de "
+        "R$ 5 milhões por ano tem acréscimo de 10% em 2026 e de 20% a partir de 2027 (LC 224/2025 e LC 239/2026). No Simples Nacional e no MEI "
+        "eles já estão dentro do DAS."
     )
 
     body = (
@@ -775,57 +670,93 @@ def _p10_evolucao(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict
     return _wrap(body, empresa)
 
 
-def _p12_cronograma(empresa: str) -> str:
+def _fmt_aliq(x: float) -> str:
+    """Alíquota em fração (0,0175) como percentual pt-BR com a precisão que ela tem: 1,75% / 10,5% / 0,1%."""
+    s = f"{x * 100:.2f}".rstrip("0").rstrip(".")
+    return s.replace(".", ",") + "%"
+
+
+def _linha_cronograma(ano: int, c: dict) -> tuple:
+    """(título, detalhe, tom) de um ano da transição, lidos do cronograma (mesmos números do cálculo)."""
+    cbs, ibs = c["cbs_percentual"], c["ibs_percentual"]
+    prov = " (provisório)" if c.get("aliquotas_provisorias", True) and ano >= 2027 else ""
+    icms_iss = c.get("iss_fator", 1.0)
+    if ano == 2026:
+        return (
+            "Fase de testes, sistema atual em plena vigência",
+            f"CBS {_fmt_aliq(cbs)} e IBS {_fmt_aliq(ibs)} apenas de teste, compensados com PIS e COFINS (que seguem devidos) · "
+            "ICMS e ISS integrais · Optantes do Simples Nacional ficam fora do teste", "base",
+        )
+    if ano == 2027:
+        return (
+            "CBS plena, fim do PIS e da COFINS",
+            f"CBS de referência {_fmt_aliq(cbs)}{prov} (a cobrada é 0,1 ponto percentual menor) · IBS de teste {_fmt_aliq(ibs)} · "
+            "ICMS e ISS ainda integrais", "cbs",
+        )
+    if ano == 2028:
+        return (
+            "CBS plena, IBS em alíquota de teste",
+            f"CBS {_fmt_aliq(cbs)}{prov} · IBS de teste {_fmt_aliq(ibs)} · ICMS e ISS ainda integrais · "
+            "Referências fixadas pelo Senado ano a ano", "cbs",
+        )
+    if ano < 2033:
+        pct = round(c["ibs_fator"] * 100)
+        return (
+            f"IBS a {pct}%, ICMS e ISS reduzidos em {pct}%",
+            f"IBS {_fmt_aliq(ibs)}: {pct}% da alíquota plena de {_fmt_aliq(ibs / c['ibs_fator'])}{prov} · "
+            f"ICMS e ISS em {round(icms_iss * 100)}% das alíquotas de 2028 · CBS {_fmt_aliq(cbs)}", "ibs",
+        )
+    return (
+        "Sistema pleno, ICMS e ISS extintos",
+        f"IBS {_fmt_aliq(ibs)} + CBS {_fmt_aliq(cbs)} = {_fmt_aliq(ibs + cbs)}{prov}, mais o Imposto Seletivo · "
+        "Fim da coexistência com o sistema atual", "pleno",
+    )
+
+
+_TONS_CRONO = {
+    # tom: (cor do ponto, cor do ano, borda, fundo, cor do detalhe)
+    "base": ("#334E6E", "#334E6E", "#DCE3EF", "#FFFFFF", "#6B7592"),
+    "cbs": ("#E8A838", "#9A6B00", "#F3D88A", "#FFFBF0", "#6B7592"),
+    "ibs": ("#4A7BC8", "#2F5C9E", "#C5D8F2", "#F4F8FE", "#4A6385"),
+    "pleno": ("#17A589", "#17A589", "#B6E0C8", "#EDF7F2", "#2E7D52"),
+}
+
+
+def _p12_cronograma(empresa: str, dados) -> str:
+    """Linha do tempo 2026-2033 lida do cronograma; a estrela marca o ano de referência do estudo (dados.ano)."""
+    entrada = dados.regimes[dados.principal].entrada
+    ov = (entrada.config_overrides.cronograma if entrada.config_overrides else None) or None
+    itens = ""
+    anos = list(range(2026, 2034))
+    for k, ano in enumerate(anos):
+        c = get_cronograma(ano, ov)
+        titulo, detalhe, tom = _linha_cronograma(ano, c)
+        cor_pt, cor_ano, borda, fundo, cor_det = _TONS_CRONO[tom]
+        ref = ano == dados.ano
+        if ref:
+            borda, fundo = "#0A2540", "#EEF5FF"
+            cor_pt, cor_ano = "#0A2540", "#0A2540"
+            detalhe += ' · <strong style="color:#0A2540">Ano de referência deste estudo</strong>'
+        ultimo = k == len(anos) - 1
+        itens += (
+            f'<div style="position:relative;{"" if ultimo else "margin-bottom:11px"}">'
+            f'<div style="position:absolute;left:-18px;top:4px;width:14px;height:14px;border-radius:50%;background:{cor_pt};'
+            f'border:2px solid #fff;box-shadow:0 0 0 2px {cor_pt}"></div>'
+            f'<div style="display:flex;gap:12px"><div style="min-width:52px;padding-top:3px;font-size:11px;font-weight:700;color:{cor_ano}">'
+            f'{ano}{" ★" if ref else ""}</div>'
+            f'<div style="flex:1;border:{"1.5px" if ref else "1px"} solid {borda};border-radius:8px;padding:8px 14px;background:{fundo}">'
+            f'<div style="font-size:11px;font-weight:700;color:#0A2540;margin-bottom:2px">{_esc(titulo)}</div>'
+            f'<div style="font-size:9px;color:{cor_det};line-height:1.5">{detalhe}</div>'
+            f'</div></div></div>'
+        )
     body = (
         _sec("cronograma", "Cronograma da Transição Tributária", "Período 2026-2033 · conforme LC 214/2025") +
-        f'''<div style="position:relative;padding-left:24px">
-  <div style="position:absolute;left:11px;top:12px;bottom:12px;width:2px;background:#DCE3EF;border-radius:1px"></div>
-
-  <div style="position:relative;margin-bottom:14px">
-    <div style="position:absolute;left:-18px;top:4px;width:14px;height:14px;border-radius:50%;background:#334E6E;border:2px solid #fff;box-shadow:0 0 0 2px #334E6E"></div>
-    <div style="display:flex;gap:12px"><div style="min-width:52px;padding-top:3px;font-size:11px;font-weight:700;color:#334E6E">2026</div>
-    <div style="flex:1;border:1px solid #DCE3EF;border-radius:8px;padding:10px 14px">
-      <div style="font-size:11px;font-weight:700;color:#0A2540;margin-bottom:3px">Preparação, sistema atual em plena vigência</div>
-      <div style="font-size:9px;color:#6B7592;line-height:1.5">PIS/COFINS/ISS/IRPJ/CSLL vigentes · Publicação das regulamentações iniciais da LC 214/2025 · Revisão da estrutura contábil</div>
-    </div></div>
-  </div>
-
-  <div style="position:relative;margin-bottom:14px">
-    <div style="position:absolute;left:-18px;top:4px;width:14px;height:14px;border-radius:50%;background:#E8A838;border:2px solid #fff;box-shadow:0 0 0 2px #E8A838"></div>
-    <div style="display:flex;gap:12px"><div style="min-width:52px;padding-top:3px;font-size:11px;font-weight:700;color:#9A6B00">2027</div>
-    <div style="flex:1;border:1px solid #F3D88A;border-radius:8px;padding:10px 14px;background:#FFFBF0">
-      <div style="font-size:11px;font-weight:700;color:#0A2540;margin-bottom:3px">Entrada da CBS, Substituição do PIS/COFINS</div>
-      <div style="font-size:9px;color:#6B7592;line-height:1.5">CBS entra em vigor (substitui PIS/COFINS) · ISS ainda vigente · Split Payment para CBS · Adaptação de NF-e e EFD</div>
-    </div></div>
-  </div>
-
-  <div style="position:relative;margin-bottom:14px">
-    <div style="position:absolute;left:-18px;top:4px;width:14px;height:14px;border-radius:50%;background:#E8A838;border:2px solid #fff;box-shadow:0 0 0 2px #E8A838"></div>
-    <div style="display:flex;gap:12px"><div style="min-width:52px;padding-top:3px;font-size:11px;font-weight:700;color:#9A6B00">2028</div>
-    <div style="flex:1;border:1px solid #F3D88A;border-radius:8px;padding:10px 14px;background:#FFFBF0">
-      <div style="font-size:11px;font-weight:700;color:#0A2540;margin-bottom:3px">Consolidação da CBS + testes do IBS</div>
-      <div style="font-size:9px;color:#6B7592;line-height:1.5">CBS em operação plena ({_ref_txt(_ref_plena()[0])} provisório) · Período de testes e convivência para o IBS · Alíquotas definitivas pelo Comitê Gestor</div>
-    </div></div>
-  </div>
-
-  <div style="position:relative;margin-bottom:14px">
-    <div style="position:absolute;left:-18px;top:4px;width:14px;height:14px;border-radius:50%;background:#0A2540;border:2px solid #fff;box-shadow:0 0 0 2px #0A2540"></div>
-    <div style="display:flex;gap:12px"><div style="min-width:52px;padding-top:3px;font-size:11px;font-weight:700;color:#0A2540">2029 ★</div>
-    <div style="flex:1;border:1px solid #B6D0EE;border-radius:8px;padding:10px 14px;background:#EEF5FF">
-      <div style="font-size:11px;font-weight:700;color:#0A2540;margin-bottom:3px">Entrada plena do IBS, Substituição do ISS</div>
-      <div style="font-size:9px;color:#3D5A8A;line-height:1.5">IBS pleno ({_ref_txt(_ref_plena()[1])} provisório) · ISS extinto · CBS + IBS em operação conjunta · Split Payment completo · <strong>Ano de referência deste estudo</strong></div>
-    </div></div>
-  </div>
-
-  <div style="position:relative">
-    <div style="position:absolute;left:-18px;top:4px;width:14px;height:14px;border-radius:50%;background:#17A589;border:2px solid #fff;box-shadow:0 0 0 2px #17A589"></div>
-    <div style="display:flex;gap:12px"><div style="min-width:52px;padding-top:3px;font-size:11px;font-weight:700;color:#17A589">2030-33</div>
-    <div style="flex:1;border:1px solid #B6E0C8;border-radius:8px;padding:10px 14px;background:#EDF7F2">
-      <div style="font-size:11px;font-weight:700;color:#0A2540;margin-bottom:3px">Transição plena, sistema dual em vigor</div>
-      <div style="font-size:9px;color:#2E7D52;line-height:1.5">Alíquotas CBS/IBS crescem gradativamente · Em 2033: sistema tributário completamente reformulado (IVA-dual)</div>
-    </div></div>
-  </div>
-</div>'''
+        f'<div style="position:relative;padding-left:24px">'
+        f'<div style="position:absolute;left:11px;top:12px;bottom:12px;width:2px;background:#DCE3EF;border-radius:1px"></div>'
+        f'{itens}</div>'
+        f'<div style="font-size:9px;color:#6B7592;line-height:1.6">★ marca o ano de referência deste estudo ({dados.ano}), '
+        f'o ano em que a carga de cada regime foi calculada. As alíquotas de 2028 em diante são projeções: '
+        f'o Senado fixa a referência de cada ano.</div>'
     )
     return _wrap(body, empresa)
 
@@ -838,14 +769,15 @@ def _p13_reforma(empresa: str) -> str:
   <table style="width:100%;border-collapse:collapse">
     <thead><tr>
       <th style="font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#9BA8C2;padding:7px 10px;border-bottom:2px solid #DCE3EF;text-align:left;width:180px">Tributo Atual</th>
-      <th style="font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#9BA8C2;padding:7px 10px;border-bottom:2px solid #DCE3EF;text-align:left">Substituto (Novo Sistema)</th>
+      <th style="font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#9BA8C2;padding:7px 10px;border-bottom:2px solid #DCE3EF;text-align:left">Substituto (regime regular do IBS e CBS)</th>
       <th style="font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:#9BA8C2;padding:7px 10px;border-bottom:2px solid #DCE3EF;text-align:left;width:120px">Vigência</th>
     </tr></thead>
     <tbody style="font-size:11px">
       <tr><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;color:#C0392B;font-weight:600">PIS</td><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;color:#1A6B3C">CBS, Contribuição sobre Bens e Serviços (Federal)</td><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;font-size:10px;color:#9BA8C2">A partir de 2027</td></tr>
       <tr><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;color:#C0392B;font-weight:600">COFINS</td><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;color:#1A6B3C">CBS, Contribuição sobre Bens e Serviços (Federal)</td><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;font-size:10px;color:#9BA8C2">A partir de 2027</td></tr>
-      <tr><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;color:#C0392B;font-weight:600">ISS</td><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;color:#1A6B3C">IBS, Imposto sobre Bens e Serviços (Estadual/Municipal)</td><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;font-size:10px;color:#9BA8C2">A partir de 2029</td></tr>
-      <tr><td style="padding:8px 10px;color:#334E6E;font-weight:500">IRPJ / CSLL</td><td style="padding:8px 10px;color:#334E6E">Mantido inalterado, incide sobre o lucro</td><td style="padding:8px 10px;font-size:10px;color:#9BA8C2">Sempre vigente</td></tr>
+      <tr><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;color:#C0392B;font-weight:600">ISS</td><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;color:#1A6B3C">IBS, Imposto sobre Bens e Serviços (Estadual/Municipal)</td><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;font-size:10px;color:#9BA8C2">Gradual de 2029 a 2032; ISS extinto em 2033</td></tr>
+      <tr><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;color:#C0392B;font-weight:600">ICMS</td><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;color:#1A6B3C">IBS, Imposto sobre Bens e Serviços (Estadual/Municipal)</td><td style="padding:8px 10px;border-bottom:1px solid #F0F3F8;font-size:10px;color:#9BA8C2">Gradual de 2029 a 2032; ICMS extinto em 2033</td></tr>
+      <tr><td style="padding:8px 10px;color:#334E6E;font-weight:500">IRPJ / CSLL</td><td style="padding:8px 10px;color:#334E6E">Mantidos pela reforma; incidem sobre o lucro. No Lucro Presumido, a presunção sobre a receita acima de R$ 5 milhões por ano foi acrescida pela LC 224/2025 (10%) e pela LC 239/2026 (20% a partir de 2027)</td><td style="padding:8px 10px;font-size:10px;color:#9BA8C2">Sempre vigentes</td></tr>
     </tbody>
   </table>
 </div>
@@ -856,7 +788,7 @@ def _p13_reforma(empresa: str) -> str:
   </div>
   <div style="flex:1;border:1px solid #DCE3EF;border-radius:8px;padding:14px;border-top:3px solid #17A589">
     <div style="font-size:10px;font-weight:700;color:#0A2540;margin-bottom:6px">IBS, Estadual/Municipal</div>
-    <div style="font-size:10px;color:#6B7592;line-height:1.6"><strong style="color:#0A2540">Alíquota:</strong> {_ref_txt(_ref_plena()[1])} (provisória)<br><strong style="color:#0A2540">Base:</strong> Operações com bens e serviços<br><strong style="color:#0A2540">Crédito:</strong> Não-cumulativo (aproveitamento pleno)<br><strong style="color:#0A2540">Vigência:</strong> A partir de jan/2029</div>
+    <div style="font-size:10px;color:#6B7592;line-height:1.6"><strong style="color:#0A2540">Alíquota:</strong> {_ref_txt(_ref_plena()[1])} (provisória)<br><strong style="color:#0A2540">Base:</strong> Operações com bens e serviços<br><strong style="color:#0A2540">Crédito:</strong> Não-cumulativo (aproveitamento pleno)<br><strong style="color:#0A2540">Vigência:</strong> Teste de 0,1% de 2026 a 2028; cobrança gradual de 2029 a 2032 e plena em 2033</div>
   </div>
 </div>
 <div style="border:1px solid #DCE3EF;border-radius:8px;padding:14px">
@@ -974,13 +906,13 @@ def gerar_html_estudo(
         *p_graficos(empresa_nome, dados),
         _p5_comparativo(empresa_nome, resultado, comparativo, dados),
         _p6_base_legal(empresa_nome, resultado, dados),
-        _p7_dre(empresa_nome, resultado, comparativo, dados),
+        *p_dre(empresa_nome, dados),
         _p8_analise(empresa_nome, resultado, comparativo, dados),
         *p_conclusao(empresa_nome, dados),
         *p_cenarios_credito(empresa_nome, dados),
         _p10_evolucao(empresa_nome, resultado, comparativo, dados),
         *p_memoria(empresa_nome, dados),
-        _p12_cronograma(empresa_nome),
+        _p12_cronograma(empresa_nome, dados),
         _p13_reforma(empresa_nome),
         _p14_credito(empresa_nome, today, contador_nome, contador_crc, dados.regimes[dados.principal].setor,
                      cooperativa_do_setor(dados.regimes[dados.principal].setor, dados.regimes[dados.principal].entrada.cooperativa)),
