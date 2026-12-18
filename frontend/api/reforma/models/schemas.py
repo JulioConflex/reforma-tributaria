@@ -164,7 +164,9 @@ class IrpjCsllInfo(BaseModel):
     presuncao_csll_base: Optional[float] = None
     presuncao_irpj_efetiva: Optional[float] = None   # média ponderada com o acréscimo sobre a parcela acima de R$ 5 mi/ano
     presuncao_csll_efetiva: Optional[float] = None
-    acrescimo_presuncao: Optional[float] = None      # 0,0 (faturamento até R$ 5 mi), 0,10 (2026) ou 0,20 (2027 em diante)
+    acrescimo_presuncao: Optional[float] = None      # IRPJ: 0,0 (faturamento até R$ 5 mi), 0,10 (2026) ou 0,20 (2027 em diante)
+    # CSLL: o acréscimo só começa em abril de 2026 e em março de 2027, então a média anual é 0,075 (2026) e 0,1833 (2027)
+    acrescimo_presuncao_csll: Optional[float] = None
     # Lucro Real: como o lucro foi estimado (R$ por mês, na base da operação)
     lucro_real_mensal: Optional[float] = None
     tributos_dedutiveis_mensal: Optional[float] = None

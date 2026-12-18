@@ -163,6 +163,11 @@ export default function Simulador() {
       if ((regime === "simples_nacional" || regime === "mei") && parseBRL(faturamento) > 0) {
         body.faturamento_anual = parseBRL(faturamento);
       }
+      // No Lucro Presumido o faturamento mensal vezes 12 é o anual: com ele o motor aplica o acréscimo da presunção acima de
+      // R$ 5 milhões (LC 224/2025 e LC 239/2026) e o adicional de 10% do IRPJ. Sem ele a estimativa ignora os dois.
+      if (regime === "lucro_presumido" && parseBRL(valor) > 0) {
+        body.faturamento_anual = parseBRL(valor) * 12;
+      }
       if (mostrarFatorR && parseBRL(folhaPagamento) > 0) {
         body.folha_pagamento_mensal = parseBRL(folhaPagamento);
       }

@@ -183,8 +183,9 @@ def comparar_regimes(inp: ComparadorInput):
             regime_key, setor, inp.valor, inp.faturamento_anual, inp.despesas_mensais, inp.ano,
             aliquota_iss=inp.aliquota_iss, tributos_liquidos_op=novo.total if lr else None,
         )
-        # "Hoje" usa as regras de 2026: no Lucro Presumido a presunção acima de R$ 5 mi tem acréscimo de 10% (LC 224/2025),
-        # que sobe para 20% em 2027 (LC 239/2026); no Lucro Real, os tributos de hoje (sistema atual).
+        # "Hoje" usa as regras de 2026: no Lucro Presumido a presunção acima de R$ 5 mi tem acréscimo de 10% (LC 224/2025; na CSLL
+        # só a partir de abril), que sobe para 20% em 2027 (LC 239/2026; na CSLL a partir de março); no Lucro Real, os tributos de
+        # hoje (sistema atual).
         ic_atual = _irpj_csll_por_operacao(
             regime_key, setor, inp.valor, inp.faturamento_anual, inp.despesas_mensais, min(inp.ano, 2026),
             aliquota_iss=inp.aliquota_iss, tributos_liquidos_op=atual.total if lr else None,

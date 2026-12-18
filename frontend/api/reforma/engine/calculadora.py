@@ -834,25 +834,73 @@ def gerar_recomendacoes(
 _LIMITE_FAIXA_LP = 5_000_000.0
 
 
+def _acrescimos_trimestrais(tributo: str, ano: int) -> tuple[float, float, float, float]:
+    """
+    Acréscimo (em fração, 0,10 = 10%) aplicado ao percentual de presunção em cada trimestre do ano, por tributo.
+
+    A LC 224/2025 (art. 4º, §§ 4º e 5º), a LC 239/2026 e a IN RFB 2.305/2025 tratam o IRPJ e a CSLL em datas diferentes,
+    porque a CSLL está sujeita à noventena (primeiro dia do quarto mês depois da publicação):
+      - IRPJ: 10% desde 1/1/2026 e 20% desde 1/1/2027;
+      - CSLL: 10% só desde 1/4/2026 (o 1º trimestre de 2026 não tem acréscimo) e 20% só desde 1/3/2027. O 1º trimestre de 2027 mistura
+        dois percentuais e a lei não diz como fracionar: aqui, proporcional aos meses (janeiro e fevereiro a 10%, março a 20%).
+    Antes de 2026 vale a regra de 2026 (o sistema não simula anos anteriores).
+    """
+    if ano <= 2026:
+        return (0.0, 0.10, 0.10, 0.10) if tributo == "csll" else (0.10, 0.10, 0.10, 0.10)
+    if ano == 2027 and tributo == "csll":
+        return ((2 * 0.10 + 0.20) / 3, 0.20, 0.20, 0.20)
+    return (0.20, 0.20, 0.20, 0.20)
+
+
+def _acrescimo_presuncao(tributo: str, ano: int) -> float:
+    """
+    Acréscimo anual equivalente: a média dos quatro trimestres. Com receita igual em todos os trimestres, aplicar essa média sobre a
+    parcela anual acima de R$ 5 milhões dá o mesmo resultado que o cálculo trimestre a trimestre (limite de R$ 1,25 milhão por trimestre).
+    IRPJ: 10% em 2026 e 20% depois. CSLL: 7,5% em 2026, 18,33% em 2027 e 20% depois.
+    """
+    return sum(_acrescimos_trimestrais(tributo, ano)) / 4.0
+
+
+def _pp_txt(frac: float) -> str:
+    """Fração como percentual em português, até duas casas e sem zeros sobrando: 0.075 -> '7,5%', 0.2 -> '20%'."""
+    return f"{frac * 100:.2f}".rstrip("0").rstrip(".").replace(".", ",") + "%"
+
+
+def nota_acrescimo_presuncao(ano: int) -> str:
+    """Frase (em minúsculas, sem ponto final) que explica o acréscimo da presunção no ano, com as datas do IRPJ e da CSLL."""
+    ac_csll = _pp_txt(_acrescimo_presuncao("csll", ano))
+    if ano <= 2026:
+        return (
+            "acréscimo de 10% no IRPJ (desde 1º de janeiro de 2026) e de 10% na CSLL, que só o aplica a partir de 1º de abril de 2026 "
+            f"(do 2º trimestre em diante), o que equivale a {ac_csll} no ano de 2026 (LC 224/2025)"
+        )
+    if ano == 2027:
+        return (
+            "acréscimo de 20% no IRPJ (desde 1º de janeiro de 2027) e de 20% na CSLL, que só o aplica a partir de 1º de março de 2027; "
+            "o 1º trimestre de 2027 mistura 10% (janeiro e fevereiro) e 20% (março), fracionado pelos meses porque a lei não diz como, "
+            f"o que equivale a {ac_csll} no ano de 2027 (LC 239/2026)"
+        )
+    return "acréscimo de 20% no IRPJ e na CSLL (LC 239/2026)"
+
+
 def _presuncao_lp_ponderada(
     faturamento_anual: float | None,
     pres_base: float,
     ano: int,
+    tributo: str = "irpj",
 ) -> float:
     """
-    Percentual de presunção do Lucro Presumido ponderado pelo limiar de R$ 5M.
+    Percentual de presunção do Lucro Presumido ponderado pelo limiar de R$ 5M (R$ 1,25 milhão por trimestre).
     - Até R$ 5M: pres_base sem acréscimo (Lei 9.249/95, Art. 15 e 20)
-    - Parcela acima de R$ 5M:
-        * 2026 e antes: +10%  (LC 224/2025)
-        * 2027 e após:  +20%  (LCP 239/2026, IRPJ 01/01/2027, CSLL 01/03/2027)
+    - Parcela acima de R$ 5M: pres_base acrescido do percentual do tributo no ano (`_acrescimo_presuncao`:
+      IRPJ 10% em 2026 e 20% depois; CSLL 7,5% em 2026 e 18,33% em 2027 por causa das datas de início, 20% depois).
     Retorna a média ponderada entre as duas parcelas.
     """
     if not faturamento_anual or faturamento_anual <= _LIMITE_FAIXA_LP:
         return pres_base
-    acrescimo = 0.20 if ano >= 2027 else 0.10
-    pres_excedente = pres_base * (1.0 + acrescimo)
+    acrescimo = _acrescimo_presuncao(tributo, ano)
     peso_base = _LIMITE_FAIXA_LP / faturamento_anual
-    return pres_base * peso_base + pres_excedente * (1.0 - peso_base)
+    return pres_base * (1.0 + acrescimo * (1.0 - peso_base))
 
 
 def _aliquotas_dedutiveis_lucro_real(
@@ -981,37 +1029,43 @@ def _calcular_irpj_csll_info(
     _def_csll  = 0.12 if tipo == "produto" else 0.32
     base_irpj  = setor.get("presuncao_irpj", _def_irpj)
     base_csll  = setor.get("presuncao_csll", _def_csll)
-    pres_irpj  = _presuncao_lp_ponderada(faturamento_anual, base_irpj, ano)
-    pres_csll  = _presuncao_lp_ponderada(faturamento_anual, base_csll, ano)
-    acresc_pres = 0.0 if (not faturamento_anual or faturamento_anual <= _LIMITE_FAIXA_LP) else (0.20 if ano >= 2027 else 0.10)
-    if pres_irpj <= 0.08:
+    acima_5mi  = bool(faturamento_anual and faturamento_anual > _LIMITE_FAIXA_LP)
+    pres_irpj  = _presuncao_lp_ponderada(faturamento_anual, base_irpj, ano, "irpj")
+    pres_csll  = _presuncao_lp_ponderada(faturamento_anual, base_csll, ano, "csll")
+    acresc_pres = _acrescimo_presuncao("irpj", ano) if acima_5mi else 0.0
+    acresc_csll = _acrescimo_presuncao("csll", ano) if acima_5mi else 0.0
+    # O rótulo vem da presunção legal da atividade (a média com o acréscimo não muda de categoria)
+    if base_irpj <= 0.08:
         tipo_label = "comércio/indústria/serv. hospitalares/transp. cargas"
-    elif pres_irpj <= 0.16:
+    elif base_irpj <= 0.16:
         tipo_label = "transporte de passageiros"
     else:
         tipo_label = "serviços em geral"
 
-    irpj_pct  = pres_irpj * 0.15            # alíquota IRPJ 15%
-    csll_pct  = pres_csll * 0.09            # alíquota CSLL 9%
+    # Adicional de 10% do IRPJ sobre o lucro presumido acima de R$ 240 mil/ano: entra no IRPJ estimado, como no Comparador e no estudo.
+    # Sem o faturamento anual não dá para saber se incide, e o valor fica só com os 15%.
+    adicional_pct = 0.0
+    if faturamento_anual and faturamento_anual > 0:
+        adicional_pct = max(0.0, faturamento_anual * pres_irpj - 240_000.0) * 0.10 / faturamento_anual
+    adicional = adicional_pct > 0
+    irpj_pct  = pres_irpj * 0.15 + adicional_pct    # 15% da base presumida + adicional
+    csll_pct  = pres_csll * 0.09                    # alíquota CSLL 9%
     irpj_val  = round(valor * irpj_pct, 2)
     csll_val  = round(valor * csll_pct, 2)
     total_pct = (irpj_pct + csll_pct) * 100
 
-    # Risco de adicional IRPJ 10%, lucro presumido anual > R$ 240k
-    adicional = False
-    if faturamento_anual and (faturamento_anual * pres_irpj) > 240_000:
-        adicional = True
+    def _p2(x: float) -> str:
+        return f"{x:.2f}".replace(".", ",")
+
     adic_txt = (
-        " Atenção: pode incidir adicional de 10% de IRPJ sobre o lucro acima de "
-        "R$ 20.000/mês (R$ 240.000/ano)." if adicional else ""
+        f" O IRPJ já inclui o adicional de 10% sobre a parte do lucro presumido acima de R$ 240.000 por ano "
+        f"(R$ 20.000 por mês), que soma {_p2(adicional_pct * 100)}% da receita." if adicional else ""
     )
-    medias_txt = f"{pres_irpj*100:.2f}% (IRPJ) e {pres_csll*100:.2f}% (CSLL)".replace(".", ",")
+    medias_txt = f"{_pp_txt(pres_irpj)} (IRPJ) e {_pp_txt(pres_csll)} (CSLL)"
     acresc_txt = (
-        f" Como o faturamento anual passa de R$ 5 milhões, a parcela acima desse valor tem a presunção acrescida de "
-        f"{round(acresc_pres * 100)}% (LC 224/2025, Art. 4º, §§ 4º e 5º"
-        f"{', com a nova redação da LC 239/2026' if acresc_pres >= 0.20 else ''}); "
-        f"a presunção média fica em {medias_txt}."
-        if acresc_pres > 0 else ""
+        f" Como o faturamento anual passa de R$ 5 milhões, a parcela acima desse valor tem a presunção acrescida: "
+        f"{nota_acrescimo_presuncao(ano)}. A presunção média fica em {medias_txt}."
+        if acima_5mi else ""
     )
 
     return IrpjCsllInfo(
@@ -1026,10 +1080,11 @@ def _calcular_irpj_csll_info(
         presuncao_irpj_efetiva=pres_irpj,
         presuncao_csll_efetiva=pres_csll,
         acrescimo_presuncao=acresc_pres,
+        acrescimo_presuncao_csll=acresc_csll,
         mensagem_leigo=(
-            f"Estimativa para Lucro Presumido ({tipo_label}): IRPJ ≈ {irpj_pct*100:.2f}% "
-            f"+ CSLL ≈ {csll_pct*100:.2f}% = ≈ {total_pct:.2f}% sobre a receita da operação. "
-            f"Base: presunção de {base_irpj*100:g}% (IRPJ) e {base_csll*100:g}% (CSLL) "
+            f"Estimativa para Lucro Presumido ({tipo_label}): IRPJ ≈ {_p2(irpj_pct * 100)}% "
+            f"+ CSLL ≈ {_p2(csll_pct * 100)}% = ≈ {_p2(total_pct)}% sobre a receita da operação. "
+            f"Base: presunção de {_pp_txt(base_irpj)} (IRPJ) e {_pp_txt(base_csll)} (CSLL) "
             f"conforme RIR/1999 e IN RFB 1.700/2017.{acresc_txt}{adic_txt}"
         ),
     )
@@ -1054,7 +1109,9 @@ def _irpj_csll_detalhe(
     `tributos_liquidos_op`: só no Lucro Real, tributos sobre a receita da operação (R$, líquidos do crédito) no sistema do período
     calculado (atual, regime regular de um ano); o lucro real fica igual ao resultado antes do IRPJ/CSLL da DRE.
     Chaves comuns: regime, fracao, irpj, adicional_irpj (já incluído em irpj), csll, total.
-    Lucro Presumido: base_irpj, base_csll, pres_irpj, pres_csll (efetivas), pres_irpj_base, pres_csll_base, acrescimo.
+    Lucro Presumido: base_irpj, base_csll, pres_irpj, pres_csll (efetivas), pres_irpj_base, pres_csll_base, acrescimo (IRPJ, nominal:
+    10% em 2026 e 20% depois), acrescimo_csll (anual equivalente: 7,5% em 2026, 18,33% em 2027, 20% depois; a CSLL começa em abril de
+    2026 e em março de 2027) e nota_acrescimo (a frase pronta com as datas). Os três ficam em zero com faturamento até R$ 5 mi.
     Lucro Real: lucro, despesas, tributos_dedutiveis.
     """
     if regime in ("simples_nacional", "mei"):
@@ -1068,18 +1125,21 @@ def _irpj_csll_detalhe(
     if regime == "lucro_presumido":
         base_irpj = setor.get("presuncao_irpj", 0.08 if tipo == "produto" else 0.32)
         base_csll = setor.get("presuncao_csll", 0.12 if tipo == "produto" else 0.32)
-        pres_irpj = _presuncao_lp_ponderada(faturamento_anual, base_irpj, ano)
-        pres_csll = _presuncao_lp_ponderada(faturamento_anual, base_csll, ano)
+        pres_irpj = _presuncao_lp_ponderada(faturamento_anual, base_irpj, ano, "irpj")
+        pres_csll = _presuncao_lp_ponderada(faturamento_anual, base_csll, ano, "csll")
         lucro_irpj = faturamento_anual * pres_irpj
         lucro_csll = faturamento_anual * pres_csll
         adicional_anual = max(0.0, lucro_irpj - 240_000.0) * 0.10
         irpj_anual = lucro_irpj * 0.15 + adicional_anual
         csll_anual = lucro_csll * 0.09
-        acrescimo = 0.0 if faturamento_anual <= _LIMITE_FAIXA_LP else (0.20 if ano >= 2027 else 0.10)
+        acima_5mi = faturamento_anual > _LIMITE_FAIXA_LP
         det.update(
             base_irpj=lucro_irpj * fracao, base_csll=lucro_csll * fracao,
             pres_irpj=pres_irpj, pres_csll=pres_csll,
-            pres_irpj_base=base_irpj, pres_csll_base=base_csll, acrescimo=acrescimo,
+            pres_irpj_base=base_irpj, pres_csll_base=base_csll,
+            acrescimo=_acrescimo_presuncao("irpj", ano) if acima_5mi else 0.0,
+            acrescimo_csll=_acrescimo_presuncao("csll", ano) if acima_5mi else 0.0,
+            nota_acrescimo=nota_acrescimo_presuncao(ano) if acima_5mi else "",
         )
     elif regime == "lucro_real":
         if despesas_mensais is None:
@@ -1128,7 +1188,8 @@ def _irpj_csll_por_operacao(
 
     - Simples/MEI: IRPJ/CSLL já estão no DAS → retorna 0 (não soma de novo).
     - Lucro Presumido: presunção legal (8%/12% produto; 32%/32% serviço) + adicional.
-                       Sobre a parcela do faturamento anual acima de R$ 5 mi, a presunção sobe 10% (2026) ou 20% (2027 em diante).
+                       Sobre a parcela do faturamento anual acima de R$ 5 mi, a presunção sobe 10% (2026) ou 20% (2027 em diante); na CSLL
+                       o acréscimo só começa em abril de 2026 e em março de 2027 (`_acrescimo_presuncao`).
     - Lucro Real: sobre o lucro real (faturamento − despesas − tributos sobre a receita) + adicional 10% > R$ 240k/ano.
                   Com `tributos_liquidos_op` (o que o motor calcula para o sistema do período, líquido do crédito) o lucro real
                   é o resultado antes do IRPJ/CSLL da DRE e acompanha cada período; sem ele, PIS/COFINS/ISS à alíquota cheia

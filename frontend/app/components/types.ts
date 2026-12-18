@@ -134,6 +134,14 @@ export interface IrpjCsllInfo {
   csll_percentual?: number | null;
   adicional_irpj_possivel?: boolean;
   mensagem_leigo: string;
+  // Lucro Presumido: presunção legal, média efetiva e acréscimo acima de R$ 5 mi/ano (frações). A CSLL tem acréscimo próprio
+  // porque ele só começa em abril de 2026 e em março de 2027.
+  presuncao_irpj_base?: number | null;
+  presuncao_csll_base?: number | null;
+  presuncao_irpj_efetiva?: number | null;
+  presuncao_csll_efetiva?: number | null;
+  acrescimo_presuncao?: number | null;
+  acrescimo_presuncao_csll?: number | null;
 }
 
 export interface PassoMemoria {

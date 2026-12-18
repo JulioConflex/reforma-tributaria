@@ -228,7 +228,8 @@ def _grafico_composicao(dados, rg: str, uid: str, titulo_extra: str = "") -> str
     elif ic_pct > 0.005:
         frases.append(
             f'O IRPJ/CSLL passa de {_pct(ic_hoje_pct)} da receita hoje para {_pct(ic_pct)} em {ano}: a presunção do Lucro Presumido sobre a receita '
-            f'acima de R$ 5 milhões por ano tem acréscimo de 10% em 2026 e de 20% a partir de 2027 (LC 224/2025 e LC 239/2026).'
+            f'acima de R$ 5 milhões por ano tem acréscimo de 10% em 2026 e de 20% a partir de 2027 (LC 224/2025 e LC 239/2026); na CSLL o acréscimo '
+            f'só começa em abril de 2026 e em março de 2027.'
         )
     elif rg in ("simples_nacional", "mei"):
         frases.append('No Simples Nacional e no MEI o IRPJ/CSLL já está dentro do DAS.')

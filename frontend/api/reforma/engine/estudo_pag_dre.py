@@ -146,11 +146,12 @@ def _base_irpj(c: dict) -> str:
             f'({_esc(_br(det["base_csll"]))}), qualquer que seja o resultado real. '
         )
         if det["acrescimo"] > 0:
+            pi_exc, pc_exc = det["pres_irpj_base"] * (1 + det["acrescimo"]), det["pres_csll_base"] * (1 + det["acrescimo_csll"])
             txt += (
                 f'Os percentuais legais da atividade ({_pp2(det["pres_irpj_base"])} e {_pp2(det["pres_csll_base"])}) valem até '
-                f'R$ 5 milhões de receita no ano; sobre a parcela acima disso a presunção sobe {round(det["acrescimo"] * 100)}% '
-                f'(LC 224/2025, Art. 4º, §§ 4º e 5º{", com a redação da LC 239/2026" if det["acrescimo"] >= 0.2 else ""}), o que leva '
-                f'a média ponderada aos valores acima. '
+                f'R$ 5 milhões de receita no ano (R$ 1,25 milhão por trimestre); sobre a parcela acima disso a presunção passa a '
+                f'{_pp2(pi_exc)} no IRPJ e, em média no ano, {_pp2(pc_exc)} na CSLL: {_esc(det["nota_acrescimo"])}. '
+                f'Base legal: art. 4º, §§ 4º e 5º, da LC 224/2025. Os percentuais da primeira linha são a média ponderada pela receita. '
             )
         txt += (
             f'O IRPJ é 15% da base mais {_esc(_br(det["adicional_irpj"]))} de adicional (10% sobre o que passa de R$ 20.000 por mês); '
@@ -163,11 +164,11 @@ def _base_irpj(c: dict) -> str:
                 f'os serviços em geral têm 32% (veja a conclusão). '
             )
         da = c["det_atual"]
-        if da is not None and abs(da["acrescimo"] - det["acrescimo"]) > 1e-9:
+        if da is not None and (abs(da["acrescimo"] - det["acrescimo"]) > 1e-9 or abs(da["acrescimo_csll"] - det["acrescimo_csll"]) > 1e-9):
             txt += (
-                f' <strong>Na coluna "hoje"</strong> valem as regras de 2026, com acréscimo de {round(da["acrescimo"] * 100)}% '
-                f'(LC 224/2025): presunção média de {_pp2(da["pres_irpj"])} (IRPJ) e {_pp2(da["pres_csll"])} (CSLL), '
-                f'o que dá IRPJ/CSLL de {_esc(_br(da["total"]))}. A partir de 2027 o acréscimo passa a {round(det["acrescimo"] * 100)}% '
+                f' <strong>Na coluna "hoje"</strong> valem as regras de 2026, com {_esc(da["nota_acrescimo"])}: '
+                f'presunção média de {_pp2(da["pres_irpj"])} (IRPJ) e {_pp2(da["pres_csll"])} (CSLL), '
+                f'o que dá IRPJ/CSLL de {_esc(_br(da["total"]))}. A partir de 2027 o acréscimo passa a 20% '
                 f'(LC 239/2026), e por isso o IRPJ/CSLL do Lucro Presumido muda entre as duas colunas.'
             )
         return txt

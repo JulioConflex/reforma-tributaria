@@ -899,6 +899,9 @@ function IrpjCsllCard({ info }: { info: IrpjCsllInfo }) {
             <p className="text-amber-600 text-[10px] tab-num">{totalPct.toFixed(2)}%</p>
           </div>
         </div>
+        {info.mensagem_leigo && (
+          <p className="text-[11.5px] text-amber-800 leading-relaxed">{info.mensagem_leigo}</p>
+        )}
       </div>
     );
   }

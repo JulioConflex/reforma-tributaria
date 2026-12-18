@@ -11,7 +11,7 @@ from .estudo_dados import ANO_PLENO, LIMITE_LP, trechos_melhor
 from .estudo_graficos import rs_inteiro
 from .estudo_textos import frase_sensibilidade, aviso_regime_especifico, regime_planos_saude, FRASE_ALERTA_REGIME_ESPECIFICO
 from .operadoras import PASSO_COOPERATIVA
-from .calculadora import _irpj_csll_por_operacao
+from .calculadora import _irpj_csll_por_operacao, _irpj_csll_detalhe
 
 
 def _lbl(rg: str) -> str:
@@ -96,7 +96,8 @@ def _bloco_irpj(dados) -> str:
     det_lp = (
         f"Base presumida: IRPJ {_pct(pres_irpj)} e CSLL {_pct(pres_csll)} da receita"
         + (f" ({_pct_curto(d_lp['pres_irpj_base'] * 100)} e {_pct_curto(d_lp['pres_csll_base'] * 100)} até R$ 5 milhões no ano, "
-           f"mais {round(d_lp['acrescimo'] * 100)}% sobre a parcela acima disso)" if d_lp and d_lp["acrescimo"] > 0 else "")
+           f"mais {_pct_curto(d_lp['acrescimo'] * 100)} no IRPJ e {_pct_curto(d_lp['acrescimo_csll'] * 100)} na CSLL sobre a parcela acima disso)"
+           if d_lp and d_lp["acrescimo"] > 0 else "")
         if pres_irpj is not None else "Base presumida em lei"
     )
     cards = _cartao_numero("IRPJ/CSLL no Lucro Presumido", _esc(rs_inteiro(lp.ic_op)), det_lp + f" · {_esc(_pct(lp.pct(lp.ic_op)))} da receita")
@@ -287,8 +288,10 @@ def _txt_irpj_atencao(dados) -> str:
     if d_lp and d_lp["acrescimo"] > 0:
         txt += (
             " No Lucro Presumido, a presunção da parcela da receita acima de R$ 5 milhões por ano tem acréscimo de 10% em 2026 (LC 224/2025) "
-            "e de 20% a partir de 2027 (LC 239/2026): a coluna de hoje usa a regra de 2026 e os anos seguintes a de 2027. "
-            "A CSLL só passa a 20% em março de 2027; o estudo considera os 20% no ano inteiro."
+            "e de 20% a partir de 2027 (LC 239/2026), apurado por trimestre com limite de R$ 1,25 milhão em cada um. "
+            "A coluna de hoje usa a regra de 2026 e os anos seguintes a de 2027. As datas são diferentes para a CSLL: o acréscimo só começa em "
+            "1º de abril de 2026 (10%) e a 20% só em 1º de março de 2027, então a CSLL de 2026 tem acréscimo em três trimestres "
+            "e a de 2027 mistura 10% e 20% no 1º trimestre, fracionado pelos meses porque a lei não diz como."
         )
     if lr is not None and lr.ic_estimavel:
         txt += (
@@ -426,15 +429,21 @@ def _bases_presuncao(setor: dict) -> tuple:
             setor.get("presuncao_csll", 0.12 if tipo == "produto" else 0.32))
 
 
-def _ic_lp_com_servicos(lp, parte: float) -> float:
-    """IRPJ/CSLL do Lucro Presumido (ano de referência) se `parte` da receita fosse de serviços com presunção de 32%."""
+def _det_lp_com_servicos(lp, parte: float) -> dict | None:
+    """Detalhe do IRPJ/CSLL do Lucro Presumido (ano de referência) se `parte` da receita fosse de serviços com presunção de 32%."""
     bi, bc = _bases_presuncao(lp.setor)
     st = dict(lp.setor)
     st["presuncao_irpj"] = bi * (1 - parte) + PRESUNCAO_SERVICOS * parte
     st["presuncao_csll"] = bc * (1 - parte) + PRESUNCAO_SERVICOS * parte
-    return _irpj_csll_por_operacao(
+    return _irpj_csll_detalhe(
         "lucro_presumido", st, lp.valor, lp.faturamento_anual, None, lp.res.ano, aliquota_iss=lp.entrada.aliquota_iss,
     )
+
+
+def _ic_lp_com_servicos(lp, parte: float) -> float:
+    """IRPJ/CSLL do Lucro Presumido (ano de referência) se `parte` da receita fosse de serviços com presunção de 32%."""
+    det = _det_lp_com_servicos(lp, parte)
+    return det["total"] if det else 0.0
 
 
 def _aplica_presuncao_alternativa(dados) -> bool:
@@ -494,10 +503,15 @@ def _bloco_presuncao(dados) -> str:
            + (f'<th style="{th}text-align:right">Carga no Real</th><th style="{th}text-align:center">Menor carga</th>' if carga_lr is not None else ""))
     linhas = ""
     for parte in (0.0, 0.10, 0.25, 0.50, 1.0):
-        ic = _ic_lp_com_servicos(lp, parte)
+        det_mix = _det_lp_com_servicos(lp, parte)
+        ic = det_mix["total"] if det_mix else 0.0
         c_lp = trib_lp + ic
-        det_pi = (bi * (1 - parte) + PRESUNCAO_SERVICOS * parte)
-        det_pc = (bc * (1 - parte) + PRESUNCAO_SERVICOS * parte)
+        # presunção legal da mistura (antes do acréscimo) e a efetivamente usada na conta (com o acréscimo acima de R$ 5 milhões)
+        base_pi = (bi * (1 - parte) + PRESUNCAO_SERVICOS * parte)
+        base_pc = (bc * (1 - parte) + PRESUNCAO_SERVICOS * parte)
+        det_pi = det_mix["pres_irpj"] if det_mix else base_pi
+        det_pc = det_mix["pres_csll"] if det_mix else base_pc
+        com_acrescimo = abs(det_pi - base_pi) > 1e-9 or abs(det_pc - base_pc) > 1e-9
         base = parte == 0.0
         fundo = "background:#EDF5FF;" if base else ""
         td = f"padding:6px 8px;border-bottom:1px solid #F0F3F8;{fundo}font-size:10px;color:#0A2540;"
@@ -505,7 +519,9 @@ def _bloco_presuncao(dados) -> str:
         linhas += (
             f'<tr><td style="{td}">{_esc(_pct(parte * 100).replace(",00%", "%"))}'
             + (' <span style="font-size:8.5px;color:#6B7592">(usado no estudo)</span>' if base else "") + '</td>'
-            f'<td style="{td}text-align:right;font-variant-numeric:tabular-nums">{_esc(_pct_curto(det_pi * 100))} / {_esc(_pct_curto(det_pc * 100))}</td>'
+            f'<td style="{td}text-align:right;font-variant-numeric:tabular-nums">{_esc(_pct_curto(det_pi * 100))} / {_esc(_pct_curto(det_pc * 100))}'
+            + (f' <span style="font-size:8.5px;color:#6B7592">(base {_esc(_pct_curto(base_pi * 100))} / {_esc(_pct_curto(base_pc * 100))})</span>' if com_acrescimo else "")
+            + '</td>'
             f'<td style="{td}text-align:right;font-variant-numeric:tabular-nums">{_esc(rs_inteiro(ic))} <span style="font-size:8.5px;color:#6B7592">({_esc(_pct(ic / v * 100))})</span></td>'
             f'<td style="{td}text-align:right;font-variant-numeric:tabular-nums;font-weight:{"600" if not venc_lr else "400"}">{_esc(rs_inteiro(c_lp))} '
             f'<span style="font-size:8.5px;color:#6B7592">({_esc(_pct(c_lp / v * 100))})</span></td>'
@@ -524,8 +540,8 @@ def _bloco_presuncao(dados) -> str:
         f'a mão de obra sem material e os serviços em geral têm presunção de 32% nos dois tributos. {frase}</div>'
         f'<table style="width:100%;border-collapse:collapse"><thead><tr>{cab}</tr></thead><tbody>{linhas}</tbody></table>'
         f'<div style="font-size:9px;color:#92400E;line-height:1.5;margin-top:6px">Carga total de {dados.ano} por mês e em % da receita. '
-        f'A presunção média mistura os percentuais da atividade e de serviços pela parte da receita; o acréscimo da presunção acima de R$ 5 milhões '
-        f'por ano (LC 224/2025 e LC 239/2026) está incluído.</div></div>'
+        f'A presunção média é a efetivamente usada na conta: mistura os percentuais da atividade e de serviços pela parte da receita e já inclui o '
+        f'acréscimo da presunção acima de R$ 5 milhões por ano (LC 224/2025 e LC 239/2026); entre parênteses, a presunção base, antes do acréscimo.</div></div>'
     )
 
 

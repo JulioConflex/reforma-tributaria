@@ -645,7 +645,8 @@ def _p10_evolucao(empresa: str, r: SimulacaoComProjecaoOutput, comparativo: dict
 
     nota_ic = (
         "A reforma (LC 214/2025) não muda as alíquotas do IRPJ e da CSLL, mas o valor varia entre os anos em dois regimes. No Lucro Presumido, pela presunção "
-        "sobre a receita acima de R$ 5 milhões por ano, que tem acréscimo de 10% em 2026 e de 20% a partir de 2027 (LC 224/2025 e LC 239/2026). No Lucro Real, "
+        "sobre a receita acima de R$ 5 milhões por ano, que tem acréscimo de 10% em 2026 e de 20% a partir de 2027 (LC 224/2025 e LC 239/2026), "
+        "na CSLL só desde abril de 2026 e março de 2027. No Lucro Real, "
         "porque o lucro é a receita menos as despesas e menos os tributos sobre a receita de cada ano, que mudam durante a transição. No Simples Nacional e "
         "no MEI eles já estão dentro do DAS."
     )

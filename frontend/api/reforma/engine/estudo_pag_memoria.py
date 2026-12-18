@@ -368,12 +368,12 @@ def _passos_irpj(dados, rg: str) -> str:
             ponderacao = ""
             if det["acrescimo"] > 0 and fat > 0:
                 pb_i, pb_c = det["pres_irpj_base"], det["pres_csll_base"]
-                ac = det["acrescimo"]
+                ac_i, ac_c = det["acrescimo"], det["acrescimo_csll"]
                 ponderacao = (
                     f'<br><span style="color:#6B7592">Os percentuais legais da atividade são {_pct_exato(pb_i)} (IRPJ) e {_pct_exato(pb_c)} (CSLL) '
-                    f'até R$ 5 milhões de receita no ano. Sobre a parcela acima disso (R$ {_n(fat - 5_000_000.0, 0)} de um faturamento de '
-                    f'R$ {_n(fat, 0)}) a presunção sobe {round(ac * 100)}%, para {_pct_exato(pb_i * (1 + ac))} e {_pct_exato(pb_c * (1 + ac))} '
-                    f'(LC 224/2025, Art. 4º, §§ 4º e 5º{", com a redação da LC 239/2026" if ac >= 0.2 else ""}). '
+                    f'até R$ 5 milhões de receita no ano (R$ 1,25 milhão por trimestre). Sobre a parcela acima disso (R$ {_n(fat - 5_000_000.0, 0)} de um '
+                    f'faturamento de R$ {_n(fat, 0)}) a presunção passa a {_pct_exato(pb_i * (1 + ac_i))} no IRPJ e, em média no ano, {_pct_exato(pb_c * (1 + ac_c))} na CSLL: '
+                    f'{_esc(det["nota_acrescimo"])}. '
                     f'A média ponderada pela receita é a presunção usada acima.</span>'
                 )
             limite_adic = 240_000.0 * det["fracao"]
@@ -459,7 +459,8 @@ def _pagina_irpj_cem(empresa: str, dados) -> str:
         "A reforma não altera as alíquotas do IRPJ e da CSLL",
         "Os dois incidem sobre o lucro e continuam com as mesmas alíquotas. No estudo eles são somados aos tributos sobre a receita para comparar a "
         "<strong>carga total</strong> de cada regime. O valor pode mudar entre o sistema atual e o regime regular do IBS e CBS: no Lucro Presumido, pelo "
-        "acréscimo da presunção sobre a receita acima de R$ 5 milhões (10% em 2026, 20% em 2027); no Lucro Real, porque a base é o lucro, que acompanha "
+        "acréscimo da presunção sobre a receita acima de R$ 5 milhões (10% em 2026, 20% em 2027; na CSLL ele só começa em abril de 2026 e em março de 2027); "
+        "no Lucro Real, porque a base é o lucro, que acompanha "
         "os tributos sobre a receita de cada período.",
     )
     corpo = (
@@ -516,7 +517,8 @@ def _pagina_notas(empresa: str, dados) -> str:
     limites = _cartao(
         "Limites deste estudo",
         "As alíquotas de CBS e IBS são provisórias. O IRPJ e a CSLL são estimados para uma operação mensal típica; a reforma (LC 214/2025) não os altera, "
-        "mas no Lucro Presumido a presunção acima de R$ 5 milhões por ano tem acréscimo de 10% em 2026 e de 20% a partir de 2027, e o estudo aplica cada regra ao seu ano. "
+        "mas no Lucro Presumido a presunção acima de R$ 5 milhões por ano tem acréscimo de 10% em 2026 e de 20% a partir de 2027 (na CSLL, desde abril de 2026 e "
+        "março de 2027), e o estudo aplica cada regra ao seu ano. "
         "O crédito de entrada é uma estimativa (veja a seção de cenários). O estudo não substitui a análise do contador responsável "
         "nem considera benefícios fiscais específicos da empresa.",
         "#FDE68A", "#FFFBEB", "#92400E",
